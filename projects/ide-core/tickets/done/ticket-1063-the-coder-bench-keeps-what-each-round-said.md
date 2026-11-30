@@ -4,7 +4,7 @@ created: 2026-11-30
 depends_on: []
 estimated_days: 1
 id: ticket-1063
-pr_number: null
+pr_number: 1290
 priority: medium
 status: done
 title: The coder bench keeps what each round said, and survives a silent reviewer
