@@ -18,6 +18,7 @@ import time
 from collections.abc import Awaitable, Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from typing import Any
 
 from banc_codeur_corpus import CorpusInvalide, Entree, somme_texte, texte_ticket
 
@@ -107,9 +108,9 @@ def lire_resultats(chemin: Path) -> list[Resultat]:
     return [_depuis_ligne(json.loads(x)) for x in lignes]
 
 
-def _depuis_ligne(brut: dict[str, object]) -> Resultat:
-    traces = [Trace(**t) for t in brut.pop("traces", [])]  # type: ignore[call-overload]
-    return Resultat(**brut, traces=traces)  # type: ignore[arg-type]
+def _depuis_ligne(brut: dict[str, Any]) -> Resultat:
+    traces = [Trace(**t) for t in brut.pop("traces", [])]
+    return Resultat(**brut, traces=traces)
 
 
 def _rendre_ecrivable(fonction: Callable[[str], object], chemin: str, _: object) -> None:
