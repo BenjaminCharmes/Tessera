@@ -105,7 +105,7 @@ def test_lancer_passes_env_to_subprocess_run(tmp_path: Path, monkeypatch: pytest
     monkeypatch.setattr(roles.subprocess, "run", faux_run)
     env = roles.env_des_commandes(tmp_path)
     for commande in (roles.COMMANDE_ENV, roles.COMMANDE_TESTS):
-        assert asyncio.run(roles._lancer(commande, tmp_path, env)) is True
+        assert asyncio.run(roles._lancer(commande, tmp_path, env)) == (True, "")
     assert [v["UV_PROJECT_ENVIRONMENT"] for v in vus] == [str(tmp_path)] * 2
 
 

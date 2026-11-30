@@ -58,9 +58,13 @@ def env_des_commandes(venv: Path) -> dict[str, str]:
     return {**os.environ, "UV_PROJECT_ENVIRONMENT": str(venv)}
 
 
-async def _lancer(commande: list[str], cwd: Path, env: dict[str, str]) -> bool:
-    def _run() -> bool:
-        return subprocess.run(commande, cwd=cwd, capture_output=True, env=env).returncode == 0
+async def _lancer(commande: list[str], cwd: Path, env: dict[str, str]) -> tuple[bool, str]:
+    """Verdict of the command and its output (stdout then stderr)."""
+
+    def _run() -> tuple[bool, str]:
+        fini = subprocess.run(commande, cwd=cwd, capture_output=True, env=env)
+        sortie = (fini.stdout or b"") + (fini.stderr or b"")
+        return fini.returncode == 0, sortie.decode("utf-8", "replace")
 
     return await asyncio.to_thread(_run)
 
@@ -90,13 +94,16 @@ def _coeur(dossier: Path, bras: Bras, venv: Path) -> Roles:
     async def controler(cwd: Path, ticket: str, tests_verts: bool) -> Controle:
         diff = diff_de_la_copie(cwd)
         contexte = f"{ticket}\n\n## Code produit par le codeur\n{diff}"
-        rev = await reviewer.complete(system=prompt_reviewer, user=contexte, model=modele_rev,
-                                      max_tokens=_MAX_TOKENS, schema=REVIEWER_SCHEMA, cwd=cwd)
-        ok_rev, raison = lire_verdict(rev.structured, settings.reviewer_confidence_threshold)
-        val = await validateur.validate(
-            criteria=_extract_criteria(ticket), code_produced=diff, test_result=None,
-            project_root=cwd, ticket_type="feat",
-        )
+        try:
+            rev = await reviewer.complete(system=prompt_reviewer, user=contexte, model=modele_rev,
+                                          max_tokens=_MAX_TOKENS, schema=REVIEWER_SCHEMA, cwd=cwd)
+            ok_rev, raison = lire_verdict(rev.structured, settings.reviewer_confidence_threshold)
+            val = await validateur.validate(
+                criteria=_extract_criteria(ticket), code_produced=diff, test_result=None,
+                project_root=cwd, ticket_type="feat",
+            )
+        except ProviderIndisponible as exc:
+            raise IndisponibleErreur(str(exc)) from exc
         ok_val = val.verdict == "APPROVED"
         retour = "\n".join(x for x in (raison, "" if ok_val else val.feedback) if x)
         return Controle(ok_rev and ok_val, retour, float(rev.cost_usd or 0.0))
@@ -104,9 +111,9 @@ def _coeur(dossier: Path, bras: Bras, venv: Path) -> Roles:
     env_uv = env_des_commandes(venv)
 
     async def env(cwd: Path) -> bool:
-        return await _lancer(COMMANDE_ENV, cwd / "backend", env_uv)
+        return (await _lancer(COMMANDE_ENV, cwd / "backend", env_uv))[0]
 
-    async def tester(cwd: Path) -> bool:
+    async def tester(cwd: Path) -> tuple[bool, str]:
         return await _lancer(COMMANDE_TESTS, cwd / "backend", env_uv)
 
     return Roles(env=env, coder=coder, tester=tester, controler=controler)

@@ -1,10 +1,12 @@
 """Tests for scripts/banc_codeur_cellule.py and banc_codeur.py (ticket-1055). No model is called."""
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -14,9 +16,12 @@ if str(_SCRIPTS_DIR) not in sys.path:
 
 import banc_codeur as bc  # noqa: E402
 import banc_codeur_cellule as cell  # noqa: E402
+import banc_codeur_roles as banc_roles  # noqa: E402
 from banc_codeur_bras import Bras  # noqa: E402
 from banc_codeur_cellule import Appel, Controle, IndisponibleErreur, Roles  # noqa: E402
 from banc_codeur_corpus import Corpus, CorpusInvalide, Entree, sans_frontmatter, somme_texte  # noqa: E402
+
+from tessera.services.providers.noms import ProviderIndisponible  # noqa: E402
 
 _TICKET = "---\nid: 1\n---\n# Ticket\n\n## Critères d'acceptation\n- [ ] ok\n"
 _GEL = "g" * 64
@@ -65,8 +70,8 @@ def _roles(*, env: bool = True, verts: bool = True, approuve: list[bool] | None 
         (cwd / "code.py").write_text("x = 3\n", encoding="utf-8")
         return Appel(cout, (10, 20, 30), 100)
 
-    async def tester(_: Path) -> bool:
-        return verts
+    async def tester(_: Path) -> tuple[bool, str]:
+        return verts, "sortie"
 
     async def controler(_c: Path, _t: str, _v: bool) -> Controle:
         return Controle(decisions.pop(0), "corrige", 0.1)
@@ -191,3 +196,81 @@ async def test_cell_calls_no_push_pr_lock_or_database(
 
 def test_copies_live_outside_worktrees_dir() -> None:
     assert bc._COPIES.parts[-2:] == (".tessera", "banc-codeur")
+
+
+@pytest.mark.asyncio
+async def test_three_refused_rounds_keep_three_traces(depot: tuple[Path, Entree], tmp_path: Path) -> None:
+    res = await _cellule(depot, tmp_path, _roles(approuve=[False, False, False]))
+    assert [t.tour for t in res.traces] == [1, 2, 3]
+    assert all(t.retour == "corrige" and t.sortie_tests == "sortie" for t in res.traces)
+
+
+def test_long_text_keeps_its_last_4000_characters() -> None:
+    texte = "a" * 5000 + "fin"
+    assert cell.tronquer(texte) == texte[-4000:]
+    assert len(cell.tronquer(texte)) == 4000 and cell.tronquer(texte).endswith("fin")
+    assert cell.tronquer("court") == "court"
+
+
+class _Muet:
+    """A provider or validator whose call raises `ProviderIndisponible`."""
+
+    def __init__(self, *_: object, **__: object) -> None:
+        pass
+
+    async def complete(self, **_: object) -> object:
+        raise ProviderIndisponible("agent silencieux depuis 1200 s")
+
+    async def validate(self, **_: object) -> object:
+        raise ProviderIndisponible("agent silencieux depuis 1200 s")
+
+
+class _ReviewerOk:
+    """A reviewer that answers; the validator is then the one that stays silent."""
+
+    async def complete(self, **_: object) -> SimpleNamespace:
+        return SimpleNamespace(structured={}, cost_usd=0.0)
+
+
+def _controler_reel(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, *, reviewer_muet: bool) -> Roles:
+    prompts = tmp_path / "agents" / "prompts"
+    prompts.mkdir(parents=True)
+    for nom in ("codeur", "reviewer"):
+        (prompts / f"{nom}.md").write_text("prompt", encoding="utf-8")
+    venv = tmp_path / "venv"
+    (venv / "Scripts").mkdir(parents=True)
+    (venv / "Scripts" / "python.exe").write_text("", encoding="utf-8")
+
+    def fabrique(_d: Path, role: str, **_: object) -> object:
+        return _Muet() if role == "reviewer" and reviewer_muet else _ReviewerOk()
+
+    monkeypatch.setattr(banc_roles, "provider_pour_role", fabrique)
+    monkeypatch.setattr(banc_roles, "modele_du_role", lambda *_a: None)
+    monkeypatch.setattr(banc_roles, "ValidatorService", _Muet)
+    monkeypatch.setattr(banc_roles, "diff_de_la_copie", lambda _c: "diff")
+    monkeypatch.setattr(banc_roles, "lire_verdict", lambda *_a: (True, ""))
+    return banc_roles._coeur(tmp_path, Bras("A", "m", "agent_sdk", "p.md"), venv)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("reviewer_muet", [True, False], ids=["reviewer", "validator"])
+async def test_silent_control_records_unavailable(
+    depot: tuple[Path, Entree], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, reviewer_muet: bool
+) -> None:
+    reels = _controler_reel(monkeypatch, tmp_path / "x", reviewer_muet=reviewer_muet)
+    with pytest.raises(IndisponibleErreur):
+        await reels.controler(tmp_path, _TICKET, True)
+    base = _roles()
+    roles = Roles(env=base.env, coder=base.coder, tester=base.tester, controler=reels.controler)
+    assert (await _cellule(depot, tmp_path, roles)).etat == "indisponible"
+
+
+def test_results_without_traces_are_still_read(tmp_path: Path) -> None:
+    res = cell.Resultat(id="e1", bras="A", gel_sha256=_GEL, modele="m", etat="ok")
+    ancien = json.loads(cell.vers_ligne(res))
+    del ancien["traces"]
+    fichier = tmp_path / "r.jsonl"
+    avec = cell.vers_ligne(replace(res, traces=[cell.Trace(1, "r", "s")]))
+    fichier.write_text("\n".join([json.dumps(ancien), avec]) + "\n", encoding="utf-8")
+    lus = cell.lire_resultats(fichier)
+    assert lus[0].traces == [] and lus[1].traces == [cell.Trace(1, "r", "s")]

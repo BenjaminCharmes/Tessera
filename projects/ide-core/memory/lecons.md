@@ -4,6 +4,7 @@ Pièges observés sur ce projet, une ligne chacun. Le service écrit sous `## Pr
 
 ## Proposées
 - Quand un fichier généré automatiquement est signalé obsolète ou stale, le regénérer via sa commande d'export plutôt que de l'éditer directement. (source : ticket-1059, 2026-11-26)
+- Quand on refactorise les tests d'un correctif, vérifier que le code de production contient le try/except demandé et pas seulement son test. (source : ticket-1063, 2026-11-30)
 
 ## En vigueur
 - Quand un verrou protège un état global partagé, intégrer un test de sa présence pour prévenir sa suppression accidentelle. (source : ticket-1023, 2026-11-20)
