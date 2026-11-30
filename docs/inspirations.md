@@ -37,7 +37,7 @@ une consigne (garde ajoutée dans « Comment écrire »). La version reprise res
 | --- | --- |
 | Dépôt | `pbakaus/impeccable` |
 | Version reprise | `cli-v4.8.0` du 26/10/2026, commit `df3a4abe7d08` |
-| Version relue | `skill-v4.10.0` du 18/11/2026, relue le 20/11/2026 (ticket-1035) |
+| Version relue | `skill-v4.12.0` du 28/11/2026, relue le 30/11/2026 (ticket-1062) |
 | Date de reprise | 30/10/2026 (ticket-715) |
 | Mode | `idées réécrites` |
 | Licence | à confirmer sur le dépôt ; sans effet tant que rien n'est recopié |
