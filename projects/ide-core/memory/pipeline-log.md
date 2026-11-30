@@ -11055,3 +11055,24 @@ error: Please commit or stash them.
 - 2026-11-27 14:11:14 UTC — [ticket-1061] documentation: 0 fichier(s) (53686ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-11-27 14:11:14 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (187232 caractères)
 - 2026-11-27 14:11:14 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-11-27 14:19:21 UTC — [ide-core] ticket-1061 PR #1285 mergée (CI verte)
+- 2026-11-30 14:17:55 UTC — [ticket-1063] branche ticket-1063-the-coder-bench-keeps-what-each-round-said-and-s
+- 2026-11-30 14:17:59 UTC — [ticket-1063] tour 1 — codeur démarré
+- 2026-11-30 14:20:11 UTC — [ticket-1063] tour 1 — codeur terminé (131921ms)
+- 2026-11-30 14:32:24 UTC — [ticket-1063] testeur: dur�es : ruff 0 s, mypy 14 s, mypy-linux 14 s, pytest 697 s ; impact depuis base : suite compl�te
+- 2026-11-30 14:32:41 UTC — [ticket-1063] securite: PASS — Le diff ajoute aux résultats du banc la trace de chaque tour, avec la sortie des (15954ms)
+- 2026-11-30 14:32:43 UTC — [ticket-1063] tour 1 — reviewer démarré
+- 2026-11-30 14:33:02 UTC — [ticket-1063] tour 1 — reviewer terminé (19311ms)
+- 2026-11-30 14:34:12 UTC — [ticket-1063] validateur: fichiers cités joints : scripts/banc_codeur_cellule.py, backend/tests/test_banc_codeur_cellule.py, scripts/banc_codeur_roles.py (tronqué) ; non joints (budget épuisé) : scripts/banc_codeur_decision.py, backend/src/, agents.json, agents/prompts/
+- 2026-11-30 14:34:12 UTC — [ticket-1063] validateur: APPROVED — Tous les critères sont satisfaits. Le diff ajoute le champ `traces` à `Resultat` (90110ms)
+- 2026-11-30 14:34:12 UTC — [ticket-1063] CHANGES_REQUESTED tour 1: Reviewer : 1. Le correctif demandé par le ticket n'est pas fait. Dans `controler`, ni l'appel `reviewer.complete(...)` (l.97) ni `validateur.validate(...)` (l.100) ne sont dans un `try/except Provider
+- 2026-11-30 14:34:12 UTC — [ticket-1063] tour 2 — codeur démarré
+- 2026-11-30 14:35:15 UTC — [ticket-1063] tour 2 — codeur terminé (62625ms)
+- 2026-11-30 14:47:46 UTC — [ticket-1063] testeur: dur�es : ruff 0 s, mypy 6 s, mypy-linux 10 s, pytest 715 s ; impact depuis base : suite compl�te
+- 2026-11-30 14:48:03 UTC — [ticket-1063] securite: PASS — PASS : le diff ne touche que les scripts du banc codeur et leurs tests, sans inj (15452ms)
+- 2026-11-30 14:48:04 UTC — [ticket-1063] tour 2 — reviewer démarré
+- 2026-11-30 14:48:25 UTC — [ticket-1063] tour 2 — reviewer terminé (21641ms)
+- 2026-11-30 14:48:54 UTC — [ticket-1063] validateur: fichiers cités joints : scripts/banc_codeur_cellule.py, backend/tests/test_banc_codeur_cellule.py (tronqué) ; non joints (budget épuisé) : scripts/banc_codeur_roles.py, scripts/banc_codeur_decision.py, backend/src/, agents.json, agents/prompts/
+- 2026-11-30 14:48:54 UTC — [ticket-1063] validateur: APPROVED — Tous les critères sont satisfaits. Le diff ajoute le champ `traces` à `Resultat` (50327ms)
+- 2026-11-30 14:48:54 UTC — [ticket-1063] APPROVED après 2 tour(s)
+- 2026-11-30 14:49:20 UTC — [ticket-1063] leçons: une leçon proposée
