@@ -11076,3 +11076,7 @@ error: Please commit or stash them.
 - 2026-11-30 14:48:54 UTC — [ticket-1063] validateur: APPROVED — Tous les critères sont satisfaits. Le diff ajoute le champ `traces` à `Resultat` (50327ms)
 - 2026-11-30 14:48:54 UTC — [ticket-1063] APPROVED après 2 tour(s)
 - 2026-11-30 14:49:20 UTC — [ticket-1063] leçons: une leçon proposée
+- 2026-11-30 14:52:00 UTC — [ticket-1063] documentation: 1 fichier(s) (137781ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-11-30 14:52:00 UTC — [ticket-1062] documentation: pas de diff retrouvable, non documenté
+- 2026-11-30 14:52:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (187232 caractères)
+- 2026-11-30 14:52:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
