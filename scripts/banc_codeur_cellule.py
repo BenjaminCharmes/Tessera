@@ -22,6 +22,7 @@ from pathlib import Path
 from banc_codeur_corpus import CorpusInvalide, Entree, somme_texte, texte_ticket
 
 MAX_TOURS = 3
+MAX_TRACE = 4000
 PLAFOND_CELLULE_USD = 6.0
 
 
@@ -53,8 +54,22 @@ class Roles:
 
     env: Callable[[Path], Awaitable[bool]]
     coder: Callable[[Path, str, str], Awaitable[Appel]]
-    tester: Callable[[Path], Awaitable[bool]]
+    tester: Callable[[Path], Awaitable[tuple[bool, str]]]
     controler: Callable[[Path, str, bool], Awaitable[Controle]]
+
+
+@dataclass(frozen=True)
+class Trace:
+    """What one round said: controls' remark and the tail of the tests' output."""
+
+    tour: int
+    retour: str = ""
+    sortie_tests: str = ""
+
+
+def tronquer(texte: str, plafond: int = MAX_TRACE) -> str:
+    """Keeps the end of `texte`, where a test run says what failed."""
+    return texte[-plafond:] if len(texte) > plafond else texte
 
 
 @dataclass
@@ -73,6 +88,7 @@ class Resultat:
     cout_controles_usd: float = 0.0
     jetons: dict[str, int] = field(default_factory=lambda: {"entree": 0, "sortie": 0, "cache": 0})
     duree_ms: dict[str, int] = field(default_factory=lambda: {"codeur": 0, "total": 0})
+    traces: list[Trace] = field(default_factory=list)
 
     @property
     def cout_usd(self) -> float:
@@ -88,7 +104,12 @@ def lire_resultats(chemin: Path) -> list[Resultat]:
     if not chemin.exists():
         return []
     lignes = [x for x in chemin.read_text(encoding="utf-8").splitlines() if x.strip()]
-    return [Resultat(**json.loads(x)) for x in lignes]
+    return [_depuis_ligne(json.loads(x)) for x in lignes]
+
+
+def _depuis_ligne(brut: dict[str, object]) -> Resultat:
+    traces = [Trace(**t) for t in brut.pop("traces", [])]  # type: ignore[call-overload]
+    return Resultat(**brut, traces=traces)  # type: ignore[arg-type]
 
 
 def _rendre_ecrivable(fonction: Callable[[str], object], chemin: str, _: object) -> None:
@@ -171,10 +192,11 @@ async def _tours(roles: Roles, cwd: Path, ticket: str, res: Resultat) -> None:
         if res.cout_usd > PLAFOND_CELLULE_USD:
             res.etat = "plafond_cellule"
             return
-        tests_verts = await roles.tester(cwd)
+        tests_verts, sortie = await roles.tester(cwd)
         controle = await roles.controler(cwd, ticket, tests_verts)
         res.cout_controles_usd += controle.cout_usd
         res.tests_verts = tests_verts
+        res.traces.append(Trace(tour, tronquer(controle.retour), tronquer(sortie)))
         res.approuve_final = tests_verts and controle.approuve
         if tour == 1:
             res.approuve_t1 = res.approuve_final
@@ -204,6 +226,6 @@ async def rejouer_cellule(
         res.etat = "indisponible"
     if res.etat == "ok":
         poser_tests_reference(depot, entree, cwd)
-        res.tests_reference_verts = await roles.tester(cwd)
+        res.tests_reference_verts = (await roles.tester(cwd))[0]
     res.duree_ms["total"] = round((time.monotonic() - debut) * 1000)
     return res

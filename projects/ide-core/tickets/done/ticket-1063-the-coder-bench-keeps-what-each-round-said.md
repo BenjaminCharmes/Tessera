@@ -1,14 +1,14 @@
 ---
-id: ticket-1063
-title: "The coder bench keeps what each round said, and survives a silent reviewer"
-type: chore
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-11-30
 depends_on: []
 estimated_days: 1
-created: 2026-11-30
+id: ticket-1063
+pr_number: 1290
+priority: medium
+status: done
+title: The coder bench keeps what each round said, and survives a silent reviewer
+type: chore
 ---
 
 # ticket-1063 — Le banc du codeur garde ce que chaque tour a dit, et survit à un reviewer silencieux

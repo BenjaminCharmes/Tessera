@@ -23,10 +23,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from banc_codeur_bras import ESSAI, Bras, charger_bras, manifeste_temporaire
-from banc_codeur_cellule import (
-    PLAFOND_CELLULE_USD, Resultat, Roles, copier_sans_historique, lire_resultats, poser_solution,
-    rejouer_cellule, vers_ligne,
-)
+from banc_codeur_cellule import PLAFOND_CELLULE_USD, Resultat, Roles, copier_sans_historique, lire_resultats, poser_solution, rejouer_cellule, vers_ligne
 from banc_codeur_corpus import Corpus, Entree, charger, verifier
 
 _RACINE = Path(__file__).resolve().parent.parent
@@ -110,7 +107,7 @@ async def verifier_reference(entree: Entree, roles: Roles, *, depot: Path, cible
     poser_solution(depot, entree, cible)
     if not await roles.env(cible):
         return "echec_env"
-    return "vert" if await roles.tester(cible) else "rouge"
+    return "vert" if (await roles.tester(cible))[0] else "rouge"
 
 
 def _arguments(argv: list[str] | None) -> argparse.Namespace:

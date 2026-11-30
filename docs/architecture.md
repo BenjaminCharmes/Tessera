@@ -2026,6 +2026,14 @@ La cellule s'exécute **trois tours au maximum** : codeur, tests, puis reviewer 
 - Reprise : résultats en JSONL pour arrêter et relancer sans dupliquer
 - **Environnement partagé** : les cellules d'un essai réutilisent un seul `.venv` désigné par `BANC_VENV`. Cette variable doit pointer un chemin absolu contenant `Scripts/python.exe` (Windows) ou `bin/python` (POSIX). Le banc refuse de démarrer si elle est absente, relative, sans interpréteur ou égale au `.venv` du backend de Tessera lui-même. Une fonction `env_des_commandes(venv)` retourne un dict modifié à chaque commande (`uv sync`, `uv run`), sans toucher `os.environ` du processus du banc.
 
+### Traces et sortie des tests
+
+Chaque cellule enregistre ce que chaque tour a dit : le retour du contrôle (reviewer ou validateur) et la sortie des tests (stdout + stderr). Ces traces ne modifient pas le verdict final — elles restent du contexte de débogage — mais permettent de lire ce qui s'est passé quand une cellule s'est arrêtée.
+
+La structure `Trace` porte le numéro du tour (1, 2 ou 3), le message du contrôle, et les 4 000 derniers caractères de la sortie des tests. Les textes longs sont tronqués en gardant leur fin, où les erreurs se concentrent.
+
+Si le provider du reviewer ou du validateur est indisponible (timeout réseau, service fermé), l'erreur `ProviderIndisponible` est attrapée et convertie en `IndisponibleErreur`, ce qui marque la cellule comme `indisponible` plutôt que de l'arrêter net. Les traces enregistrées jusqu'à ce point restent lisibles.
+
 ### Décision et rapport
 
 `banc_codeur_decision.py` lit le corpus et les résultats JSONL, applique la règle de décision (ADR-095, §6) : non concluant → meilleur → moins cher → garder A. Elle produit un rapport Markdown avec tableau des mesures par bras et recommandation, humaine par essence.

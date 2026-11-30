@@ -58,6 +58,9 @@ def _roles(cout: float = 0.5) -> Roles:
     async def oui(_: Path) -> bool:
         return True
 
+    async def tester(_: Path) -> tuple[bool, str]:
+        return True, ""
+
     async def coder(cwd: Path, _t: str, _r: str) -> Appel:
         (cwd / "code.py").write_text("x = 3\n", encoding="utf-8")
         return Appel(cout, (1, 2, 3), 10)
@@ -65,7 +68,7 @@ def _roles(cout: float = 0.5) -> Roles:
     async def controler(_c: Path, _t: str, _v: bool) -> Controle:
         return Controle(True, "", 0.1)
 
-    return Roles(env=oui, coder=coder, tester=oui, controler=controler)
+    return Roles(env=oui, coder=coder, tester=tester, controler=controler)
 
 
 def test_copy_carries_a_base_ref_for_the_impact_mode(depot: tuple[Path, Entree], tmp_path: Path) -> None:
