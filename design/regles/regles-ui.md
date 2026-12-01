@@ -17,7 +17,7 @@ Maquette avant tout écran, une maquette vivante par projet ; charte `memory/des
 - L'URL porte l'état : onglet, filtre, tri, page. Le retour du navigateur rend l'écran tel qu'on l'a quitté. *GOV.UK*
 - Formulaire long : une question par écran, lien Retour en haut, « Continuer » aligné à gauche. *GOV.UK*
 - Deux niveaux de divulgation progressive au plus. *NN/g*
-- Les conventions d'abord : logo en haut à gauche vers l'accueil, recherche en haut. *Jakob*
+- Les conventions d'abord : logo en haut à gauche vers l'accueil, recherche en haut si le produit a quelque chose à chercher. *Jakob*
 
 ### 02 Hiérarchie, ordre, densité
 
@@ -32,18 +32,21 @@ Maquette avant tout écran, une maquette vivante par projet ; charte `memory/des
 
 - Chaque écran est dessiné et testé à 360 et 390 px de large, pas seulement à l'ordinateur.
 - Une colonne, aucun défilement horizontal de page ; WCAG l'exige dès 320 px. *WCAG 1.4.10*
-- Navigation en barre basse de 3 à 5 destinations (`BottomNav` du kit), ou équivalent.
+- Navigation en barre basse de 3 à 5 destinations (`BottomNav` du kit), ou équivalent. Au-delà de 5 rubriques, la barre en garde 5 au plus et le reste est regroupé (décision Vigie du 01/12).
 - Cibles de 44 × 44 px, 24 × 24 px au strict minimum ; action principale dans la moitié basse. *WCAG 2.5.5, 2.5.8*
 - Un tableau se replie en liste de fiches : le nom en titre, deux ou trois valeurs clés, le détail au toucher.
 - Une modale devient une feuille du bas ou un écran plein.
+- Aucun texte essentiel tronqué à 360 px, pas seulement l'absence de débordement.
+- L'admin d'un site public, vu par son seul propriétaire, n'est pas tenue au repli en fiches, mais la page ne déborde jamais.
+- Piège : un élément `sr-only` dans un cadre `overflow-x-auto` non positionné élargit toute la page ; donner `relative` au cadre.
 
 ### 04 Typographie et espacement
 
 - Ligne de lecture entre 45 et 90 signes, viser 70. *Butterick*
 - Une échelle de 6 à 8 tailles, fluide entre 360 et 1 440 px par `clamp()` ; aucune taille hors échelle. *Utopia*
-- Espacement sur base 4 px : 4, 8, 12, 16, 24, 32, 48, 64. Rien d'autre.
+- Espacement sur base 4 px : 4, 8, 12, 16, 24, 32, 48, 64, imposé entre groupes et blocs. La marge de page propre à une charte (ex. 20 px) est permise.
 - Deux familles au plus ; la mono réservée aux chiffres, `tabular-nums` dans tableaux et compteurs.
-- Interligne 1,5 pour le texte, 1,1 à 1,25 pour les titres. Corps 16 px. Titres en casse de phrase.
+- Interligne 1,5 pour le texte, 1,1 à 1,25 pour les titres. Corps 16 px au minimum (17 px permis). Titres en casse de phrase.
 
 ### 05 Couleurs et contrastes
 
@@ -62,7 +65,7 @@ Maquette avant tout écran, une maquette vivante par projet ; charte `memory/des
 
 ### 07 Formulaires et saisie
 
-- Un libellé visible au-dessus de chaque champ ; le texte indicatif ne remplace jamais le libellé. *NN/g*
+- Un libellé visible au-dessus de chaque champ ; le texte indicatif ne remplace jamais le libellé et ne ressemble pas à une valeur saisie (« ex. 129,90 € », pas « 129,90 € »). *NN/g*
 - Champs typés (`type`, `inputmode`) et `autocomplete` renseigné pour les données de la personne. *WCAG 1.3.5*
 - Une erreur s'affiche à côté du champ, et un récapitulatif en tête de page lie chaque erreur à son champ ; le focus y va. *GOV.UK*
 - Le titre de la page commence par « Erreur : » tant qu'une erreur reste. *GOV.UK*
@@ -75,7 +78,7 @@ Maquette avant tout écran, une maquette vivante par projet ; charte `memory/des
 - Chargement : un squelette à la forme du contenu ; l'indicateur tournant générique en dernier recours. *NN/g*
 - Succès et erreurs annoncés aux lecteurs d'écran sans déplacer le focus (`role="status"`, `role="alert"`). *WCAG 4.1.3*
 - Chaque vue a ses quatre états dessinés : vide, chargement, erreur, rempli.
-- Seuils de performance au 75e centile : affichage principal sous 2,5 s, réponse à une action sous 200 ms, décalage de mise en page sous 0,1. *web.dev*
+- Seuils de performance au 75e centile, mesurés en production seulement : affichage principal sous 2,5 s, réponse à une action sous 200 ms, décalage de mise en page sous 0,1. *web.dev*
 - Images et encarts ont leur place réservée avant chargement.
 
 ### 09 Clavier et lecteurs d'écran
@@ -94,7 +97,7 @@ Maquette avant tout écran, une maquette vivante par projet ; charte `memory/des
 
 ### 11 Recherche et filtres
 
-- Une recherche est un champ, pas un lien, en haut, sur chaque écran où elle sert. *NN/g*
+- Une recherche est un champ, pas un lien, en haut, sur chaque écran où elle sert ; un champ dans une barre d'outils est permis. *NN/g*
 - Le champ est assez large pour la requête habituelle. *NN/g*
 - Filtres nommés par des mots concrets, rangés par utilité pour la personne. *NN/g*
 - Filtres actifs affichés au-dessus des résultats et effaçables d'un clic, avec le nombre de résultats. *NN/g*
@@ -104,6 +107,7 @@ Maquette avant tout écran, une maquette vivante par projet ; charte `memory/des
 - Première colonne : un nom lisible, pas un identifiant technique ; colonnes rangées par importance. *NN/g*
 - En-tête figé dès que le tableau dépasse l'écran ; survol de ligne ou zébrage léger. *NN/g*
 - Nombres alignés à droite, chiffres tabulaires, unité dans l'en-tête.
+- Cellule vide : « n. d. » ou un tiret simple, jamais vide.
 - Une ou deux actions par ligne, le reste dans un menu ; cases à cocher et actions groupées. *NN/g*
 - Édition dans un panneau latéral non modal : la ligne voisine reste lisible. *NN/g*
 - Annuler plutôt que confirmer ; confirmation pour l'irréversible seulement, bouton qui nomme l'action : « Supprimer la liste », pas « Oui ». *NN/g*
@@ -120,7 +124,7 @@ Maquette avant tout écran, une maquette vivante par projet ; charte `memory/des
 
 ### 14 Icônes
 
-- Une icône porte son libellé visible, pas seulement au survol. *NN/g*
+- Une icône porte son libellé visible, pas seulement au survol. Exception (décision du 01/12) : les actions répétées sur chaque carte ou ligne (épingler, lu, voter, monter, descendre, modifier…) peuvent être des icônes seules, avec nom accessible (`aria-label`) et infobulle. *NN/g*
 - Si l'icône juste ne vient pas en 5 secondes, mettre un mot. *NN/g*
 - Un seul jeu d'icônes par projet, une seule épaisseur de trait ; pas d'icône purement décorative.
 
@@ -154,11 +158,13 @@ Maquette avant tout écran, une maquette vivante par projet ; charte `memory/des
 - Les mots de l'utilisateur, pas ceux du code : « Brouillon », pas `draft`. *Nielsen 2*
 - Un chiffre ou un nom réel plutôt qu'un adjectif.
 - Ni emoji, ni tiret cadratin, ni accroche creuse : la règle de rédaction du portfolio vaut partout.
+- Titre d'onglet : « Page · Projet », point médian entouré d'espaces, jamais de tiret cadratin.
+- Un emoji posé par défaut sur un contenu (ex. 🎄 d'un événement) est du contenu : permis s'il reste modifiable par la personne. Les emojis décoratifs de l'interface restent proscrits.
 
 ### 19 Le « look IA », à proscrire
 
 - Dégradé violet vers bleu, texte en dégradé, verre dépoli.
-- Rangée de trois cartes identiques : icône, titre, une phrase.
+- Rangée de trois cartes identiques : icône, titre, une phrase. Le motif vise les cartes décoratives, pas des étapes de contenu réelles.
 - Grands arrondis et ombre douce sur tout : une valeur de rayon et une d'ombre par projet.
 - Tout centré ; Inter et la palette Tailwind par défaut ; icône décorative devant chaque titre.
 - Test : avec un autre logo, l'écran irait-il à n'importe quel produit ? Alors il manque un parti pris.
