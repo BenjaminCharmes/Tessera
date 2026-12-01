@@ -158,6 +158,8 @@ Maquette avant tout écran, une maquette vivante par projet ; charte `memory/des
 - Les mots de l'utilisateur, pas ceux du code : « Brouillon », pas `draft`. *Nielsen 2*
 - Un chiffre ou un nom réel plutôt qu'un adjectif.
 - Ni emoji, ni tiret cadratin, ni accroche creuse : la règle de rédaction du portfolio vaut partout.
+- Titre d'onglet : « Page · Projet », point médian entouré d'espaces, jamais de tiret cadratin.
+- Un emoji posé par défaut sur un contenu (ex. 🎄 d'un événement) est du contenu : permis s'il reste modifiable par la personne. Les emojis décoratifs de l'interface restent proscrits.
 
 ### 19 Le « look IA », à proscrire
 
