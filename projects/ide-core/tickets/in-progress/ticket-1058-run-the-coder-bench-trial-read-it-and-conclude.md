@@ -2,7 +2,7 @@
 id: ticket-1058
 title: "Run the coder bench trial, read it and conclude"
 type: chore
-status: todo
+status: in-progress
 priority: medium
 agent: codeur
 depends_on: [ticket-1057]
