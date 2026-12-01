@@ -11080,3 +11080,19 @@ error: Please commit or stash them.
 - 2026-11-30 14:52:00 UTC — [ticket-1062] documentation: pas de diff retrouvable, non documenté
 - 2026-11-30 14:52:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (187232 caractères)
 - 2026-11-30 14:52:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-11-30 14:58:58 UTC — [ide-core] ticket-1063 PR #1290 mergée (CI verte)
+- 2026-12-01 09:11:45 UTC — [ticket-1065] branche ticket-1065-shared-ui-rules-copied-into-every-project
+- 2026-12-01 09:11:55 UTC — [ticket-1065] tour 1 — codeur démarré
+- 2026-12-01 09:16:46 UTC — [ticket-1065] tour 1 — codeur terminé (289312ms)
+- 2026-12-01 09:43:19 UTC — [ticket-1065] testeur: délai dépassé, suite relancée
+- 2026-12-01 09:43:19 UTC — [ticket-1065] testeur: délai dépassé (1500 s, durée réelle 1500 s) — base coupé après 1500 s
+- 2026-12-01 10:00:36 UTC — [ticket-1065] testeur: dur�es : ruff 0 s, mypy 11 s, mypy-linux 11 s, pytest 1036 s ; impact depuis base : suite compl�te
+- 2026-12-01 10:00:48 UTC — [ticket-1065] securite: PASS — Verdict : PASS. Le diff ajoute un script local qui n'utilise que la bibliothèque (10061ms)
+- 2026-12-01 10:00:55 UTC — [ticket-1065] tour 1 — reviewer démarré
+- 2026-12-01 10:01:31 UTC — [ticket-1065] validateur: fichiers cités joints : scripts/regles_ui_sync.py, memory/regles-ui.md, design.md (tronqué) ; non joints (budget épuisé) : memory/design.md, backend/tests/test_regles_ui_sync.py, test_prochain_numero.py, projects/
+- 2026-12-01 10:01:31 UTC — [ticket-1065] validateur: APPROVED — Le script `scripts/regles_ui_sync.py` est implémenté correctement : il n'importe (39092ms)
+- 2026-12-01 10:01:44 UTC — [ticket-1065] tour 1 — reviewer terminé (49077ms)
+- 2026-12-01 10:01:45 UTC — [ticket-1065] APPROVED après 1 tour(s)
+- 2026-12-01 10:04:05 UTC — [ticket-1065] documentation: 1 fichier(s) (74687ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-01 10:04:05 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (188105 caractères)
+- 2026-12-01 10:04:05 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)

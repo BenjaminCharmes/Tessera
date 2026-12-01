@@ -1,14 +1,14 @@
 ---
-id: ticket-1065
-title: "Shared UI rules, copied into every project"
-type: chore
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-01
 depends_on: []
 estimated_days: 1
-created: 2026-12-01
+id: ticket-1065
+pr_number: 1293
+priority: medium
+status: done
+title: Shared UI rules, copied into every project
+type: chore
 ---
 
 # ticket-1065 — Des règles d'interface communes, recopiées dans chaque projet
