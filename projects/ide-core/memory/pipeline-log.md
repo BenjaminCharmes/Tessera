@@ -11093,3 +11093,6 @@ error: Please commit or stash them.
 - 2026-12-01 10:01:31 UTC — [ticket-1065] validateur: APPROVED — Le script `scripts/regles_ui_sync.py` est implémenté correctement : il n'importe (39092ms)
 - 2026-12-01 10:01:44 UTC — [ticket-1065] tour 1 — reviewer terminé (49077ms)
 - 2026-12-01 10:01:45 UTC — [ticket-1065] APPROVED après 1 tour(s)
+- 2026-12-01 10:04:05 UTC — [ticket-1065] documentation: 1 fichier(s) (74687ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-01 10:04:05 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (188105 caractères)
+- 2026-12-01 10:04:05 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
