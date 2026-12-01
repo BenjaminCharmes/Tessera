@@ -2372,6 +2372,28 @@ projects/{project_id}/memory/
   pipeline-log.md   ← historique des pipelines (auto-généré par l'Orchestrateur)
 ```
 
+### Synchronisation des règles d'interface communes
+
+L'IDE maintient une source unique de règles d'interface (`design/regles/regles-ui.md`) qui s'appliquent à tous les projets, sans réduire leur autonomie visuelle. Chaque projet reçoit une copie (`projects/<projet>/memory/regles-ui.md`) qu'il consulte comme repère, et sa charte locale (`memory/design.md`) peut la préciser.
+
+Le script `scripts/regles_ui_sync.py` automatise cette synchronisation. Il lit la source, en calcule l'empreinte SHA256 (12 premiers caractères), puis pour chaque projet de `projects/` qui a un `memory/design.md` :
+
+1. Écrit `memory/regles-ui.md` : en-tête avec l'empreinte, puis le texte source intégral
+2. Pose ou remplace, juste après le premier titre de `design.md`, un bloc délimité qui renvoie à cette copie
+
+Le bloc délimité (`<!-- regles-ui:debut -->` à `<!-- regles-ui:fin -->`) porte aussi l'empreinte. Un second passage ne modifie rien si tout est à jour ; après une modification de la source, le bloc et la copie portent la nouvelle empreinte et le bloc n'est pas dupliqué.
+
+Usages du script :
+
+```bash
+python scripts/regles_ui_sync.py           # Synchronise tous les projets
+python scripts/regles_ui_sync.py --projet alpha beta  # Projets nommés seul
+python scripts/regles_ui_sync.py --check   # Vérifie sans écrire, sort code 1 si périmé
+python scripts/regles_ui_sync.py --racine /autre/dossier  # Pour les tests
+```
+
+Un projet sans `memory/design.md` est ignoré. Le script n'écrit que des fichiers et ne lance aucune opération git.
+
 ## Ajout d'un nouveau type d'agent
 
 1. Créer `agents/prompts/{role}.md` avec le system prompt
