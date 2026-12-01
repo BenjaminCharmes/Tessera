@@ -4,7 +4,7 @@ created: 2026-12-01
 depends_on: []
 estimated_days: 1
 id: ticket-1065
-pr_number: null
+pr_number: 1293
 priority: medium
 status: done
 title: Shared UI rules, copied into every project
