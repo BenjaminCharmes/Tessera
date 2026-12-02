@@ -4,7 +4,7 @@ created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
 id: ticket-1072
-pr_number: null
+pr_number: 1310
 priority: medium
 status: done
 title: Markdown view keeps lines readable and its header and checkboxes valid
