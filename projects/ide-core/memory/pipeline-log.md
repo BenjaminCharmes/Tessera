@@ -11197,3 +11197,6 @@ error: Please commit or stash them.
 - 2026-12-02 11:32:41 UTC — [ticket-1071] validateur: fichiers cités joints : frontend/src/design/coherence.test.ts, components/Sidebar/TicketCard.tsx, components/Sidebar/NavRail.tsx (tronqué) ; absents : .ts, .tsx, src/ ; non joints (budget épuisé) : components/ProjetsView/, backend/
 - 2026-12-02 11:32:41 UTC — [ticket-1071] validateur: APPROVED — Les quatre critères sont satisfaits. Le verrou de cohérence contraste est en pla (47327ms)
 - 2026-12-02 11:32:42 UTC — [ticket-1071] APPROVED après 1 tour(s)
+- 2026-12-02 11:34:32 UTC — [ticket-1071] documentation: 0 fichier(s) (87546ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 11:34:32 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 11:34:32 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
