@@ -11167,3 +11167,6 @@ error: Please commit or stash them.
 - 2026-12-02 11:05:03 UTC — [ticket-1069] validateur: fichiers cités joints : lib/format.ts, format.test.ts, components/AgentDetail/chiffres.ts, components/Sidebar/PlafondsDeDepense.tsx, components/Sidebar/RunHistory.tsx, components/AgentPanel/TicketActivity.tsx, components/ChatPanel/index.tsx, components/Editor/TicketRuns.tsx (tronqué) ; non joints (budget épuisé) : components/EnCoursView/lignesDeTessera.ts, lib/budget.ts, design/charts/palette.ts, design/charts/charts.test.tsx, components/StatsView/QualityCard.tsx, PlafondsDeDepense.tsx, backend/
 - 2026-12-02 11:05:03 UTC — [ticket-1069] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff unifie la notation des  (52297ms)
 - 2026-12-02 11:05:05 UTC — [ticket-1069] APPROVED après 1 tour(s)
+- 2026-12-02 11:08:27 UTC — [ticket-1069] documentation: 0 fichier(s) (147764ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 11:08:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 11:08:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
