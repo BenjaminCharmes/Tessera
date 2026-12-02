@@ -11271,3 +11271,6 @@ error: Please commit or stash them.
 - 2026-12-02 14:08:12 UTC — [ticket-1076] validateur: fichiers cités joints : design/ui/PuceFiltre.tsx, components/Sidebar/BarreDeFiltres.tsx, components/Sidebar/TicketCard.tsx, components/Sidebar/AgentList.tsx (tronqué) ; non joints (budget épuisé) : backend/
 - 2026-12-02 14:08:12 UTC — [ticket-1076] validateur: APPROVED — Les cinq critères sont satisfaits. Le bouton de `PuceFiltre.tsx` porte `min-h-6` (29358ms)
 - 2026-12-02 14:08:14 UTC — [ticket-1076] APPROVED après 1 tour(s)
+- 2026-12-02 14:10:08 UTC — [ticket-1076] documentation: 0 fichier(s) (45233ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 14:10:08 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 14:10:08 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
