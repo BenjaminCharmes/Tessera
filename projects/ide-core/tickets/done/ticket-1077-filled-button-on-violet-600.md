@@ -4,7 +4,7 @@ created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
 id: ticket-1077
-pr_number: null
+pr_number: 1318
 priority: medium
 status: done
 title: Filled button on violet-600 so its white label reaches 4.5:1
