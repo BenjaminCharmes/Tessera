@@ -129,7 +129,12 @@ export default function KanbanView({
           </span>
         </div>
       )}
-      <div className="flex-1 flex overflow-x-auto overflow-y-hidden">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Colonnes du tableau"
+        className="flex-1 flex overflow-x-auto overflow-y-hidden focus-violet"
+      >
         {KANBAN_STATUSES.map((status) => (
           <KanbanColumn
             key={status}

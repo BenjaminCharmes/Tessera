@@ -23,7 +23,7 @@ interface ColonneAToiProps {
 function Groupe({ titre, enfants }: { titre: string; enfants: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <h4 className="text-mini uppercase tracking-wide text-zinc-400">{titre}</h4>
+      <h3 className="text-mini uppercase tracking-wide text-zinc-400">{titre}</h3>
       {enfants}
     </div>
   );
@@ -104,7 +104,7 @@ export default function ColonneAToi({ contenu, maintenant, onAnswer, son }: Colo
       className="flex flex-col gap-3 rounded-lg border border-zinc-800 bg-zinc-900 p-3"
     >
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-corps font-semibold text-zinc-200">À toi</h3>
+        <h2 className="text-corps font-semibold text-zinc-200">À toi</h2>
         <InterrupteurSon son={son} />
       </div>
       {vide && <p className="text-mini text-zinc-400">Rien n'attend ta réponse.</p>}
