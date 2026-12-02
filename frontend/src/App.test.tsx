@@ -177,7 +177,7 @@ describe("App — structure du cockpit (ticket-1067)", () => {
     render(<App />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Projets");
-    await userEvent.click(screen.getByRole("tab", { name: /^Tickets/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Tickets/ }));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Tickets");
   });
@@ -185,7 +185,7 @@ describe("App — structure du cockpit (ticket-1067)", () => {
   it("suit le panneau dans document.title", async () => {
     render(<App />);
     expect(document.title).toBe("Projets · Tessera");
-    await userEvent.click(screen.getByRole("tab", { name: /^Tickets/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Tickets/ }));
     expect(document.title).toBe("Tickets · Tessera");
   });
 
@@ -199,7 +199,7 @@ describe("App — panneau Chat", () => {
   it("choisir Chat sans projet propose d'en choisir un dans la zone centrale (ticket-735)", async () => {
     render(<App />);
 
-    await userEvent.click(screen.getByRole("tab", { name: /^Chat$/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Chat$/ }));
 
     const main = screen.getByRole("main");
     expect(main).toContainElement(await screen.findByRole("heading", { name: "Sur quel projet travailles-tu ?" }));
@@ -219,7 +219,7 @@ describe("App — panneau Chat", () => {
 describe("App — colonne latérale (ticket-580)", () => {
   it("does not render the side column on the supervision panel", async () => {
     render(<App />);
-    await userEvent.click(screen.getByRole("tab", { name: /^Supervision/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Supervision/ }));
 
     expect(screen.queryByLabelText("Panneau latéral")).not.toBeInTheDocument();
     expect(screen.getByRole("main")).toHaveStyle({ gridColumn: "2" });
@@ -227,10 +227,10 @@ describe("App — colonne latérale (ticket-580)", () => {
 
   it("does not render the side column on the projects panel (ticket-586)", async () => {
     render(<App />);
-    await userEvent.click(screen.getByRole("tab", { name: /^Tickets/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Tickets/ }));
     expect(screen.getByLabelText("Panneau latéral")).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("tab", { name: /^Projets/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Projets/ }));
 
     expect(screen.queryByLabelText("Panneau latéral")).not.toBeInTheDocument();
     expect(screen.getByRole("main")).toHaveStyle({ gridColumn: "2" });
@@ -238,7 +238,7 @@ describe("App — colonne latérale (ticket-580)", () => {
 
   it("still renders the side column on the tickets panel", async () => {
     render(<App />);
-    await userEvent.click(screen.getByRole("tab", { name: /^Tickets/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Tickets/ }));
 
     expect(screen.getByLabelText("Panneau latéral")).toBeInTheDocument();
     expect(screen.getByRole("main")).toHaveStyle({ gridColumn: "3" });

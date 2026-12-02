@@ -125,8 +125,6 @@ export default function NavRail({
   return (
     <header className="flex h-full flex-col bg-zinc-900">
       <nav
-        role="tablist"
-        aria-orientation="vertical"
         aria-label="Navigation principale"
         className="flex min-h-0 flex-1 flex-col items-stretch px-1.5 pt-2"
       >
@@ -163,8 +161,6 @@ export default function NavRail({
                   <li key={panel} className="flex flex-col">
                     <button
                       type="button"
-                      role="tab"
-                      aria-selected={actif}
                       aria-current={actif ? "page" : undefined}
                       onClick={() => onChangePanel(panel)}
                       className={`relative flex flex-col items-center gap-1 rounded-lg px-1 py-2 transition-colors ${
@@ -203,9 +199,9 @@ export default function NavRail({
           </div>
         ))}
       </nav>
-      {/* Hors du `tablist` : la cloche n'est pas une destination ; elle porte aussi le réglage global (ticket-779). */}
+      {/* Hors du `nav` : la cloche n'est pas une destination ; elle porte aussi le réglage global (ticket-779). */}
       {cloche ? <Cloche cloche={cloche} notifications={notifications} /> : null}
-      {/* Sous la cloche, hors du `tablist` aussi : un popover pour les réglages globaux (ticket-810). */}
+      {/* Sous la cloche, hors du `nav` aussi : un popover pour les réglages globaux (ticket-810). */}
       <BoutonReglages />
     </header>
   );
