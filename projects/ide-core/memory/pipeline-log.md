@@ -11096,3 +11096,14 @@ error: Please commit or stash them.
 - 2026-12-01 10:04:05 UTC — [ticket-1065] documentation: 1 fichier(s) (74687ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-01 10:04:05 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (188105 caractères)
 - 2026-12-01 10:04:05 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-01 10:12:06 UTC — [ide-core] ticket-1065 PR #1293 mergée (CI verte)
+- 2026-12-02 08:55:54 UTC — [ticket-1066] branche ticket-1066-align-the-coder-bench-with-the-production-pipeli
+- 2026-12-02 08:56:02 UTC — [ticket-1066] tour 1 — codeur démarré
+- 2026-12-02 08:59:26 UTC — [ticket-1066] tour 1 — codeur terminé (203032ms)
+- 2026-12-02 09:16:37 UTC — [ticket-1066] testeur: dur�es : ruff 7 s, mypy 17 s, mypy-linux 16 s, pytest 977 s ; impact depuis base : suite compl�te
+- 2026-12-02 09:16:56 UTC — [ticket-1066] securite: PASS — Le diff ne touche que les scripts du banc du codeur. Il transmet le texte d'éche (17157ms)
+- 2026-12-02 09:16:58 UTC — [ticket-1066] tour 1 — reviewer démarré
+- 2026-12-02 09:17:24 UTC — [ticket-1066] tour 1 — reviewer terminé (26656ms)
+- 2026-12-02 09:17:41 UTC — [ticket-1066] validateur: fichiers cités joints : scripts/banc_codeur_cellule.py, backend/tests/test_banc_codeur_cellule.py (tronqué) ; non joints (budget épuisé) : scripts/banc_codeur_roles.py, backend/tests/test_banc_codeur_bras.py, backend/src/, agents.json, agents/prompts/, docs/essais/banc-codeur/corpus.json, scripts/banc_codeur_decision.py
+- 2026-12-02 09:17:41 UTC — [ticket-1066] validateur: APPROVED — Le diff implémente complètement l'alignement du banc du codeur sur le pipeline d (43952ms)
+- 2026-12-02 09:17:42 UTC — [ticket-1066] APPROVED après 1 tour(s)
