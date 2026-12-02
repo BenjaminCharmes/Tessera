@@ -2,7 +2,7 @@
 id: ticket-1064
 title: "Rerun the coder bench on arms A and M, and read why A fails"
 type: chore
-status: in-progress
+status: done
 pr_number: null
 priority: medium
 agent: codeur
@@ -39,11 +39,11 @@ n'a rien donné, n'est pas rejoué.
 
 ## Critères d'acceptation
 
-- [ ] `resultats-essai-2.jsonl` compte une ligne `ok` ou `indisponible` pour chacune des 18 cellules (9 entrées
+- [x] `resultats-essai-2.jsonl` compte une ligne `ok` ou `indisponible` pour chacune des 18 cellules (9 entrées
   × A, M), chaque ligne avec ses traces par tour.
-- [ ] `docs/essais/banc-codeur.md` porte une section « Lecture de l'essai 2 » : pour chaque refus de A, la cause
+- [x] `docs/essais/banc-codeur.md` porte une section « Lecture de l'essai 2 » : pour chaque refus de A, la cause
   lue dans les traces, classée par famille, et la comparaison avec M sur les mêmes entrées.
-- [ ] La lecture dit si l'écart tient au modèle, au prompt ou au banc (copie sans historique, périmètre
+- [x] La lecture dit si l'écart tient au modèle, au prompt ou au banc (copie sans historique, périmètre
   d'écriture, commande de test), et propose au plus un ticket de suite.
 
 ## Ce que ça ne fait pas
