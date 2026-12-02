@@ -11111,3 +11111,18 @@ error: Please commit or stash them.
 - 2026-12-02 09:21:38 UTC — [ticket-1064] documentation: pas de diff retrouvable, non documenté
 - 2026-12-02 09:21:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (189631 caractères)
 - 2026-12-02 09:21:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 09:30:24 UTC — [ticket-1067] branche ticket-1067-skip-link-one-h1-landmarks-french-lang-and-tab-t
+- 2026-12-02 09:30:45 UTC — [ticket-1067] tour 1 — codeur démarré
+- 2026-12-02 09:33:54 UTC — [ticket-1067] tour 1 — codeur terminé (187907ms)
+- 2026-12-02 09:40:09 UTC — [ticket-1067] testeur: \u2716 1 problem (1 error, 0 warnings)
+- 2026-12-02 09:40:10 UTC — [ticket-1067] tests rouges au tour 1
+- 2026-12-02 09:40:10 UTC — [ticket-1067] tour 2 — codeur démarré
+- 2026-12-02 09:42:25 UTC — [ticket-1067] tour 2 — codeur terminé (133358ms)
+- 2026-12-02 09:53:21 UTC — [ticket-1067] testeur: dur�es : tsc 65 s, eslint 113 s, vitest 350 s
+- 2026-12-02 09:53:38 UTC — [ticket-1067] securite: PASS — Le diff ne touche que l'accessibilité : `lang="fr"`, un lien d'évitement vers un (13406ms)
+- 2026-12-02 09:53:46 UTC — [ticket-1067] tour 2 — reviewer démarré
+- 2026-12-02 09:54:09 UTC — [ticket-1067] tour 2 — reviewer terminé (23077ms)
+- 2026-12-02 09:54:19 UTC — [ticket-1067] validateur: fichiers cités joints : frontend/index.html, App.tsx, App.test.tsx, backend/ (dossier, 8 fichiers)
+- 2026-12-02 09:54:19 UTC — [ticket-1067] validateur: APPROVED — Tous les critères d'accessibilité sont satisfaits. Le code ajoute un lien d'évit (37625ms)
+- 2026-12-02 09:54:21 UTC — [ticket-1067] APPROVED après 2 tour(s)
+- 2026-12-02 09:56:45 UTC — [ticket-1067] leçons: refusée — plus de 200 caractères
