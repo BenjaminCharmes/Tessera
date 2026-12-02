@@ -11306,3 +11306,6 @@ error: Please commit or stash them.
 - 2026-12-02 15:00:30 UTC — [ticket-1079] validateur: fichiers cités joints : components/Editor/MarkdownView.tsx, MarkdownView.test.tsx, backend/ (dossier, 8 fichiers)
 - 2026-12-02 15:00:30 UTC — [ticket-1079] validateur: APPROVED — Le diff ajoute `mx-auto` au conteneur `max-w-[75ch]` du composant `MarkdownView. (17608ms)
 - 2026-12-02 15:00:30 UTC — [ticket-1079] APPROVED après 1 tour(s)
+- 2026-12-02 15:01:34 UTC — [ticket-1079] documentation: 0 fichier(s) (38579ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 15:01:34 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 15:01:34 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
