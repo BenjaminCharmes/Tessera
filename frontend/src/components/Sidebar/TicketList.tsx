@@ -112,7 +112,7 @@ export default function TicketList({
 
   if (!project) {
     return (
-      <div className="p-4 text-zinc-500 text-xs">
+      <div className="p-4 text-zinc-400 text-xs">
         Sélectionne d'abord un projet
       </div>
     );
@@ -185,7 +185,7 @@ export default function TicketList({
                 <div key={status} className="mb-0.5">
                   <button
                     onClick={() => collapsible && toggleGroup(status)}
-                    className={`w-full flex items-center gap-1 px-3 py-1 text-mini font-semibold text-zinc-500 uppercase tracking-wider ${
+                    className={`w-full flex items-center gap-1 px-3 py-1 text-mini font-semibold text-zinc-400 uppercase tracking-wider ${
                       collapsible
                         ? "hover:text-zinc-300 cursor-pointer"
                         : "cursor-default"
@@ -201,7 +201,7 @@ export default function TicketList({
                       </span>
                     )}
                     {label}
-                    <span className="ml-1 font-normal text-zinc-600 normal-case">
+                    <span className="ml-1 font-normal text-zinc-400 normal-case">
                       ({tickets.length})
                     </span>
                   </button>

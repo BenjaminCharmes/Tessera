@@ -34,7 +34,7 @@ export default function BandeAutonome({
 
   return (
     <div className="border-b border-zinc-800 bg-zinc-900 px-3 py-2">
-      <p className="mb-2 text-micro text-zinc-500">
+      <p className="mb-2 text-micro text-zinc-400">
         Aucun ticket en file. L'IDE peut en choisir lui-même, par priorité et
         dépendances.
       </p>

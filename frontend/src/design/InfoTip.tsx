@@ -42,7 +42,7 @@ export default function InfoTip({ children }: InfoTipProps) {
         type="button"
         aria-label="Plus d'informations"
         aria-describedby={tooltipId}
-        className="rounded-sm text-zinc-500 hover:text-zinc-300 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-zinc-500"
+        className="rounded-sm text-zinc-400 hover:text-zinc-300 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-zinc-500"
         onMouseEnter={open}
         onMouseLeave={() => setOuvert(false)}
         onFocus={open}

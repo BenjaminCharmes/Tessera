@@ -41,7 +41,7 @@ export default function MoniteurMural({
       </span>
       <span className="block h-[4.5rem] overflow-hidden px-2 py-1 font-mono text-micro leading-[1.1rem]">
         {lignes.length === 0 ? (
-          <span className="block text-zinc-600">{vide}</span>
+          <span className="block text-zinc-400">{vide}</span>
         ) : (
           lignes.map((ligne) => (
             <span key={ligne.cle} className={`block truncate ${ligne.ton}`}>

@@ -32,7 +32,7 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
 
   if (!project) {
     return (
-      <div className="h-full flex items-center justify-center p-6 text-center text-sm text-zinc-500">
+      <div className="h-full flex items-center justify-center p-6 text-center text-sm text-zinc-400">
         Sélectionne un projet pour discuter avec son agent.
       </div>
     );
@@ -63,7 +63,7 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
         {chat.maxUsd > 0 && (
           <span
             className={`text-mini tabular-nums ${
-              budgetRatio >= 0.9 ? "text-amber-400" : "text-zinc-500"
+              budgetRatio >= 0.9 ? "text-amber-400" : "text-zinc-400"
             }`}
             title="Coût cumulé de cette conversation"
           >
@@ -81,7 +81,7 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
 
       <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
         {chat.messages.length === 0 && !thinking && (
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-zinc-400">
             Pose une question sur le projet, ou demande une modification.
             L'agent lit et écrit les fichiers ; son travail est commité sur une
             branche <code className="text-zinc-400">chat-…</code>.
@@ -97,7 +97,7 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
         {thinking && (
           <div className="text-sm text-zinc-300 whitespace-pre-wrap">
             {chat.streaming || (
-              <span className="text-zinc-500">L'agent réfléchit…</span>
+              <span className="text-zinc-400">L'agent réfléchit…</span>
             )}
           </div>
         )}
@@ -185,7 +185,7 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
                 : "Écris ton message (Entrée pour envoyer)"
             }
             disabled={chat.status === "connecting"}
-            className="flex-1 resize-none rounded-sm bg-zinc-800 px-2 py-1.5 text-sm text-zinc-200 placeholder-zinc-600 outline-hidden focus:ring-1 focus:ring-zinc-600 disabled:opacity-50"
+            className="flex-1 resize-none rounded-sm bg-zinc-800 px-2 py-1.5 text-sm text-zinc-200 placeholder:text-zinc-400 outline-hidden focus:ring-1 focus:ring-zinc-600 disabled:opacity-50"
           />
           <Button
             type="submit"

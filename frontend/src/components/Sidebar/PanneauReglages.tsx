@@ -18,7 +18,7 @@ export default function PanneauReglages() {
           {erreur}
         </p>
       ) : null}
-      {chargement ? <p className="px-3 py-2 text-micro text-zinc-500">Chargement…</p> : null}
+      {chargement ? <p className="px-3 py-2 text-micro text-zinc-400">Chargement…</p> : null}
       <ul aria-label="Réglages">
         {liste.map((r) => (
           <LigneDeReglage

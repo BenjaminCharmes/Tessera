@@ -26,7 +26,7 @@ function LigneSimple({ rituel, quand }: { rituel: Rituel; quand: string }) {
   return (
     <li className="flex items-baseline justify-between gap-3 border-b border-zinc-800 py-1.5 text-sm">
       <span className="text-zinc-200">
-        {rituel.titre} <span className="text-xs text-zinc-500">{libelleDuRythme(rituel.rythme)}</span>
+        {rituel.titre} <span className="text-xs text-zinc-400">{libelleDuRythme(rituel.rythme)}</span>
       </span>
       <span className="text-xs text-zinc-400">{quand}</span>
     </li>
@@ -49,7 +49,7 @@ export default function RituelsView({ rituels, projets, onOpenProject }: Rituels
         <RegionTitle>Rituels</RegionTitle>
       </h2>
       {synchro === "locale" ? (
-        <p className="-mt-3 mb-4 text-xs text-zinc-500">
+        <p className="-mt-3 mb-4 text-xs text-zinc-400">
           État gardé sur ce PC seulement : la synchronisation GitHub n'est pas active.
         </p>
       ) : null}
@@ -60,7 +60,7 @@ export default function RituelsView({ rituels, projets, onOpenProject }: Rituels
       ) : null}
       <Section titre="À faire">
         {aFaire.length === 0 ? (
-          <p className="text-sm text-zinc-500">Rien en retard.</p>
+          <p className="text-sm text-zinc-400">Rien en retard.</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {aFaire.map((r) => (

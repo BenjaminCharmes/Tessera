@@ -13,7 +13,7 @@ export function Grid({ max, format }: { max: number; format: (n: number) => stri
           className={`absolute inset-x-0 border-t ${f === 0 ? "border-zinc-700" : "border-dashed border-zinc-800"}`}
           style={{ top: `${(1 - f) * 100}%` }}
         >
-          <span className="absolute -top-2 right-full mr-2 whitespace-nowrap text-micro text-zinc-500">
+          <span className="absolute -top-2 right-full mr-2 whitespace-nowrap text-micro text-zinc-400">
             {format(max * f)}
           </span>
         </div>
@@ -28,7 +28,7 @@ export function XLabels({ labels }: { labels: string[] }) {
   const mid = Math.floor((labels.length - 1) / 2);
   const picks = labels.length > 2 ? [0, mid, labels.length - 1] : labels.map((_, i) => i);
   return (
-    <div className="relative mt-1 h-4 text-micro text-zinc-500" aria-hidden="true">
+    <div className="relative mt-1 h-4 text-micro text-zinc-400" aria-hidden="true">
       {picks.map((i) => (
         <span
           key={i}
@@ -100,7 +100,7 @@ export function DataTable({
 
 export function EmptyChart({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-40 items-center justify-center rounded border border-dashed border-zinc-800 text-xs text-zinc-500">
+    <div className="flex h-40 items-center justify-center rounded border border-dashed border-zinc-800 text-xs text-zinc-400">
       {children}
     </div>
   );

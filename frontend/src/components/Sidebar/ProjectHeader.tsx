@@ -68,7 +68,7 @@ export default function ProjectHeader({
         {onSelectProject ? (
           <SelecteurDeProjet project={null} onSelectProject={onSelectProject} />
         ) : (
-          <p className="text-xs text-zinc-500">Aucun projet sélectionné</p>
+          <p className="text-xs text-zinc-400">Aucun projet sélectionné</p>
         )}
       </header>
     );

@@ -55,7 +55,7 @@ export default function BranchCleanup({ projectId }: BranchCleanupProps) {
 
   return (
     <section className="border-t border-zinc-800 px-3 py-2.5">
-      <p className="mb-1.5 text-mini uppercase tracking-wider text-zinc-500">
+      <p className="mb-1.5 text-mini uppercase tracking-wider text-zinc-400">
         Branches laissées par Tessera
       </p>
 
@@ -88,8 +88,8 @@ export default function BranchCleanup({ projectId }: BranchCleanupProps) {
       {plan.conservees.length > 0 && (
         <ul className="mt-2 space-y-0.5">
           {plan.conservees.map(([branche, raison]) => (
-            <li key={branche} className="text-micro text-zinc-600">
-              <span className="font-mono text-zinc-500">{branche}</span> — conservée :{" "}
+            <li key={branche} className="text-micro text-zinc-400">
+              <span className="font-mono text-zinc-400">{branche}</span> — conservée :{" "}
               {raison}
             </li>
           ))}

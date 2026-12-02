@@ -94,7 +94,7 @@ export default function Salle({
             {textes}
           </ul>
         ) : (
-          <p className="min-w-0 flex-1 truncate text-right text-micro text-zinc-500">{vide}</p>
+          <p className="min-w-0 flex-1 truncate text-right text-micro text-zinc-400">{vide}</p>
         )}
       </div>
       <div

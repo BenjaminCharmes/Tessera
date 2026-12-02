@@ -19,7 +19,7 @@ export default function QuotaBadge({ quota }: QuotaBadgeProps) {
       ? "text-red-400"
       : percent >= 90
         ? "text-amber-400"
-        : "text-zinc-500";
+        : "text-zinc-400";
 
   const resets = quota.resets_at
     ? new Date(quota.resets_at).toLocaleTimeString([], {

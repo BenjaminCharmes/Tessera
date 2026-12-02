@@ -58,7 +58,7 @@ export default function PanneauPipeline({ projectId, runEnCours }: PanneauPipeli
   return (
     <div className="flex flex-col gap-2 border-b border-zinc-800 px-3 py-2 text-micro text-zinc-300">
       {lectureSeule && (
-        <p className="text-zinc-500">
+        <p className="text-zinc-400">
           Un run est en cours : les réglages s'appliqueront au run suivant.
         </p>
       )}
@@ -165,7 +165,7 @@ export default function PanneauPipeline({ projectId, runEnCours }: PanneauPipeli
           onChange={(v) => void enregistrer({ merge_without_ci: v })}
         />
       )}
-      {message && <p className="text-zinc-500">{message}</p>}
+      {message && <p className="text-zinc-400">{message}</p>}
     </div>
   );
 }
@@ -193,7 +193,7 @@ function Ligne({
         onChange={(e) => onChange(e.target.checked)}
       />
       <span className="w-24 shrink-0 text-zinc-300">{label}</span>
-      <span className="text-zinc-500">{cout}</span>
+      <span className="text-zinc-400">{cout}</span>
     </label>
   );
 }

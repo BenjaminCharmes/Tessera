@@ -48,7 +48,7 @@ export default function ReglageNotifications({ active, etat, onChange }: Reglage
           {"quand un agent pose une question, qu'un run se bloque ou finit"}
         </InfoTip>
       ) : (
-        <span className="text-zinc-500">{LIBELLES_ETAT[etat]}</span>
+        <span className="text-zinc-400">{LIBELLES_ETAT[etat]}</span>
       )}
     </label>
   );

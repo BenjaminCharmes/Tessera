@@ -32,7 +32,7 @@ const AUCUN_RUN: readonly RunActif[] = [];
 const lireProjets = () => api.projects.overview();
 
 function Message({ texte }: { texte: string }) {
-  return <p className="p-8 text-center text-sm text-zinc-500">{texte}</p>;
+  return <p className="p-8 text-center text-sm text-zinc-400">{texte}</p>;
 }
 
 /**

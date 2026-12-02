@@ -220,7 +220,7 @@ export default function CreateProjectModal({
               }}
               placeholder="mon-projet"
               maxLength={50}
-              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400"
+              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400"
               disabled={loading}
               autoFocus
             />
@@ -245,7 +245,7 @@ export default function CreateProjectModal({
                 placeholder="Description optionnelle…"
                 maxLength={200}
                 rows={3}
-                className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400 resize-none"
+                className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400 resize-none"
                 disabled={loading}
               />
             </div>

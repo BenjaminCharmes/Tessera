@@ -107,7 +107,7 @@ export default function ServicesLances({
                 {/* Le nom au-dessus du bloc : la supervision montre tous les
                     projets, donc deux services peuvent porter le même nom
                     (ticket-149). */}
-                <p className="px-1 text-micro text-zinc-500">
+                <p className="px-1 text-micro text-zinc-400">
                   {`${service.project_id} · ${service.nom}`}
                 </p>
                 <pre

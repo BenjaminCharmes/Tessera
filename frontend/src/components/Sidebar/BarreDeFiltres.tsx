@@ -102,14 +102,14 @@ export default function BarreDeFiltres({
             </option>
           ))}
         </select>
-        <span className="ml-auto text-micro text-zinc-500" aria-live="polite">
+        <span className="ml-auto text-micro text-zinc-400" aria-live="polite">
           {actifs ? `${retenus} sur ${total}` : `${total}`}
         </span>
         {actifs && (
           <button
             type="button"
             onClick={() => onChange({ ...FILTRES_VIDES, tri: filtres.tri })}
-            className="text-micro text-zinc-500 hover:text-zinc-300"
+            className="text-micro text-zinc-400 hover:text-zinc-300"
           >
             effacer
           </button>

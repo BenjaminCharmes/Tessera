@@ -99,7 +99,7 @@ export default function Definition({ role }: { role: string }) {
                   className={`rounded px-1.5 py-0.5 text-micro capitalize transition-colors ${
                     vue === cle
                       ? "bg-violet-500/15 text-zinc-100"
-                      : "text-zinc-500 hover:text-zinc-300"
+                      : "text-zinc-400 hover:text-zinc-300"
                   }`}
                 >
                   {cle === "edition" ? "Modifier" : cle}
@@ -125,7 +125,7 @@ export default function Definition({ role }: { role: string }) {
             </p>
           )}
           <div className="flex items-center gap-1 border-b border-zinc-800 px-4 py-2">
-            <span className="text-micro text-zinc-500">Prompt système</span>
+            <span className="text-micro text-zinc-400">Prompt système</span>
             <InfoTip>
               {"Ce texte est envoyé en tête de chaque appel de cet agent. Il décide de tout ce qu'il fait."}
             </InfoTip>

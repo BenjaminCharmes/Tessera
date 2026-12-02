@@ -55,7 +55,7 @@ export default function RecapSuperviseur({ onFermer }: RecapSuperviseurProps) {
           Fermer
         </Button>
       </div>
-      <p className="text-micro text-zinc-500">
+      <p className="text-micro text-zinc-400">
         {depuis === null ? "Depuis le début" : `Depuis le ${depuis}`}
       </p>
       <Corps lecture={lecture} />
@@ -65,23 +65,23 @@ export default function RecapSuperviseur({ onFermer }: RecapSuperviseurProps) {
 
 function Corps({ lecture }: { lecture: Lecture }) {
   if (lecture.etat === "chargement") {
-    return <p className="text-micro text-zinc-500">Lecture du journal…</p>;
+    return <p className="text-micro text-zinc-400">Lecture du journal…</p>;
   }
   if (lecture.etat === "erreur") {
     return <p className="text-micro text-amber-600">Le journal n'a pas pu être lu.</p>;
   }
   const { lignes } = lecture.recap;
   if (lignes.length === 0) {
-    return <p className="text-micro text-zinc-500">Rien à signaler : le superviseur n'a rien fait depuis.</p>;
+    return <p className="text-micro text-zinc-400">Rien à signaler : le superviseur n'a rien fait depuis.</p>;
   }
   return (
     <ul className="flex flex-col gap-1">
       {lignes.map((ligne, i) => (
         <li key={`${ligne.sha}-${i}`} className="flex flex-col text-xs text-zinc-300">
           <span>
-            <span className="text-micro text-zinc-500">{ligne.jour}</span> {ligne.action} · {ligne.cible}
+            <span className="text-micro text-zinc-400">{ligne.jour}</span> {ligne.action} · {ligne.cible}
           </span>
-          <span className="text-micro text-zinc-500">
+          <span className="text-micro text-zinc-400">
             {ligne.sha.slice(0, LONGUEUR_DU_SHA)}
             {ligne.resume ? ` · ${ligne.resume}` : ""}
           </span>
