@@ -11170,3 +11170,15 @@ error: Please commit or stash them.
 - 2026-12-02 11:08:27 UTC — [ticket-1069] documentation: 0 fichier(s) (147764ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 11:08:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 11:08:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 11:15:55 UTC — [ide-core] ticket-1069 PR #1305 confiée au CIWatcher
+- 2026-12-02 10:43:05 UTC — [ide-core] ticket-1068 PR #1304 mergée (CI verte)
+- 2026-12-02 11:16:13 UTC — [ticket-1070] branche ticket-1070-chart-entrance-animations-within-400-ms-transfor
+- 2026-12-02 11:16:23 UTC — [ticket-1070] tour 1 — codeur démarré
+- 2026-12-02 11:17:00 UTC — [ticket-1070] tour 1 — codeur terminé (36438ms)
+- 2026-12-02 11:21:11 UTC — [ticket-1070] testeur: dur�es : tsc 26 s, eslint 27 s, vitest 122 s
+- 2026-12-02 11:21:19 UTC — [ticket-1070] securite: PASS — Le diff ne modifie que des animations CSS : les keyframes `devoile` passent de c (7891ms)
+- 2026-12-02 11:21:21 UTC — [ticket-1070] tour 1 — reviewer démarré
+- 2026-12-02 11:21:35 UTC — [ticket-1070] tour 1 — reviewer terminé (13890ms)
+- 2026-12-02 11:21:38 UTC — [ticket-1070] validateur: fichiers cités joints : frontend/src/index.css, backend/ (dossier, 6 fichiers), frontend/src/components/BureauView/ (dossier, 59 fichiers)
+- 2026-12-02 11:21:38 UTC — [ticket-1070] validateur: APPROVED — Tous les critères sont satisfaits. Le diff applique les changements requis : les (17718ms)
+- 2026-12-02 11:21:39 UTC — [ticket-1070] APPROVED après 1 tour(s)
