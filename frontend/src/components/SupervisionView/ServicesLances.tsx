@@ -89,7 +89,7 @@ export default function ServicesLances({
                 onClick={() => basculer(cle(service))}
                 aria-pressed={ouvert}
                 title={`${service.project_id} · pid ${service.pid ?? "—"}`}
-                className={`rounded-sm px-2 py-0.5 text-micro transition-colors hover:brightness-125 ${classeDeLEtat(service)}`}
+                className={`rounded-sm px-2 py-0.5 text-mini transition-colors hover:brightness-125 ${classeDeLEtat(service)}`}
               >
                 {service.nom}
                 {echoue
@@ -107,12 +107,12 @@ export default function ServicesLances({
                 {/* Le nom au-dessus du bloc : la supervision montre tous les
                     projets, donc deux services peuvent porter le même nom
                     (ticket-149). */}
-                <p className="px-1 text-micro text-zinc-400">
+                <p className="px-1 text-mini text-zinc-400">
                   {`${service.project_id} · ${service.nom}`}
                 </p>
                 <pre
                   aria-label={`Sortie de ${service.nom}`}
-                  className="max-h-40 overflow-auto whitespace-pre-wrap rounded-sm bg-zinc-950 p-2 text-micro leading-relaxed text-zinc-400"
+                  className="max-h-40 overflow-auto whitespace-pre-wrap rounded-sm bg-zinc-950 p-2 text-mini leading-relaxed text-zinc-400"
                 >
                   {lignes.join("\n") || "Ce service n'a encore rien écrit."}
                 </pre>

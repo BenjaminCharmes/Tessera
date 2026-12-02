@@ -25,7 +25,7 @@ const STATUT_FR: Record<string, string> = {
 function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-micro text-zinc-400">{label}</p>
+      <p className="text-mini text-zinc-400">{label}</p>
       <p className="text-sm font-semibold tabular-nums text-zinc-100">{value}</p>
     </div>
   );

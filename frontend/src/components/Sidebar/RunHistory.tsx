@@ -59,42 +59,42 @@ function RunRow({ run, onSelectTicket, selected, onSelectRun }: RunRowProps) {
           {run.ticket_id}
         </span>
         {estInterrompu(run) && (
-          <span className="shrink-0 text-micro text-zinc-400">Interrompu</span>
+          <span className="shrink-0 text-mini text-zinc-400">Interrompu</span>
         )}
-        <span className="shrink-0 text-micro text-zinc-400">
+        <span className="shrink-0 text-mini text-zinc-400">
           {run.rounds != null
             ? `${run.rounds} tour${run.rounds > 1 ? "s" : ""}`
             : "—"}
         </span>
-        <span className="shrink-0 text-micro text-zinc-400 ml-1">
+        <span className="shrink-0 text-mini text-zinc-400 ml-1">
           {formatDuree(run)}
         </span>
       </button>
 
       {expanded && (
         <div className="px-3 pb-3 space-y-1 bg-zinc-850">
-          <div className="text-micro text-zinc-400">
+          <div className="text-mini text-zinc-400">
             <span className="text-zinc-400">Début :</span>{" "}
             {formatDate(run.started_at)}
           </div>
           {run.finished_at && (
-            <div className="text-micro text-zinc-400">
+            <div className="text-mini text-zinc-400">
               <span className="text-zinc-400">Fin :</span>{" "}
               {formatDate(run.finished_at)}
             </div>
           )}
-          <div className="text-micro text-zinc-400">
+          <div className="text-mini text-zinc-400">
             <span className="text-zinc-400">Statut final :</span>{" "}
             {run.final_status ? statutDuRun(run.final_status) : "En cours"}
           </div>
           {run.approved !== null && (
-            <div className="text-micro text-zinc-400">
+            <div className="text-mini text-zinc-400">
               <span className="text-zinc-400">Approuvé :</span>{" "}
               {run.approved ? "Oui" : "Non"}
             </div>
           )}
           {run.total_cost_usd > 0 && (
-            <div className="text-micro text-zinc-400">
+            <div className="text-mini text-zinc-400">
               <span className="text-zinc-400">Coût :</span>{" "}
               <span className="text-amber-400 font-mono">
                 {formatUsd(run.total_cost_usd)}
@@ -107,7 +107,7 @@ function RunRow({ run, onSelectTicket, selected, onSelectRun }: RunRowProps) {
                 e.stopPropagation();
                 onSelectTicket(run.ticket_id);
               }}
-              className="text-micro text-blue-400 hover:text-blue-300 underline mt-1"
+              className="text-mini text-blue-400 hover:text-blue-300 underline mt-1"
             >
               Voir le ticket
             </button>
@@ -152,7 +152,7 @@ export default function RunHistory({
         <RegionTitle>
           Historique
         </RegionTitle>
-        <span className="text-micro text-zinc-400">{runs.length} runs</span>
+        <span className="text-mini text-zinc-400">{runs.length} runs</span>
       </div>
       <div className="flex-1 overflow-y-auto">
         {runs.map((run) => (

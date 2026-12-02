@@ -16,7 +16,7 @@ export default function PlafondsDeDepense() {
 
   return (
     <section>
-      <p className="mb-1.5 text-micro text-zinc-400">Plafonds de dépense</p>
+      <p className="mb-1.5 text-mini text-zinc-400">Plafonds de dépense</p>
       <dl className="space-y-1.5">
         <div className="flex justify-between text-xs">
           <dt className="text-zinc-400">Par run</dt>

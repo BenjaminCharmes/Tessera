@@ -194,7 +194,7 @@ function Pastille({ etat, label }: PastilleProps) {
         {etat === "done" && <IconCheck size={10} />}
         {etat === "rejected" && <IconCross size={10} />}
       </div>
-      <span className="text-micro text-zinc-400 leading-none">{label}</span>
+      <span className="text-mini text-zinc-400 leading-none">{label}</span>
     </div>
   );
 }

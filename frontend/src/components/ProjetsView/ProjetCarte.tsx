@@ -52,7 +52,7 @@ function Compteurs({ projet }: { projet: ProjectOverview }) {
   return (
     <ul
       data-testid="compteurs"
-      className="flex shrink-0 gap-x-3 whitespace-nowrap text-micro"
+      className="flex shrink-0 gap-x-3 whitespace-nowrap text-mini"
     >
       {lignes.filter((l, i) => i === 0 || l.nombre > 0).map((l) => (
         <li key={l.libelle} className={l.couleur}>
@@ -66,7 +66,7 @@ function Compteurs({ projet }: { projet: ProjectOverview }) {
 function Dates({ projet }: { projet: ProjectOverview }) {
   const activite = ilYa(projet.last_activity);
   return (
-    <p className="flex min-w-0 flex-wrap gap-x-3 text-micro text-zinc-400">
+    <p className="flex min-w-0 flex-wrap gap-x-3 text-mini text-zinc-400">
       <span title={dateExacte(projet.created_at)}>
         Créé {ilYa(projet.created_at)}
       </span>
@@ -89,7 +89,7 @@ function LienDepot({ projet }: { projet: ProjectOverview }) {
       rel="noopener noreferrer"
       aria-label={`Ouvrir le dépôt de ${projet.name}`}
       onClick={(e) => e.stopPropagation()}
-      className="inline-flex max-w-full items-center gap-1 text-micro text-zinc-400 hover:text-zinc-200"
+      className="inline-flex max-w-full items-center gap-1 text-mini text-zinc-400 hover:text-zinc-200"
     >
       <IconExternal size={12} />
       <span className="truncate">{lien.replace(/^https?:\/\//, "")}</span>
@@ -166,7 +166,7 @@ export default function ProjetCarte({
               />
             )}
           </h3>
-          <p className="truncate text-micro text-zinc-400">
+          <p className="truncate text-mini text-zinc-400">
             {projet.id} · {projet.category?.trim() || "Sans catégorie"}
           </p>
         </div>

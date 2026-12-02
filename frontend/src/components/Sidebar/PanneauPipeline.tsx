@@ -20,7 +20,7 @@ interface PanneauPipelineProps {
 }
 
 const CHAMP =
-  "rounded-sm border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 text-micro text-zinc-200 outline-hidden focus:border-zinc-500 disabled:opacity-50";
+  "rounded-sm border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 text-mini text-zinc-200 outline-hidden focus:border-zinc-500 disabled:opacity-50";
 
 export default function PanneauPipeline({ projectId, runEnCours }: PanneauPipelineProps) {
   const fetcher = useMemo(() => () => api.pipeline.get(projectId), [projectId]);
@@ -56,7 +56,7 @@ export default function PanneauPipeline({ projectId, runEnCours }: PanneauPipeli
   const testCommand = commande ?? data.test_command ?? "";
 
   return (
-    <div className="flex flex-col gap-2 border-b border-zinc-800 px-3 py-2 text-micro text-zinc-300">
+    <div className="flex flex-col gap-2 border-b border-zinc-800 px-3 py-2 text-mini text-zinc-300">
       {lectureSeule && (
         <p className="text-zinc-400">
           Un run est en cours : les réglages s'appliqueront au run suivant.

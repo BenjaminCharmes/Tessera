@@ -76,7 +76,7 @@ export default function Cloche({ cloche, notifications }: ClocheProps) {
                 role="tab"
                 aria-selected={onglet === id}
                 onClick={() => setOnglet(id)}
-                className={`flex-1 px-3 py-2 text-micro ${
+                className={`flex-1 px-3 py-2 text-mini ${
                   onglet === id
                     ? "bg-violet-500/15 text-zinc-100"
                     : "text-zinc-400 hover:text-zinc-200"

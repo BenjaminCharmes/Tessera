@@ -110,7 +110,7 @@ export default function Editor({
                 role="tab"
                 aria-selected={vueRendue === cle}
                 onClick={() => setVueRendue(cle)}
-                className={`rounded px-1.5 py-0.5 text-micro transition-colors ${
+                className={`rounded px-1.5 py-0.5 text-mini transition-colors ${
                   vueRendue === cle
                     ? "bg-violet-500/15 text-zinc-100"
                     : "text-zinc-400 hover:text-zinc-300"

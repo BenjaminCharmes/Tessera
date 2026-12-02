@@ -65,7 +65,7 @@ export default function BranchCleanup({ projectId }: BranchCleanupProps) {
             {plan.nettoyables.map((b) => (
               <li
                 key={b}
-                className="rounded-sm bg-zinc-800 px-1.5 py-0.5 font-mono text-micro text-zinc-300"
+                className="rounded-sm bg-zinc-800 px-1.5 py-0.5 font-mono text-mini text-zinc-300"
               >
                 {b}
               </li>
@@ -88,7 +88,7 @@ export default function BranchCleanup({ projectId }: BranchCleanupProps) {
       {plan.conservees.length > 0 && (
         <ul className="mt-2 space-y-0.5">
           {plan.conservees.map(([branche, raison]) => (
-            <li key={branche} className="text-micro text-zinc-400">
+            <li key={branche} className="text-mini text-zinc-400">
               <span className="font-mono text-zinc-400">{branche}</span> — conservée :{" "}
               {raison}
             </li>
@@ -96,7 +96,7 @@ export default function BranchCleanup({ projectId }: BranchCleanupProps) {
         </ul>
       )}
 
-      {message && <p className="mt-2 text-micro text-green-400">{message}</p>}
+      {message && <p className="mt-2 text-mini text-green-400">{message}</p>}
     </section>
   );
 }

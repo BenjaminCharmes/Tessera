@@ -93,13 +93,13 @@ export default function AgentDialogue({
         <div className="mb-3">
           {isExpired ? (
             <p
-              className="mb-1 text-micro uppercase tracking-wide text-zinc-400"
+              className="mb-1 text-mini uppercase tracking-wide text-zinc-400"
               data-testid="question-expiree"
             >
               Question expirée à {expireLabel} — l'agent a repris sur une hypothèse
             </p>
           ) : (
-            <p className="mb-1 text-micro uppercase tracking-wide text-amber-500">
+            <p className="mb-1 text-mini uppercase tracking-wide text-amber-500">
               L'agent attend votre réponse
             </p>
           )}
@@ -144,7 +144,7 @@ export default function AgentDialogue({
 
       {answerAck === "deposited" && (
         <p
-          className="mb-2 text-micro text-zinc-400"
+          className="mb-2 text-mini text-zinc-400"
           data-testid="answer-ack-deposited"
         >
           Votre réponse a été déposée pour le tour suivant.
@@ -153,7 +153,7 @@ export default function AgentDialogue({
 
       {answerAck === "transmitted" && (
         <p
-          className="mb-2 text-micro text-zinc-400"
+          className="mb-2 text-mini text-zinc-400"
           data-testid="answer-ack-transmitted"
         >
           Réponse transmise à l'agent.

@@ -2,8 +2,6 @@
 @import './design/bureau/sprites-theme.css';
 
 @theme {
-  --text-micro: 0.625rem;
-  --text-micro--line-height: 0.875rem;
   --text-mini: 0.6875rem;
   --text-mini--line-height: 1rem;
   /* « corps » de la charte : 13 px, texte courant et boutons (ticket-439). */

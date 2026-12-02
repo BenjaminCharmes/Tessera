@@ -100,7 +100,7 @@ const TicketCard = memo(function TicketCard({
     >
       <div className="flex items-start gap-1">
         <div className="flex-1 min-w-0">
-          <div className="text-micro text-zinc-400 font-mono">{ticket.id}</div>
+          <div className="text-mini text-zinc-400 font-mono">{ticket.id}</div>
           {/* Le bouton de sélection ne contient que le titre : le select et les
               actions sont ses frères, pas ses descendants. Son pseudo-élément
               l'étire sur toute la carte ; les frères passent au-dessus. */}
@@ -123,7 +123,7 @@ const TicketCard = memo(function TicketCard({
                   e.stopPropagation();
                   onChangeStatus?.(ticket.id, e.target.value as TicketStatus);
                 }}
-                className={`text-micro px-1 py-0.5 rounded-sm font-medium border-0 outline-hidden cursor-pointer ${STATUS_STYLE[ticket.status]}`}
+                className={`text-mini px-1 py-0.5 rounded-sm font-medium border-0 outline-hidden cursor-pointer ${STATUS_STYLE[ticket.status]}`}
               >
                 <option value={ticket.status}>{STATUT_TICKET[ticket.status]}</option>
                 {transitions.map((s) => (
@@ -160,7 +160,7 @@ const TicketCard = memo(function TicketCard({
                     ? PR_STATE_LABEL[prStatus.state]
                     : `PR #${ticket.pr_number}`
                 }
-                className="text-micro px-1.5 py-0.5 rounded-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition-colors"
+                className="text-mini px-1.5 py-0.5 rounded-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition-colors"
               >
                 PR #{ticket.pr_number}
               </a>

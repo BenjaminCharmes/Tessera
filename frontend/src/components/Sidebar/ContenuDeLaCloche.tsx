@@ -17,7 +17,7 @@ interface AujourdhuiProps {
 
 export function PanneauAujourdhui({ historique, nonLus, onTout, onOuvrir }: AujourdhuiProps) {
   if (historique.length === 0) {
-    return <p className="px-3 py-3 text-micro text-zinc-400">Rien depuis minuit.</p>;
+    return <p className="px-3 py-3 text-mini text-zinc-400">Rien depuis minuit.</p>;
   }
   return (
     <div>
@@ -26,7 +26,7 @@ export function PanneauAujourdhui({ historique, nonLus, onTout, onOuvrir }: Aujo
           type="button"
           disabled={nonLus === 0}
           onClick={onTout}
-          className="text-micro text-zinc-400 hover:text-zinc-200 disabled:text-zinc-600"
+          className="text-mini text-zinc-400 hover:text-zinc-200 disabled:text-zinc-600"
         >
           Tout marquer comme lu
         </button>
@@ -39,13 +39,13 @@ export function PanneauAujourdhui({ historique, nonLus, onTout, onOuvrir }: Aujo
               onClick={() => onOuvrir(e)}
               className="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-zinc-800/60"
             >
-              <span className="flex justify-between gap-2 text-micro">
+              <span className="flex justify-between gap-2 text-mini">
                 <span className={e.lu ? "font-normal text-zinc-400" : "font-semibold text-zinc-100"}>
                   {e.titre}
                 </span>
                 <span className="shrink-0 text-zinc-400">{heure(e.a)}</span>
               </span>
-              <span className="line-clamp-2 text-micro text-zinc-400">{e.corps}</span>
+              <span className="line-clamp-2 text-mini text-zinc-400">{e.corps}</span>
             </button>
           </li>
         ))}
@@ -59,7 +59,7 @@ export function PanneauReglagesDesTypes({
   setReglage,
 }: Pick<DonneesDeLaCloche, "reglages" | "setReglage">) {
   return (
-    <table className="w-full text-micro">
+    <table className="w-full text-mini">
       <thead>
         <tr className="text-zinc-400">
           <th scope="col" className="px-3 py-1 text-left font-normal">Événement</th>

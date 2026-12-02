@@ -44,7 +44,7 @@ function commeUneApp(p: ProcessusDeTessera): AppEnCours {
 
 function Compteur({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
-    <div className="relative w-52 rounded-sm border-[3px] border-zinc-800 bg-zinc-700 px-2.5 pb-1.5 pt-2.5 font-mono text-micro text-zinc-200 shadow-[0_3px_0_rgb(0_0_0/0.3)]">
+    <div className="relative w-52 rounded-sm border-[3px] border-zinc-800 bg-zinc-700 px-2.5 pb-1.5 pt-2.5 font-mono text-mini text-zinc-200 shadow-[0_3px_0_rgb(0_0_0/0.3)]">
       <span aria-hidden="true" className="absolute left-1/2 top-0.5 size-1.5 -translate-x-1/2 rounded-full bg-zinc-400" />
       <div className="mb-1 text-zinc-400">{titre}</div>
       {children}
@@ -91,7 +91,7 @@ export default function SalleTessera({ nom, lueA }: SalleTesseraProps) {
         <span className="text-xs text-zinc-400">
           {salle.processus.length} services · {formaterMo(memoire)} · démarré à {formaterHeure(debut)}
         </span>
-        <span className="rounded-full bg-violet-950 px-2.5 py-0.5 text-micro text-zinc-200 ring-1 ring-violet-700">fait tourner l'IDE</span>
+        <span className="rounded-full bg-violet-950 px-2.5 py-0.5 text-mini text-zinc-200 ring-1 ring-violet-700">fait tourner l'IDE</span>
       </header>
       <div className="relative isolate z-10 px-6 pt-8">
         {/* La plinthe court sur toute la largeur de la salle, derrière le mobilier (ticket-727). */}
