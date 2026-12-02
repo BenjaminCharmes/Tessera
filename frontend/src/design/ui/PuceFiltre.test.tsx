@@ -11,6 +11,11 @@ describe("PuceFiltre", () => {
     expect(puce.className).toContain("focus-violet");
   });
 
+  it("reaches a 24 px minimum height", () => {
+    render(<PuceFiltre active={false} onClick={() => {}}>Cible</PuceFiltre>);
+    expect(screen.getByRole("button", { name: "Cible" }).className).toContain("min-h-6");
+  });
+
   it("reports an inactive chip and fires onClick", () => {
     const onClick = vi.fn();
     render(<PuceFiltre active={false} onClick={onClick}>Échecs</PuceFiltre>);

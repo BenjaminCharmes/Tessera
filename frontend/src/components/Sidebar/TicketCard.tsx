@@ -123,7 +123,7 @@ const TicketCard = memo(function TicketCard({
                   e.stopPropagation();
                   onChangeStatus?.(ticket.id, e.target.value as TicketStatus);
                 }}
-                className={`text-mini px-1 py-0.5 rounded-sm font-medium border-0 outline-hidden cursor-pointer ${STATUS_STYLE[ticket.status]}`}
+                className={`min-h-6 text-mini px-1 py-0.5 rounded-sm font-medium border-0 outline-hidden cursor-pointer ${STATUS_STYLE[ticket.status]}`}
               >
                 <option value={ticket.status}>{STATUT_TICKET[ticket.status]}</option>
                 {transitions.map((s) => (
