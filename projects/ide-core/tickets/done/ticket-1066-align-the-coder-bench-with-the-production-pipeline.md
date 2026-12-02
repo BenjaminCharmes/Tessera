@@ -1,14 +1,15 @@
 ---
-id: ticket-1066
-title: "Align the coder bench with the production pipeline before the next trial"
-type: chore
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
-depends_on: ["ticket-1064"]
-estimated_days: 1
 created: 2026-12-02
+depends_on:
+- ticket-1064
+estimated_days: 1
+id: ticket-1066
+pr_number: 1301
+priority: medium
+status: done
+title: Align the coder bench with the production pipeline before the next trial
+type: chore
 ---
 
 # ticket-1066 — Aligner le banc du codeur sur le pipeline de production
