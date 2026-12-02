@@ -1,14 +1,14 @@
 ---
-id: ticket-1070
-title: "Chart entrance animations within 400 ms, transform and opacity only"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-02
+id: ticket-1070
+pr_number: 1306
+priority: low
+status: done
+title: Chart entrance animations within 400 ms, transform and opacity only
+type: fix
 ---
 
 # ticket-1070 — Des apparitions de graphiques de 400 ms au plus, en `transform` et `opacity`
