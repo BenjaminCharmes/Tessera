@@ -4,7 +4,7 @@ created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
 id: ticket-1078
-pr_number: null
+pr_number: 1319
 priority: low
 status: done
 title: Bureau titles start at h2, and the ticket board scroll area is a focusable
