@@ -184,6 +184,15 @@ shadcn livre du code stylé sur la palette par défaut : c'est son « air » que
 - **PWA** : toutes les applis installables sur téléphone ; hors ligne en option.
 - **Ordre** : pilote Vigie et Kadoomi, puis Devinoo, Tessera, Finances, Carrière, puis le reste.
 
+## Exceptions par projet
+
+Décidées par Benjamin le 02/12, après l'audit d'interface de Tessera.
+
+- **Tessera, ordinateur seulement.** Le cockpit est une app Tauri locale : ses actions lancent des runs et des services sur la machine. Les règles 03 (téléphone) et 17 (installable) ne s'y appliquent pas. Suivre les runs au téléphone serait un écran à part, à maquetter, jamais le cockpit replié.
+- **Tessera, état hors de l'URL.** Sous Tauri, ni barre d'adresse ni bouton Retour : la règle 01 « l'URL porte l'état » est sans objet. Panneau, projet et filtres restent mémorisés localement.
+- **Tessera, React Aria à la prochaine retouche.** Pas d'adoption du kit commun : Tessera garde ses primitives (`design/ui/`) et ses couleurs (ADR-026, ADR-047). React Aria entre seulement pour les popovers et les menus, quand on les retouche.
+- **Tessera, densité d'IDE.** Corps à 13 px (charte du 14/10) au lieu de 16 ; plus petite taille 11 px ; cibles fréquentes à 24 px.
+
 ## La suite
 
 1. **Une source** : ce fichier, `design/regles/regles-ui.md` du dépôt Tessera, recopié dans chaque projet par `scripts/regles_ui_sync.py` (ticket-1065).

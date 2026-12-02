@@ -1,7 +1,7 @@
 # Charte — Tessera
 
 <!-- regles-ui:debut -->
-Les règles d'interface communes sont dans `memory/regles-ui.md` (empreinte `3d8f9e85e083`).
+Les règles d'interface communes sont dans `memory/regles-ui.md` (empreinte `e800e9f7ea80`).
 Cette charte les précise sans les contredire.
 <!-- regles-ui:fin -->
 
