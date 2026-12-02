@@ -11240,3 +11240,6 @@ error: Please commit or stash them.
 - 2026-12-02 12:38:03 UTC — [ticket-1072] validateur: fichiers cités joints : MarkdownView.tsx, frontend/src/index.css, MarkdownView.test.tsx, backend/ (dossier, 6 fichiers)
 - 2026-12-02 12:38:03 UTC — [ticket-1072] validateur: APPROVED — Le diff implémente correctement tous les critères : la largeur est limitée à 75c (26858ms)
 - 2026-12-02 12:38:03 UTC — [ticket-1072] APPROVED après 1 tour(s)
+- 2026-12-02 12:39:43 UTC — [ticket-1072] documentation: 0 fichier(s) (75280ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 12:39:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 12:39:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
