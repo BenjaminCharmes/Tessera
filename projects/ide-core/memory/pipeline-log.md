@@ -11260,3 +11260,20 @@ error: Please commit or stash them.
 - 2026-12-02 13:54:28 UTC — [ticket-1075] documentation: 0 fichier(s) (66358ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 14:19:28 UTC — [ide-core] ticket-1076 PR #1317 non surveillée (livraison arrêtée)
+- 2026-12-02 14:02:34 UTC — [ide-core] ticket-1075 PR #1316 mergée (CI verte)
+- 2026-12-02 14:19:44 UTC — [ticket-1077] branche ticket-1077-filled-button-on-violet-600-so-its-white-label-r
+- 2026-12-02 14:19:50 UTC — [ticket-1077] tour 1 — codeur démarré
+- 2026-12-02 14:20:05 UTC — [ticket-1077] tour 1 — codeur terminé (14031ms)
+- 2026-12-02 14:26:15 UTC — [ticket-1077] testeur: dur�es : tsc 42 s, eslint 51 s, vitest 219 s — fichiers en échec : src/components/KanbanView/KanbanView.test.tsx, src/components/SupervisionView/SupervisionView.test.tsx
+- 2026-12-02 14:26:16 UTC — [ticket-1077] tests rouges au tour 1
+- 2026-12-02 14:26:16 UTC — [ticket-1077] tour 2 — codeur démarré
+- 2026-12-02 14:26:33 UTC — [ticket-1077] tour 2 — codeur terminé (16250ms)
+- 2026-12-02 14:32:39 UTC — [ticket-1077] testeur: dur�es : tsc 36 s, eslint 56 s, vitest 197 s
+- 2026-12-02 14:32:50 UTC — [ticket-1077] securite: PASS — Le diff ne touche que l'apparence. Le fond du bouton `plein` passe de `bg-violet (9577ms)
+- 2026-12-02 14:32:51 UTC — [ticket-1077] tour 2 — reviewer démarré
+- 2026-12-02 14:33:03 UTC — [ticket-1077] tour 2 — reviewer terminé (12047ms)
+- 2026-12-02 14:33:13 UTC — [ticket-1077] validateur: fichiers cités joints : frontend/src/design/ui/Button.tsx, frontend/src/design/ui/ui.test.tsx, design/ui/Button.tsx
+- 2026-12-02 14:33:13 UTC — [ticket-1077] validateur: APPROVED — Les trois critères sont satisfaits. Le diff montre que `VARIANTES.plein` a été m (22045ms)
+- 2026-12-02 14:33:14 UTC — [ticket-1077] APPROVED après 2 tour(s)
+- 2026-12-02 14:34:55 UTC — [ticket-1077] leçons: rien à retenir
