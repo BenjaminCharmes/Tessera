@@ -65,6 +65,17 @@ describe("StatsView", () => {
     expect(screen.queryByRole("region", { name: "Dépense par projet" })).toBeNull();
   });
 
+  it("shows the spend per agent as one bar row per agent, without the donut legend", async () => {
+    stats.mockResolvedValue(payload());
+
+    render(<StatsView projectId="p" days={30} />);
+
+    const card = await screen.findByRole("region", { name: "Dépense par agent" });
+    expect(within(card).getByText("codeur")).toBeInTheDocument();
+    expect(within(card).getByText("reviewer")).toBeInTheDocument();
+    expect(within(card).queryByText("au total")).toBeNull();
+  });
+
   it("keeps the page's shape with skeletons while the figures load (ticket-735)", () => {
     stats.mockReturnValue(new Promise(() => {}));
     render(<StatsView projectId={null} days={7} />);
