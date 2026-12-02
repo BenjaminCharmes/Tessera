@@ -40,7 +40,7 @@ export default function MarkdownView({ source }: MarkdownViewProps) {
 
   return (
     <div className="h-full overflow-auto px-6 py-5 text-sm leading-relaxed text-zinc-300">
-      <div className="max-w-[75ch]">
+      <div className="mx-auto max-w-[75ch]">
       {champs && champs.length > 0 && (
         <section aria-label="En-tête du fichier">
         <dl
