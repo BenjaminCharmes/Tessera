@@ -11328,3 +11328,4 @@ error: Please commit or stash them.
 - 2026-12-02 16:08:56 UTC — [ticket-1076] validateur: APPROVED — Les cinq critères d'acceptation sont satisfaits. Le diff ajoute `min-h-6` à chac (25297ms)
 - 2026-12-02 16:08:56 UTC — [ticket-1076] APPROVED après 2 tour(s)
 - 2026-12-02 16:09:21 UTC — [ticket-1076] leçons: une leçon proposée
+- 2026-12-02 16:09:54 UTC — [ticket-1076] documentation: 0 fichier(s) (170ms)
