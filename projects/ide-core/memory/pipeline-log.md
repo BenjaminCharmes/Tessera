@@ -11185,3 +11185,15 @@ error: Please commit or stash them.
 - 2026-12-02 11:22:51 UTC — [ticket-1070] documentation: 0 fichier(s) (46157ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 11:22:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 11:22:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 11:26:39 UTC — [ide-core] ticket-1070 PR #1306 confiée au CIWatcher
+- 2026-12-02 11:22:05 UTC — [ide-core] ticket-1069 PR #1305 mergée (CI verte)
+- 2026-12-02 11:26:46 UTC — [ticket-1071] branche ticket-1071-secondary-text-reaches-4-5-1-on-the-cockpit-surf
+- 2026-12-02 11:26:49 UTC — [ticket-1071] tour 1 — codeur démarré
+- 2026-12-02 11:27:22 UTC — [ticket-1071] tour 1 — codeur terminé (32375ms)
+- 2026-12-02 11:31:46 UTC — [ticket-1071] testeur: dur�es : tsc 18 s, eslint 28 s, vitest 173 s
+- 2026-12-02 11:31:53 UTC — [ticket-1071] securite: PASS — Le diff ne change que des classes Tailwind : les couleurs de texte zinc-500, 600 (5922ms)
+- 2026-12-02 11:31:54 UTC — [ticket-1071] tour 1 — reviewer démarré
+- 2026-12-02 11:32:13 UTC — [ticket-1071] tour 1 — reviewer terminé (19016ms)
+- 2026-12-02 11:32:41 UTC — [ticket-1071] validateur: fichiers cités joints : frontend/src/design/coherence.test.ts, components/Sidebar/TicketCard.tsx, components/Sidebar/NavRail.tsx (tronqué) ; absents : .ts, .tsx, src/ ; non joints (budget épuisé) : components/ProjetsView/, backend/
+- 2026-12-02 11:32:41 UTC — [ticket-1071] validateur: APPROVED — Les quatre critères sont satisfaits. Le verrou de cohérence contraste est en pla (47327ms)
+- 2026-12-02 11:32:42 UTC — [ticket-1071] APPROVED après 1 tour(s)
