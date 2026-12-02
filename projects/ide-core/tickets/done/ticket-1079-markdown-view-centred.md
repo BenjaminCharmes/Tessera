@@ -4,7 +4,7 @@ created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
 id: ticket-1079
-pr_number: null
+pr_number: 1320
 priority: low
 status: done
 title: Markdown view centred in the reading pane
