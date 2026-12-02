@@ -83,25 +83,8 @@ const TicketCard = memo(function TicketCard({
   const peutChangerDeStatut =
     !!onChangeStatus && !isRunning && transitions.length > 0;
 
-  // La carte est un `div` cliquable : sans rôle ni focus, elle n'existait pas
-  // au clavier. Seule la carte elle-même réagit à Entrée et Espace — la
-  // les boutons internes ont leurs propres touches
-  // (ticket-123).
-  function handleKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
-    if (e.target !== e.currentTarget) return;
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      onSelect(ticket);
-    }
-  }
-
   return (
     <div
-      role="button"
-      tabIndex={0}
-      aria-pressed={isActive}
-      onClick={() => onSelect(ticket)}
-      onKeyDown={handleKeyDown}
       draggable={peutChangerDeStatut}
       onDragStart={(e) => {
         if (!peutChangerDeStatut) return;
@@ -111,17 +94,25 @@ const TicketCard = memo(function TicketCard({
         );
         e.dataTransfer.effectAllowed = "move";
       }}
-      className={`relative mx-2 mb-1 p-2 rounded cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-zinc-400 ${
+      className={`relative mx-2 mb-1 p-2 rounded cursor-pointer transition-colors focus-within:ring-1 focus-within:ring-zinc-400 ${
         isActive ? "bg-zinc-700" : "hover:bg-zinc-800"
       }`}
     >
       <div className="flex items-start gap-1">
         <div className="flex-1 min-w-0">
           <div className="text-micro text-zinc-600 font-mono">{ticket.id}</div>
-          <div className="text-xs text-zinc-200 leading-tight mt-0.5 line-clamp-2">
+          {/* Le bouton de sélection ne contient que le titre : le select et les
+              actions sont ses frères, pas ses descendants. Son pseudo-élément
+              l'étire sur toute la carte ; les frères passent au-dessus. */}
+          <button
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => onSelect(ticket)}
+            className="mt-0.5 block w-full cursor-pointer text-left text-xs leading-tight text-zinc-200 line-clamp-2 outline-hidden after:absolute after:inset-0 after:content-['']"
+          >
             {ticket.title}
-          </div>
-          <div className="flex items-center gap-1 mt-1 flex-wrap">
+          </button>
+          <div className="relative z-10 flex items-center gap-1 mt-1 flex-wrap">
             {peutChangerDeStatut ? (
               <select
                 aria-label={`Statut de ${ticket.id}`}
@@ -183,7 +174,7 @@ const TicketCard = memo(function TicketCard({
           </div>
         </div>
 
-        <div className="flex flex-col gap-0.5 shrink-0">
+        <div className="relative z-10 flex flex-col gap-0.5 shrink-0">
           {canRun && (
             isRunning && onVoirLeRun ? (
               /* Ticket en cours : le rond devient un raccourci « Voir le run »

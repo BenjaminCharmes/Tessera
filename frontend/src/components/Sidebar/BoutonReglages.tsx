@@ -31,6 +31,7 @@ export default function BoutonReglages() {
       {ouvert ? (
         <div
           role="dialog"
+          tabIndex={-1}
           aria-label="Réglages globaux"
           className="absolute bottom-0 left-full z-30 ml-1 max-h-[80vh] w-96 overflow-y-auto rounded-md border border-zinc-700 bg-zinc-900 shadow-lg"
         >

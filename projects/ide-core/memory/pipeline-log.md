@@ -11129,3 +11129,30 @@ error: Please commit or stash them.
 - 2026-12-02 09:58:52 UTC — [ticket-1067] documentation: 0 fichier(s) (59891ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 09:58:52 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 09:58:52 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 10:15:42 UTC — [ide-core] ticket-1067 : base réalignée sur develop
+- 2026-12-02 10:15:42 UTC — [ide-core] ticket-1067 PR #1303 confiée au CIWatcher
+- 2026-12-02 09:35:31 UTC — [ticket-1066] livraison: arrêt — PR #1301 non mergée : GitHub a refusé le merge de la PR #1301.
+- 2026-12-02 10:15:35 UTC — [ide-core] ticket-1067 PR #1303 mergée (CI verte)
+- 2026-12-02 10:16:05 UTC — [ticket-1068] branche ticket-1068-valid-aria-roles-in-the-nav-rail-ticket-cards-an
+- 2026-12-02 10:16:25 UTC — [ticket-1068] tour 1 — codeur démarré
+- 2026-12-02 10:19:11 UTC — [ticket-1068] tour 1 — codeur terminé (160015ms)
+- 2026-12-02 10:24:37 UTC — [ticket-1068] testeur: dur�es : tsc 37 s, eslint 44 s, vitest 186 s
+- 2026-12-02 10:24:55 UTC — [ticket-1068] securite: PASS — Le diff ne touche que l'accessibilité du frontend. La navigation abandonne `tabl (15140ms)
+- 2026-12-02 10:24:57 UTC — [ticket-1068] tour 1 — reviewer démarré
+- 2026-12-02 10:25:36 UTC — [ticket-1068] tour 1 — reviewer terminé (38922ms)
+- 2026-12-02 10:25:43 UTC — [ticket-1068] validateur: fichiers cités joints : NavRail.tsx, NavRail.test.tsx, TicketCard.tsx (tronqué) ; non joints (budget épuisé) : TicketCard.test.tsx, BoutonReglages.test.tsx, Cloche.test.tsx, backend/
+- 2026-12-02 10:25:43 UTC — [ticket-1068] validateur: APPROVED — Les cinq critères d'accessibilité ARIA et de gestion du focus sont satisfaits. L (45453ms)
+- 2026-12-02 10:25:43 UTC — [ticket-1068] CHANGES_REQUESTED tour 1: Reviewer : 1. Les tests e2e de Playwright cherchent encore le rail comme une liste d'onglets : getByRole("tablist", { name: "Navigation principale" }).getByRole("tab", { name: "Tickets" }). Le diff re
+- 2026-12-02 10:25:43 UTC — [ticket-1068] tour 2 — codeur démarré
+- 2026-12-02 10:26:12 UTC — [ticket-1068] tour 2 — codeur terminé (27875ms)
+- 2026-12-02 10:32:07 UTC — [ticket-1068] testeur: dur�es : tsc 26 s, eslint 31 s, vitest 244 s
+- 2026-12-02 10:32:26 UTC — [ticket-1068] securite: PASS — Le diff ne touche que l'accessibilité du frontend. Le rail de navigation perd se (14031ms)
+- 2026-12-02 10:32:29 UTC — [ticket-1068] tour 2 — reviewer démarré
+- 2026-12-02 10:32:57 UTC — [ticket-1068] tour 2 — reviewer terminé (27547ms)
+- 2026-12-02 10:33:21 UTC — [ticket-1068] validateur: fichiers cités joints : NavRail.tsx, NavRail.test.tsx, TicketCard.tsx (tronqué) ; non joints (budget épuisé) : TicketCard.test.tsx, BoutonReglages.test.tsx, Cloche.test.tsx, backend/
+- 2026-12-02 10:33:21 UTC — [ticket-1068] validateur: APPROVED — Les cinq critères d'accessibilité ARIA et de gestion du focus sont satisfaits. L (51858ms)
+- 2026-12-02 10:33:22 UTC — [ticket-1068] APPROVED après 2 tour(s)
+- 2026-12-02 10:33:57 UTC — [ticket-1068] leçons: une leçon proposée
+- 2026-12-02 10:35:51 UTC — [ticket-1068] documentation: 0 fichier(s) (40186ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 10:35:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 10:35:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)

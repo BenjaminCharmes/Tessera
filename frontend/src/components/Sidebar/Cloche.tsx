@@ -64,6 +64,7 @@ export default function Cloche({ cloche, notifications }: ClocheProps) {
       {ouvert ? (
         <div
           role="dialog"
+          tabIndex={-1}
           aria-label="Notifications"
           className="absolute bottom-0 left-full z-30 ml-1 w-80 rounded-md border border-zinc-700 bg-zinc-900 shadow-lg"
         >

@@ -1,14 +1,15 @@
 ---
-id: ticket-1068
-title: "Valid ARIA roles in the nav rail, ticket cards and rail popovers"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
-depends_on: ["ticket-1067"]
-estimated_days: 1
 created: 2026-12-02
+depends_on:
+- ticket-1067
+estimated_days: 1
+id: ticket-1068
+pr_number: 1304
+priority: high
+status: done
+title: Valid ARIA roles in the nav rail, ticket cards and rail popovers
+type: fix
 ---
 
 # ticket-1068 — Des rôles valides dans le rail, les cartes de ticket et les popovers du rail

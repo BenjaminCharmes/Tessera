@@ -28,8 +28,8 @@ async function ouvrirLesTicketsDe(page: Page, projet: string): Promise<void> {
     .getByRole("article", { name: projet })
     .click();
   await page
-    .getByRole("tablist", { name: "Navigation principale" })
-    .getByRole("tab", { name: "Tickets" })
+    .getByRole("navigation", { name: "Navigation principale" })
+    .getByRole("button", { name: "Tickets" })
     .click();
 }
 
@@ -73,8 +73,8 @@ test.describe("Flow 3 — Création d'un projet", () => {
     ).not.toBeVisible();
     // The created project is now active: the Tickets column shows its name
     await mockedPage
-      .getByRole("tablist", { name: "Navigation principale" })
-      .getByRole("tab", { name: "Tickets" })
+      .getByRole("navigation", { name: "Navigation principale" })
+      .getByRole("button", { name: "Tickets" })
       .click();
     await expect(lateral(mockedPage).getByText("test-e2e").first()).toBeVisible();
   });
