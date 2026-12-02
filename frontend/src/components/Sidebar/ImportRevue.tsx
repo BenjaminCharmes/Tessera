@@ -24,7 +24,7 @@ function AgentLigne({ agent, present }: { agent: string; present: boolean }) {
         <span className="font-mono">{agent}</span>
       </span>
       {!present && (
-        <span className="text-xs text-zinc-500 italic">
+        <span className="text-xs text-zinc-400 italic">
           sera créé automatiquement
         </span>
       )}
@@ -54,7 +54,7 @@ export default function ImportRevue({
           <span className="text-xs text-zinc-400">CLAUDE.md généré</span>
           <button
             onClick={() => setEditing((v) => !v)}
-            className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+            className="text-xs text-zinc-400 hover:text-zinc-300 transition-colors"
           >
             {editing ? "Aperçu" : "Modifier"}
           </button>

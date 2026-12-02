@@ -94,7 +94,7 @@ export default function RunCard({
           <span className="truncate text-sm text-zinc-200">
             {run.project_id}
           </span>
-          <span className="shrink-0 text-micro tabular-nums text-zinc-500">
+          <span className="shrink-0 text-micro tabular-nums text-zinc-400">
             {LIBELLE_DU_MODE[run.mode] ?? run.mode}
             {/* Une file est *un* run, donc une carte : sans l'avancement, rien
                 ne disait qu'il en restait deux derrière (ticket-172). */}
@@ -112,7 +112,7 @@ export default function RunCard({
               <LienTicket projectId={run.project_id} ticketId={run.ticket_id} />
             )}
           </span>
-          <span className="shrink-0 text-micro tabular-nums text-zinc-500">
+          <span className="shrink-0 text-micro tabular-nums text-zinc-400">
             <Chrono
               depuis={run.demarre_a}
               termineA={clotureDuRun(etat)}
@@ -123,7 +123,7 @@ export default function RunCard({
         {/* Titre du ticket sous le numéro (ticket-286). */}
         {!estUnChat && run.ticket_titre ? (
           <span
-            className="mt-0.5 block truncate text-micro text-zinc-500"
+            className="mt-0.5 block truncate text-micro text-zinc-400"
             title={run.ticket_titre}
           >
             {run.ticket_titre}
@@ -142,12 +142,12 @@ export default function RunCard({
             role="presentation"
           >
             <details className="text-micro">
-              <summary className="cursor-pointer text-zinc-600 hover:text-zinc-400">
+              <summary className="cursor-pointer text-zinc-400 hover:text-zinc-400">
                 la file
               </summary>
               <span className="mt-1 block space-y-0.5">
                 {(run.file_faits ?? []).map((t) => (
-                  <span key={t} className="block truncate text-zinc-600">
+                  <span key={t} className="block truncate text-zinc-400">
                     fait · <LienTicket projectId={run.project_id} ticketId={t} />
                   </span>
                 ))}
@@ -160,7 +160,7 @@ export default function RunCard({
                   )}
                 </span>
                 {(run.file_restants ?? []).map((t) => (
-                  <span key={t} className="block truncate text-zinc-500">
+                  <span key={t} className="block truncate text-zinc-400">
                     ensuite · <LienTicket projectId={run.project_id} ticketId={t} />
                   </span>
                 ))}

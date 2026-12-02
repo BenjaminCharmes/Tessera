@@ -157,9 +157,9 @@ function RienDeclare({
   return (
     <div className="p-3" aria-label="Services du projet">
       <details className="group">
-        <summary className="cursor-pointer list-none text-micro text-zinc-500 transition-colors hover:text-zinc-300">
+        <summary className="cursor-pointer list-none text-micro text-zinc-400 transition-colors hover:text-zinc-300">
           « {projectId} » ne déclare aucun service.{" "}
-          <span className="text-zinc-600 group-open:hidden">
+          <span className="text-zinc-400 group-open:hidden">
             Comment en déclarer un ?
           </span>
         </summary>
@@ -171,7 +171,7 @@ function RienDeclare({
           <pre className="overflow-x-auto rounded-sm bg-zinc-950 p-2 text-micro leading-relaxed text-zinc-400">
             {EXEMPLE}
           </pre>
-          <span className="flex items-center gap-1 text-micro text-zinc-500">
+          <span className="flex items-center gap-1 text-micro text-zinc-400">
             Commande
             <InfoTip>
               La commande est lancée telle quelle, sans shell : une commande

@@ -14,7 +14,7 @@ export default function GroupeSuperviseur({ cas }: { cas: readonly CasSuperviseu
     <div className="flex flex-col gap-1.5">
       {cas.length > 0 && (
         <>
-          <h4 className="text-micro uppercase tracking-wide text-zinc-500">Superviseur</h4>
+          <h4 className="text-micro uppercase tracking-wide text-zinc-400">Superviseur</h4>
           <ul className="flex flex-col gap-1.5">
             {cas.map(({ projet, ligne }) => (
               <li key={projet} className="flex flex-col text-xs text-zinc-300">

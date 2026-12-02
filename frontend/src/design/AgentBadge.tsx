@@ -31,7 +31,7 @@ const LIBELLES: Record<MomentAgent, { texte: string; infobulle: string; classe: 
     texte: "jamais appelé",
     infobulle:
       "Rien ne charge ce prompt : ni le pipeline, ni une action, ni le agents.json d'un projet. Le modifier ne changera rien.",
-    classe: "bg-zinc-800 text-zinc-500",
+    classe: "bg-zinc-800 text-zinc-400",
   },
 };
 

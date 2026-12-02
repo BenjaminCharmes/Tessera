@@ -31,7 +31,7 @@ export default function BarreDOutilsDesTickets({
           onClick={onPlanifier}
           title="Planifier une évolution"
           aria-label="Planifier une évolution"
-          className="w-6 h-6 flex items-center justify-center rounded-sm text-zinc-500 hover:text-zinc-200 hover:bg-zinc-700 transition-colors text-sm leading-none"
+          className="w-6 h-6 flex items-center justify-center rounded-sm text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700 transition-colors text-sm leading-none"
         >
           <IconBolt size={14} />
         </button>
@@ -39,7 +39,7 @@ export default function BarreDOutilsDesTickets({
           onClick={onCreer}
           title="Nouveau ticket"
           aria-label="Créer un ticket"
-          className="w-6 h-6 flex items-center justify-center rounded-sm text-zinc-500 hover:text-zinc-200 hover:bg-zinc-700 transition-colors text-base leading-none"
+          className="w-6 h-6 flex items-center justify-center rounded-sm text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700 transition-colors text-base leading-none"
         >
           <IconPlus size={14} />
         </button>
@@ -62,7 +62,7 @@ export default function BarreDOutilsDesTickets({
           className={`w-6 h-6 flex items-center justify-center rounded text-sm transition-colors ${
             showKanban
               ? "bg-zinc-600 text-white"
-              : "text-zinc-500 hover:text-zinc-200 hover:bg-zinc-700"
+              : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700"
           }`}
         >
           <IconBoard size={14} />

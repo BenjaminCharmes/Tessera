@@ -53,7 +53,7 @@ export default function MenuCategorie({
         aria-label={`Changer la catégorie de ${projet}`}
         aria-expanded={ouvert}
         onClick={() => setOuvert((o) => !o)}
-        className="flex size-6 items-center justify-center rounded-sm text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-zinc-200"
+        className="flex size-6 items-center justify-center rounded-sm text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-200"
       >
         <IconFolder size={14} />
       </button>

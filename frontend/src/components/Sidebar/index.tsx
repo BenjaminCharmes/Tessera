@@ -204,7 +204,7 @@ export default function Sidebar({
               onSelectFile={fichiers?.onOpen ?? (() => {})}
             />
           ) : (
-            <p className="px-3 py-3 text-xs text-zinc-500">
+            <p className="px-3 py-3 text-xs text-zinc-400">
               Sélectionne un projet pour parcourir ses fichiers.
             </p>
           ))}
@@ -234,7 +234,7 @@ export default function Sidebar({
               onNew={chat?.onNew ?? (() => {})}
             />
           ) : (
-            <p className="px-3 py-3 text-xs text-zinc-500">
+            <p className="px-3 py-3 text-xs text-zinc-400">
               Sélectionne un projet pour discuter avec son agent.
             </p>
           ))}

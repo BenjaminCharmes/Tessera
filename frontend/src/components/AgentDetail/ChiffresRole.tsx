@@ -19,11 +19,11 @@ export default function ChiffresRole({
 
   return (
     <section className="border-b border-zinc-800 px-4 py-3">
-      <h3 className="mb-2 text-micro uppercase tracking-wide text-zinc-500">
+      <h3 className="mb-2 text-micro uppercase tracking-wide text-zinc-400">
         30 derniers jours
       </h3>
       {!projectId && (
-        <p className="text-mini text-zinc-500">
+        <p className="text-mini text-zinc-400">
           Ouvre un projet pour voir les chiffres de ce rôle.
         </p>
       )}
@@ -35,13 +35,13 @@ export default function ChiffresRole({
       {projectId && !error && (
         <dl className="grid grid-cols-2 gap-3">
           <div>
-            <dt className="text-micro text-zinc-500">Appels</dt>
+            <dt className="text-micro text-zinc-400">Appels</dt>
             <dd className="text-lg font-semibold text-zinc-100">
               {valeur(chiffres.appels)}
             </dd>
           </div>
           <div>
-            <dt className="text-micro text-zinc-500">Coût</dt>
+            <dt className="text-micro text-zinc-400">Coût</dt>
             <dd className="text-lg font-semibold text-zinc-100">
               {valeur(chiffres.cout)}
             </dd>
@@ -49,7 +49,7 @@ export default function ChiffresRole({
         </dl>
       )}
       {projectId && !error && chiffres.appels === ABSENT && !loading && (
-        <p className="mt-2 text-micro text-zinc-500">
+        <p className="mt-2 text-micro text-zinc-400">
           Aucun appel de ce rôle sur la période.
         </p>
       )}

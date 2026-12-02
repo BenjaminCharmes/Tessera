@@ -72,7 +72,7 @@ export default function LigneDeReglage({ reglage, onEcrire, onRetirer }: LignePr
           />
         )}
       </div>
-      <p className="mt-1 text-micro text-zinc-500">
+      <p className="mt-1 text-micro text-zinc-400">
         Défaut de .env : {dire(reglage.defaut)}
         {minimum !== null && maximum !== null ? ` · entre ${minimum} et ${maximum}` : ""}
         {` · ${EFFETS[nom] ?? "au prochain run"}`}

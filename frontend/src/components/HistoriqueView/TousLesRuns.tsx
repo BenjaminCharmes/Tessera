@@ -51,7 +51,7 @@ export default function TousLesRuns({
 
       <div className="overflow-hidden rounded-md border border-zinc-800">
         <div
-          className={`${COLONNES} bg-zinc-900 py-2 text-mini uppercase tracking-wider text-zinc-500`}
+          className={`${COLONNES} bg-zinc-900 py-2 text-mini uppercase tracking-wider text-zinc-400`}
         >
           <span>Ticket</span>
           <span>Titre</span>
@@ -61,7 +61,7 @@ export default function TousLesRuns({
           <span>Date</span>
         </div>
         {lignes.length === 0 && (
-          <p className="border-t border-zinc-800 px-3 py-3 text-xs text-zinc-500">
+          <p className="border-t border-zinc-800 px-3 py-3 text-xs text-zinc-400">
             Aucun run ne correspond à ce filtre.
           </p>
         )}

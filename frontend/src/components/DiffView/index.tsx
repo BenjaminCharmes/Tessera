@@ -57,7 +57,7 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
       <div className={`${BAND} justify-between gap-2 border-b border-zinc-700 px-4`}>
         <RegionTitle>Diff du ticket</RegionTitle>
         {(resultat?.branch || resultat?.commit) && (
-          <span className="truncate font-mono text-mini text-zinc-500">
+          <span className="truncate font-mono text-mini text-zinc-400">
             {resultat.branch ?? `commit ${resultat.commit}`}
           </span>
         )}
@@ -74,7 +74,7 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
           n'a pas tourné, seulement que son travail est dans l'historique
           (ticket-116). */}
       {resultat && !erreur && resultat.branch === null && resultat.commit === null && (
-        <p className="px-4 py-3 text-xs text-zinc-500">
+        <p className="px-4 py-3 text-xs text-zinc-400">
           Ce ticket n'a jamais été lancé — aucune branche ni commit ne lui
           correspond.
         </p>

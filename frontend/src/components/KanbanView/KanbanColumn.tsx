@@ -114,13 +114,13 @@ export default function KanbanColumn({
         <RegionTitle taille="sm">
           {STATUS_LABEL[status]}
         </RegionTitle>
-        <span className="ml-2 text-mini text-zinc-600">
+        <span className="ml-2 text-mini text-zinc-400">
           ({totalCount})
         </span>
       </div>
       <div className="flex-1 overflow-y-auto py-1">
         {totalCount === 0 ? (
-          <div className="px-3 py-4 text-zinc-700 text-xs">—</div>
+          <div className="px-3 py-4 text-zinc-400 text-xs">—</div>
         ) : (
           <>
             {visibleTickets.map((ticket) => (

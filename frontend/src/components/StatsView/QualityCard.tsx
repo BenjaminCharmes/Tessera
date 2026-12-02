@@ -25,7 +25,7 @@ const STATUT_FR: Record<string, string> = {
 function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-micro text-zinc-500">{label}</p>
+      <p className="text-micro text-zinc-400">{label}</p>
       <p className="text-sm font-semibold tabular-nums text-zinc-100">{value}</p>
     </div>
   );
@@ -33,7 +33,7 @@ function Figure({ label, value }: { label: string; value: string }) {
 
 export default function QualityCard({ quality }: { quality: RunQuality }) {
   if (quality.finished_runs === 0) {
-    return <p className="text-xs text-zinc-500">Aucun run terminé sur la période.</p>;
+    return <p className="text-xs text-zinc-400">Aucun run terminé sur la période.</p>;
   }
   const total = quality.by_status.reduce((sum, s) => sum + s.count, 0);
   return (

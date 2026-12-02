@@ -78,7 +78,7 @@ function Dossier({
   }
 
   if (entrees === null) {
-    return <p className="px-3 py-1.5 text-xs text-zinc-500">chargement…</p>;
+    return <p className="px-3 py-1.5 text-xs text-zinc-400">chargement…</p>;
   }
 
   return (
@@ -109,7 +109,7 @@ function Dossier({
               }`}
               style={{ paddingLeft: `${8 + profondeur * 12}px` }}
             >
-              <span className="flex w-3 shrink-0 justify-center text-zinc-600">
+              <span className="flex w-3 shrink-0 justify-center text-zinc-400">
                 {entree.is_dir ? (
                   ouvert ? (
                     <IconChevronDown size={12} />

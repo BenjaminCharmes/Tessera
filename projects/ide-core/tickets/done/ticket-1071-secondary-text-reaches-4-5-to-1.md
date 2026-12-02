@@ -1,14 +1,14 @@
 ---
-id: ticket-1071
-title: "Secondary text reaches 4.5:1 on the cockpit surfaces"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 1
-created: 2026-12-02
+id: ticket-1071
+pr_number: 1307
+priority: high
+status: done
+title: Secondary text reaches 4.5:1 on the cockpit surfaces
+type: fix
 ---
 
 # ticket-1071 — Le texte secondaire atteint 4,5:1 sur les surfaces du cockpit

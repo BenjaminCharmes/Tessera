@@ -57,7 +57,7 @@ export default function TicketRuns({ projectId, ticketId, onRevoir }: TicketRuns
             <span className={r.approved ? "text-green-400" : "text-amber-400"}>
               {r.approved ? "approuvé" : (r.final_status ?? "terminé")}
             </span>
-            <span className="tabular-nums text-zinc-500">
+            <span className="tabular-nums text-zinc-400">
               {dateCourte(r.started_at)} · {r.rounds ?? 0} tour(s) · {formatUsd(r.total_cost_usd)}
             </span>
             <button
@@ -74,7 +74,7 @@ export default function TicketRuns({ projectId, ticketId, onRevoir }: TicketRuns
         <button
           type="button"
           onClick={() => setDeplie((d) => !d)}
-          className="mt-0.5 text-zinc-500 hover:text-zinc-300"
+          className="mt-0.5 text-zinc-400 hover:text-zinc-300"
         >
           {deplie ? "Masquer" : `Afficher les ${caches} autres`}
         </button>

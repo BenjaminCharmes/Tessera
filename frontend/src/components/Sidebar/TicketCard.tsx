@@ -100,7 +100,7 @@ const TicketCard = memo(function TicketCard({
     >
       <div className="flex items-start gap-1">
         <div className="flex-1 min-w-0">
-          <div className="text-micro text-zinc-600 font-mono">{ticket.id}</div>
+          <div className="text-micro text-zinc-400 font-mono">{ticket.id}</div>
           {/* Le bouton de sélection ne contient que le titre : le select et les
               actions sont ses frères, pas ses descendants. Son pseudo-élément
               l'étire sur toute la carte ; les frères passent au-dessus. */}
@@ -199,7 +199,7 @@ const TicketCard = memo(function TicketCard({
                 disabled={isRunning}
                 title="Lancer le pipeline"
                 aria-label="Lancer le pipeline"
-                className="w-6 h-6 flex items-center justify-center rounded-sm transition-colors text-zinc-500 hover:text-zinc-200 hover:bg-zinc-600 disabled:cursor-not-allowed"
+                className="w-6 h-6 flex items-center justify-center rounded-sm transition-colors text-zinc-400 hover:text-zinc-200 hover:bg-zinc-600 disabled:cursor-not-allowed"
               >
                 {isRunning ? (
                   <IconDot size={8} className="animate-pulse text-blue-400" />
@@ -223,7 +223,7 @@ const TicketCard = memo(function TicketCard({
               className={`flex h-6 w-6 items-center justify-center rounded transition-colors ${
                 dansLaFile
                   ? "bg-violet-500/20 text-zinc-100"
-                  : "text-zinc-500 hover:bg-zinc-600 hover:text-zinc-300"
+                  : "text-zinc-400 hover:bg-zinc-600 hover:text-zinc-300"
               }`}
             >
               <IconQueue size={12} />
@@ -239,7 +239,7 @@ const TicketCard = memo(function TicketCard({
               }}
               title="Voir le diff"
               aria-label="Voir le diff"
-              className="w-6 h-6 flex items-center justify-center rounded-sm transition-colors text-zinc-500 hover:text-zinc-300 hover:bg-zinc-600"
+              className="w-6 h-6 flex items-center justify-center rounded-sm transition-colors text-zinc-400 hover:text-zinc-300 hover:bg-zinc-600"
             >
               <IconDiff size={12} />
             </button>

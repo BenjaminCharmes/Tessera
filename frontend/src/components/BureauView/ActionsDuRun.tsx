@@ -27,7 +27,7 @@ export default function ActionsDuRun({ run, etat, onOuvrir, onRanger }: ActionsD
 
   return (
     <div className="flex shrink-0 items-center gap-2" data-issue={issue}>
-      <span className="text-micro tabular-nums text-zinc-500">
+      <span className="text-micro tabular-nums text-zinc-400">
         <Chrono depuis={run.demarre_a} termineA={clotureDuRun(etat)} />
       </span>
       <StatusPill {...etatAffiche(etat)} />

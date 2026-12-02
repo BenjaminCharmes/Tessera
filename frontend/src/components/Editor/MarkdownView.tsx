@@ -41,7 +41,7 @@ export default function MarkdownView({ source }: MarkdownViewProps) {
         >
           {champs.map(([cle, valeur]) => (
             <div key={cle} className="contents">
-              <dt className="text-zinc-500">{cle}</dt>
+              <dt className="text-zinc-400">{cle}</dt>
               <dd className="wrap-break-word font-mono text-zinc-300">{valeur}</dd>
             </div>
           ))}

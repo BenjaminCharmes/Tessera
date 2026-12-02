@@ -21,7 +21,7 @@ const ORIGINES: Record<AppEnCours["origine"], { etat: EtatPastille; libelle: str
 };
 
 function Ports({ ports }: { ports: number[] }) {
-  if (ports.length === 0) return <span className="text-zinc-500">—</span>;
+  if (ports.length === 0) return <span className="text-zinc-400">—</span>;
   return (
     <span className="flex gap-2">
       {ports.map((port) => (

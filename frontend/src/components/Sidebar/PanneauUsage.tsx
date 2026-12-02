@@ -30,7 +30,7 @@ export default function PanneauUsage({
     <div className="flex flex-col gap-4 px-3 py-3">
       {/* Bloc 1 : Période */}
       <section>
-        <p className="mb-1.5 text-micro text-zinc-500">jours UTC</p>
+        <p className="mb-1.5 text-micro text-zinc-400">jours UTC</p>
         <div
           className="flex rounded border border-zinc-700 p-0.5"
           role="group"
@@ -56,7 +56,7 @@ export default function PanneauUsage({
 
       {/* Bloc 2 : Portée */}
       <section>
-        <p className="mb-1.5 text-micro text-zinc-500">Portée</p>
+        <p className="mb-1.5 text-micro text-zinc-400">Portée</p>
         <div
           className="flex rounded border border-zinc-700 p-0.5"
           role="group"

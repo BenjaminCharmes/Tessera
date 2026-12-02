@@ -71,7 +71,7 @@ function EntreePipeline({ entry, isLast }: EntreePipelineProps) {
             <VerdictBanner content={entry.content} verdict={entry.verdict} />
           )}
           {!entry.tokens && !entry.content && (
-            <div className="text-zinc-600 text-xs italic">Génération…</div>
+            <div className="text-zinc-400 text-xs italic">Génération…</div>
           )}
         </div>
       )}

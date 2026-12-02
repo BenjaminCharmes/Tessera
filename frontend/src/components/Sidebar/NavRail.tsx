@@ -151,7 +151,7 @@ export default function NavRail({
               index === 0 ? "" : "mt-2 border-t border-zinc-800 pt-2"
             }
           >
-            <p className="px-1 pb-1 text-center text-micro uppercase leading-none tracking-wider text-zinc-500">
+            <p className="px-1 pb-1 text-center text-micro uppercase leading-none tracking-wider text-zinc-400">
               {titre}
             </p>
             <ul aria-label={titre} className="flex flex-col gap-0.5">

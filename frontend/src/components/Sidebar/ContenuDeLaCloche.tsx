@@ -17,7 +17,7 @@ interface AujourdhuiProps {
 
 export function PanneauAujourdhui({ historique, nonLus, onTout, onOuvrir }: AujourdhuiProps) {
   if (historique.length === 0) {
-    return <p className="px-3 py-3 text-micro text-zinc-500">Rien depuis minuit.</p>;
+    return <p className="px-3 py-3 text-micro text-zinc-400">Rien depuis minuit.</p>;
   }
   return (
     <div>
@@ -43,9 +43,9 @@ export function PanneauAujourdhui({ historique, nonLus, onTout, onOuvrir }: Aujo
                 <span className={e.lu ? "font-normal text-zinc-400" : "font-semibold text-zinc-100"}>
                   {e.titre}
                 </span>
-                <span className="shrink-0 text-zinc-500">{heure(e.a)}</span>
+                <span className="shrink-0 text-zinc-400">{heure(e.a)}</span>
               </span>
-              <span className="line-clamp-2 text-micro text-zinc-500">{e.corps}</span>
+              <span className="line-clamp-2 text-micro text-zinc-400">{e.corps}</span>
             </button>
           </li>
         ))}
@@ -61,7 +61,7 @@ export function PanneauReglagesDesTypes({
   return (
     <table className="w-full text-micro">
       <thead>
-        <tr className="text-zinc-500">
+        <tr className="text-zinc-400">
           <th scope="col" className="px-3 py-1 text-left font-normal">Événement</th>
           <th scope="col" className="px-2 py-1 font-normal">Système</th>
           <th scope="col" className="px-2 py-1 font-normal">Son</th>
