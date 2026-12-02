@@ -4,7 +4,7 @@ created: 2026-12-02
 depends_on: []
 estimated_days: 1
 id: ticket-1069
-pr_number: null
+pr_number: 1305
 priority: medium
 status: done
 title: Amounts and numbers in French format through one formatter
