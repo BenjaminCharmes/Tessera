@@ -11211,3 +11211,6 @@ error: Please commit or stash them.
 - 2026-12-02 12:11:30 UTC — [ticket-1073] validateur: fichiers cités joints : components/BureauView/Piece.tsx, frontend/src/components/BureauView/ (dossier, 60 fichiers)
 - 2026-12-02 12:11:30 UTC — [ticket-1073] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff ajoute `flex-wrap` à la (22766ms)
 - 2026-12-02 12:11:32 UTC — [ticket-1073] APPROVED après 1 tour(s)
+- 2026-12-02 12:13:11 UTC — [ticket-1073] documentation: 0 fichier(s) (50172ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 12:13:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 12:13:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
