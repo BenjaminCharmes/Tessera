@@ -4,7 +4,7 @@ created: 2026-12-02
 depends_on: []
 estimated_days: 1
 id: ticket-1075
-pr_number: null
+pr_number: 1316
 priority: medium
 status: done
 title: 'Drop the 10 px text size: text-micro becomes the 11 px caption'
