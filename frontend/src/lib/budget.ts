@@ -4,6 +4,8 @@
  * ADR-026 : `zinc` est le cas nominal, `amber` l'attente ou l'alerte,
  * `red` l'échec. Jamais de violet sur un état.
  */
+import { formatUsd } from "./format";
+
 export type CouleurDeBudget = "zinc" | "amber" | "red";
 
 export function couleurDuBudget(
@@ -24,7 +26,7 @@ export const CLASSES_DE_BUDGET: Record<CouleurDeBudget, string> = {
 };
 
 function usd(v: number): string {
-  return `${v.toFixed(2).replace(".", ",")} $`;
+  return formatUsd(v);
 }
 
 /** « 0,84 $ · 3 appels · 47 outils », puis « sur 5,00 $ » si un plafond existe. */

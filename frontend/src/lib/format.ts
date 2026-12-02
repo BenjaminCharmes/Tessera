@@ -60,19 +60,34 @@ export function formatDate(iso: string): string {
   });
 }
 
-// Notation du coût : l'utilisateur ne l'a pas tranchée (ticket-681 — question
-// posée, aucune réponse). Les deux notations d'origine sont donc conservées à
-// l'identique sous deux noms ; en fixer une seule est un choix d'affichage
-// qui lui revient, et se fera en retirant l'une de ces deux fonctions.
+// Notation du coût : tranchée par la règle 10 de `design/regles/regles-ui.md`,
+// tout passe par `Intl` en `fr-FR`, espace insécable avant l'unité.
 
-/** Cost in the stats notation: « 0.42 $ », cents under one cent. */
-export function formatUsd(usd: number): string {
-  if (usd < 0 || !Number.isFinite(usd)) return DASH;
-  if (usd === 0) return "0 $";
-  return usd < 0.01 ? `${(usd * 100).toFixed(2)} ¢` : `${usd.toFixed(usd < 10 ? 2 : 0)} $`;
+const NBSP = "\u00a0";
+
+const DEUX_DECIMALES = new Intl.NumberFormat("fr-FR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+const UNE_DECIMALE = new Intl.NumberFormat("fr-FR", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+/** A number with one decimal and a French comma: « 1,5 ». */
+export function formatDecimal(n: number): string {
+  return UNE_DECIMALE.format(n);
 }
 
-/** Cost in the history notation: « $0.42 », a dash at zero. */
-export function formatCout(usd: number): string {
-  return usd > 0 ? `$${usd.toFixed(2)}` : DASH;
+/** Cost: « 0,42 $ », cents under one cent (« 0,40 ¢ »), a dash when negative or not finite. */
+export function formatUsd(usd: number): string {
+  if (usd < 0 || !Number.isFinite(usd)) return DASH;
+  if (usd > 0 && usd < 0.01) return `${DEUX_DECIMALES.format(usd * 100)}${NBSP}¢`;
+  return `${DEUX_DECIMALES.format(usd)}${NBSP}$`;
+}
+
+/** Cost of a history row: like `formatUsd`, but a dash at zero. */
+export function formatUsdOuTiret(usd: number): string {
+  return usd > 0 ? formatUsd(usd) : DASH;
 }

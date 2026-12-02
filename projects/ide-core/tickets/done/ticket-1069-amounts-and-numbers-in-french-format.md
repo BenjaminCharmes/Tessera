@@ -1,14 +1,14 @@
 ---
-id: ticket-1069
-title: "Amounts and numbers in French format through one formatter"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 1
-created: 2026-12-02
+id: ticket-1069
+pr_number: 1305
+priority: medium
+status: done
+title: Amounts and numbers in French format through one formatter
+type: fix
 ---
 
 # ticket-1069 — Montants et nombres au format français, par un seul formateur

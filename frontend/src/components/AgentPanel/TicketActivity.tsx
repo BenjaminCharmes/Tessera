@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { api } from "../../lib/api";
+import { formatUsd } from "../../lib/format";
 import { useResource } from "../../hooks/useResource";
 import type { TicketActivity as Activity, Ticket } from "../../types/api";
 
@@ -104,7 +105,7 @@ export default function TicketActivity({
                   {run.approved ? "approuvé" : (run.final_status ?? "en cours")}
                 </span>
                 <span className="text-zinc-600 tabular-nums">
-                  {run.rounds ?? 0} tour(s) · {run.total_cost_usd.toFixed(3)} $
+                  {run.rounds ?? 0} tour(s) · {formatUsd(run.total_cost_usd)}
                 </span>
               </div>
               {run.arret && (
