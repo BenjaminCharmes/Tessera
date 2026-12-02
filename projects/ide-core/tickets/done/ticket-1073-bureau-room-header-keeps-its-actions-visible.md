@@ -4,7 +4,7 @@ created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
 id: ticket-1073
-pr_number: null
+pr_number: 1308
 priority: medium
 status: done
 title: Bureau room header keeps its actions visible at narrow widths
