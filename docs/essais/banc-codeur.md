@@ -129,6 +129,20 @@ quelque chose. Cinq des sept approbations arrivent après un refus, comme en pro
 - 9766766d7159 : l'entrée exige `.claude/skills/new-ticket/SKILL.md`, refusé au codeur ; tests verts, refus du
   reviewer aux trois tours. Elle reste impossible et devrait sortir du corpus avant tout essai suivant.
 
-**Suite.** La règle ne conclut qu'avec un bras rival mesuré dans le même banc. Les chiffres de M (essais 1 et 2)
-ont été pris dans le banc d'avant et ne se comparent pas. Rejouer M seul (environ 26 $) tranche la question
-d'ADR-095 ; sans ce rejeu, le codeur de production reste Sonnet par défaut.
+**Bras M, rejoué ensuite dans le même banc** (9 cellules `ok`, 19,75 $). `banc_codeur_decision.py` sur les
+18 cellules de l'essai 3 : **meilleur : M**.
+
+| bras | approuvés au 1er tour | approuvés au final | tests verts au final | tours moyens | coût moyen | durée moyenne |
+|---|---|---|---|---|---|---|
+| A, Sonnet 5.5 | 2/9 | 7/9 | 8/9 | 2,44 | 1,87 $ | 24 min |
+| M, Opus 5.5 | 5/9 | 7/9 | 9/9 | 1,67 | 2,19 $ | 19 min |
+
+Les deux bras échouent sur les deux mêmes entrées (le plafond de lignes de 5c10f94ccd20, l'entrée impossible
+9766766d7159). L'écart est ailleurs : Opus réussit du premier coup trois tickets que Sonnet n'obtient qu'après un
+refus (d2d609427df4, 5f919bcf4e94, 2abeb642b9d6). Il coûte 17 % de plus par ticket, contrôles compris, mais tourne
+moins longtemps : un tour de moins sur trois tickets, c'est une relecture et une validation de moins.
+
+**Limites.** Neuf entrées dont deux ne départagent rien : la différence tient sur trois tickets. Le bruit d'un
+même bras n'est pas mesuré dans ce banc (aucune entrée rejouée deux fois), et entre les essais 1 et 2, M a varié
+de deux entrées. Le verdict est celui de la règle figée par ADR-095 ; changer le codeur de production reste une
+décision humaine, à écrire dans une ADR.
