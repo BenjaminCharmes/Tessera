@@ -11107,3 +11107,7 @@ error: Please commit or stash them.
 - 2026-12-02 09:17:41 UTC — [ticket-1066] validateur: fichiers cités joints : scripts/banc_codeur_cellule.py, backend/tests/test_banc_codeur_cellule.py (tronqué) ; non joints (budget épuisé) : scripts/banc_codeur_roles.py, backend/tests/test_banc_codeur_bras.py, backend/src/, agents.json, agents/prompts/, docs/essais/banc-codeur/corpus.json, scripts/banc_codeur_decision.py
 - 2026-12-02 09:17:41 UTC — [ticket-1066] validateur: APPROVED — Le diff implémente complètement l'alignement du banc du codeur sur le pipeline d (43952ms)
 - 2026-12-02 09:17:42 UTC — [ticket-1066] APPROVED après 1 tour(s)
+- 2026-12-02 09:21:38 UTC — [ticket-1066] documentation: 1 fichier(s) (168125ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 09:21:38 UTC — [ticket-1064] documentation: pas de diff retrouvable, non documenté
+- 2026-12-02 09:21:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (189631 caractères)
+- 2026-12-02 09:21:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
