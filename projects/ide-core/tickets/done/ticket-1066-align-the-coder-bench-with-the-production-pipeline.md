@@ -5,7 +5,7 @@ depends_on:
 - ticket-1064
 estimated_days: 1
 id: ticket-1066
-pr_number: null
+pr_number: 1301
 priority: medium
 status: done
 title: Align the coder bench with the production pipeline before the next trial
