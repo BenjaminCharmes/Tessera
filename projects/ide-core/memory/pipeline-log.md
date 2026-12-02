@@ -11291,3 +11291,6 @@ error: Please commit or stash them.
 - 2026-12-02 14:47:19 UTC — [ticket-1078] validateur: fichiers cités joints : components/BureauView/Salle.tsx, Piece.tsx, ColonneAToi.tsx (tronqué) ; non joints (budget épuisé) : PanneauAgentChoisi.tsx, Salles.test.tsx, components/KanbanView/index.tsx, KanbanView.test.tsx, backend/
 - 2026-12-02 14:47:19 UTC — [ticket-1078] validateur: APPROVED — Les trois critères sont satisfaits. Les titres de premier niveau des quatre comp (29467ms)
 - 2026-12-02 14:47:19 UTC — [ticket-1078] APPROVED après 1 tour(s)
+- 2026-12-02 14:48:27 UTC — [ticket-1078] documentation: 0 fichier(s) (38938ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 14:48:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 14:48:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
