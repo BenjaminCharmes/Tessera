@@ -192,7 +192,7 @@ export default function TicketList({
                     }`}
                   >
                     {collapsible && (
-                      <span className="text-micro w-2">
+                      <span className="text-mini w-2">
                         {isCollapsed ? (
                           <IconChevronRight size={12} />
                         ) : (

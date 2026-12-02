@@ -119,7 +119,7 @@ function LigneDeService({
       <Button taille="compact" onClick={onBasculer} aria-expanded={ouvert}>
         <span className="truncate text-xs text-zinc-200">{service.nom}</span>
         <span
-          className={`shrink-0 rounded-sm px-1.5 py-0.5 text-micro ${classeDeLEtat(service)}`}
+          className={`shrink-0 rounded-sm px-1.5 py-0.5 text-mini ${classeDeLEtat(service)}`}
         >
           {libelleDeLEtat(service)}
         </span>
@@ -136,7 +136,7 @@ function LigneDeService({
       {ouvert ? (
         <pre
           aria-label={`Sortie de ${service.nom}`}
-          className="max-h-48 overflow-auto whitespace-pre-wrap border-t border-zinc-800 bg-zinc-950 p-2 text-micro leading-relaxed text-zinc-400"
+          className="max-h-48 overflow-auto whitespace-pre-wrap border-t border-zinc-800 bg-zinc-950 p-2 text-mini leading-relaxed text-zinc-400"
         >
           {lignes.length > 0
             ? lignes.join("\n")
@@ -157,7 +157,7 @@ function RienDeclare({
   return (
     <div className="p-3" aria-label="Services du projet">
       <details className="group">
-        <summary className="cursor-pointer list-none text-micro text-zinc-400 transition-colors hover:text-zinc-300">
+        <summary className="cursor-pointer list-none text-mini text-zinc-400 transition-colors hover:text-zinc-300">
           « {projectId} » ne déclare aucun service.{" "}
           <span className="text-zinc-400 group-open:hidden">
             Comment en déclarer un ?
@@ -168,10 +168,10 @@ function RienDeclare({
             Ajoute une liste <code className="text-zinc-300">services</code>{" "}
             dans son <code className="text-zinc-300">agents.json</code> :
           </p>
-          <pre className="overflow-x-auto rounded-sm bg-zinc-950 p-2 text-micro leading-relaxed text-zinc-400">
+          <pre className="overflow-x-auto rounded-sm bg-zinc-950 p-2 text-mini leading-relaxed text-zinc-400">
             {EXEMPLE}
           </pre>
-          <span className="flex items-center gap-1 text-micro text-zinc-400">
+          <span className="flex items-center gap-1 text-mini text-zinc-400">
             Commande
             <InfoTip>
               La commande est lancée telle quelle, sans shell : une commande

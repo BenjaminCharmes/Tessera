@@ -106,7 +106,7 @@ export default function JournalDuService({ projectName, service, onFermer }: Jou
         {lignes.length === 0 && <p className="px-4 text-zinc-400">Aucune ligne.</p>}
         <div ref={fin} />
       </div>
-      <footer className="border-t border-zinc-800 px-4 py-2 text-micro text-zinc-400">
+      <footer className="border-t border-zinc-800 px-4 py-2 text-mini text-zinc-400">
         Les 200 dernières lignes gardées par Tessera (sortie et erreurs du service).
       </footer>
     </section>

@@ -24,7 +24,7 @@ function TexteDuCritere({ texte }: { texte: string }) {
     <>
       {texte.split("`").map((morceau, i) =>
         i % 2 === 1 ? (
-          <code key={i} className="rounded-sm bg-zinc-800 px-0.5 font-mono text-micro text-zinc-100">
+          <code key={i} className="rounded-sm bg-zinc-800 px-0.5 font-mono text-mini text-zinc-100">
             {morceau}
           </code>
         ) : (

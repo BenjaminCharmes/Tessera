@@ -7,7 +7,7 @@ function Tile({ label, value, sub }: { label: string; value: string; sub?: strin
     <div className="min-w-0 rounded-xl border border-zinc-800/80 bg-zinc-900/70 px-4 py-3.5 shadow-sm shadow-black/30">
       <p className="truncate text-mini text-zinc-400">{label}</p>
       <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-zinc-50">{value}</p>
-      {sub && <p className="mt-0.5 truncate text-micro text-zinc-400">{sub}</p>}
+      {sub && <p className="mt-0.5 truncate text-mini text-zinc-400">{sub}</p>}
     </div>
   );
 }

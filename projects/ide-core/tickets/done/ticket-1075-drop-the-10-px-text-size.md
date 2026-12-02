@@ -1,14 +1,14 @@
 ---
-id: ticket-1075
-title: "Drop the 10 px text size: text-micro becomes the 11 px caption"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 1
-created: 2026-12-02
+id: ticket-1075
+pr_number: 1316
+priority: medium
+status: done
+title: 'Drop the 10 px text size: text-micro becomes the 11 px caption'
+type: fix
 ---
 
 # ticket-1075 — Retirer la taille de 10 px : `text-micro` devient la légende de 11 px

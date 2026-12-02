@@ -40,10 +40,10 @@ export default function Verdicts({ projectId }: { projectId: string }) {
       aria-label="Derniers verdicts"
       className="shrink-0 border-t border-zinc-800 px-4 py-3"
     >
-      <h3 className="mb-1 text-micro uppercase tracking-wide text-zinc-400">
+      <h3 className="mb-1 text-mini uppercase tracking-wide text-zinc-400">
         Derniers verdicts
       </h3>
-      <p className="mb-2 text-micro text-zinc-400">
+      <p className="mb-2 text-mini text-zinc-400">
         Issue des derniers runs du projet.
       </p>
       {error && (

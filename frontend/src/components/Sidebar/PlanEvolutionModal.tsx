@@ -198,11 +198,11 @@ export default function PlanEvolutionModal({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span
-                        className={`text-micro font-mono uppercase ${PRIORITY_BADGE[draft.priority] ?? "text-zinc-400"}`}
+                        className={`text-mini font-mono uppercase ${PRIORITY_BADGE[draft.priority] ?? "text-zinc-400"}`}
                       >
                         [{draft.priority}]
                       </span>
-                      <span className="text-micro text-zinc-400 font-mono">
+                      <span className="text-mini text-zinc-400 font-mono">
                         {draft.type}
                       </span>
                       <span className="text-sm text-zinc-100 font-medium">
@@ -215,7 +215,7 @@ export default function PlanEvolutionModal({
                       </p>
                     )}
                     {draft.depends_on_index.length > 0 && (
-                      <p className="text-micro text-zinc-400 mt-1">
+                      <p className="text-mini text-zinc-400 mt-1">
                         Dépend de :{" "}
                         {draft.depends_on_index
                           .map((dep) => `ticket #${dep + 1}`)

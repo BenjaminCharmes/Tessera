@@ -142,7 +142,7 @@ export default function NavRail({
             celui qu'on ne regarde pas qui dérive.
           */}
           <img src="/favicon.svg" width={18} height={18} alt="" aria-hidden />
-          <span className="text-micro leading-none text-zinc-400">Tessera</span>
+          <span className="text-mini leading-none text-zinc-400">Tessera</span>
         </div>
         {GROUPES.map(({ titre, destinations }, index) => (
           <div
@@ -151,7 +151,7 @@ export default function NavRail({
               index === 0 ? "" : "mt-2 border-t border-zinc-800 pt-2"
             }
           >
-            <p className="px-1 pb-1 text-center text-micro uppercase leading-none tracking-wider text-zinc-400">
+            <p className="px-1 pb-1 text-center text-mini uppercase leading-none tracking-wider text-zinc-400">
               {titre}
             </p>
             <ul aria-label={titre} className="flex flex-col gap-0.5">
@@ -188,7 +188,7 @@ export default function NavRail({
                         <Pastille nombre={appsEnCours} unite="app" />
                       ) : null}
                       {icon}
-                      <span className="w-full text-center text-micro leading-none">
+                      <span className="w-full text-center text-mini leading-none">
                         {label}
                       </span>
                     </button>

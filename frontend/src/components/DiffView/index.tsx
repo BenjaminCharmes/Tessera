@@ -93,7 +93,7 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
               <button
                 type="button"
                 onClick={() => setChoix({ cle, index: i })}
-                className={`flex items-center gap-1.5 rounded px-2 py-1 font-mono text-micro transition-colors ${
+                className={`flex items-center gap-1.5 rounded px-2 py-1 font-mono text-mini transition-colors ${
                   i === actif
                     ? "bg-violet-500/15 text-zinc-100 ring-1 ring-inset ring-violet-500/40"
                     : "bg-zinc-800 text-zinc-400 hover:text-zinc-200"
@@ -109,7 +109,7 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
       )}
 
       {fichier && (
-        <div className="min-h-0 flex-1 overflow-auto bg-zinc-950 font-mono text-micro leading-relaxed">
+        <div className="min-h-0 flex-1 overflow-auto bg-zinc-950 font-mono text-mini leading-relaxed">
           {fichier.lignes.map((ligne, i) => (
             <div
               key={i}

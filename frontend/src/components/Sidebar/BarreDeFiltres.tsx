@@ -18,7 +18,7 @@ const TYPES: TicketType[] = ["feat", "fix", "chore", "docs", "refactor", "test",
 const PRIORITES: TicketPriority[] = ["critical", "high", "medium", "low"];
 
 const CHAMP =
-  "rounded-sm border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 text-micro text-zinc-300 outline-hidden focus:border-zinc-500";
+  "rounded-sm border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 text-mini text-zinc-300 outline-hidden focus:border-zinc-500";
 
 interface BarreDeFiltresProps {
   filtres: FiltresTickets;
@@ -102,14 +102,14 @@ export default function BarreDeFiltres({
             </option>
           ))}
         </select>
-        <span className="ml-auto text-micro text-zinc-400" aria-live="polite">
+        <span className="ml-auto text-mini text-zinc-400" aria-live="polite">
           {actifs ? `${retenus} sur ${total}` : `${total}`}
         </span>
         {actifs && (
           <button
             type="button"
             onClick={() => onChange({ ...FILTRES_VIDES, tri: filtres.tri })}
-            className="text-micro text-zinc-400 hover:text-zinc-300"
+            className="text-mini text-zinc-400 hover:text-zinc-300"
           >
             effacer
           </button>

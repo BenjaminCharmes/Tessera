@@ -83,18 +83,18 @@ export default function Salle({
       >
         <h3
           title={entete}
-          className="flex shrink-0 items-center gap-1 whitespace-nowrap text-micro uppercase tracking-wide text-zinc-400"
+          className="flex shrink-0 items-center gap-1 whitespace-nowrap text-mini uppercase tracking-wide text-zinc-400"
         >
           {titre}
           <IconInfo size={12} data-marque="info" />
         </h3>
         {/* Ce que dit la salle vide, en face de son nom : le sol reste au mobilier. */}
         {occupee ? (
-          <ul className="flex min-w-0 flex-1 flex-col gap-0.5 overflow-hidden text-right text-micro">
+          <ul className="flex min-w-0 flex-1 flex-col gap-0.5 overflow-hidden text-right text-mini">
             {textes}
           </ul>
         ) : (
-          <p className="min-w-0 flex-1 truncate text-right text-micro text-zinc-400">{vide}</p>
+          <p className="min-w-0 flex-1 truncate text-right text-mini text-zinc-400">{vide}</p>
         )}
       </div>
       <div

@@ -34,7 +34,7 @@ interface ReglageNotificationsProps {
 
 export default function ReglageNotifications({ active, etat, onChange }: ReglageNotificationsProps) {
   return (
-    <label className="flex items-center gap-2 border-b border-zinc-800 px-3 py-1 text-micro text-zinc-400">
+    <label className="flex items-center gap-2 border-b border-zinc-800 px-3 py-1 text-mini text-zinc-400">
       <input
         type="checkbox"
         aria-label="Notifications système"

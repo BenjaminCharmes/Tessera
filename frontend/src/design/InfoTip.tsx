@@ -59,7 +59,7 @@ export default function InfoTip({ children }: InfoTipProps) {
             id={tooltipId}
             role="tooltip"
             style={{ top: pos.top, left: pos.left }}
-            className="fixed z-50 w-56 rounded-sm border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-micro text-zinc-400 shadow-lg"
+            className="fixed z-50 w-56 rounded-sm border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-mini text-zinc-400 shadow-lg"
           >
             {children}
           </span>,

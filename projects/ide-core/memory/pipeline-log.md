@@ -11243,3 +11243,20 @@ error: Please commit or stash them.
 - 2026-12-02 12:39:43 UTC — [ticket-1072] documentation: 0 fichier(s) (75280ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 12:39:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 12:39:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 12:35:08 UTC — [ide-core] ticket-1074 PR #1309 mergée (CI verte)
+- 2026-12-02 12:46:05 UTC — [ide-core] ticket-1072 PR #1310 confiée au CIWatcher
+- 2026-12-02 12:51:26 UTC — [ide-core] ticket-1072 PR #1310 mergée (CI verte)
+- 2026-12-02 13:38:49 UTC — [ticket-1075] branche ticket-1075-drop-the-10-px-text-size-text-micro-becomes-the
+- 2026-12-02 13:39:01 UTC — [ticket-1075] tour 1 — codeur démarré
+- 2026-12-02 13:40:13 UTC — [ticket-1075] tour 1 — codeur terminé (71108ms)
+- 2026-12-02 13:51:41 UTC — [ticket-1075] testeur: tests_instables_relances ['src/components/BureauView/BureauView.test.tsx'] (21218 ms)
+- 2026-12-02 13:51:41 UTC — [ticket-1075] testeur: This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+- 2026-12-02 13:51:52 UTC — [ticket-1075] securite: PASS — Le diff ne fait que remplacer la classe Tailwind `text-micro` par `text-mini` da (9077ms)
+- 2026-12-02 13:51:59 UTC — [ticket-1075] tour 1 — reviewer démarré
+- 2026-12-02 13:52:34 UTC — [ticket-1075] tour 1 — reviewer terminé (34328ms)
+- 2026-12-02 13:52:46 UTC — [ticket-1075] validateur: fichiers cités joints : frontend/src/index.css, frontend/src/design/coherence.test.ts, components/Sidebar/NavRail.tsx (tronqué) ; absents : .ts, .tsx, src/ ; non joints (budget épuisé) : components/Sidebar/TicketCard.tsx, design/ui/PuceFiltre.tsx, backend/
+- 2026-12-02 13:52:46 UTC — [ticket-1075] validateur: APPROVED — Le diff effectue le remplacement mécanique de `text-micro` par `text-mini` sur ~ (46500ms)
+- 2026-12-02 13:52:46 UTC — [ticket-1075] APPROVED après 1 tour(s)
+- 2026-12-02 13:54:28 UTC — [ticket-1075] documentation: 0 fichier(s) (66358ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)

@@ -72,13 +72,13 @@ export default function LigneDeReglage({ reglage, onEcrire, onRetirer }: LignePr
           />
         )}
       </div>
-      <p className="mt-1 text-micro text-zinc-400">
+      <p className="mt-1 text-mini text-zinc-400">
         Défaut de .env : {dire(reglage.defaut)}
         {minimum !== null && maximum !== null ? ` · entre ${minimum} et ${maximum}` : ""}
         {` · ${EFFETS[nom] ?? "au prochain run"}`}
       </p>
       {reglage.runs_ouverts > 0 ? (
-        <p className="mt-1 text-micro text-amber-400">
+        <p className="mt-1 text-mini text-amber-400">
           {reglage.runs_ouverts} run{reglage.runs_ouverts > 1 ? "s" : ""} gardent l'ancienne valeur
         </p>
       ) : null}
@@ -87,7 +87,7 @@ export default function LigneDeReglage({ reglage, onEcrire, onRetirer }: LignePr
           type="button"
           disabled={!valide || occupe}
           onClick={() => agir(() => onEcrire(nom, type === "bool" ? coche : nombre))}
-          className="rounded-md bg-violet-500/15 px-2 py-1 text-micro text-zinc-100 ring-1 ring-inset ring-violet-500/40 hover:bg-violet-500/25 disabled:opacity-40"
+          className="rounded-md bg-violet-500/15 px-2 py-1 text-mini text-zinc-100 ring-1 ring-inset ring-violet-500/40 hover:bg-violet-500/25 disabled:opacity-40"
         >
           Appliquer
         </button>
@@ -96,14 +96,14 @@ export default function LigneDeReglage({ reglage, onEcrire, onRetirer }: LignePr
             type="button"
             disabled={occupe}
             onClick={() => agir(() => onRetirer(nom))}
-            className="rounded-md px-2 py-1 text-micro text-zinc-300 ring-1 ring-inset ring-zinc-700 hover:bg-zinc-800 disabled:opacity-40"
+            className="rounded-md px-2 py-1 text-mini text-zinc-300 ring-1 ring-inset ring-zinc-700 hover:bg-zinc-800 disabled:opacity-40"
           >
             Revenir au défaut
           </button>
         ) : null}
       </div>
       {erreur ? (
-        <p role="alert" className="mt-1 text-micro text-red-400">
+        <p role="alert" className="mt-1 text-mini text-red-400">
           {erreur}
         </p>
       ) : null}

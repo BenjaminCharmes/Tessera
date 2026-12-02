@@ -28,7 +28,7 @@ interface JaugesDeQuotaProps {
  * d'afficher un 0 % qui voudrait dire « tout reste ».
  */
 export default function JaugesDeQuota({ fenetres, variante = "carte" }: JaugesDeQuotaProps) {
-  const police = variante === "affiche" ? "font-mono text-micro" : "text-xs";
+  const police = variante === "affiche" ? "font-mono text-mini" : "text-xs";
   return (
     <ul className={`flex flex-col ${variante === "affiche" ? "gap-1" : "gap-2"} ${police} text-zinc-200`} aria-label="Quota de l'abonnement">
       {FENETRES.map(({ cle, libelle }) => {

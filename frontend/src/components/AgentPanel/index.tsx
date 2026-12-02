@@ -166,7 +166,7 @@ export default function AgentPanel({
             <StageStrip etape={etape} etapesEnCours={etapesEnCours} events={ticketEvents} reglages={reglages} />
             {currentRound > 0 && <RoundBadge current={currentRound} />}
             {(coutUsd > 0 || outils > 0) && (
-              <p className="px-4 pb-1 text-micro text-zinc-400" data-testid="cout-du-run">
+              <p className="px-4 pb-1 text-mini text-zinc-400" data-testid="cout-du-run">
                 {resumeDuCout(coutUsd, appels, outils)}
               </p>
             )}

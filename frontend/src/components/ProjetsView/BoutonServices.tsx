@@ -5,7 +5,7 @@ import type { ProjectOverview } from "../../types/api";
 
 /** Une bulle au-dessus du bouton : un message ne pousse pas la carte (ticket-633). */
 export const BULLE =
-  "absolute right-0 bottom-full z-10 mb-1 w-56 rounded-sm border border-zinc-700 bg-zinc-900 p-1.5 text-right text-micro shadow-lg";
+  "absolute right-0 bottom-full z-10 mb-1 w-56 rounded-sm border border-zinc-700 bg-zinc-900 p-1.5 text-right text-mini shadow-lg";
 
 interface BoutonServicesProps {
   projet: ProjectOverview;
