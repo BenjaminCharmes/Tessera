@@ -46,12 +46,32 @@ describe("MarkdownView", () => {
       <MarkdownView source={"---\nid: ticket-042\nstatus: done\n---\n\n# ticket-042 — Titre\n"} />,
     );
 
-    const fiche = screen.getByRole("group", { name: "En-tête du fichier" });
+    const fiche = screen.getByRole("region", { name: "En-tête du fichier" });
     expect(fiche).toHaveTextContent("id");
     expect(fiche).toHaveTextContent("ticket-042");
     expect(fiche).toHaveTextContent("done");
     expect(container.querySelector("hr")).toBeNull();
     expect(screen.queryByText(/id: ticket-042/)).toBeNull();
     expect(screen.getByRole("heading", { name: "ticket-042 — Titre" })).toBeInTheDocument();
+  });
+
+  it("garde le dl de la fiche sans role et chaque dt sous un dl", () => {
+    const { container } = render(<MarkdownView source={"---\nid: t-1\n---\n\n# T\n"} />);
+
+    const dl = container.querySelector("dl");
+    expect(dl).not.toBeNull();
+    expect(dl?.hasAttribute("role")).toBe(false);
+    container.querySelectorAll("dt").forEach((dt) => {
+      expect(dt.closest("dl")).not.toBeNull();
+    });
+  });
+
+  it("nomme les cases de tâche et les garde désactivées", () => {
+    render(<MarkdownView source={"- [ ] a\n- [x] b"} />);
+
+    const cases = screen.getAllByRole("checkbox");
+    expect(cases).toHaveLength(2);
+    expect(screen.getByRole("checkbox", { name: "À faire" })).toBeDisabled();
+    expect(screen.getByRole("checkbox", { name: "Fait" })).toBeDisabled();
   });
 });
