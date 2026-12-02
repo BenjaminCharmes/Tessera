@@ -11294,3 +11294,15 @@ error: Please commit or stash them.
 - 2026-12-02 14:48:27 UTC — [ticket-1078] documentation: 0 fichier(s) (38938ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 14:48:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 14:48:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 14:52:58 UTC — [ide-core] ticket-1078 PR #1319 confiée au CIWatcher
+- 2026-12-02 14:45:22 UTC — [ide-core] ticket-1077 PR #1318 mergée (CI verte)
+- 2026-12-02 14:53:15 UTC — [ticket-1079] branche ticket-1079-markdown-view-centred-in-the-reading-pane
+- 2026-12-02 14:53:20 UTC — [ticket-1079] tour 1 — codeur démarré
+- 2026-12-02 14:53:54 UTC — [ticket-1079] tour 1 — codeur terminé (32905ms)
+- 2026-12-02 15:00:01 UTC — [ticket-1079] testeur: dur�es : tsc 40 s, eslint 57 s, vitest 207 s
+- 2026-12-02 15:00:11 UTC — [ticket-1079] securite: PASS — Le diff ajoute seulement la classe Tailwind `mx-auto` au conteneur de MarkdownVi (8891ms)
+- 2026-12-02 15:00:14 UTC — [ticket-1079] tour 1 — reviewer démarré
+- 2026-12-02 15:00:24 UTC — [ticket-1079] tour 1 — reviewer terminé (9578ms)
+- 2026-12-02 15:00:30 UTC — [ticket-1079] validateur: fichiers cités joints : components/Editor/MarkdownView.tsx, MarkdownView.test.tsx, backend/ (dossier, 8 fichiers)
+- 2026-12-02 15:00:30 UTC — [ticket-1079] validateur: APPROVED — Le diff ajoute `mx-auto` au conteneur `max-w-[75ch]` du composant `MarkdownView. (17608ms)
+- 2026-12-02 15:00:30 UTC — [ticket-1079] APPROVED après 1 tour(s)
