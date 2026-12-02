@@ -11260,3 +11260,14 @@ error: Please commit or stash them.
 - 2026-12-02 13:54:28 UTC — [ticket-1075] documentation: 0 fichier(s) (66358ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 13:56:08 UTC — [ide-core] ticket-1075 PR #1316 confiée au CIWatcher
+- 2026-12-02 13:56:38 UTC — [ticket-1076] branche ticket-1076-frequent-click-targets-reach-24-px-in-height
+- 2026-12-02 13:56:50 UTC — [ticket-1076] tour 1 — codeur démarré
+- 2026-12-02 13:58:24 UTC — [ticket-1076] tour 1 — codeur terminé (90281ms)
+- 2026-12-02 14:07:28 UTC — [ticket-1076] testeur: dur�es : tsc 78 s, eslint 89 s, vitest 265 s
+- 2026-12-02 14:07:40 UTC — [ticket-1076] securite: PASS — Le diff ne fait qu'ajouter des classes Tailwind (min-h-6, inline-flex, items-cen (10296ms)
+- 2026-12-02 14:07:49 UTC — [ticket-1076] tour 1 — reviewer démarré
+- 2026-12-02 14:08:05 UTC — [ticket-1076] tour 1 — reviewer terminé (15686ms)
+- 2026-12-02 14:08:12 UTC — [ticket-1076] validateur: fichiers cités joints : design/ui/PuceFiltre.tsx, components/Sidebar/BarreDeFiltres.tsx, components/Sidebar/TicketCard.tsx, components/Sidebar/AgentList.tsx (tronqué) ; non joints (budget épuisé) : backend/
+- 2026-12-02 14:08:12 UTC — [ticket-1076] validateur: APPROVED — Les cinq critères sont satisfaits. Le bouton de `PuceFiltre.tsx` porte `min-h-6` (29358ms)
+- 2026-12-02 14:08:14 UTC — [ticket-1076] APPROVED après 1 tour(s)
