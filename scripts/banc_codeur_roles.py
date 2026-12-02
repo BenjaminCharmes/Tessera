@@ -16,12 +16,14 @@ from banc_codeur_bras import Bras
 from banc_codeur_cellule import Appel, Controle, IndisponibleErreur, Roles, diff_de_la_copie
 
 from tessera.config import settings
+from tessera.services.agents.agent_runner import OUTILS_DE_RELECTURE
 from tessera.services.pipeline.pipeline_text import _extract_criteria
 from tessera.services.providers.noms import ProviderIndisponible
 from tessera.services.providers.par_role import modele_du_role, provider_pour_role
 from tessera.services.verdicts.reviewer_schema import REVIEWER_SCHEMA
 from tessera.services.verdicts.validator import ValidatorService
 from tessera.services.verdicts.verdict_reviewer import lire_verdict
+from tessera.services.verification.resultat_de_test import TestResult
 
 _MAX_TOKENS = 8192
 _VERIFIER = "../scripts/verifier.py"
@@ -71,7 +73,7 @@ async def _lancer(commande: list[str], cwd: Path, env: dict[str, str]) -> tuple[
 
 def _coeur(dossier: Path, bras: Bras, venv: Path) -> Roles:
     codeur = provider_pour_role(dossier, "codeur")
-    reviewer = provider_pour_role(dossier, "reviewer", allow_tools=False)
+    reviewer = provider_pour_role(dossier, "reviewer", tools=list(OUTILS_DE_RELECTURE))
     juge = provider_pour_role(dossier, "validateur", allow_tools=False)
     prompt = (dossier / "agents" / "prompts" / "codeur.md").read_text(encoding="utf-8")
     modele_rev = modele_du_role(dossier, "reviewer") or ""
@@ -91,15 +93,19 @@ def _coeur(dossier: Path, bras: Bras, venv: Path) -> Roles:
         jetons = (r.input_tokens, r.output_tokens, r.cache_read_tokens)
         return Appel(float(r.cost_usd or 0.0), jetons, round((time.monotonic() - debut) * 1000))
 
-    async def controler(cwd: Path, ticket: str, tests_verts: bool) -> Controle:
+    async def controler(cwd: Path, ticket: str, tests_verts: bool, echec: str) -> Controle:
         diff = diff_de_la_copie(cwd)
-        contexte = f"{ticket}\n\n## Code produit par le codeur\n{diff}"
+        verdict_tests = "verts" if tests_verts else "rouges"
+        contexte = (f"{ticket}\n\n## Code produit par le codeur\n{diff}"
+                    f"\n\n## Résultat des tests : {verdict_tests}\n{echec}")
+        resultat = TestResult(passed=tests_verts, total=0, failed=0 if tests_verts else 1,
+                              output_summary=echec, failure_details=echec)
         try:
             rev = await reviewer.complete(system=prompt_reviewer, user=contexte, model=modele_rev,
                                           max_tokens=_MAX_TOKENS, schema=REVIEWER_SCHEMA, cwd=cwd)
             ok_rev, raison = lire_verdict(rev.structured, settings.reviewer_confidence_threshold)
             val = await validateur.validate(
-                criteria=_extract_criteria(ticket), code_produced=diff, test_result=None,
+                criteria=_extract_criteria(ticket), code_produced=diff, test_result=resultat,
                 project_root=cwd, ticket_type="feat",
             )
         except ProviderIndisponible as exc:

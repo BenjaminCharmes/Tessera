@@ -65,7 +65,7 @@ def _roles(cout: float = 0.5) -> Roles:
         (cwd / "code.py").write_text("x = 3\n", encoding="utf-8")
         return Appel(cout, (1, 2, 3), 10)
 
-    async def controler(_c: Path, _t: str, _v: bool) -> Controle:
+    async def controler(_c: Path, _t: str, _v: bool, _s: str) -> Controle:
         return Controle(True, "", 0.1)
 
     return Roles(env=oui, coder=coder, tester=tester, controler=controler)
