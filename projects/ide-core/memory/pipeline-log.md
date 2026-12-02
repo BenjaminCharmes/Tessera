@@ -11126,3 +11126,6 @@ error: Please commit or stash them.
 - 2026-12-02 09:54:19 UTC — [ticket-1067] validateur: APPROVED — Tous les critères d'accessibilité sont satisfaits. Le code ajoute un lien d'évit (37625ms)
 - 2026-12-02 09:54:21 UTC — [ticket-1067] APPROVED après 2 tour(s)
 - 2026-12-02 09:56:45 UTC — [ticket-1067] leçons: refusée — plus de 200 caractères
+- 2026-12-02 09:58:52 UTC — [ticket-1067] documentation: 0 fichier(s) (59891ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 09:58:52 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 09:58:52 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
