@@ -4,7 +4,7 @@ created: 2026-12-02
 depends_on: []
 estimated_days: 1
 id: ticket-1067
-pr_number: null
+pr_number: 1303
 priority: high
 status: done
 title: Skip link, one h1, landmarks, French lang and tab titles in the cockpit
