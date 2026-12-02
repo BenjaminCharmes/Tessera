@@ -1,14 +1,14 @@
 ---
-id: ticket-1077
-title: "Filled button on violet-600 so its white label reaches 4.5:1"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-02
+id: ticket-1077
+pr_number: 1318
+priority: medium
+status: done
+title: Filled button on violet-600 so its white label reaches 4.5:1
+type: fix
 ---
 
 # ticket-1077 — Le bouton plein sur `violet-600`, pour que son texte blanc atteigne 4,5:1
