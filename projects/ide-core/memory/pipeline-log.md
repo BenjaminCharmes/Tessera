@@ -11309,3 +11309,23 @@ error: Please commit or stash them.
 - 2026-12-02 15:01:34 UTC — [ticket-1079] documentation: 0 fichier(s) (38579ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 15:01:34 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 15:01:34 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 14:58:33 UTC — [ide-core] ticket-1078 PR #1319 mergée (CI verte)
+- 2026-12-02 15:06:28 UTC — [ide-core] ticket-1079 PR #1320 confiée au CIWatcher
+- 2026-12-02 15:12:24 UTC — [ide-core] ticket-1079 PR #1320 mergée (CI verte)
+- 2026-12-02 15:43:52 UTC — [ticket-1076] branche ticket-1076-frequent-click-targets-reach-24-px-in-height
+- 2026-12-02 15:43:55 UTC — [ticket-1076] tour 1 — codeur démarré
+- 2026-12-02 15:44:16 UTC — [ticket-1076] tour 1 — codeur terminé (20563ms)
+- 2026-12-02 15:56:58 UTC — [ticket-1076] testeur: dur�es : tsc 84 s, eslint 142 s, vitest 487 s
+- 2026-12-02 15:56:59 UTC — [ticket-1076] tests rouges au tour 1
+- 2026-12-02 15:56:59 UTC — [ticket-1076] tour 2 — codeur démarré
+- 2026-12-02 15:57:15 UTC — [ticket-1076] tour 2 — codeur terminé (14875ms)
+- 2026-12-02 16:08:15 UTC — [ticket-1076] testeur: tests_instables_relances ['src/components/BureauView/PieceAnomalie.test.tsx'] (17500 ms)
+- 2026-12-02 16:08:15 UTC — [ticket-1076] testeur: This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+- 2026-12-02 16:08:27 UTC — [ticket-1076] securite: PASS — Aucune vulnérabilité trouvée. Le diff ne fait qu'ajouter des classes Tailwind de (9797ms)
+- 2026-12-02 16:08:30 UTC — [ticket-1076] tour 2 — reviewer démarré
+- 2026-12-02 16:08:51 UTC — [ticket-1076] tour 2 — reviewer terminé (21233ms)
+- 2026-12-02 16:08:56 UTC — [ticket-1076] validateur: fichiers cités joints : design/ui/PuceFiltre.tsx, components/Sidebar/BarreDeFiltres.tsx, components/Sidebar/TicketCard.tsx, components/Sidebar/AgentList.tsx (tronqué) ; non joints (budget épuisé) : backend/
+- 2026-12-02 16:08:56 UTC — [ticket-1076] validateur: APPROVED — Les cinq critères d'acceptation sont satisfaits. Le diff ajoute `min-h-6` à chac (25297ms)
+- 2026-12-02 16:08:56 UTC — [ticket-1076] APPROVED après 2 tour(s)
+- 2026-12-02 16:09:21 UTC — [ticket-1076] leçons: une leçon proposée
+- 2026-12-02 16:09:54 UTC — [ticket-1076] documentation: 0 fichier(s) (170ms)

@@ -3,6 +3,7 @@
 Pièges observés sur ce projet, une ligne chacun. Le service écrit sous `## Proposées` ; un humain déplace une leçon sous `## En vigueur` pour qu'elle atteigne le codeur et le reviewer.
 
 ## Proposées
+- Quand un timeout de worker vitest touche un fichier de test spécifique, s'assurer que la correction modifie ce fichier ou son composant, pas juste d'autres fichiers. (source : ticket-1076, 2026-12-02)
 
 ## En vigueur
 - Quand un verrou protège un état global partagé, intégrer un test de sa présence pour prévenir sa suppression accidentelle. (source : ticket-1023, 2026-11-20)

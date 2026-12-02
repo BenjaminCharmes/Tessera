@@ -1,14 +1,14 @@
 ---
-id: ticket-1076
-title: "Frequent click targets reach 24 px in height"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-02
+id: ticket-1076
+pr_number: 1321
+priority: medium
+status: done
+title: Frequent click targets reach 24 px in height
+type: fix
 ---
 
 # ticket-1076 — Les cibles fréquentes atteignent 24 px de haut
