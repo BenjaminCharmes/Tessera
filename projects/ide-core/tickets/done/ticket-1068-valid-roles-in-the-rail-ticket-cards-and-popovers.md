@@ -5,7 +5,7 @@ depends_on:
 - ticket-1067
 estimated_days: 1
 id: ticket-1068
-pr_number: null
+pr_number: 1304
 priority: high
 status: done
 title: Valid ARIA roles in the nav rail, ticket cards and rail popovers
