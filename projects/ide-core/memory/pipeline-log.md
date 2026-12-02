@@ -11228,3 +11228,18 @@ error: Please commit or stash them.
 - 2026-12-02 12:22:45 UTC — [ticket-1074] documentation: 0 fichier(s) (76562ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 12:22:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 12:22:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 12:29:24 UTC — [ide-core] ticket-1074 PR #1309 confiée au CIWatcher
+- 2026-12-02 12:19:48 UTC — [ide-core] ticket-1073 PR #1308 mergée (CI verte)
+- 2026-12-02 12:29:37 UTC — [ticket-1072] branche ticket-1072-markdown-view-keeps-lines-readable-and-its-heade
+- 2026-12-02 12:29:45 UTC — [ticket-1072] tour 1 — codeur démarré
+- 2026-12-02 12:31:24 UTC — [ticket-1072] tour 1 — codeur terminé (98453ms)
+- 2026-12-02 12:37:24 UTC — [ticket-1072] testeur: dur�es : tsc 41 s, eslint 65 s, vitest 170 s
+- 2026-12-02 12:37:35 UTC — [ticket-1072] securite: PASS — Le diff change surtout de l'accessibilité : le `role="group"` du `dl` est rempla (10186ms)
+- 2026-12-02 12:37:36 UTC — [ticket-1072] tour 1 — reviewer démarré
+- 2026-12-02 12:37:55 UTC — [ticket-1072] tour 1 — reviewer terminé (18875ms)
+- 2026-12-02 12:38:03 UTC — [ticket-1072] validateur: fichiers cités joints : MarkdownView.tsx, frontend/src/index.css, MarkdownView.test.tsx, backend/ (dossier, 6 fichiers)
+- 2026-12-02 12:38:03 UTC — [ticket-1072] validateur: APPROVED — Le diff implémente correctement tous les critères : la largeur est limitée à 75c (26858ms)
+- 2026-12-02 12:38:03 UTC — [ticket-1072] APPROVED après 1 tour(s)
+- 2026-12-02 12:39:43 UTC — [ticket-1072] documentation: 0 fichier(s) (75280ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 12:39:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 12:39:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)

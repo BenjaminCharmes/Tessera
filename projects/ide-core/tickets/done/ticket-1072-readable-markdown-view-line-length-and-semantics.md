@@ -1,14 +1,14 @@
 ---
-id: ticket-1072
-title: "Markdown view keeps lines readable and its header and checkboxes valid"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-02
+id: ticket-1072
+pr_number: 1310
+priority: medium
+status: done
+title: Markdown view keeps lines readable and its header and checkboxes valid
+type: fix
 ---
 
 # ticket-1072 — La vue Markdown garde des lignes lisibles, une fiche et des cases valides
