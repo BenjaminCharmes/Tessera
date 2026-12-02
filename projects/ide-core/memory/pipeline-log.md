@@ -11225,3 +11225,6 @@ error: Please commit or stash them.
 - 2026-12-02 12:21:03 UTC — [ticket-1074] validateur: fichiers cités joints : components/StatsView/index.tsx, design/charts/Donut.tsx, design/charts/charts.test.tsx, backend/ (dossier, 6 fichiers)
 - 2026-12-02 12:21:03 UTC — [ticket-1074] validateur: APPROVED — Le diff remplace correctement le composant Donut par ShareBars dans la carte « D (39686ms)
 - 2026-12-02 12:21:04 UTC — [ticket-1074] APPROVED après 1 tour(s)
+- 2026-12-02 12:22:45 UTC — [ticket-1074] documentation: 0 fichier(s) (76562ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 12:22:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 12:22:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
