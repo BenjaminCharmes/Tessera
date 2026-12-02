@@ -11280,3 +11280,14 @@ error: Please commit or stash them.
 - 2026-12-02 14:36:18 UTC — [ticket-1077] documentation: 0 fichier(s) (38156ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 14:36:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 14:36:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 14:37:34 UTC — [ide-core] ticket-1077 PR #1318 confiée au CIWatcher
+- 2026-12-02 14:37:55 UTC — [ticket-1078] branche ticket-1078-bureau-titles-start-at-h2-and-the-ticket-board-s
+- 2026-12-02 14:38:04 UTC — [ticket-1078] tour 1 — codeur démarré
+- 2026-12-02 14:40:24 UTC — [ticket-1078] tour 1 — codeur terminé (138577ms)
+- 2026-12-02 14:46:38 UTC — [ticket-1078] testeur: dur�es : tsc 25 s, eslint 35 s, vitest 212 s
+- 2026-12-02 14:46:48 UTC — [ticket-1078] securite: PASS — Le diff ne touche que l'accessibilité de l'interface. Les titres passent de h3/h (8672ms)
+- 2026-12-02 14:46:49 UTC — [ticket-1078] tour 1 — reviewer démarré
+- 2026-12-02 14:47:10 UTC — [ticket-1078] tour 1 — reviewer terminé (20532ms)
+- 2026-12-02 14:47:19 UTC — [ticket-1078] validateur: fichiers cités joints : components/BureauView/Salle.tsx, Piece.tsx, ColonneAToi.tsx (tronqué) ; non joints (budget épuisé) : PanneauAgentChoisi.tsx, Salles.test.tsx, components/KanbanView/index.tsx, KanbanView.test.tsx, backend/
+- 2026-12-02 14:47:19 UTC — [ticket-1078] validateur: APPROVED — Les trois critères sont satisfaits. Les titres de premier niveau des quatre comp (29467ms)
+- 2026-12-02 14:47:19 UTC — [ticket-1078] APPROVED après 1 tour(s)
