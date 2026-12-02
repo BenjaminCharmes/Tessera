@@ -11182,3 +11182,6 @@ error: Please commit or stash them.
 - 2026-12-02 11:21:38 UTC — [ticket-1070] validateur: fichiers cités joints : frontend/src/index.css, backend/ (dossier, 6 fichiers), frontend/src/components/BureauView/ (dossier, 59 fichiers)
 - 2026-12-02 11:21:38 UTC — [ticket-1070] validateur: APPROVED — Tous les critères sont satisfaits. Le diff applique les changements requis : les (17718ms)
 - 2026-12-02 11:21:39 UTC — [ticket-1070] APPROVED après 1 tour(s)
+- 2026-12-02 11:22:51 UTC — [ticket-1070] documentation: 0 fichier(s) (46157ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 11:22:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 11:22:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
