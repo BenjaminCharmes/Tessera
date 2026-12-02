@@ -2,6 +2,7 @@ import { BAND } from "../../design/layout";
 import RegionTitle from "../../design/RegionTitle";
 import { IconBlocked, IconCheck, IconDot } from "../../design/icons";
 import { useState } from "react";
+import { formatUsd } from "../../lib/format";
 import type { PipelineRun } from "../../types/api";
 import { formatDate } from "../../lib/format";
 import { estInterrompu, formatDuree, runsDeTicket } from "../HistoriqueView/runs";
@@ -96,7 +97,7 @@ function RunRow({ run, onSelectTicket, selected, onSelectRun }: RunRowProps) {
             <div className="text-micro text-zinc-500">
               <span className="text-zinc-400">Coût :</span>{" "}
               <span className="text-amber-400 font-mono">
-                ${run.total_cost_usd.toFixed(4)}
+                {formatUsd(run.total_cost_usd)}
               </span>
             </div>
           )}

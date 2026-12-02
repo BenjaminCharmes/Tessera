@@ -55,7 +55,7 @@ describe("StatsView", () => {
 
     const tile = (await screen.findByText("Tokens entrants")).parentElement;
     expect(tile).toHaveTextContent("3 779");
-    expect(screen.getByText("dont chat 0.10 $")).toBeInTheDocument();
+    expect(screen.getByText("dont chat 0,10 $")).toBeInTheDocument();
     expect(screen.getByText("Taux d'approbation").parentElement).toHaveTextContent("50 %");
     expect(screen.getByRole("region", { name: "Dépense par jour" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Tokens par jour" })).toBeInTheDocument();

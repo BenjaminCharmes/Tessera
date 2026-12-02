@@ -1,4 +1,4 @@
-import { formatDurationMs } from "../../lib/format";
+import { formatDecimal, formatDurationMs } from "../../lib/format";
 import type { RunQuality } from "../../types/api";
 
 /**
@@ -45,7 +45,7 @@ export default function QualityCard({ quality }: { quality: RunQuality }) {
         />
         <Figure
           label="Tours moyens"
-          value={quality.avg_rounds === null ? "—" : quality.avg_rounds.toFixed(1)}
+          value={quality.avg_rounds === null ? "—" : formatDecimal(quality.avg_rounds)}
         />
         <Figure label="Durée moyenne" value={formatDurationMs(quality.avg_run_duration_ms)} />
       </div>

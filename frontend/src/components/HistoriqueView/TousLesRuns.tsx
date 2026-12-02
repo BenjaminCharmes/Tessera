@@ -2,7 +2,7 @@ import { useState } from "react";
 import PuceFiltre from "../../design/ui/PuceFiltre";
 import StatusPill from "../../design/ui/StatusPill";
 import LienTicket from "../../design/ui/LienTicket";
-import { formatCout, formatDate } from "../../lib/format";
+import { formatDate, formatUsdOuTiret } from "../../lib/format";
 import type { PipelineRun, Ticket } from "../../types/api";
 import {
   etatDuRun,
@@ -88,7 +88,7 @@ export default function TousLesRuns({
                 />
               </span>
               <span className="text-zinc-400">{libelleDesTours(run.rounds)}</span>
-              <span className="font-mono text-zinc-400">{formatCout(run.total_cost_usd)}</span>
+              <span className="font-mono text-zinc-400">{formatUsdOuTiret(run.total_cost_usd)}</span>
               <span className="text-zinc-400">{formatDate(run.started_at)}</span>
             </button>
           </div>

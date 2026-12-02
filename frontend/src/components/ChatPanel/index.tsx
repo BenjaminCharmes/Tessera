@@ -2,6 +2,7 @@ import { BAND } from "../../design/layout";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "../../types/api";
 import { useChat } from "../../hooks/useChat";
+import { formatUsd } from "../../lib/format";
 import ChatMessageView from "./ChatMessageView";
 import ToolUseList from "./ToolUseList";
 import { IconCross, IconSend } from "../../design/icons";
@@ -66,7 +67,7 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
             }`}
             title="Coût cumulé de cette conversation"
           >
-            {chat.spentUsd.toFixed(3)} / {chat.maxUsd.toFixed(2)} $
+            {formatUsd(chat.spentUsd)} / {formatUsd(chat.maxUsd)}
           </span>
         )}
       </header>

@@ -50,7 +50,7 @@ describe("ChatPanel sans outils (ADR-094)", () => {
     vi.spyOn(api.chat, "history").mockResolvedValue(historique(false));
     render(<ChatPanel project={project} conversationId="default" />);
     await waitFor(() =>
-      expect(screen.getByText(/0\.250 \/ 2\.00/)).toBeInTheDocument(),
+      expect(screen.getByText(/0,25 \$ \/ 2,00 \$/)).toBeInTheDocument(),
     );
     expect(
       screen.queryByText(/Sans accès aux fichiers sur ce projet/),
@@ -61,7 +61,7 @@ describe("ChatPanel sans outils (ADR-094)", () => {
     vi.spyOn(api.chat, "history").mockResolvedValue(historique());
     render(<ChatPanel project={project} conversationId="default" />);
     await waitFor(() =>
-      expect(screen.getByText(/0\.250 \/ 2\.00/)).toBeInTheDocument(),
+      expect(screen.getByText(/0,25 \$ \/ 2,00 \$/)).toBeInTheDocument(),
     );
     expect(
       screen.queryByText(/Sans accès aux fichiers sur ce projet/),
