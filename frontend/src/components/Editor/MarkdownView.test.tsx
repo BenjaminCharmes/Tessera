@@ -3,6 +3,14 @@ import { render, screen } from "@testing-library/react";
 import MarkdownView from "./MarkdownView";
 
 describe("MarkdownView", () => {
+  it("centers the content container in the reading pane", () => {
+    render(<MarkdownView source={"# Titre"} />);
+
+    const conteneur = screen.getByRole("heading", { name: "Titre" }).closest(".max-w-\\[75ch\\]");
+    expect(conteneur).not.toBeNull();
+    expect(conteneur).toHaveClass("max-w-[75ch]", "mx-auto");
+  });
+
   it("rend les titres et l'emphase au lieu de leurs marqueurs", () => {
     render(<MarkdownView source={"# Titre\n\nUn **mot** fort."} />);
 
