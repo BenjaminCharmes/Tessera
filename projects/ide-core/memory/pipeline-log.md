@@ -11156,3 +11156,14 @@ error: Please commit or stash them.
 - 2026-12-02 10:35:51 UTC — [ticket-1068] documentation: 0 fichier(s) (40186ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 10:35:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 10:35:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 10:36:43 UTC — [ide-core] ticket-1068 PR #1304 confiée au CIWatcher
+- 2026-12-02 10:36:52 UTC — [ticket-1069] branche ticket-1069-amounts-and-numbers-in-french-format-through-one
+- 2026-12-02 10:36:57 UTC — [ticket-1069] tour 1 — codeur démarré
+- 2026-12-02 10:59:19 UTC — [ticket-1069] tour 1 — codeur terminé (1341281ms)
+- 2026-12-02 11:04:00 UTC — [ticket-1069] testeur: dur�es : tsc 21 s, eslint 30 s, vitest 176 s
+- 2026-12-02 11:04:09 UTC — [ticket-1069] securite: PASS — Ce diff ne change que l'affichage : les montants passent en notation française v (8422ms)
+- 2026-12-02 11:04:17 UTC — [ticket-1069] tour 1 — reviewer démarré
+- 2026-12-02 11:04:34 UTC — [ticket-1069] tour 1 — reviewer terminé (16704ms)
+- 2026-12-02 11:05:03 UTC — [ticket-1069] validateur: fichiers cités joints : lib/format.ts, format.test.ts, components/AgentDetail/chiffres.ts, components/Sidebar/PlafondsDeDepense.tsx, components/Sidebar/RunHistory.tsx, components/AgentPanel/TicketActivity.tsx, components/ChatPanel/index.tsx, components/Editor/TicketRuns.tsx (tronqué) ; non joints (budget épuisé) : components/EnCoursView/lignesDeTessera.ts, lib/budget.ts, design/charts/palette.ts, design/charts/charts.test.tsx, components/StatsView/QualityCard.tsx, PlafondsDeDepense.tsx, backend/
+- 2026-12-02 11:05:03 UTC — [ticket-1069] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff unifie la notation des  (52297ms)
+- 2026-12-02 11:05:05 UTC — [ticket-1069] APPROVED après 1 tour(s)
