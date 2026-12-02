@@ -163,7 +163,8 @@ export default function BottomPanel({ events, projetLabel }: BottomPanelProps) {
   }, [ferme, setDeplie]);
 
   return (
-    <div
+    <section
+      aria-label="Journal du pipeline"
       className={`flex flex-col bg-zinc-950 border-t border-zinc-700 ${
         deplie ? "h-[180px]" : "h-8"
       }`}
@@ -206,6 +207,6 @@ export default function BottomPanel({ events, projetLabel }: BottomPanelProps) {
           <div ref={bottomRef} />
         </div>
       )}
-    </div>
+    </section>
   );
 }

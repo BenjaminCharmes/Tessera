@@ -164,6 +164,37 @@ beforeEach(() => {
   localStorage.clear();
 });
 
+describe("App — structure du cockpit (ticket-1067)", () => {
+  it("rend un lien d'évitement vers le main focalisable", () => {
+    render(<App />);
+    const lien = screen.getByRole("link", { name: "Aller au contenu" });
+    const main = screen.getByRole("main");
+    expect(lien).toHaveAttribute("href", `#${main.id}`);
+    expect(main).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("rend un seul h1 portant le libellé du panneau actif", async () => {
+    render(<App />);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Projets");
+    await userEvent.click(screen.getByRole("tab", { name: /^Tickets/ }));
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Tickets");
+  });
+
+  it("suit le panneau dans document.title", async () => {
+    render(<App />);
+    expect(document.title).toBe("Projets · Tessera");
+    await userEvent.click(screen.getByRole("tab", { name: /^Tickets/ }));
+    expect(document.title).toBe("Tickets · Tessera");
+  });
+
+  it("rend le rail dans un repère banner", () => {
+    render(<App />);
+    expect(screen.getByRole("banner")).toBeInTheDocument();
+  });
+});
+
 describe("App — panneau Chat", () => {
   it("choisir Chat sans projet propose d'en choisir un dans la zone centrale (ticket-735)", async () => {
     render(<App />);

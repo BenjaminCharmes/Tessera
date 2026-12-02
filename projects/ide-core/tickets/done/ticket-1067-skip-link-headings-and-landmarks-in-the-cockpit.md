@@ -1,14 +1,14 @@
 ---
-id: ticket-1067
-title: "Skip link, one h1, landmarks, French lang and tab titles in the cockpit"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 1
-created: 2026-12-02
+id: ticket-1067
+pr_number: 1303
+priority: high
+status: done
+title: Skip link, one h1, landmarks, French lang and tab titles in the cockpit
+type: fix
 ---
 
 # ticket-1067 — Lien d'évitement, un `h1`, des repères, `lang="fr"` et des titres d'onglet
