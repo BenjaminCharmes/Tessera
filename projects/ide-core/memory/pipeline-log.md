@@ -11153,3 +11153,6 @@ error: Please commit or stash them.
 - 2026-12-02 10:33:21 UTC — [ticket-1068] validateur: APPROVED — Les cinq critères d'accessibilité ARIA et de gestion du focus sont satisfaits. L (51858ms)
 - 2026-12-02 10:33:22 UTC — [ticket-1068] APPROVED après 2 tour(s)
 - 2026-12-02 10:33:57 UTC — [ticket-1068] leçons: une leçon proposée
+- 2026-12-02 10:35:51 UTC — [ticket-1068] documentation: 0 fichier(s) (40186ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 10:35:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 10:35:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
