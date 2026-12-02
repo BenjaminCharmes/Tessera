@@ -11214,3 +11214,14 @@ error: Please commit or stash them.
 - 2026-12-02 12:13:11 UTC — [ticket-1073] documentation: 0 fichier(s) (50172ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 12:13:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 12:13:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 12:13:52 UTC — [ide-core] ticket-1073 PR #1308 confiée au CIWatcher
+- 2026-12-02 12:13:58 UTC — [ticket-1074] branche ticket-1074-spend-per-agent-shown-as-share-bars-instead-of-a
+- 2026-12-02 12:14:02 UTC — [ticket-1074] tour 1 — codeur démarré
+- 2026-12-02 12:14:25 UTC — [ticket-1074] tour 1 — codeur terminé (23000ms)
+- 2026-12-02 12:20:16 UTC — [ticket-1074] testeur: dur�es : tsc 33 s, eslint 57 s, vitest 223 s
+- 2026-12-02 12:20:23 UTC — [ticket-1074] securite: PASS — Le diff ne change que l'affichage : la carte « Dépense par agent » passe de Donu (5203ms)
+- 2026-12-02 12:20:24 UTC — [ticket-1074] tour 1 — reviewer démarré
+- 2026-12-02 12:20:41 UTC — [ticket-1074] tour 1 — reviewer terminé (17375ms)
+- 2026-12-02 12:21:03 UTC — [ticket-1074] validateur: fichiers cités joints : components/StatsView/index.tsx, design/charts/Donut.tsx, design/charts/charts.test.tsx, backend/ (dossier, 6 fichiers)
+- 2026-12-02 12:21:03 UTC — [ticket-1074] validateur: APPROVED — Le diff remplace correctement le composant Donut par ShareBars dans la carte « D (39686ms)
+- 2026-12-02 12:21:04 UTC — [ticket-1074] APPROVED après 1 tour(s)
