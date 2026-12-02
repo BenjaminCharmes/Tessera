@@ -197,7 +197,7 @@ export default function Piece({
         data-moment={moment}
         className={`overflow-hidden rounded-lg border bg-zinc-900 ${CONTOURS[contour]}`}
       >
-        <div className="flex items-center justify-between gap-2 border-b border-zinc-800 px-3 py-[5px]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 px-3 py-[5px]">
           <div className="flex min-w-0 items-center gap-2">
             <IconeDuProjet projet={apercu ?? { id: projet, name: projet, icon: false }} taille="titre" />
             {/* L'icône se centre sur la ligne ; le nom et le ticket gardent leur ligne de base commune. */}
@@ -216,7 +216,7 @@ export default function Piece({
               )}
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {/* Ce que la pièce dit d'elle-même : la fête, la copie rendue, la santé, ou l'étape sans poste. */}
             {fete && <StatusPill etat="reussi" libelle="PR mergée" />}
             {copie !== null && (

@@ -1,14 +1,14 @@
 ---
-id: ticket-1073
-title: "Bureau room header keeps its actions visible at narrow widths"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-02
+id: ticket-1073
+pr_number: 1308
+priority: medium
+status: done
+title: Bureau room header keeps its actions visible at narrow widths
+type: fix
 ---
 
 # ticket-1073 — L'en-tête d'une pièce du Bureau garde ses actions visibles en fenêtre étroite
