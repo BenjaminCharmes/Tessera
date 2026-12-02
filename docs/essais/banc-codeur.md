@@ -106,3 +106,43 @@ transmettre au codeur le détail des échecs (`extract_failure_details`) avec le
 la trace ce même extrait plutôt que la fin brute ; donner au reviewer les outils de relecture de production ;
 écarter du corpus une entrée dont le ticket exige un chemin refusé au codeur. Puis rejouer A seul (~17 $) : s'il
 ne reproduit toujours pas 7 entrées sur 9, le banc ne mesure pas le codeur de production, et on s'arrête là.
+
+## Lecture de l'essai 3 (02/12/2026)
+
+Ticket-1066 a aligné le banc sur la production : le codeur reçoit le détail des échecs avec le retour des
+contrôles, la trace garde cet extrait, le reviewer a les outils de relecture, le validateur reçoit le résultat
+des tests. Bras A seul, rejoué sur les neuf mêmes entrées, résultats dans `resultats-essai-3.jsonl`, 9 cellules
+`ok`, 16,80 $.
+
+| bras | approuvés au 1er tour | approuvés au final | tests verts au final | coût moyen |
+|---|---|---|---|---|
+| A, Sonnet 5.5 (essai 2) | 1/9 | 1/9 | 2/9 | 1,86 $ |
+| A, Sonnet 5.5 (essai 3) | 2/9 | 7/9 | 8/9 | 1,87 $ |
+
+**A reproduit 7 entrées sur 9**, le seuil de `MIN_REPRODUITES_A` : le banc mesure désormais le codeur de
+production. Le coût par cellule ne bouge pas ; ce qui change, c'est que le 2e et le 3e tour corrigent enfin
+quelque chose. Cinq des sept approbations arrivent après un refus, comme en production.
+
+**Les deux refus.**
+- 5c10f94ccd20 : le fond est approuvé, mais `ticket_service.py` passe à 462 lignes pour un plafond de 450, et le
+  codeur ne découpe pas le fichier en trois tours. C'est un refus de production, pas un défaut du banc.
+- 9766766d7159 : l'entrée exige `.claude/skills/new-ticket/SKILL.md`, refusé au codeur ; tests verts, refus du
+  reviewer aux trois tours. Elle reste impossible et devrait sortir du corpus avant tout essai suivant.
+
+**Bras M, rejoué ensuite dans le même banc** (9 cellules `ok`, 19,75 $). `banc_codeur_decision.py` sur les
+18 cellules de l'essai 3 : **meilleur : M**.
+
+| bras | approuvés au 1er tour | approuvés au final | tests verts au final | tours moyens | coût moyen | durée moyenne |
+|---|---|---|---|---|---|---|
+| A, Sonnet 5.5 | 2/9 | 7/9 | 8/9 | 2,44 | 1,87 $ | 24 min |
+| M, Opus 5.5 | 5/9 | 7/9 | 9/9 | 1,67 | 2,19 $ | 19 min |
+
+Les deux bras échouent sur les deux mêmes entrées (le plafond de lignes de 5c10f94ccd20, l'entrée impossible
+9766766d7159). L'écart est ailleurs : Opus réussit du premier coup trois tickets que Sonnet n'obtient qu'après un
+refus (d2d609427df4, 5f919bcf4e94, 2abeb642b9d6). Il coûte 17 % de plus par ticket, contrôles compris, mais tourne
+moins longtemps : un tour de moins sur trois tickets, c'est une relecture et une validation de moins.
+
+**Limites.** Neuf entrées dont deux ne départagent rien : la différence tient sur trois tickets. Le bruit d'un
+même bras n'est pas mesuré dans ce banc (aucune entrée rejouée deux fois), et entre les essais 1 et 2, M a varié
+de deux entrées. Le verdict est celui de la règle figée par ADR-095 ; changer le codeur de production reste une
+décision humaine, à écrire dans une ADR.
