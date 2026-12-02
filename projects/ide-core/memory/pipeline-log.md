@@ -11200,3 +11200,14 @@ error: Please commit or stash them.
 - 2026-12-02 11:34:32 UTC — [ticket-1071] documentation: 0 fichier(s) (87546ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-02 11:34:32 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-02 11:34:32 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 11:43:50 UTC — [ide-core] ticket-1071 PR #1307 mergée (CI verte)
+- 2026-12-02 12:03:08 UTC — [ticket-1073] branche ticket-1073-bureau-room-header-keeps-its-actions-visible-at
+- 2026-12-02 12:03:12 UTC — [ticket-1073] tour 1 — codeur démarré
+- 2026-12-02 12:04:41 UTC — [ticket-1073] tour 1 — codeur terminé (88155ms)
+- 2026-12-02 12:11:00 UTC — [ticket-1073] testeur: dur�es : tsc 18 s, eslint 29 s, vitest 184 s
+- 2026-12-02 12:11:06 UTC — [ticket-1073] securite: PASS — Le diff ne change que deux classes Tailwind de mise en page dans Piece.tsx (flex (5391ms)
+- 2026-12-02 12:11:08 UTC — [ticket-1073] tour 1 — reviewer démarré
+- 2026-12-02 12:11:23 UTC — [ticket-1073] tour 1 — reviewer terminé (14452ms)
+- 2026-12-02 12:11:30 UTC — [ticket-1073] validateur: fichiers cités joints : components/BureauView/Piece.tsx, frontend/src/components/BureauView/ (dossier, 60 fichiers)
+- 2026-12-02 12:11:30 UTC — [ticket-1073] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff ajoute `flex-wrap` à la (22766ms)
+- 2026-12-02 12:11:32 UTC — [ticket-1073] APPROVED après 1 tour(s)
