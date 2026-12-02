@@ -11257,3 +11257,6 @@ error: Please commit or stash them.
 - 2026-12-02 13:52:46 UTC — [ticket-1075] validateur: fichiers cités joints : frontend/src/index.css, frontend/src/design/coherence.test.ts, components/Sidebar/NavRail.tsx (tronqué) ; absents : .ts, .tsx, src/ ; non joints (budget épuisé) : components/Sidebar/TicketCard.tsx, design/ui/PuceFiltre.tsx, backend/
 - 2026-12-02 13:52:46 UTC — [ticket-1075] validateur: APPROVED — Le diff effectue le remplacement mécanique de `text-micro` par `text-mini` sur ~ (46500ms)
 - 2026-12-02 13:52:46 UTC — [ticket-1075] APPROVED après 1 tour(s)
+- 2026-12-02 13:54:28 UTC — [ticket-1075] documentation: 0 fichier(s) (66358ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
