@@ -1,14 +1,14 @@
 ---
-id: ticket-1074
-title: "Spend per agent shown as share bars instead of a four-slice donut"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-02
+id: ticket-1074
+pr_number: 1309
+priority: low
+status: done
+title: Spend per agent shown as share bars instead of a four-slice donut
+type: fix
 ---
 
 # ticket-1074 — La dépense par agent en barres de parts, plus en anneau à quatre parts

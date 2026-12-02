@@ -6,7 +6,6 @@ import RegionTitle from "../../design/RegionTitle";
 import { BAND } from "../../design/layout";
 import TimeBars from "../../design/charts/TimeBars";
 import TimeLines from "../../design/charts/TimeLines";
-import Donut from "../../design/charts/Donut";
 import ShareBars from "../../design/charts/ShareBars";
 import { formatCount } from "../../design/charts/palette";
 import { formatDay, formatDurationMs, formatUsd } from "../../lib/format";
@@ -122,10 +121,9 @@ function Dashboard({ data, onSelectRun }: DashboardProps) {
           />
         </Card>
         <Card title="Dépense par agent">
-          <Donut
-            slices={data.per_agent.map((a) => ({ key: a.key, value: a.cost_usd }))}
+          <ShareBars
+            rows={data.per_agent.map((a) => ({ key: a.key, value: a.cost_usd, detail: `${a.calls} appels` }))}
             format={formatUsd}
-            caption="au total"
             empty="Aucun appel d'agent."
           />
         </Card>
