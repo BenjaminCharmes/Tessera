@@ -11277,3 +11277,6 @@ error: Please commit or stash them.
 - 2026-12-02 14:33:13 UTC — [ticket-1077] validateur: APPROVED — Les trois critères sont satisfaits. Le diff montre que `VARIANTES.plein` a été m (22045ms)
 - 2026-12-02 14:33:14 UTC — [ticket-1077] APPROVED après 2 tour(s)
 - 2026-12-02 14:34:55 UTC — [ticket-1077] leçons: rien à retenir
+- 2026-12-02 14:36:18 UTC — [ticket-1077] documentation: 0 fichier(s) (38156ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 14:36:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 14:36:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
