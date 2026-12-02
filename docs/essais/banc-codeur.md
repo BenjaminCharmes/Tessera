@@ -106,3 +106,29 @@ transmettre au codeur le détail des échecs (`extract_failure_details`) avec le
 la trace ce même extrait plutôt que la fin brute ; donner au reviewer les outils de relecture de production ;
 écarter du corpus une entrée dont le ticket exige un chemin refusé au codeur. Puis rejouer A seul (~17 $) : s'il
 ne reproduit toujours pas 7 entrées sur 9, le banc ne mesure pas le codeur de production, et on s'arrête là.
+
+## Lecture de l'essai 3 (02/12/2026)
+
+Ticket-1066 a aligné le banc sur la production : le codeur reçoit le détail des échecs avec le retour des
+contrôles, la trace garde cet extrait, le reviewer a les outils de relecture, le validateur reçoit le résultat
+des tests. Bras A seul, rejoué sur les neuf mêmes entrées, résultats dans `resultats-essai-3.jsonl`, 9 cellules
+`ok`, 16,80 $.
+
+| bras | approuvés au 1er tour | approuvés au final | tests verts au final | coût moyen |
+|---|---|---|---|---|
+| A, Sonnet 5.5 (essai 2) | 1/9 | 1/9 | 2/9 | 1,86 $ |
+| A, Sonnet 5.5 (essai 3) | 2/9 | 7/9 | 8/9 | 1,87 $ |
+
+**A reproduit 7 entrées sur 9**, le seuil de `MIN_REPRODUITES_A` : le banc mesure désormais le codeur de
+production. Le coût par cellule ne bouge pas ; ce qui change, c'est que le 2e et le 3e tour corrigent enfin
+quelque chose. Cinq des sept approbations arrivent après un refus, comme en production.
+
+**Les deux refus.**
+- 5c10f94ccd20 : le fond est approuvé, mais `ticket_service.py` passe à 462 lignes pour un plafond de 450, et le
+  codeur ne découpe pas le fichier en trois tours. C'est un refus de production, pas un défaut du banc.
+- 9766766d7159 : l'entrée exige `.claude/skills/new-ticket/SKILL.md`, refusé au codeur ; tests verts, refus du
+  reviewer aux trois tours. Elle reste impossible et devrait sortir du corpus avant tout essai suivant.
+
+**Suite.** La règle ne conclut qu'avec un bras rival mesuré dans le même banc. Les chiffres de M (essais 1 et 2)
+ont été pris dans le banc d'avant et ne se comparent pas. Rejouer M seul (environ 26 $) tranche la question
+d'ADR-095 ; sans ce rejeu, le codeur de production reste Sonnet par défaut.
