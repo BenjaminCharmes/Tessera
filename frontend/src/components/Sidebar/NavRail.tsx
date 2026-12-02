@@ -1,5 +1,9 @@
 import type { ReactElement } from "react";
-import type { AlerteDeSupervision, SidebarPanel } from "./panels";
+import {
+  LIBELLE_DU_PANNEAU,
+  type AlerteDeSupervision,
+  type SidebarPanel,
+} from "./panels";
 import Pastille from "./Pastille";
 import Cloche from "./Cloche";
 import BoutonReglages from "./BoutonReglages";
@@ -72,28 +76,28 @@ const GROUPES: Groupe[] = [
   {
     titre: "Pilotage",
     destinations: [
-      { panel: "projects", label: "Projets", icon: <IconLayers size={20} /> },
+      { panel: "projects", label: LIBELLE_DU_PANNEAU["projects"], icon: <IconLayers size={20} /> },
       {
         panel: "running",
-        label: "En cours",
+        label: LIBELLE_DU_PANNEAU["running"],
         icon: <IconActivity size={20} />,
       },
       {
         panel: "supervision",
-        label: "Supervision",
+        label: LIBELLE_DU_PANNEAU["supervision"],
         icon: <IconRadar size={20} />,
       },
-      { panel: "rituels", label: "Rituels", icon: <IconClock size={20} /> },
+      { panel: "rituels", label: LIBELLE_DU_PANNEAU["rituels"], icon: <IconClock size={20} /> },
     ],
   },
   {
     titre: "Projet",
     destinations: [
-      { panel: "tickets", label: "Tickets", icon: <IconList size={20} /> },
-      { panel: "files", label: "Fichiers", icon: <IconFolder size={20} /> },
+      { panel: "tickets", label: LIBELLE_DU_PANNEAU["tickets"], icon: <IconList size={20} /> },
+      { panel: "files", label: LIBELLE_DU_PANNEAU["files"], icon: <IconFolder size={20} /> },
       {
         panel: "history",
-        label: "Historique",
+        label: LIBELLE_DU_PANNEAU["history"],
         icon: <IconHistory size={20} />,
       },
     ],
@@ -101,9 +105,9 @@ const GROUPES: Groupe[] = [
   {
     titre: "Outils",
     destinations: [
-      { panel: "agents", label: "Agents", icon: <IconRobot size={20} /> },
-      { panel: "usage", label: "Statistiques", icon: <IconChart size={20} /> },
-      { panel: "chat", label: "Chat", icon: <IconChat size={20} /> },
+      { panel: "agents", label: LIBELLE_DU_PANNEAU["agents"], icon: <IconRobot size={20} /> },
+      { panel: "usage", label: LIBELLE_DU_PANNEAU["usage"], icon: <IconChart size={20} /> },
+      { panel: "chat", label: LIBELLE_DU_PANNEAU["chat"], icon: <IconChat size={20} /> },
     ],
   },
 ];
@@ -119,7 +123,7 @@ export default function NavRail({
   cloche,
 }: NavRailProps) {
   return (
-    <div className="flex h-full flex-col bg-zinc-900">
+    <header className="flex h-full flex-col bg-zinc-900">
       <nav
         role="tablist"
         aria-orientation="vertical"
@@ -203,6 +207,6 @@ export default function NavRail({
       {cloche ? <Cloche cloche={cloche} notifications={notifications} /> : null}
       {/* Sous la cloche, hors du `tablist` aussi : un popover pour les réglages globaux (ticket-810). */}
       <BoutonReglages />
-    </div>
+    </header>
   );
 }

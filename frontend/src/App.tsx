@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import Sidebar from "./components/Sidebar";
 import NavRail from "./components/Sidebar/NavRail";
+import { LIBELLE_DU_PANNEAU } from "./components/Sidebar/panels";
 import CenterView from "./components/CenterView";
 import BottomPanel from "./components/BottomPanel";
 import BandeauJeton from "./components/BandeauJeton";
@@ -26,9 +28,21 @@ export default function App() {
   // Sans contenu pour le panneau actif, la colonne n'est pas rendue (ticket-580).
   const avecColonne = !PANNEAUX_SANS_COLONNE.includes(cockpit.panel);
   const colonneCentre = avecColonne ? "3" : "2";
+  const libelle = LIBELLE_DU_PANNEAU[cockpit.panel];
+
+  // Le titre d'onglet dit la vue (règle 18 : « Page · Projet »).
+  useEffect(() => {
+    document.title = `${libelle} · Tessera`;
+  }, [libelle]);
 
   return (
     <OuvrirTicketContext.Provider value={cockpit.ouvrirTicket}>
+    <a
+      href="#contenu-principal"
+      className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-zinc-800 focus:px-3 focus:py-2 focus:text-zinc-100"
+    >
+      Aller au contenu
+    </a>
     <div
       className="h-screen overflow-hidden bg-zinc-900 text-zinc-100"
       style={avecColonne ? GRILLE_COCKPIT : GRILLE_COCKPIT_SANS_COLONNE}
@@ -68,10 +82,13 @@ export default function App() {
 
       {/* Centre — col. 3 (col. 2 sans colonne latérale), ligne 1 */}
       <main
+        id="contenu-principal"
+        tabIndex={-1}
         aria-label="Vue principale"
         className="overflow-hidden"
         style={{ gridColumn: colonneCentre, gridRow: "1" }}
       >
+        <h1 className="sr-only">{libelle}</h1>
         <ErrorBoundary>
           <CenterView panel={cockpit.panel} {...cockpit.centre} />
         </ErrorBoundary>
