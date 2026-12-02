@@ -1,14 +1,15 @@
 ---
-id: ticket-1078
-title: "Bureau titles start at h2, and the ticket board scroll area is a focusable region"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
+created: 2026-12-02
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-02
+id: ticket-1078
+pr_number: 1319
+priority: low
+status: done
+title: Bureau titles start at h2, and the ticket board scroll area is a focusable
+  region
+type: fix
 ---
 
 # ticket-1078 — Les titres du Bureau partent du `h2`, et la zone qui défile du tableau des tickets est une région focalisable

@@ -202,7 +202,7 @@ export default function Piece({
             <IconeDuProjet projet={apercu ?? { id: projet, name: projet, icon: false }} taille="titre" />
             {/* L'icône se centre sur la ligne ; le nom et le ticket gardent leur ligne de base commune. */}
             <div className="flex min-w-0 items-baseline gap-2">
-              <h3 className="shrink-0 text-corps font-semibold text-zinc-200">{projet}</h3>
+              <h2 className="shrink-0 text-corps font-semibold text-zinc-200">{projet}</h2>
               {/* Le ticket traité : la pile ne montre que les suivants (ticket-656). */}
               {ticketCourant && (
                 <p

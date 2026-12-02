@@ -42,7 +42,7 @@ export default function PanneauAgentChoisi({ choix, etat, run, maintenant, onOuv
       aria-label="Agent choisi"
       className="flex flex-col gap-2 rounded-lg border border-zinc-800 bg-zinc-900 p-3"
     >
-      <h3 className="text-corps font-semibold text-zinc-200">{titre}</h3>
+      <h2 className="text-corps font-semibold text-zinc-200">{titre}</h2>
       {lignes === null ? (
         <p className="text-mini text-zinc-400">Clique un agent</p>
       ) : (
@@ -57,7 +57,7 @@ export default function PanneauAgentChoisi({ choix, etat, run, maintenant, onOuv
       )}
       {lignes !== null && bilan.length > 0 && (
         <section aria-label="Bilan" className="flex flex-col gap-1 border-t border-zinc-800 pt-2">
-          <h4 className="text-mini uppercase tracking-wide text-zinc-400">Bilan</h4>
+          <h3 className="text-mini uppercase tracking-wide text-zinc-400">Bilan</h3>
           <dl className="flex flex-col gap-1">
             {bilan.map(({ libelle, valeur }) => (
               <div key={libelle} className="flex flex-col">
