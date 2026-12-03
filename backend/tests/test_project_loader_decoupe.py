@@ -32,6 +32,19 @@ def test_parse_name_strips_the_file_name_decoration() -> None:
     assert parse_name("pas de titre", fallback="dossier") == "dossier"
 
 
+def test_parse_name_replaces_em_dash_separator_with_middle_dot() -> None:
+    titre = "# Tessera — l'IDE qui se construit lui-même"
+    assert parse_name(titre, fallback="x") == "Tessera · l'IDE qui se construit lui-même"
+
+
+def test_parse_name_replaces_en_dash_separator_with_middle_dot() -> None:
+    assert parse_name("# Vigie – veille", fallback="x") == "Vigie · veille"
+
+
+def test_parse_name_keeps_a_hyphen_without_spaces() -> None:
+    assert parse_name("# Habit-Tracker", fallback="x") == "Habit-Tracker"
+
+
 def test_parse_description_falls_back_on_readme() -> None:
     assert parse_description(_CLAUDE_MD) == "Une description avec un lien."
     assert parse_description("# T\n\n> note aux agents\n", "# R\n\nDu readme.\n") == "Du readme."
