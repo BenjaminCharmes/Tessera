@@ -11374,3 +11374,6 @@ error: Please commit or stash them.
 - 2026-12-03 17:24:16 UTC — [ticket-1084] validateur: fichiers cités joints : frontend/src/design/EnTeteDeVue.tsx, EnteteSupervision.tsx, ProjetsView/index.tsx, EnCoursView/index.tsx, RituelsView/index.tsx, ChatPanel/index.tsx
 - 2026-12-03 17:24:16 UTC — [ticket-1084] validateur: APPROVED — Le composant EnTeteDeVue a été créé et correctement intégré aux cinq vues. Les t (40500ms)
 - 2026-12-03 17:24:17 UTC — [ticket-1084] APPROVED après 1 tour(s)
+- 2026-12-03 17:27:42 UTC — [ticket-1084] documentation: 0 fichier(s) (182625ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-03 17:27:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (193222 caractères)
+- 2026-12-03 17:27:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
