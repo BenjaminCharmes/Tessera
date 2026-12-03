@@ -4,7 +4,7 @@ created: 2026-12-03
 depends_on: []
 estimated_days: 1
 id: ticket-1084
-pr_number: null
+pr_number: 1329
 priority: medium
 status: done
 title: 'Every main view opens with the same top bar: Projets, En cours, Rituels and
