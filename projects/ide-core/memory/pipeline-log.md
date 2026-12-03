@@ -11340,3 +11340,6 @@ error: Please commit or stash them.
 - 2026-12-03 09:39:31 UTC — [ticket-1080] validateur: fichiers cités joints : extraction_claude_md.py, backend/tests/test_project_loader_decoupe.py, CLAUDE.md, gabarits_projet.py
 - 2026-12-03 09:39:31 UTC — [ticket-1080] validateur: APPROVED — Les cinq critères d'acceptation sont satisfaits. Le diff ajoute le regex _SEPARA (40375ms)
 - 2026-12-03 09:39:32 UTC — [ticket-1080] APPROVED après 1 tour(s)
+- 2026-12-03 09:40:33 UTC — [ticket-1080] documentation: 0 fichier(s) (39577ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-03 09:40:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-03 09:40:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
