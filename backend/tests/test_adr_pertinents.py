@@ -118,6 +118,7 @@ _CONTRAINTES = {
 #: partiraient dans chaque appel de codeur sans rien lui apprendre.
 _CHOIX_PASSES = {
     "ADR-001", "ADR-003", "ADR-032", "ADR-034", "ADR-035", "ADR-036", "ADR-047",
+    "ADR-096",
 }
 
 

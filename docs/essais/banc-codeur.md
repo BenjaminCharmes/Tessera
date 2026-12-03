@@ -58,3 +58,91 @@ ticket ne peut porter que sur les diffs, encore présents dans `~/.tessera/banc-
 2. Marquer une cellule `indisponible` sur `ProviderIndisponible` au lieu d'arrêter le script (arrêt du 30/11).
 3. Comprendre pourquoi Sonnet échoue dans le banc et réussit en production, avant tout nouvel essai payant.
 4. Le cas échéant, un essai ciblé « codeur Opus 5.5 » sur une file réelle, la vraie question que pose le bras M.
+
+## Lecture de l'essai 2 (02/12/2026)
+
+Ticket-1064 : bras A et M rejoués sur les neuf mêmes entrées, résultats dans `resultats-essai-2.jsonl`, 18 cellules
+`ok`, 42,42 $. Le bloc de conclusion ci-dessus reste celui de l'essai 1 ; `banc_codeur_decision.py` sur l'essai 2
+rend le même verdict : **non concluant**, A reproduit 1 entrée sur 9.
+
+| bras | approuvés au 1er tour | approuvés au final | tests verts au final | coût moyen |
+|---|---|---|---|---|
+| A, Sonnet 5.5 | 1/9 | 1/9 | 2/9 | 1,86 $ |
+| M, Opus 5.5 | 3/9 | 4/9 | 5/9 | 2,85 $ |
+
+M passe de 6/9 (essai 1) à 4/9 : l'écart entre deux passes d'un même bras vaut à peu près l'écart entre les bras.
+
+**Les refus de A, par famille.** Huit cellules refusées. La trace de quatre d'entre elles est illisible (voir
+la famille 4).
+
+1. **Échec de test jamais transmis au codeur** (d2d609427df4, 5b52ca2d3acc, 9766766d7159). Le même ruff `I001`
+   (imports à trier, corrigeable par `--fix`) revient aux trois tours. Dans `_tours`, le codeur ne reçoit que
+   `controle.retour` : la sortie des tests ne lui parvient jamais, et quand les contrôles n'ont rien à redire, le
+   retour est vide. En production, `pipeline_testeur.py` met le détail des échecs dans `run.test_context`. M bute
+   exactement de la même façon sur d2d609427df4 et 9766766d7159.
+2. **Entrée impossible à réussir dans le banc** (9766766d7159). Le ticket demande une phrase dans
+   `.claude/skills/new-ticket/SKILL.md`, un chemin que le garde-fou refuse au codeur. Le reviewer exige ce fichier
+   aux trois tours, pour A comme pour M.
+3. **Verrou retouché à la main** (a914ba2e0a38). Les tests sont verts, mais le reviewer refuse un `uv.lock` qui
+   cite `httpx2` sans en écrire le bloc. A et M font la même erreur : l'entrée ne départage pas les bras.
+4. **Trace illisible** (5c10f94ccd20, f175908f8d69, 2abeb642b9d6, 5f919bcf4e94). `_lancer` colle stderr après
+   stdout, et `tronquer` garde les 4 000 derniers caractères : ce ne sont que des avertissements pytest-asyncio.
+   La ligne d'échec est perdue. M réussit trois de ces entrées (f175908f8d69 et 2abeb642b9d6 au 1er tour,
+   5f919bcf4e94 au 2e) : c'est le seul signal propre au modèle, sur trois entrées, sans cause lisible.
+
+**Deux autres écarts avec la production.** Le reviewer et le validateur du banc tournent sans outil
+(`allow_tools=False`). En production, le reviewer a les outils de relecture (`assemblage_run.py`). Plusieurs
+retours le signalent eux-mêmes (« faute d'outil de lecture, seul le diff a été lu »). Le validateur, lui, ne
+reçoit pas la sortie des tests et ne peut pas juger un critère « pytest et mypy passent ».
+
+**Modèle, prompt ou banc ?** D'abord le banc. Les trois refus de A dont la cause est lisible tiennent au banc
+(familles 1 à 3), et ils frappent M aussi. Le banc retire au codeur ce qui, en production, permet de corriger au
+2e tour. Le bras le plus lourd souffre donc moins : il réussit plus souvent du premier coup. L'avance de M est
+réelle mais mince (trois entrées), et elle ne se lit pas dans les traces. Le prompt n'est pas en cause : A et M
+partagent le même.
+
+**Ticket de suite proposé (un seul).** Aligner le banc sur la production avant tout nouvel essai payant :
+transmettre au codeur le détail des échecs (`extract_failure_details`) avec le retour des contrôles ; garder dans
+la trace ce même extrait plutôt que la fin brute ; donner au reviewer les outils de relecture de production ;
+écarter du corpus une entrée dont le ticket exige un chemin refusé au codeur. Puis rejouer A seul (~17 $) : s'il
+ne reproduit toujours pas 7 entrées sur 9, le banc ne mesure pas le codeur de production, et on s'arrête là.
+
+## Lecture de l'essai 3 (02/12/2026)
+
+Ticket-1066 a aligné le banc sur la production : le codeur reçoit le détail des échecs avec le retour des
+contrôles, la trace garde cet extrait, le reviewer a les outils de relecture, le validateur reçoit le résultat
+des tests. Bras A seul, rejoué sur les neuf mêmes entrées, résultats dans `resultats-essai-3.jsonl`, 9 cellules
+`ok`, 16,80 $.
+
+| bras | approuvés au 1er tour | approuvés au final | tests verts au final | coût moyen |
+|---|---|---|---|---|
+| A, Sonnet 5.5 (essai 2) | 1/9 | 1/9 | 2/9 | 1,86 $ |
+| A, Sonnet 5.5 (essai 3) | 2/9 | 7/9 | 8/9 | 1,87 $ |
+
+**A reproduit 7 entrées sur 9**, le seuil de `MIN_REPRODUITES_A` : le banc mesure désormais le codeur de
+production. Le coût par cellule ne bouge pas ; ce qui change, c'est que le 2e et le 3e tour corrigent enfin
+quelque chose. Cinq des sept approbations arrivent après un refus, comme en production.
+
+**Les deux refus.**
+- 5c10f94ccd20 : le fond est approuvé, mais `ticket_service.py` passe à 462 lignes pour un plafond de 450, et le
+  codeur ne découpe pas le fichier en trois tours. C'est un refus de production, pas un défaut du banc.
+- 9766766d7159 : l'entrée exige `.claude/skills/new-ticket/SKILL.md`, refusé au codeur ; tests verts, refus du
+  reviewer aux trois tours. Elle reste impossible et devrait sortir du corpus avant tout essai suivant.
+
+**Bras M, rejoué ensuite dans le même banc** (9 cellules `ok`, 19,75 $). `banc_codeur_decision.py` sur les
+18 cellules de l'essai 3 : **meilleur : M**.
+
+| bras | approuvés au 1er tour | approuvés au final | tests verts au final | tours moyens | coût moyen | durée moyenne |
+|---|---|---|---|---|---|---|
+| A, Sonnet 5.5 | 2/9 | 7/9 | 8/9 | 2,44 | 1,87 $ | 24 min |
+| M, Opus 5.5 | 5/9 | 7/9 | 9/9 | 1,67 | 2,19 $ | 19 min |
+
+Les deux bras échouent sur les deux mêmes entrées (le plafond de lignes de 5c10f94ccd20, l'entrée impossible
+9766766d7159). L'écart est ailleurs : Opus réussit du premier coup trois tickets que Sonnet n'obtient qu'après un
+refus (d2d609427df4, 5f919bcf4e94, 2abeb642b9d6). Il coûte 17 % de plus par ticket, contrôles compris, mais tourne
+moins longtemps : un tour de moins sur trois tickets, c'est une relecture et une validation de moins.
+
+**Limites.** Neuf entrées dont deux ne départagent rien : la différence tient sur trois tickets. Le bruit d'un
+même bras n'est pas mesuré dans ce banc (aucune entrée rejouée deux fois), et entre les essais 1 et 2, M a varié
+de deux entrées. Le verdict est celui de la règle figée par ADR-095 ; changer le codeur de production reste une
+décision humaine, à écrire dans une ADR.

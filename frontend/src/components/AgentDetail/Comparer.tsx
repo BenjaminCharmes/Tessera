@@ -27,7 +27,7 @@ export default function Comparer({
 
   if (!projectId) {
     return (
-      <p className="px-4 py-3 text-xs text-zinc-500">
+      <p className="px-4 py-3 text-xs text-zinc-400">
         Ouvre un projet pour comparer ses rôles.
       </p>
     );
@@ -48,7 +48,7 @@ export default function Comparer({
       </p>
       <div className="overflow-hidden rounded-sm border border-zinc-800">
         <div
-          className={`${COLONNES} bg-zinc-950 py-2 text-micro uppercase tracking-wide text-zinc-500`}
+          className={`${COLONNES} bg-zinc-950 py-2 text-mini uppercase tracking-wide text-zinc-400`}
         >
           <span>Rôle</span>
           <span>Modèle</span>

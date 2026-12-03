@@ -86,7 +86,7 @@ export default function JournalDuService({ projectName, service, onFermer }: Jou
           placeholder="Chercher…"
           value={recherche}
           onChange={(e) => setRecherche(e.target.value)}
-          className="min-w-0 flex-1 rounded-sm bg-zinc-900 px-2 py-1 text-zinc-200 ring-1 ring-zinc-700 placeholder:text-zinc-500"
+          className="min-w-0 flex-1 rounded-sm bg-zinc-900 px-2 py-1 text-zinc-200 ring-1 ring-zinc-700 placeholder:text-zinc-400"
         />
         <label className="flex items-center gap-1 text-zinc-400">
           <input type="checkbox" checked={suivre} onChange={(e) => setSuivre(e.target.checked)} />
@@ -99,14 +99,14 @@ export default function JournalDuService({ projectName, service, onFermer }: Jou
             key={l.numero}
             className={`grid grid-cols-[3.5rem_1fr] gap-3 px-4 ${l.niveau === "erreur" ? "bg-red-950/40" : ""}`}
           >
-            <span className="text-right text-zinc-600">{l.numero}</span>
+            <span className="text-right text-zinc-400">{l.numero}</span>
             <span className={`whitespace-pre-wrap break-words ${TON_DE_LIGNE[l.niveau]}`}>{l.texte}</span>
           </div>
         ))}
-        {lignes.length === 0 && <p className="px-4 text-zinc-500">Aucune ligne.</p>}
+        {lignes.length === 0 && <p className="px-4 text-zinc-400">Aucune ligne.</p>}
         <div ref={fin} />
       </div>
-      <footer className="border-t border-zinc-800 px-4 py-2 text-micro text-zinc-500">
+      <footer className="border-t border-zinc-800 px-4 py-2 text-mini text-zinc-400">
         Les 200 dernières lignes gardées par Tessera (sortie et erreurs du service).
       </footer>
     </section>

@@ -3,8 +3,7 @@
 Pièges observés sur ce projet, une ligne chacun. Le service écrit sous `## Proposées` ; un humain déplace une leçon sous `## En vigueur` pour qu'elle atteigne le codeur et le reviewer.
 
 ## Proposées
-- Quand un fichier généré automatiquement est signalé obsolète ou stale, le regénérer via sa commande d'export plutôt que de l'éditer directement. (source : ticket-1059, 2026-11-26)
-- Quand on refactorise les tests d'un correctif, vérifier que le code de production contient le try/except demandé et pas seulement son test. (source : ticket-1063, 2026-11-30)
+- Quand un timeout de worker vitest touche un fichier de test spécifique, s'assurer que la correction modifie ce fichier ou son composant, pas juste d'autres fichiers. (source : ticket-1076, 2026-12-02)
 
 ## En vigueur
 - Quand un verrou protège un état global partagé, intégrer un test de sa présence pour prévenir sa suppression accidentelle. (source : ticket-1023, 2026-11-20)
@@ -21,3 +20,5 @@ Pièges observés sur ce projet, une ligne chacun. Le service écrit sous `## Pr
 - Quand une revue relève une erreur dans un ADR ou dans `decisions.md`, corrige-la dans le même diff que le code. (source : ticket-894, 2026-11-09)
 - Quand des droits d'accès sont posés sur un dossier avant qu'on le remplisse, repose-les après le remplissage. (source : ticket-895, 2026-11-09)
 - Quand tu ajoutes une méthode à une classe moquée, mets à jour tous les doubles de cette classe. (source : ticket-987, 2026-11-17)
+- Quand un fichier généré automatiquement est signalé obsolète ou stale, le regénérer via sa commande d'export plutôt que de l'éditer directement. (source : ticket-1059, 2026-11-26)
+- Quand un composant change de rôle ARIA, de libellé ou de titre de page, chercher tous les tests qui le ciblent ainsi, e2e compris : ceux hors du diff cassent en CI. (source : ticket-1068, 2026-12-02)

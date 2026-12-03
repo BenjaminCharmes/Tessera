@@ -50,7 +50,7 @@ describe("ChatPanel", () => {
     render(<ChatPanel project={project} conversationId="default" />);
 
     await waitFor(() =>
-      expect(screen.getByText(/0\.250 \/ 2\.00/)).toBeInTheDocument(),
+      expect(screen.getByText(/0,25 \$ \/ 2,00 \$/)).toBeInTheDocument(),
     );
   });
 

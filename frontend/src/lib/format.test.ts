@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
-  formatCout,
   formatDate,
   formatDay,
+  formatDecimal,
   formatDurationMs,
   formatElapsed,
   formatUsd,
+  formatUsdOuTiret,
 } from "./format";
 
 describe("formatDurationMs", () => {
@@ -75,26 +76,42 @@ describe("formatDate", () => {
 });
 
 describe("formatUsd", () => {
-  it("writes zero, cents, units and tens", () => {
-    expect(formatUsd(0)).toBe("0 $");
-    expect(formatUsd(0.004)).toBe("0.40 ¢");
-    expect(formatUsd(0.42)).toBe("0.42 $");
-    expect(formatUsd(12.4)).toBe("12 $");
+  it("writes zero, cents, units and tens in French", () => {
+    expect(formatUsd(0)).toBe("0,00\u00a0$");
+    expect(formatUsd(0.004)).toBe("0,40\u00a0¢");
+    expect(formatUsd(0.42)).toBe("0,42\u00a0$");
+    expect(formatUsd(0.5)).toBe("0,50\u00a0$");
+    expect(formatUsd(12.4)).toBe("12,40\u00a0$");
   });
 
-  it("returns a dash for a negative amount", () => {
+  it("groups thousands", () => {
+    const texte = formatUsd(1234.5);
+    expect(texte.startsWith("1")).toBe(true);
+    expect(texte).toContain("234,50");
+    expect(texte.endsWith("\u00a0$")).toBe(true);
+  });
+
+  it("returns a dash for a negative or non-finite amount", () => {
     expect(formatUsd(-1)).toBe("—");
+    expect(formatUsd(Number.NaN)).toBe("—");
   });
 });
 
-describe("formatCout", () => {
+describe("formatUsdOuTiret", () => {
   it("returns a dash for zero or a negative amount", () => {
-    expect(formatCout(0)).toBe("—");
-    expect(formatCout(-1)).toBe("—");
+    expect(formatUsdOuTiret(0)).toBe("—");
+    expect(formatUsdOuTiret(-1)).toBe("—");
   });
 
-  it("writes two decimals behind a dollar sign", () => {
-    expect(formatCout(0.42)).toBe("$0.42");
-    expect(formatCout(1.234)).toBe("$1.23");
+  it("writes a positive amount like formatUsd", () => {
+    expect(formatUsdOuTiret(0.42)).toBe("0,42\u00a0$");
+    expect(formatUsdOuTiret(1.234)).toBe("1,23\u00a0$");
+  });
+});
+
+describe("formatDecimal", () => {
+  it("writes one decimal with a comma", () => {
+    expect(formatDecimal(1.5)).toBe("1,5");
+    expect(formatDecimal(2)).toBe("2,0");
   });
 });

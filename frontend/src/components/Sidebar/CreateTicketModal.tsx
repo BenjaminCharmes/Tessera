@@ -89,7 +89,7 @@ export default function CreateTicketModal({
               }}
               placeholder="Implémenter la fonctionnalité X"
               maxLength={100}
-              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400"
+              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400"
               disabled={loading}
               autoFocus
             />
@@ -151,7 +151,7 @@ export default function CreateTicketModal({
               className="block text-xs text-zinc-400 mb-1"
             >
               Description{" "}
-              <span className="text-zinc-600">(Markdown, optionnel)</span>
+              <span className="text-zinc-400">(Markdown, optionnel)</span>
             </label>
             <textarea
               id="ticket-description"
@@ -160,7 +160,7 @@ export default function CreateTicketModal({
               placeholder="## Contexte&#10;&#10;## Tâches&#10;&#10;## Critères d'acceptation"
               maxLength={2000}
               rows={5}
-              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400 resize-none font-mono"
+              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400 resize-none font-mono"
               disabled={loading}
             />
           </div>

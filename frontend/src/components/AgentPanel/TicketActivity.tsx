@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { api } from "../../lib/api";
+import { formatUsd } from "../../lib/format";
 import { useResource } from "../../hooks/useResource";
 import type { TicketActivity as Activity, Ticket } from "../../types/api";
 
@@ -85,12 +86,12 @@ export default function TicketActivity({
 
   return (
     <section className="border-t border-zinc-800 px-3 py-2 text-xs">
-      <h3 className="mb-1.5 font-medium uppercase tracking-wide text-zinc-500">
+      <h3 className="mb-1.5 font-medium uppercase tracking-wide text-zinc-400">
         Ce que ce ticket a produit
       </h3>
 
       {activity.runs.length === 0 ? (
-        <p className="text-zinc-600">Aucun run pour l'instant.</p>
+        <p className="text-zinc-400">Aucun run pour l'instant.</p>
       ) : (
         <ul className="space-y-1">
           {activity.runs.map((run) => (
@@ -103,8 +104,8 @@ export default function TicketActivity({
                 >
                   {run.approved ? "approuvé" : (run.final_status ?? "en cours")}
                 </span>
-                <span className="text-zinc-600 tabular-nums">
-                  {run.rounds ?? 0} tour(s) · {run.total_cost_usd.toFixed(3)} $
+                <span className="text-zinc-400 tabular-nums">
+                  {run.rounds ?? 0} tour(s) · {formatUsd(run.total_cost_usd)}
                 </span>
               </div>
               {run.arret && (
@@ -120,7 +121,7 @@ export default function TicketActivity({
                 <button
                   type="button"
                   onClick={() => onRevoirRun(run.id, ticketId)}
-                  className="mt-0.5 text-mini text-zinc-500 underline hover:text-zinc-300"
+                  className="mt-0.5 text-mini text-zinc-400 underline hover:text-zinc-300"
                 >
                   Revoir le run
                 </button>
@@ -131,7 +132,7 @@ export default function TicketActivity({
       )}
 
       {branch && (
-        <p className="mt-1.5 break-all text-zinc-500">
+        <p className="mt-1.5 break-all text-zinc-400">
           Branche : <code>{branch}</code>
         </p>
       )}
@@ -159,7 +160,7 @@ export default function TicketActivity({
                 précisément la décision qui ne se prend pas par mégarde
                 (ticket-081). */}
             {activity.pr_supported === false ? (
-              <p className="text-zinc-500">
+              <p className="text-zinc-400">
                 Dépôt hébergé sur {activity.forge ?? "une autre forge"} :
                 l'ouverture de pull request n'est pas automatisée ici. La
                 branche du ticket est prête, à pousser quand tu le décides.
@@ -175,19 +176,19 @@ export default function TicketActivity({
             </button>
             )}
             {!branch && (
-              <p className="mt-1 text-zinc-600">
+              <p className="mt-1 text-zinc-400">
                 Lance d'abord le pipeline : il n'y a pas encore de branche.
               </p>
             )}
           </>
         )}
         {activity.autonomy === "merge" ? (
-          <p className="mt-1 text-zinc-600">
+          <p className="mt-1 text-zinc-400">
             Ce projet déclare `autonomy: merge` : l'IDE peut merger lui-même,
             mais seulement sur une CI verte.
           </p>
         ) : (
-          <p className="mt-1 text-zinc-600">
+          <p className="mt-1 text-zinc-400">
             Le merge reste manuel — c'est la seule décision qui n'est pas
             automatisée. Un projet peut en décider autrement dans son
             agents.json.

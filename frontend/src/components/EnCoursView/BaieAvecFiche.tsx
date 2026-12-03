@@ -28,19 +28,19 @@ export default function BaieAvecFiche({ baie, app }: BaieAvecFicheProps) {
           </p>
           {app ? (
             <dl className="grid grid-cols-[5rem_1fr] gap-x-2 font-mono text-mini leading-5">
-              <dt className="text-zinc-500">pid</dt>
+              <dt className="text-zinc-400">pid</dt>
               <dd>{app.pid}</dd>
-              <dt className="text-zinc-500">ports</dt>
+              <dt className="text-zinc-400">ports</dt>
               <dd>{app.ports.length ? app.ports.map((p) => `:${p}`).join(" ") : "—"}</dd>
-              <dt className="text-zinc-500">mémoire</dt>
+              <dt className="text-zinc-400">mémoire</dt>
               <dd>{formaterMo(app.memoire_mo)}</dd>
-              <dt className="text-zinc-500">démarré à</dt>
+              <dt className="text-zinc-400">démarré à</dt>
               <dd>{formaterHeure(app.demarre_a)}</dd>
-              <dt className="text-zinc-500">origine</dt>
+              <dt className="text-zinc-400">origine</dt>
               <dd>{app.origine === "tessera" ? "lancé par Tessera" : "lancé à la main"}</dd>
             </dl>
           ) : (
-            <p className="text-zinc-500">Aucun processus dans l&apos;inventaire.</p>
+            <p className="text-zinc-400">Aucun processus dans l&apos;inventaire.</p>
           )}
         </>
       }

@@ -93,13 +93,13 @@ export default function AgentDialogue({
         <div className="mb-3">
           {isExpired ? (
             <p
-              className="mb-1 text-micro uppercase tracking-wide text-zinc-500"
+              className="mb-1 text-mini uppercase tracking-wide text-zinc-400"
               data-testid="question-expiree"
             >
               Question expirée à {expireLabel} — l'agent a repris sur une hypothèse
             </p>
           ) : (
-            <p className="mb-1 text-micro uppercase tracking-wide text-amber-500">
+            <p className="mb-1 text-mini uppercase tracking-wide text-amber-500">
               L'agent attend votre réponse
             </p>
           )}
@@ -144,7 +144,7 @@ export default function AgentDialogue({
 
       {answerAck === "deposited" && (
         <p
-          className="mb-2 text-micro text-zinc-500"
+          className="mb-2 text-mini text-zinc-400"
           data-testid="answer-ack-deposited"
         >
           Votre réponse a été déposée pour le tour suivant.
@@ -153,7 +153,7 @@ export default function AgentDialogue({
 
       {answerAck === "transmitted" && (
         <p
-          className="mb-2 text-micro text-zinc-500"
+          className="mb-2 text-mini text-zinc-400"
           data-testid="answer-ack-transmitted"
         >
           Réponse transmise à l'agent.
@@ -174,7 +174,7 @@ export default function AgentDialogue({
 
       <label
         htmlFor="dialogue-consigne"
-        className="mb-1 block text-mini text-zinc-500"
+        className="mb-1 block text-mini text-zinc-400"
       >
         Consigne pour le prochain tour
       </label>
@@ -185,7 +185,7 @@ export default function AgentDialogue({
           onChange={(e) => setConsigne(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && envoyerConsigne()}
           placeholder="lue par le prochain agent à parler"
-          className="min-w-0 flex-1 rounded-sm border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200 outline-hidden placeholder:text-zinc-600 focus:border-zinc-600"
+          className="min-w-0 flex-1 rounded-sm border border-zinc-800 bg-zinc-950 px-2 py-1 text-xs text-zinc-200 outline-hidden placeholder:text-zinc-400 focus:border-zinc-600"
         />
         <Button taille="compact"
           onClick={envoyerConsigne}

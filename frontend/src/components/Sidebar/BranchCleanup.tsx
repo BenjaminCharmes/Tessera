@@ -55,7 +55,7 @@ export default function BranchCleanup({ projectId }: BranchCleanupProps) {
 
   return (
     <section className="border-t border-zinc-800 px-3 py-2.5">
-      <p className="mb-1.5 text-mini uppercase tracking-wider text-zinc-500">
+      <p className="mb-1.5 text-mini uppercase tracking-wider text-zinc-400">
         Branches laissées par Tessera
       </p>
 
@@ -65,7 +65,7 @@ export default function BranchCleanup({ projectId }: BranchCleanupProps) {
             {plan.nettoyables.map((b) => (
               <li
                 key={b}
-                className="rounded-sm bg-zinc-800 px-1.5 py-0.5 font-mono text-micro text-zinc-300"
+                className="rounded-sm bg-zinc-800 px-1.5 py-0.5 font-mono text-mini text-zinc-300"
               >
                 {b}
               </li>
@@ -88,15 +88,15 @@ export default function BranchCleanup({ projectId }: BranchCleanupProps) {
       {plan.conservees.length > 0 && (
         <ul className="mt-2 space-y-0.5">
           {plan.conservees.map(([branche, raison]) => (
-            <li key={branche} className="text-micro text-zinc-600">
-              <span className="font-mono text-zinc-500">{branche}</span> — conservée :{" "}
+            <li key={branche} className="text-mini text-zinc-400">
+              <span className="font-mono text-zinc-400">{branche}</span> — conservée :{" "}
               {raison}
             </li>
           ))}
         </ul>
       )}
 
-      {message && <p className="mt-2 text-micro text-green-400">{message}</p>}
+      {message && <p className="mt-2 text-mini text-green-400">{message}</p>}
     </section>
   );
 }

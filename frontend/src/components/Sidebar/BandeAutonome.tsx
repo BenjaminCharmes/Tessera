@@ -34,12 +34,12 @@ export default function BandeAutonome({
 
   return (
     <div className="border-b border-zinc-800 bg-zinc-900 px-3 py-2">
-      <p className="mb-2 text-micro text-zinc-500">
+      <p className="mb-2 text-mini text-zinc-400">
         Aucun ticket en file. L'IDE peut en choisir lui-même, par priorité et
         dépendances.
       </p>
       {githubLie && (
-        <label className="mb-2 flex items-center gap-1.5 text-micro text-zinc-400">
+        <label className="mb-2 flex items-center gap-1.5 text-mini text-zinc-400">
           <input
             type="checkbox"
             checked={depuisGithub}

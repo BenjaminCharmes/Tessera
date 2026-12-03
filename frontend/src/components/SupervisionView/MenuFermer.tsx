@@ -65,7 +65,7 @@ export default function MenuFermer({ entrees, onFermer }: MenuFermerProps) {
       >
         <IconCross size={12} />
         Fermer
-        <span className="rounded-sm bg-zinc-700 px-1 text-micro tabular-nums text-zinc-200">
+        <span className="rounded-sm bg-zinc-700 px-1 text-mini tabular-nums text-zinc-200">
           {totalClos}
         </span>
         <IconChevronDown

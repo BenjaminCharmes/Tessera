@@ -53,7 +53,7 @@ export default function ChoixDuProjet({ vue, projets, onSelectProject }: ChoixDu
                   <span className="font-semibold text-zinc-100">{titre}</span>
                   {sousTitre ? <span className="text-xs text-zinc-400">{sousTitre}</span> : null}
                   {p.description ? (
-                    <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">{p.description}</span>
+                    <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-400">{p.description}</span>
                   ) : null}
                 </span>
               </button>

@@ -73,7 +73,7 @@ def _roles(*, env: bool = True, verts: bool = True, approuve: list[bool] | None 
     async def tester(_: Path) -> tuple[bool, str]:
         return verts, "sortie"
 
-    async def controler(_c: Path, _t: str, _v: bool) -> Controle:
+    async def controler(_c: Path, _t: str, _v: bool, _s: str) -> Controle:
         return Controle(decisions.pop(0), "corrige", 0.1)
 
     return Roles(env=faire_env, coder=coder, tester=tester, controler=controler)
@@ -259,7 +259,7 @@ async def test_silent_control_records_unavailable(
 ) -> None:
     reels = _controler_reel(monkeypatch, tmp_path / "x", reviewer_muet=reviewer_muet)
     with pytest.raises(IndisponibleErreur):
-        await reels.controler(tmp_path, _TICKET, True)
+        await reels.controler(tmp_path, _TICKET, True, "")
     base = _roles()
     roles = Roles(env=base.env, coder=base.coder, tester=base.tester, controler=reels.controler)
     assert (await _cellule(depot, tmp_path, roles)).etat == "indisponible"
@@ -274,3 +274,48 @@ def test_results_without_traces_are_still_read(tmp_path: Path) -> None:
     fichier.write_text("\n".join([json.dumps(ancien), avec]) + "\n", encoding="utf-8")
     lus = cell.lire_resultats(fichier)
     assert lus[0].traces == [] and lus[1].traces == [cell.Trace(1, "r", "s")]
+
+
+def test_extract_failure_keeps_the_verdict_line_under_warnings() -> None:
+    avert = "".join(
+        f"venv/x.py:{i}: PytestDeprecationWarning: loop\n  warnings.warn(msg)\n" for i in range(50)
+    )
+    sortie = "Found 1 error\n" + avert
+    assert "Found 1 error" in cell.extraire_echec(sortie)
+    assert "PytestDeprecationWarning" not in cell.extraire_echec(sortie)
+
+
+@pytest.mark.asyncio
+async def test_red_tests_reach_the_coder_next_round_even_without_control_feedback(
+    depot: tuple[Path, Entree], tmp_path: Path
+) -> None:
+    appels: list[str] = []
+    base = _roles(verts=False, approuve=[False, False, False], appels=appels)
+
+    async def tester(_: Path) -> tuple[bool, str]:
+        return False, "Found 1 error\n"
+
+    async def controler(_c: Path, _t: str, _v: bool, _s: str) -> Controle:
+        return Controle(False, "", 0.1)
+
+    roles = Roles(env=base.env, coder=base.coder, tester=tester, controler=controler)
+    res = await _cellule(depot, tmp_path, roles)
+    assert appels[0] == "" and "Found 1 error" in appels[1]
+    assert all(t.sortie_tests == "Found 1 error" for t in res.traces)
+
+
+@pytest.mark.asyncio
+async def test_control_receives_the_tests_failure_text(depot: tuple[Path, Entree], tmp_path: Path) -> None:
+    recu: list[str] = []
+    base = _roles(approuve=[True])
+
+    async def tester(_: Path) -> tuple[bool, str]:
+        return False, "Found 2 errors\n"
+
+    async def controler(_c: Path, _t: str, _v: bool, sortie: str) -> Controle:
+        recu.append(sortie)
+        return Controle(True, "", 0.0)
+
+    roles = Roles(env=base.env, coder=base.coder, tester=tester, controler=controler)
+    await _cellule(depot, tmp_path, roles)
+    assert recu and "Found 2 errors" in recu[0]

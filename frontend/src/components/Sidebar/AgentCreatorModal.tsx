@@ -95,7 +95,7 @@ export default function AgentCreatorModal({
                 : "Ex : Un agent qui relit le code et vérifie la sécurité…"
             }
             rows={3}
-            className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400 resize-none"
+            className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400 resize-none"
             disabled={loading}
             autoFocus={!hasMessages}
           />

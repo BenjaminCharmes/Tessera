@@ -23,7 +23,7 @@ export default function AdresseDuService({ url, etiquette }: AdresseAnnoncee) {
       title={etiquette ? `${etiquette} · ${url}` : url}
     >
       {etiquette ? (
-        <span className="shrink-0 text-zinc-500">{etiquette}</span>
+        <span className="shrink-0 text-zinc-400">{etiquette}</span>
       ) : null}
       <span className="min-w-0 truncate">{url}</span>
     </LienBouton>

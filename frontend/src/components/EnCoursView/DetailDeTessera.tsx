@@ -51,7 +51,7 @@ export default function DetailDeTessera({ ecran, salle, derniers, onFermer }: De
     >
       <header className="flex items-center gap-3 border-b border-zinc-800 px-4 py-2">
         <h4 className="text-sm font-semibold text-zinc-100">{TITRE[ecran]}</h4>
-        <span className="text-xs text-zinc-500">{lignes.length} ligne{lignes.length > 1 ? "s" : ""}</span>
+        <span className="text-xs text-zinc-400">{lignes.length} ligne{lignes.length > 1 ? "s" : ""}</span>
         <span className="ml-auto">
           <Button taille="compact" onClick={onFermer} aria-label="Fermer le détail">
             Fermer
@@ -59,7 +59,7 @@ export default function DetailDeTessera({ ecran, salle, derniers, onFermer }: De
         </span>
       </header>
       <ol className="max-h-80 overflow-auto py-2 font-mono text-xs leading-relaxed">
-        {lignes.length === 0 && <li className="px-4 text-zinc-500">{VIDE[ecran]}</li>}
+        {lignes.length === 0 && <li className="px-4 text-zinc-400">{VIDE[ecran]}</li>}
         {lignes.map((ligne) => (
           <li key={ligne.cle} className={`whitespace-pre-wrap break-words px-4 ${ligne.ton}`}>
             {ligne.texte}

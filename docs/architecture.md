@@ -2016,7 +2016,11 @@ Un **corpus** fixe l'ensemble d'entrées (fichiers de test du dépôt à une ref
 
 La cellule s'exécute **trois tours au maximum** : codeur, tests, puis reviewer et validateur.
 
+**Corpus gelé** : avant chaque essai réel, le corpus et les bras sont figés (`gel_sha256` du corpus enregistré dans chaque résultat JSONL). Un relancement avec un corpus différent refuse de démarrer (ticket-1058).
+
 **Mode pilote** : un corpus peut marquer des entrées comme `pilote: True` (hors du gel d'essai réel). Lancé avec `--pilote`, le banc relit seulement ces entrées, chacune sur les trois bras, sous un budget limité (`--budget-usd`, par exemple 15 $). C'est un démarrage à coût limité qui détecte les problèmes (env cassé, Smart App Control) avant le gel réel.
+
+**Essai réel** : lancé sans `--pilote`, le banc relit le minimum de **9 entrées non-pilote** du corpus, sur trois bras, soit 27 cellules au plus. Les seuils de décision s'adaptent à cette taille : A est concluant s'il reproduit au moins 7 entrées au premier tour (14 sur 20 en proportion selon ADR-095), avec au maximum 2 exclusions par bras et écart minimum de 2 sur T1. Le budget estimé est d'environ 85 $.
 
 ### Garanties
 
@@ -2028,15 +2032,27 @@ La cellule s'exécute **trois tours au maximum** : codeur, tests, puis reviewer 
 
 ### Traces et sortie des tests
 
-Chaque cellule enregistre ce que chaque tour a dit : le retour du contrôle (reviewer ou validateur) et la sortie des tests (stdout + stderr). Ces traces ne modifient pas le verdict final — elles restent du contexte de débogage — mais permettent de lire ce qui s'est passé quand une cellule s'est arrêtée.
+Chaque cellule enregistre ce que chaque tour a dit : le retour du contrôle (reviewer ou validateur) et la sortie des tests filtrée (stdout + stderr sans les avertissements). Ces traces ne modifient pas le verdict final — elles restent du contexte de débogage — mais permettent de lire ce qui s'est passé quand une cellule s'est arrêtée.
 
-La structure `Trace` porte le numéro du tour (1, 2 ou 3), le message du contrôle, et les 4 000 derniers caractères de la sortie des tests. Les textes longs sont tronqués en gardant leur fin, où les erreurs se concentrent.
+La structure `Trace` porte le numéro du tour (1, 2 ou 3), le message du contrôle, et les 4 000 derniers caractères de la **sortie filtrée** des tests. `extraire_echec()` obtient cette sortie filtrée : elle utilise d'abord le détail de l'erreur si elle existe (fonction de production `extract_failure_details`), sinon elle retire les avertissements Python (`PytestDeprecationWarning`, etc.) et garde le reste, tronqué par la fin où les verdicts se concentrent (ruff, mypy, tsc, pytest).
+
+Les tests rouges d'un tour arrivent au codeur au tour suivant via `_retour_du_tour()`, qui ajoute la sortie filtrée au retour du contrôle sous une section `## Tests en échec`. Cela permet au codeur de voir ce qui a échoué sans relancer les tests lui-même.
 
 Si le provider du reviewer ou du validateur est indisponible (timeout réseau, service fermé), l'erreur `ProviderIndisponible` est attrapée et convertie en `IndisponibleErreur`, ce qui marque la cellule comme `indisponible` plutôt que de l'arrêter net. Les traces enregistrées jusqu'à ce point restent lisibles.
 
+### Rôles réels en cellule
+
+Le banc exécute le codeur, le reviewer et le validateur dans le contexte du corpus temporaire. Contrairement au mode de test du banc (doubles des rôles), le banc réel utilise les mêmes instances qu'en production (ticket-1066) :
+
+- **Reviewer** : reçoit `OUTILS_DE_RELECTURE` (accès en lecture au dépôt et au diff complet), et non pas `allow_tools=False`. Il valide le code produit par le codeur et les résultats des tests.
+- **Validateur** : reçoit un `TestResult` (non `None`) construit depuis le verdict et la sortie filtrée des tests de la copie. Il juge chaque critère du ticket en ayant connaissance de l'état réel des tests.
+- **Contexte du reviewer** : il voit le diff complet et le verdict des tests (verts ou rouges, avec l'extrait d'erreur si rouges).
+
+Cet alignement avec la production garantit que les résultats du banc refont ce que le codeur, le reviewer et le validateur font réellement lors d'un run d'ide-core.
+
 ### Décision et rapport
 
-`banc_codeur_decision.py` lit le corpus et les résultats JSONL, applique la règle de décision (ADR-095, §6) : non concluant → meilleur → moins cher → garder A. Elle produit un rapport Markdown avec tableau des mesures par bras et recommandation, humaine par essence.
+`banc_codeur_decision.py` lit le corpus et les résultats JSONL, applique la règle de décision (ADR-095, §6, adaptée au corpus réduit) : non concluant → meilleur → moins cher → garder A. Pour 9 entrées réelles : A est concluant si 7 au moins sont reproductibles au premier tour (14 sur 20 en proportion selon l'ADR, ticket-1058) ; max 2 exclusions par bras (au lieu de 4) ; écart minimum de 2 sur T1 (au lieu de 3). Elle produit un rapport Markdown avec tableau des mesures par bras et recommandation, humaine par essence.
 
 ## Récupération de l'historique d'un run (ticket-280, ticket-281, ticket-327)
 

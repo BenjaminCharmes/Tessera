@@ -3,7 +3,7 @@ import RegionTitle from "../../design/RegionTitle";
 import StatusPill from "../../design/ui/StatusPill";
 import LienTicket from "../../design/ui/LienTicket";
 import type { PipelineRun, Project, Ticket } from "../../types/api";
-import { formatCout, formatDate } from "../../lib/format";
+import { formatDate, formatUsdOuTiret } from "../../lib/format";
 import CapturesDuRun from "./CapturesDuRun";
 import {
   etatDuRun,
@@ -76,7 +76,7 @@ export default function DetailDuRun({ run, ticket, project }: DetailDuRunProps) 
 
       <div className="grid grid-cols-3 gap-2.5">
         <Chiffre libelle="Durée" valeur={formatDuree(run)} />
-        <Chiffre libelle="Coût" valeur={formatCout(run.total_cost_usd)} />
+        <Chiffre libelle="Coût" valeur={formatUsdOuTiret(run.total_cost_usd)} />
         <Chiffre libelle="Tours" valeur={run.rounds === null ? "—" : String(run.rounds)} />
       </div>
 
@@ -89,7 +89,7 @@ export default function DetailDuRun({ run, ticket, project }: DetailDuRunProps) 
       <CapturesDuRun projectId={project?.id ?? null} ticketId={run.ticket_id} />
 
       <section className="flex min-h-0 flex-1 flex-col">
-        <div className="mb-2 text-mini font-semibold uppercase tracking-wider text-zinc-500">
+        <div className="mb-2 text-mini font-semibold uppercase tracking-wider text-zinc-400">
           Fil du run
         </div>
         <div className="min-h-0 flex-1 overflow-hidden rounded-md border border-zinc-800">

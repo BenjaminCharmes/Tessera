@@ -24,7 +24,7 @@ function TexteDuCritere({ texte }: { texte: string }) {
     <>
       {texte.split("`").map((morceau, i) =>
         i % 2 === 1 ? (
-          <code key={i} className="rounded-sm bg-zinc-800 px-0.5 font-mono text-micro text-zinc-100">
+          <code key={i} className="rounded-sm bg-zinc-800 px-0.5 font-mono text-mini text-zinc-100">
             {morceau}
           </code>
         ) : (
@@ -42,7 +42,7 @@ function LigneDuCritere({ ligne, rang }: { ligne: LigneDuTableau; rang: number }
       <span aria-hidden="true" className={`mt-1.5 size-1.5 shrink-0 rounded-full ${PUCES[ligne.etat]}`} />
       <span>
         <TexteDuCritere texte={ligne.texte || `Critère ${rang + 1}`} />
-        <span className="text-zinc-500"> — {etatDit(ligne.etat)}</span>
+        <span className="text-zinc-400"> — {etatDit(ligne.etat)}</span>
       </span>
     </li>
   );

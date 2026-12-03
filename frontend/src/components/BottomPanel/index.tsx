@@ -163,7 +163,8 @@ export default function BottomPanel({ events, projetLabel }: BottomPanelProps) {
   }, [ferme, setDeplie]);
 
   return (
-    <div
+    <section
+      aria-label="Journal du pipeline"
       className={`flex flex-col bg-zinc-950 border-t border-zinc-700 ${
         deplie ? "h-[180px]" : "h-8"
       }`}
@@ -195,7 +196,7 @@ export default function BottomPanel({ events, projetLabel }: BottomPanelProps) {
       {deplie && (
         <div className="flex-1 overflow-y-auto px-4 py-2 text-xs font-mono">
           {lines.length === 0 ? (
-            <span className="text-zinc-700">— en attente d'un pipeline —</span>
+            <span className="text-zinc-400">— en attente d'un pipeline —</span>
           ) : (
             lines.map((line, i) => (
               <div key={i} className="text-zinc-400 leading-5">
@@ -206,6 +207,6 @@ export default function BottomPanel({ events, projetLabel }: BottomPanelProps) {
           <div ref={bottomRef} />
         </div>
       )}
-    </div>
+    </section>
   );
 }
