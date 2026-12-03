@@ -5,6 +5,9 @@ import { DUREE_DE_LA_COPIE_MS } from "../../lib/bureau/copie";
 import Piece from "./Piece";
 import { T0, etatAuTourDeux } from "./etatsDeTest";
 
+// jsdom 31 écrit « translate(128px) » là où jsdom 30 écrivait « translate(128px, 0px) ».
+const TRANSLATE_128 = /^translate\(128px(, 0px)?\)$/;
+
 beforeEach(() => {
   // Les décalages des agents suivent l'échelle des sprites, qui dépend de la largeur : celle d'un grand écran.
   vi.stubGlobal("innerWidth", 2400);
@@ -34,7 +37,7 @@ describe("Piece review handed back to the coder", () => {
     expect(reviewer.querySelector('[data-mains="feuille"]')).not.toBeNull();
     // Le poste du codeur est la première colonne : l'agent se tient à sa droite, pas devant le sien.
     // Décalage réglé à l'échelle 1,5, rendu à l'échelle plafond 1,3 (ticket-898).
-    expect(reviewer.style.transform).toBe("translate(128px, 0px)");
+    expect(reviewer.style.transform).toMatch(TRANSLATE_128);
     expect(container.querySelectorAll('[data-objet="feuille"]')).toHaveLength(1);
   });
 
@@ -57,7 +60,7 @@ describe("Piece review handed back to the coder", () => {
     const reviewer = agent(container, "reviewer");
     expect(reviewer).not.toHaveAttribute("data-objet");
     expect(reviewer.dataset.activite).not.toBe("copie");
-    expect(reviewer.style.transform).not.toBe("translate(128px, 0px)");
+    expect(reviewer.style.transform).not.toMatch(TRANSLATE_128);
     expect(screen.queryByText(/rend sa copie/)).toBeNull();
   });
 
@@ -67,7 +70,7 @@ describe("Piece review handed back to the coder", () => {
 
     const validateur = agent(container, "validateur");
     expect(validateur).toHaveAttribute("data-objet", "feuille");
-    expect(validateur.style.transform).toBe("translate(128px, 0px)");
+    expect(validateur.style.transform).toMatch(TRANSLATE_128);
     expect(screen.getByText("tour 2 — le validateur rend sa copie")).toBeInTheDocument();
     expect(container.querySelector('[data-agent="reviewer"]')).not.toHaveAttribute("data-objet");
   });
