@@ -1,14 +1,15 @@
 ---
-id: ticket-1080
-title: "A project's name reads its CLAUDE.md title with a middle dot instead of an em dash"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
+created: 2026-12-03
 depends_on: []
 estimated_days: 0.25
-created: 2026-12-03
+id: ticket-1080
+pr_number: 1324
+priority: low
+status: done
+title: A project's name reads its CLAUDE.md title with a middle dot instead of an
+  em dash
+type: fix
 ---
 
 # ticket-1080 — Le nom d'un projet remplace le tiret cadratin de son titre par un point médian
