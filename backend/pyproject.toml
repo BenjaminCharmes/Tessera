@@ -91,7 +91,9 @@ line-length = 160
 select = ["E", "F", "I", "B", "UP"]
 # E501 : le code dépasse largement 88 colonnes ; le formateur fera l'objet
 # d'un ticket séparé, ce ticket ne réécrit pas le backend.
-ignore = ["E501"]
+# UP042 (ruff 0.17) : passer `(str, Enum)` en `StrEnum` change `str()` et les
+# f-strings des membres ; à faire dans un ticket qui relit chaque usage.
+ignore = ["E501", "UP042"]
 
 [tool.ruff.lint.flake8-bugbear]
 # B008 : les valeurs par défaut FastAPI sont des appels, par conception.
