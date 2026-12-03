@@ -2350,6 +2350,16 @@ Le streaming des tokens peut générer des centaines d'événements par seconde.
 Ces trois changements réduisent les rendus de plusieurs centaines par seconde à **un seul** par cycle d'image, tout en préservant la cohérence de l'état et la traçabilité des événements critiques.
 
 
+## Compression Gzip des réponses volumineuses (ticket-1082)
+
+Les listes de tickets peuvent être volumineuses : `/api/v1/projects/{project_id}/tickets` répond en JSON non compressé qui peut atteindre plusieurs Mo pour les gros projets (3 Mo observé pour 1 050 tickets). Sans compression, la latence approchait 2 secondes, dont 0,3 s seulement pour lire les fichiers depuis le disque.
+
+Le middleware `ImageSafeGZipMiddleware` (dans `backend/src/tessera/utils/compression.py`) compresse toutes les réponses au-dessus de 1 Ko avec Gzip, **sauf les images**. Les images sont déjà compressées : les repasser en Gzip coûte du CPU sans gain appréciable. Le middleware inspecte le `Content-Type` pour identifier et exclure toutes les `image/*`.
+
+Parallèlement, `list_tickets` retourne une `Response` avec le JSON pré-encodé par `model_dump_json()`, évitant la seconde validation de Pydantic. C'est un pattern courant pour les grosses listes : il vaut mieux encoder une seule fois que faire valider le schéma sur le volume complet.
+
+Le middleware s'ajoute dans `main.py` au plus haut niveau et s'applique à tous les endpoints. Les WebSocket ne sont pas affectées : le middleware ASGI les laisse transparentes.
+
 ## Chargement dynamique du frontend (ticket-355)
 
 Monaco et les composants centraux du panel d'édition (`Editor`, `DiffView`, `StatsView`, `ChatPanel`) ne sont plus chargés au démarrage global de l'application. Chacun utilise `React.lazy()` et `Suspense` pour se charger à la demande — la première ouverture du composant déclenche le chargement de son code source, pendant qu'un état de chargement sobre s'affiche (`zinc`, ADR-026).

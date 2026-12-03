@@ -1,15 +1,16 @@
 ---
-id: ticket-1082
-title: "The ticket list answers faster: compressed responses and no second validation of the list"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-03
 depends_on: []
 estimated_days: 1
-created: 2026-12-03
+id: ticket-1082
 plan: true
+pr_number: 1327
+priority: medium
+status: done
+title: 'The ticket list answers faster: compressed responses and no second validation
+  of the list'
+type: fix
 ---
 
 # ticket-1082 — Une liste de tickets plus rapide
