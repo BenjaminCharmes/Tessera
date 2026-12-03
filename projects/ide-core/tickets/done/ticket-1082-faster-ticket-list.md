@@ -5,7 +5,7 @@ depends_on: []
 estimated_days: 1
 id: ticket-1082
 plan: true
-pr_number: null
+pr_number: 1327
 priority: medium
 status: done
 title: 'The ticket list answers faster: compressed responses and no second validation
