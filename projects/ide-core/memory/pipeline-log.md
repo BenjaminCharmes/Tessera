@@ -11343,3 +11343,20 @@ error: Please commit or stash them.
 - 2026-12-03 09:40:33 UTC — [ticket-1080] documentation: 0 fichier(s) (39577ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-03 09:40:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-03 09:40:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-03 09:47:43 UTC — [ide-core] ticket-1080 PR #1324 mergée (CI verte)
+- 2026-12-03 16:31:19 UTC — [ticket-1082] branche ticket-1082-the-ticket-list-answers-faster-compressed-respon
+- 2026-12-03 16:32:37 UTC — [ticket-1082] plan rendu (74187ms)
+- 2026-12-03 16:32:38 UTC — [ticket-1082] tour 1 — codeur démarré
+- 2026-12-03 16:37:39 UTC — [ticket-1082] tour 1 — codeur terminé (300765ms)
+- 2026-12-03 16:41:46 UTC — [ticket-1082] testeur: dur�es : ruff 0 s, pytest 196 s ; impact depuis base : 97 fichier(s) de test
+- 2026-12-03 16:41:46 UTC — [ticket-1082] tests rouges au tour 1
+- 2026-12-03 16:41:46 UTC — [ticket-1082] tour 2 — codeur démarré
+- 2026-12-03 16:42:35 UTC — [ticket-1082] tour 2 — codeur terminé (48061ms)
+- 2026-12-03 16:45:59 UTC — [ticket-1082] testeur: dur�es : ruff 0 s, mypy 18 s, mypy-linux 20 s, pytest 160 s ; impact depuis base : 98 fichier(s) de test
+- 2026-12-03 16:46:13 UTC — [ticket-1082] securite: PASS — Le middleware gzip ne traite que les requêtes HTTP, laisse passer les WebSockets (13438ms)
+- 2026-12-03 16:46:14 UTC — [ticket-1082] tour 2 — reviewer démarré
+- 2026-12-03 16:46:33 UTC — [ticket-1082] tour 2 — reviewer terminé (19484ms)
+- 2026-12-03 16:46:36 UTC — [ticket-1082] validateur: fichiers cités joints : routers/captures.py, backend/src/tessera/main.py
+- 2026-12-03 16:46:36 UTC — [ticket-1082] validateur: APPROVED — Les quatre critères sont satisfaits. Un test vérifie la compression gzip sur la  (22577ms)
+- 2026-12-03 16:46:37 UTC — [ticket-1082] APPROVED après 2 tour(s)
+- 2026-12-03 16:47:28 UTC — [ticket-1082] leçons: une leçon proposée
