@@ -11360,3 +11360,6 @@ error: Please commit or stash them.
 - 2026-12-03 16:46:36 UTC — [ticket-1082] validateur: APPROVED — Les quatre critères sont satisfaits. Un test vérifie la compression gzip sur la  (22577ms)
 - 2026-12-03 16:46:37 UTC — [ticket-1082] APPROVED après 2 tour(s)
 - 2026-12-03 16:47:28 UTC — [ticket-1082] leçons: une leçon proposée
+- 2026-12-03 16:49:31 UTC — [ticket-1082] documentation: 1 fichier(s) (98062ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-03 16:49:31 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-03 16:49:31 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
