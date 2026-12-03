@@ -1,4 +1,4 @@
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "../../types/api";
 import { useChat } from "../../hooks/useChat";
@@ -56,10 +56,14 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
 
   return (
     <div className="h-full flex flex-col overflow-hidden bg-zinc-900">
-      <header className={`${BAND} justify-between gap-2 border-b border-zinc-800 px-3`}>
-        <span className="text-xs font-medium text-zinc-300">
-          Chat — {project.id}
-        </span>
+      <EnTeteDeVue
+        titre={
+          <>
+            Chat{" "}
+            <span className="font-normal text-zinc-400">— {project.id}</span>
+          </>
+        }
+      >
         {chat.maxUsd > 0 && (
           <span
             className={`text-mini tabular-nums ${
@@ -70,7 +74,7 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
             {formatUsd(chat.spentUsd)} / {formatUsd(chat.maxUsd)}
           </span>
         )}
-      </header>
+      </EnTeteDeVue>
 
       {chat.sansOutils && (
         <p className="border-b border-zinc-800 bg-zinc-800/60 px-3 py-2 text-xs text-zinc-300">

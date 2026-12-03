@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Chargement, Erreur, Vide } from "../../design/ui/ViewState";
 import Button from "../../design/ui/Button";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { api } from "../../lib/api";
 import { notifierProjetsModifies } from "../../hooks/useProjects";
 import { useEtatPersistant } from "../../hooks/useEtatPersistant";
@@ -40,6 +41,9 @@ const AUCUN: ProjectOverview[] = [];
 const lireVueDEnsemble = () => api.projects.overview();
 
 const GRILLE = "grid gap-3 grid-cols-[repeat(auto-fill,minmax(18rem,1fr))]";
+
+const BOUTON =
+  "rounded-sm bg-zinc-700 px-3 py-1 text-xs text-zinc-200 transition-colors hover:bg-zinc-600";
 
 /**
  * La vue Projets du centre : une carte par projet — ticket-399.
@@ -186,13 +190,19 @@ export default function ProjetsView({
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
+      <EnTeteDeVue titre="Projets">
+        <button type="button" onClick={() => setModale("import")} className={BOUTON}>
+          Importer un projet
+        </button>
+        <button type="button" onClick={() => setModale("creation")} className={BOUTON}>
+          Créer un projet
+        </button>
+      </EnTeteDeVue>
       <BarreProjets
         filtres={filtres}
         pastilles={pastilles}
         total={data.length}
         onChange={setFiltres}
-        onImporter={() => setModale("import")}
-        onCreer={() => setModale("creation")}
       />
       <ModalesDeProjet
         ouverte={modale}
