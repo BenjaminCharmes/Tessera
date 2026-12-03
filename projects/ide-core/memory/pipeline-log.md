@@ -11329,3 +11329,14 @@ error: Please commit or stash them.
 - 2026-12-02 16:08:56 UTC — [ticket-1076] APPROVED après 2 tour(s)
 - 2026-12-02 16:09:21 UTC — [ticket-1076] leçons: une leçon proposée
 - 2026-12-02 16:09:54 UTC — [ticket-1076] documentation: 0 fichier(s) (170ms)
+- 2026-12-02 16:30:29 UTC — [ide-core] ticket-1076 PR #1321 mergée (CI verte)
+- 2026-12-03 09:33:41 UTC — [ticket-1080] branche ticket-1080-a-project-s-name-reads-its-claude-md-title-with
+- 2026-12-03 09:33:48 UTC — [ticket-1080] tour 1 — codeur démarré
+- 2026-12-03 09:35:14 UTC — [ticket-1080] tour 1 — codeur terminé (85172ms)
+- 2026-12-03 09:38:41 UTC — [ticket-1080] testeur: dur�es : ruff 0 s, mypy 48 s, pytest 49 s, mypy-linux 107 s ; impact depuis base : 21 fichier(s) de test
+- 2026-12-03 09:38:49 UTC — [ticket-1080] securite: PASS — Le diff change seulement l'affichage du titre extrait d'un CLAUDE.md : les tiret (7484ms)
+- 2026-12-03 09:38:50 UTC — [ticket-1080] tour 1 — reviewer démarré
+- 2026-12-03 09:39:10 UTC — [ticket-1080] tour 1 — reviewer terminé (19500ms)
+- 2026-12-03 09:39:31 UTC — [ticket-1080] validateur: fichiers cités joints : extraction_claude_md.py, backend/tests/test_project_loader_decoupe.py, CLAUDE.md, gabarits_projet.py
+- 2026-12-03 09:39:31 UTC — [ticket-1080] validateur: APPROVED — Les cinq critères d'acceptation sont satisfaits. Le diff ajoute le regex _SEPARA (40375ms)
+- 2026-12-03 09:39:32 UTC — [ticket-1080] APPROVED après 1 tour(s)
