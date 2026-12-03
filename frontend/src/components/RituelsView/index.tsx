@@ -1,6 +1,7 @@
 import type { Rituel } from "../../lib/apiRituels";
 import type { Project } from "../../types/api";
 import type { UseRituelsResult } from "../../hooks/useRituels";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import RegionTitle from "../../design/RegionTitle";
 import CarteRituel from "./CarteRituel";
 import { libelleDeDate, libelleDuRythme } from "./format";
@@ -44,53 +45,53 @@ export default function RituelsView({ rituels, projets, onOpenProject }: Rituels
   const faits = liste.filter((r) => r.statut === "fait").sort(parDate("fait_le", -1));
 
   return (
-    <div className="h-full overflow-y-auto p-6">
-      <h2 className="mb-4">
-        <RegionTitle>Rituels</RegionTitle>
-      </h2>
-      {synchro === "locale" ? (
-        <p className="-mt-3 mb-4 text-xs text-zinc-400">
-          État gardé sur ce PC seulement : la synchronisation GitHub n'est pas active.
-        </p>
-      ) : null}
-      {erreur ? (
-        <p role="alert" className="mb-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-200">
-          {erreur}
-        </p>
-      ) : null}
-      <Section titre="À faire">
-        {aFaire.length === 0 ? (
-          <p className="text-sm text-zinc-400">Rien en retard.</p>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {aFaire.map((r) => (
-              <CarteRituel
-                key={r.id}
-                rituel={r}
-                projets={projets}
-                interruptions={interruptions}
-                onOpenProject={onOpenProject}
-                onFait={(id) => void fait(id)}
-                onReporter={(id) => void reporter(id)}
-              />
+    <div className="flex h-full flex-col overflow-hidden">
+      <EnTeteDeVue titre="Rituels" />
+      <div className="min-h-0 flex-1 overflow-y-auto p-6">
+        {synchro === "locale" ? (
+          <p className="mb-4 text-xs text-zinc-400">
+            État gardé sur ce PC seulement : la synchronisation GitHub n'est pas active.
+          </p>
+        ) : null}
+        {erreur ? (
+          <p role="alert" className="mb-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-200">
+            {erreur}
+          </p>
+        ) : null}
+        <Section titre="À faire">
+          {aFaire.length === 0 ? (
+            <p className="text-sm text-zinc-400">Rien en retard.</p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {aFaire.map((r) => (
+                <CarteRituel
+                  key={r.id}
+                  rituel={r}
+                  projets={projets}
+                  interruptions={interruptions}
+                  onOpenProject={onOpenProject}
+                  onFait={(id) => void fait(id)}
+                  onReporter={(id) => void reporter(id)}
+                />
+              ))}
+            </ul>
+          )}
+        </Section>
+        <Section titre="À venir">
+          <ul>
+            {aVenir.map((r) => (
+              <LigneSimple key={r.id} rituel={r} quand={libelleDeDate(r.prochaine)} />
             ))}
           </ul>
-        )}
-      </Section>
-      <Section titre="À venir">
-        <ul>
-          {aVenir.map((r) => (
-            <LigneSimple key={r.id} rituel={r} quand={libelleDeDate(r.prochaine)} />
-          ))}
-        </ul>
-      </Section>
-      <Section titre="Faits récemment">
-        <ul>
-          {faits.map((r) => (
-            <LigneSimple key={r.id} rituel={r} quand={libelleDeDate(r.fait_le)} />
-          ))}
-        </ul>
-      </Section>
+        </Section>
+        <Section titre="Faits récemment">
+          <ul>
+            {faits.map((r) => (
+              <LigneSimple key={r.id} rituel={r} quand={libelleDeDate(r.fait_le)} />
+            ))}
+          </ul>
+        </Section>
+      </div>
     </div>
   );
 }

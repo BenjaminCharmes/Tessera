@@ -11363,3 +11363,17 @@ error: Please commit or stash them.
 - 2026-12-03 16:49:31 UTC — [ticket-1082] documentation: 1 fichier(s) (98062ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-03 16:49:31 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
 - 2026-12-03 16:49:31 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-03 16:54:48 UTC — [ticket-1082] livraison: arrêt — PR #1327 non mergée : CI failing : la PR #1327 reste ouverte.
+- 2026-12-03 17:15:55 UTC — [ticket-1084] branche ticket-1084-every-main-view-opens-with-the-same-top-bar-proj
+- 2026-12-03 17:15:58 UTC — [ticket-1084] tour 1 — codeur démarré
+- 2026-12-03 17:19:37 UTC — [ticket-1084] tour 1 — codeur terminé (218484ms)
+- 2026-12-03 17:23:28 UTC — [ticket-1084] testeur: dur�es : tsc 18 s, eslint 30 s, vitest 140 s
+- 2026-12-03 17:23:35 UTC — [ticket-1084] securite: PASS — Ce diff réorganise seulement l'interface. Il ajoute un composant d'en-tête commu (6233ms)
+- 2026-12-03 17:23:36 UTC — [ticket-1084] tour 1 — reviewer démarré
+- 2026-12-03 17:23:56 UTC — [ticket-1084] tour 1 — reviewer terminé (20030ms)
+- 2026-12-03 17:24:16 UTC — [ticket-1084] validateur: fichiers cités joints : frontend/src/design/EnTeteDeVue.tsx, EnteteSupervision.tsx, ProjetsView/index.tsx, EnCoursView/index.tsx, RituelsView/index.tsx, ChatPanel/index.tsx
+- 2026-12-03 17:24:16 UTC — [ticket-1084] validateur: APPROVED — Le composant EnTeteDeVue a été créé et correctement intégré aux cinq vues. Les t (40500ms)
+- 2026-12-03 17:24:17 UTC — [ticket-1084] APPROVED après 1 tour(s)
+- 2026-12-03 17:27:42 UTC — [ticket-1084] documentation: 0 fichier(s) (182625ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-03 17:27:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (193222 caractères)
+- 2026-12-03 17:27:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)

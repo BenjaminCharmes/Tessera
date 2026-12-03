@@ -1,14 +1,15 @@
 ---
-id: ticket-1084
-title: "Every main view opens with the same top bar: Projets, En cours, Rituels and Chat follow Supervision"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-03
 depends_on: []
 estimated_days: 1
-created: 2026-12-03
+id: ticket-1084
+pr_number: 1329
+priority: medium
+status: done
+title: 'Every main view opens with the same top bar: Projets, En cours, Rituels and
+  Chat follow Supervision'
+type: fix
 ---
 
 # ticket-1084 — La même barre du haut sur chaque vue

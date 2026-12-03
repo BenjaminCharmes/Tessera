@@ -87,6 +87,19 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
+describe("ProjetsView — top bar (ticket-1084)", () => {
+  it("puts the Projets title and both add buttons in the same header", async () => {
+    afficher();
+    await screen.findAllByRole("article");
+
+    const entete = screen.getByText("Projets").closest("header");
+    expect(entete).not.toBeNull();
+    const barre = within(entete as HTMLElement);
+    expect(barre.getByRole("button", { name: "Importer un projet" })).toBeInTheDocument();
+    expect(barre.getByRole("button", { name: "Créer un projet" })).toBeInTheDocument();
+  });
+});
+
 describe("ProjetsView — adding a project (ticket-586)", () => {
   it("opens the creation modal and makes the created project active", async () => {
     const { onSelectProject, onProjectCreated } = afficher();
