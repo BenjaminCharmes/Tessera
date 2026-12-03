@@ -3,13 +3,15 @@
 Ticket-1055, ADR-095, design §3, §5, §7. The cell talks to its roles through
 `Roles`, a bundle of async callables: no push, no PR, no `RunLock`, no SQLite
 and no `Orchestrator` can be reached from here. Real roles live in
-`banc_codeur_roles.py`; tests pass doubles. Nothing here imports `tessera`.
+`banc_codeur_roles.py`; tests pass doubles. The only `tessera` import is the
+read-only failure extractor shared with the production tester.
 """
 from __future__ import annotations
 
 import io
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -21,6 +23,8 @@ from pathlib import Path
 from typing import Any
 
 from banc_codeur_corpus import CorpusInvalide, Entree, somme_texte, texte_ticket
+
+from tessera.services.verification.sortie_de_test import extract_failure_details
 
 MAX_TOURS = 3
 MAX_TRACE = 4000
@@ -56,7 +60,7 @@ class Roles:
     env: Callable[[Path], Awaitable[bool]]
     coder: Callable[[Path, str, str], Awaitable[Appel]]
     tester: Callable[[Path], Awaitable[tuple[bool, str]]]
-    controler: Callable[[Path, str, bool], Awaitable[Controle]]
+    controler: Callable[[Path, str, bool, str], Awaitable[Controle]]
 
 
 @dataclass(frozen=True)
@@ -71,6 +75,32 @@ class Trace:
 def tronquer(texte: str, plafond: int = MAX_TRACE) -> str:
     """Keeps the end of `texte`, where a test run says what failed."""
     return texte[-plafond:] if len(texte) > plafond else texte
+
+
+_AVERTISSEMENT = re.compile(r"Warning:")
+
+
+def _sans_avertissements(sortie: str) -> str:
+    """Drops `...Warning:` lines and the `warnings.warn(...)` line that follows."""
+    gardees: list[str] = []
+    saute = False
+    for ligne in sortie.splitlines():
+        if saute and ligne.strip().startswith("warnings.warn("):
+            saute = False
+            continue
+        saute = bool(_AVERTISSEMENT.search(ligne))
+        if not saute:
+            gardees.append(ligne)
+    return "\n".join(gardees)
+
+
+def extraire_echec(sortie: str) -> str:
+    """What failed in a test run: the production extractor, else the output minus warnings.
+
+    The fallback keeps the end, where a runner prints its verdict (ruff, mypy, tsc).
+    """
+    detail = extract_failure_details(sortie)
+    return detail if detail.strip() else tronquer(_sans_avertissements(sortie))
 
 
 @dataclass
@@ -181,6 +211,13 @@ def lire_ticket(depot: Path, entree: Entree) -> str:
     return texte
 
 
+def _retour_du_tour(retour: str, tests_verts: bool, echec: str) -> str:
+    """Feedback for the next round: the controls' remark, then the red tests' failure text."""
+    if tests_verts or not echec.strip():
+        return retour
+    return "\n\n".join(x for x in (retour, f"## Tests en échec\n{echec}") if x)
+
+
 async def _tours(roles: Roles, cwd: Path, ticket: str, res: Resultat) -> None:
     retour, tests_verts = "", False
     for tour in range(1, MAX_TOURS + 1):
@@ -194,16 +231,17 @@ async def _tours(roles: Roles, cwd: Path, ticket: str, res: Resultat) -> None:
             res.etat = "plafond_cellule"
             return
         tests_verts, sortie = await roles.tester(cwd)
-        controle = await roles.controler(cwd, ticket, tests_verts)
+        echec = extraire_echec(sortie)
+        controle = await roles.controler(cwd, ticket, tests_verts, echec)
         res.cout_controles_usd += controle.cout_usd
         res.tests_verts = tests_verts
-        res.traces.append(Trace(tour, tronquer(controle.retour), tronquer(sortie)))
+        res.traces.append(Trace(tour, tronquer(controle.retour), echec))
         res.approuve_final = tests_verts and controle.approuve
         if tour == 1:
             res.approuve_t1 = res.approuve_final
         if res.approuve_final or res.cout_usd > PLAFOND_CELLULE_USD:
             break
-        retour = controle.retour
+        retour = _retour_du_tour(controle.retour, tests_verts, echec)
     if res.cout_usd > PLAFOND_CELLULE_USD:
         res.etat = "plafond_cellule"
 

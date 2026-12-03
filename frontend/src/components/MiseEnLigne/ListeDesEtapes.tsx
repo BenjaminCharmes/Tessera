@@ -26,7 +26,7 @@ export default function ListeDesEtapes({ etapes }: { etapes: EtapeMiseEnLigne[] 
             data-etat-etape={etape.state}
             className="flex items-start gap-3 py-2.5"
           >
-            <span className="w-5 shrink-0 pt-0.5 text-xs text-zinc-500">{i + 1}</span>
+            <span className="w-5 shrink-0 pt-0.5 text-xs text-zinc-400">{i + 1}</span>
             <div className="min-w-0 flex-1">
               <p className="text-corps text-zinc-100">{nomDEtape(etape.step)}</p>
               {etape.detail && (

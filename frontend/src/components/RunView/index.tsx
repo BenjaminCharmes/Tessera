@@ -36,7 +36,7 @@ export default function RunView({ stream, projectId }: RunViewProps) {
             </span>
           )}
           {stream.ticketId && (
-            <span className="font-mono text-zinc-500">
+            <span className="font-mono text-zinc-400">
               <LienTicket projectId={projectId ?? null} ticketId={stream.ticketId} />
             </span>
           )}
@@ -62,7 +62,7 @@ export default function RunView({ stream, projectId }: RunViewProps) {
 
       <div className="min-h-0 flex-1 overflow-y-auto py-3">
         {entries.length === 0 && (
-          <p className="px-4 text-xs text-zinc-500">
+          <p className="px-4 text-xs text-zinc-400">
             Le run démarre : la branche se crée et le premier agent se prépare.
           </p>
         )}

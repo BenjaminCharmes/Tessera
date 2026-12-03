@@ -55,7 +55,7 @@ describe("StatsView", () => {
 
     const tile = (await screen.findByText("Tokens entrants")).parentElement;
     expect(tile).toHaveTextContent("3 779");
-    expect(screen.getByText("dont chat 0.10 $")).toBeInTheDocument();
+    expect(screen.getByText("dont chat 0,10 $")).toBeInTheDocument();
     expect(screen.getByText("Taux d'approbation").parentElement).toHaveTextContent("50 %");
     expect(screen.getByRole("region", { name: "Dépense par jour" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Tokens par jour" })).toBeInTheDocument();
@@ -63,6 +63,17 @@ describe("StatsView", () => {
     expect(within(runs).getByText("ticket-007")).toBeInTheDocument();
     // Un seul projet : le ventiler par projet n'apprendrait rien.
     expect(screen.queryByRole("region", { name: "Dépense par projet" })).toBeNull();
+  });
+
+  it("shows the spend per agent as one bar row per agent, without the donut legend", async () => {
+    stats.mockResolvedValue(payload());
+
+    render(<StatsView projectId="p" days={30} />);
+
+    const card = await screen.findByRole("region", { name: "Dépense par agent" });
+    expect(within(card).getByText("codeur")).toBeInTheDocument();
+    expect(within(card).getByText("reviewer")).toBeInTheDocument();
+    expect(within(card).queryByText("au total")).toBeNull();
   });
 
   it("keeps the page's shape with skeletons while the figures load (ticket-735)", () => {

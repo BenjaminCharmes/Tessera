@@ -181,7 +181,7 @@ function Pastille({ etat, label }: PastilleProps) {
   const ring: Record<EtatEtape, string> = {
     done: "bg-green-600 text-green-100",
     active: "bg-blue-500 text-blue-100 animate-pulse",
-    todo: "bg-zinc-700 text-zinc-500",
+    todo: "bg-zinc-700 text-zinc-400",
     rejected: "bg-red-600 text-red-100",
   };
 
@@ -194,7 +194,7 @@ function Pastille({ etat, label }: PastilleProps) {
         {etat === "done" && <IconCheck size={10} />}
         {etat === "rejected" && <IconCross size={10} />}
       </div>
-      <span className="text-micro text-zinc-500 leading-none">{label}</span>
+      <span className="text-mini text-zinc-400 leading-none">{label}</span>
     </div>
   );
 }

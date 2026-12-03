@@ -119,7 +119,7 @@ export default function AgentPanel({
           Agents
           {ticketId && (
             <span
-              className="ml-2 min-w-0 truncate font-normal normal-case text-zinc-600"
+              className="ml-2 min-w-0 truncate font-normal normal-case text-zinc-400"
               title={ticketTitre ?? undefined}
             >
               — {ticketId}
@@ -130,14 +130,14 @@ export default function AgentPanel({
         <div className="flex items-center gap-2">
           <QuotaBadge quota={quota} />
           {project && !ticketId && (
-            <span className="text-xs text-zinc-600">{project.name}</span>
+            <span className="text-xs text-zinc-400">{project.name}</span>
           )}
           {(runClosed || status === "error") && (
             <button
               onClick={clear}
               title="Effacer le run"
               aria-label="Effacer le run"
-              className="text-zinc-600 hover:text-zinc-300 transition-colors text-sm"
+              className="text-zinc-400 hover:text-zinc-300 transition-colors text-sm"
             >
               <IconCross size={14} />
             </button>
@@ -148,7 +148,7 @@ export default function AgentPanel({
       {/* Body */}
       <div className="flex-1 overflow-y-auto">
         {status === "idle" && (
-          <div className="flex items-center justify-center h-full text-zinc-700 text-xs italic">
+          <div className="flex items-center justify-center h-full text-zinc-400 text-xs italic">
             {project
               ? "Lance un ticket pour commencer"
               : "Sélectionne un projet"}
@@ -156,7 +156,7 @@ export default function AgentPanel({
         )}
 
         {status === "connecting" && (
-          <div className="flex items-center justify-center h-full text-zinc-500 text-xs">
+          <div className="flex items-center justify-center h-full text-zinc-400 text-xs">
             <span className="animate-pulse">Connexion…</span>
           </div>
         )}
@@ -166,7 +166,7 @@ export default function AgentPanel({
             <StageStrip etape={etape} etapesEnCours={etapesEnCours} events={ticketEvents} reglages={reglages} />
             {currentRound > 0 && <RoundBadge current={currentRound} />}
             {(coutUsd > 0 || outils > 0) && (
-              <p className="px-4 pb-1 text-micro text-zinc-500" data-testid="cout-du-run">
+              <p className="px-4 pb-1 text-mini text-zinc-400" data-testid="cout-du-run">
                 {resumeDuCout(coutUsd, appels, outils)}
               </p>
             )}
@@ -224,7 +224,7 @@ export default function AgentPanel({
         <div className="px-4 py-3 border-t border-zinc-700 shrink-0 flex gap-3">
           <button
             onClick={clear}
-            className="inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-200 transition-colors"
+            className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-200 transition-colors"
           >
             <IconCross size={12} /> Fermer
           </button>

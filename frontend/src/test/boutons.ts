@@ -4,7 +4,7 @@ import { screen } from "@testing-library/react";
 export function boutonsPleins(): HTMLElement[] {
   return screen
     .queryAllByRole("button")
-    .filter((bouton) => /(^|\s)bg-violet-500(\s|$)/.test(bouton.className));
+    .filter((bouton) => /(^|\s)bg-violet-600(\s|$)/.test(bouton.className));
 }
 
 /** Les pastilles `StatusPill` rendues dans le document. */

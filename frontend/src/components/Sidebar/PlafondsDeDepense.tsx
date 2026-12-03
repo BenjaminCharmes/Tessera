@@ -1,8 +1,9 @@
 import { useLimites } from "../../hooks/useLimites";
+import { formatUsd } from "../../lib/format";
 
 function montant(plafond: number | undefined): string {
   if (plafond === undefined) return "—";
-  return plafond === 0 ? "aucun plafond" : `$${plafond.toFixed(2)}`;
+  return plafond === 0 ? "aucun plafond" : formatUsd(plafond);
 }
 
 /**
@@ -15,7 +16,7 @@ export default function PlafondsDeDepense() {
 
   return (
     <section>
-      <p className="mb-1.5 text-micro text-zinc-500">Plafonds de dépense</p>
+      <p className="mb-1.5 text-mini text-zinc-400">Plafonds de dépense</p>
       <dl className="space-y-1.5">
         <div className="flex justify-between text-xs">
           <dt className="text-zinc-400">Par run</dt>
@@ -24,7 +25,7 @@ export default function PlafondsDeDepense() {
           </dd>
         </div>
         <div className="flex justify-between text-xs">
-          <dt className="text-zinc-400">Global</dt>
+          <dt className="text-zinc-400">Par appel</dt>
           <dd className="font-mono text-zinc-200">
             {montant(limites?.llm_max_budget_usd)}
           </dd>

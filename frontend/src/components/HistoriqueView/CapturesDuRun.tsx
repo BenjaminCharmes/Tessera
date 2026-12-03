@@ -28,7 +28,7 @@ export default function CapturesDuRun({ projectId, ticketId }: CapturesDuRunProp
 
   return (
     <section aria-label="Captures" className="flex flex-col gap-2">
-      <div className="text-mini font-semibold uppercase tracking-wider text-zinc-500">
+      <div className="text-mini font-semibold uppercase tracking-wider text-zinc-400">
         Captures
       </div>
       {ecrans.map(({ ecran, captures }) => (

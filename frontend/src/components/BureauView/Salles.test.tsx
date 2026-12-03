@@ -30,7 +30,7 @@ describe("SallePause", () => {
     expect(machine).not.toBeNull();
     expect(machine?.getAttribute("aria-hidden")).toBe("true");
     expect(screen.queryByText("café")).toBeNull();
-    expect(screen.getByRole("heading", { name: "Salle de pause" })).toHaveAttribute(
+    expect(screen.getByRole("heading", { name: "Salle de pause", level: 2 })).toHaveAttribute(
       "title",
       expect.stringMatching(/quota, CI, une dépendance/),
     );
@@ -100,7 +100,7 @@ describe("SalleReunion", () => {
     const table = container.querySelector('[data-sprite="table-de-reunion"]');
     expect(table).not.toBeNull();
     expect(table?.getAttribute("aria-hidden")).toBe("true");
-    expect(screen.getByRole("heading", { name: "Salle de réunion" })).toHaveAttribute(
+    expect(screen.getByRole("heading", { name: "Salle de réunion", level: 2 })).toHaveAttribute(
       "title",
       expect.stringMatching(/conflit de rebase/),
     );

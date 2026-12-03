@@ -33,7 +33,7 @@ export default function QueueBar({
       <p className="mb-1 text-mini text-zinc-300">
         {selection.length} ticket{selection.length > 1 ? "s" : ""} en file
       </p>
-      <p className="mb-2 truncate font-mono text-micro text-zinc-500">
+      <p className="mb-2 truncate font-mono text-mini text-zinc-400">
         {selection.join(", ")}
       </p>
       <div className="flex items-center gap-1.5">
@@ -44,7 +44,7 @@ export default function QueueBar({
           Vider
         </Button>
       </div>
-      <p className="mt-1.5 text-micro text-zinc-600">
+      <p className="mt-1.5 text-mini text-zinc-400">
         Un ticket non approuvé arrête la file.
       </p>
     </div>

@@ -28,7 +28,7 @@ export default function EnTeteDeCategorie({
       onClick={onBasculer}
       aria-expanded={!repliee}
       title={repliee ? resumeDeCategorie(projets) : undefined}
-      className="flex w-full items-center gap-1 px-3 pb-1 pt-3 text-left text-micro uppercase tracking-wide text-zinc-600 transition-colors hover:text-zinc-400"
+      className="flex w-full items-center gap-1 px-3 pb-1 pt-3 text-left text-mini uppercase tracking-wide text-zinc-400 transition-colors hover:text-zinc-400"
     >
       <IconChevronDown
         size={12}

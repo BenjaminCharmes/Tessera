@@ -67,11 +67,11 @@ export default function GitLinkPanel({ project }: GitLinkPanelProps) {
 
   return (
     <section className="border-t border-zinc-800 px-3 py-2.5 text-xs">
-      <h3 className="mb-1.5 font-medium uppercase tracking-wide text-zinc-500">
+      <h3 className="mb-1.5 font-medium uppercase tracking-wide text-zinc-400">
         Versionnement
       </h3>
 
-      {git.loading && !status && <p className="text-zinc-600">Vérification…</p>}
+      {git.loading && !status && <p className="text-zinc-400">Vérification…</p>}
 
       {/* Travailler dans le dépôt qui le contient est le mode normal d'un
           projet en `git_root: ancestor` (ADR-028), pas une anomalie. L'écran
@@ -89,12 +89,12 @@ export default function GitLinkPanel({ project }: GitLinkPanelProps) {
       {status && !status.is_repository && !status.uses_parent_repository && (
         <div className="space-y-1.5">
           <p className="text-amber-400">Ce projet n'est pas versionné.</p>
-          <p className="text-zinc-500">
+          <p className="text-zinc-400">
             Sans dépôt git, un pipeline ne crée ni branche ni commit : le
             travail des agents reste dans l'arbre, sans trace.
           </p>
           {status.nested_in && (
-            <p className="text-zinc-500">
+            <p className="text-zinc-400">
               Il se trouve dans le dépôt{" "}
               <code className="break-all">{status.nested_in}</code>, qui n'est
               pas le sien.
@@ -123,7 +123,7 @@ export default function GitLinkPanel({ project }: GitLinkPanelProps) {
             value={repoUrl}
             onChange={(e) => setRepoUrl(e.target.value)}
             placeholder="https://github.com/moi/mon-repo.git"
-            className="w-full rounded-sm bg-zinc-800 px-2 py-1 text-zinc-200 placeholder-zinc-600 outline-hidden focus:ring-1 focus:ring-zinc-600"
+            className="w-full rounded-sm bg-zinc-800 px-2 py-1 text-zinc-200 placeholder:text-zinc-400 outline-hidden focus:ring-1 focus:ring-zinc-600"
           />
           <button
             type="button"
@@ -157,7 +157,7 @@ export default function GitLinkPanel({ project }: GitLinkPanelProps) {
 
       {artifacts && (
         <div className="mt-2 border-t border-zinc-800 pt-2">
-          <p className="mb-1 text-zinc-500">
+          <p className="mb-1 text-zinc-400">
             Tickets, mémoire et ADR de ce projet
           </p>
           <div className="flex gap-1">
@@ -178,7 +178,7 @@ export default function GitLinkPanel({ project }: GitLinkPanelProps) {
             ))}
           </div>
           {artifacts.mode === "local" && (
-            <p className="mt-1 text-zinc-600">
+            <p className="mt-1 text-zinc-400">
               Exclus via <code>.git/info/exclude</code>, jamais via{" "}
               <code>.gitignore</code> — rien n'apparaît dans un diff.
             </p>

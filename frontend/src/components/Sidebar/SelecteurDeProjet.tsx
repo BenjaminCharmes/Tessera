@@ -69,7 +69,7 @@ export default function SelecteurDeProjet({
         </span>
         {/* ADR-026 : les affordances viennent de `design/icons.tsx`, jamais
             d'un glyphe — un test le verrouille. */}
-        <IconChevronDown size={12} className="shrink-0 text-zinc-500" />
+        <IconChevronDown size={12} className="shrink-0 text-zinc-400" />
       </button>
 
       {ouvert ? (
@@ -118,7 +118,7 @@ export default function SelecteurDeProjet({
                   setOuvert(false);
                   setRetrait(true);
                 }}
-                className="w-full px-2 py-1.5 text-left text-xs text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-zinc-300"
+                className="w-full px-2 py-1.5 text-left text-xs text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-300"
               >
                 Retirer ce projet de l'IDE…
               </button>

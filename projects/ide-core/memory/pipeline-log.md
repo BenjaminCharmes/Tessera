@@ -11096,3 +11096,236 @@ error: Please commit or stash them.
 - 2026-12-01 10:04:05 UTC — [ticket-1065] documentation: 1 fichier(s) (74687ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-01 10:04:05 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (188105 caractères)
 - 2026-12-01 10:04:05 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-01 10:12:06 UTC — [ide-core] ticket-1065 PR #1293 mergée (CI verte)
+- 2026-12-02 08:55:54 UTC — [ticket-1066] branche ticket-1066-align-the-coder-bench-with-the-production-pipeli
+- 2026-12-02 08:56:02 UTC — [ticket-1066] tour 1 — codeur démarré
+- 2026-12-02 08:59:26 UTC — [ticket-1066] tour 1 — codeur terminé (203032ms)
+- 2026-12-02 09:16:37 UTC — [ticket-1066] testeur: dur�es : ruff 7 s, mypy 17 s, mypy-linux 16 s, pytest 977 s ; impact depuis base : suite compl�te
+- 2026-12-02 09:16:56 UTC — [ticket-1066] securite: PASS — Le diff ne touche que les scripts du banc du codeur. Il transmet le texte d'éche (17157ms)
+- 2026-12-02 09:16:58 UTC — [ticket-1066] tour 1 — reviewer démarré
+- 2026-12-02 09:17:24 UTC — [ticket-1066] tour 1 — reviewer terminé (26656ms)
+- 2026-12-02 09:17:41 UTC — [ticket-1066] validateur: fichiers cités joints : scripts/banc_codeur_cellule.py, backend/tests/test_banc_codeur_cellule.py (tronqué) ; non joints (budget épuisé) : scripts/banc_codeur_roles.py, backend/tests/test_banc_codeur_bras.py, backend/src/, agents.json, agents/prompts/, docs/essais/banc-codeur/corpus.json, scripts/banc_codeur_decision.py
+- 2026-12-02 09:17:41 UTC — [ticket-1066] validateur: APPROVED — Le diff implémente complètement l'alignement du banc du codeur sur le pipeline d (43952ms)
+- 2026-12-02 09:17:42 UTC — [ticket-1066] APPROVED après 1 tour(s)
+- 2026-12-02 09:21:38 UTC — [ticket-1066] documentation: 1 fichier(s) (168125ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 09:21:38 UTC — [ticket-1064] documentation: pas de diff retrouvable, non documenté
+- 2026-12-02 09:21:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (189631 caractères)
+- 2026-12-02 09:21:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 09:30:24 UTC — [ticket-1067] branche ticket-1067-skip-link-one-h1-landmarks-french-lang-and-tab-t
+- 2026-12-02 09:30:45 UTC — [ticket-1067] tour 1 — codeur démarré
+- 2026-12-02 09:33:54 UTC — [ticket-1067] tour 1 — codeur terminé (187907ms)
+- 2026-12-02 09:40:09 UTC — [ticket-1067] testeur: \u2716 1 problem (1 error, 0 warnings)
+- 2026-12-02 09:40:10 UTC — [ticket-1067] tests rouges au tour 1
+- 2026-12-02 09:40:10 UTC — [ticket-1067] tour 2 — codeur démarré
+- 2026-12-02 09:42:25 UTC — [ticket-1067] tour 2 — codeur terminé (133358ms)
+- 2026-12-02 09:53:21 UTC — [ticket-1067] testeur: dur�es : tsc 65 s, eslint 113 s, vitest 350 s
+- 2026-12-02 09:53:38 UTC — [ticket-1067] securite: PASS — Le diff ne touche que l'accessibilité : `lang="fr"`, un lien d'évitement vers un (13406ms)
+- 2026-12-02 09:53:46 UTC — [ticket-1067] tour 2 — reviewer démarré
+- 2026-12-02 09:54:09 UTC — [ticket-1067] tour 2 — reviewer terminé (23077ms)
+- 2026-12-02 09:54:19 UTC — [ticket-1067] validateur: fichiers cités joints : frontend/index.html, App.tsx, App.test.tsx, backend/ (dossier, 8 fichiers)
+- 2026-12-02 09:54:19 UTC — [ticket-1067] validateur: APPROVED — Tous les critères d'accessibilité sont satisfaits. Le code ajoute un lien d'évit (37625ms)
+- 2026-12-02 09:54:21 UTC — [ticket-1067] APPROVED après 2 tour(s)
+- 2026-12-02 09:56:45 UTC — [ticket-1067] leçons: refusée — plus de 200 caractères
+- 2026-12-02 09:58:52 UTC — [ticket-1067] documentation: 0 fichier(s) (59891ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 09:58:52 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 09:58:52 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 10:15:42 UTC — [ide-core] ticket-1067 : base réalignée sur develop
+- 2026-12-02 10:15:42 UTC — [ide-core] ticket-1067 PR #1303 confiée au CIWatcher
+- 2026-12-02 09:35:31 UTC — [ticket-1066] livraison: arrêt — PR #1301 non mergée : GitHub a refusé le merge de la PR #1301.
+- 2026-12-02 10:15:35 UTC — [ide-core] ticket-1067 PR #1303 mergée (CI verte)
+- 2026-12-02 10:16:05 UTC — [ticket-1068] branche ticket-1068-valid-aria-roles-in-the-nav-rail-ticket-cards-an
+- 2026-12-02 10:16:25 UTC — [ticket-1068] tour 1 — codeur démarré
+- 2026-12-02 10:19:11 UTC — [ticket-1068] tour 1 — codeur terminé (160015ms)
+- 2026-12-02 10:24:37 UTC — [ticket-1068] testeur: dur�es : tsc 37 s, eslint 44 s, vitest 186 s
+- 2026-12-02 10:24:55 UTC — [ticket-1068] securite: PASS — Le diff ne touche que l'accessibilité du frontend. La navigation abandonne `tabl (15140ms)
+- 2026-12-02 10:24:57 UTC — [ticket-1068] tour 1 — reviewer démarré
+- 2026-12-02 10:25:36 UTC — [ticket-1068] tour 1 — reviewer terminé (38922ms)
+- 2026-12-02 10:25:43 UTC — [ticket-1068] validateur: fichiers cités joints : NavRail.tsx, NavRail.test.tsx, TicketCard.tsx (tronqué) ; non joints (budget épuisé) : TicketCard.test.tsx, BoutonReglages.test.tsx, Cloche.test.tsx, backend/
+- 2026-12-02 10:25:43 UTC — [ticket-1068] validateur: APPROVED — Les cinq critères d'accessibilité ARIA et de gestion du focus sont satisfaits. L (45453ms)
+- 2026-12-02 10:25:43 UTC — [ticket-1068] CHANGES_REQUESTED tour 1: Reviewer : 1. Les tests e2e de Playwright cherchent encore le rail comme une liste d'onglets : getByRole("tablist", { name: "Navigation principale" }).getByRole("tab", { name: "Tickets" }). Le diff re
+- 2026-12-02 10:25:43 UTC — [ticket-1068] tour 2 — codeur démarré
+- 2026-12-02 10:26:12 UTC — [ticket-1068] tour 2 — codeur terminé (27875ms)
+- 2026-12-02 10:32:07 UTC — [ticket-1068] testeur: dur�es : tsc 26 s, eslint 31 s, vitest 244 s
+- 2026-12-02 10:32:26 UTC — [ticket-1068] securite: PASS — Le diff ne touche que l'accessibilité du frontend. Le rail de navigation perd se (14031ms)
+- 2026-12-02 10:32:29 UTC — [ticket-1068] tour 2 — reviewer démarré
+- 2026-12-02 10:32:57 UTC — [ticket-1068] tour 2 — reviewer terminé (27547ms)
+- 2026-12-02 10:33:21 UTC — [ticket-1068] validateur: fichiers cités joints : NavRail.tsx, NavRail.test.tsx, TicketCard.tsx (tronqué) ; non joints (budget épuisé) : TicketCard.test.tsx, BoutonReglages.test.tsx, Cloche.test.tsx, backend/
+- 2026-12-02 10:33:21 UTC — [ticket-1068] validateur: APPROVED — Les cinq critères d'accessibilité ARIA et de gestion du focus sont satisfaits. L (51858ms)
+- 2026-12-02 10:33:22 UTC — [ticket-1068] APPROVED après 2 tour(s)
+- 2026-12-02 10:33:57 UTC — [ticket-1068] leçons: une leçon proposée
+- 2026-12-02 10:35:51 UTC — [ticket-1068] documentation: 0 fichier(s) (40186ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 10:35:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 10:35:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 10:36:43 UTC — [ide-core] ticket-1068 PR #1304 confiée au CIWatcher
+- 2026-12-02 10:36:52 UTC — [ticket-1069] branche ticket-1069-amounts-and-numbers-in-french-format-through-one
+- 2026-12-02 10:36:57 UTC — [ticket-1069] tour 1 — codeur démarré
+- 2026-12-02 10:59:19 UTC — [ticket-1069] tour 1 — codeur terminé (1341281ms)
+- 2026-12-02 11:04:00 UTC — [ticket-1069] testeur: dur�es : tsc 21 s, eslint 30 s, vitest 176 s
+- 2026-12-02 11:04:09 UTC — [ticket-1069] securite: PASS — Ce diff ne change que l'affichage : les montants passent en notation française v (8422ms)
+- 2026-12-02 11:04:17 UTC — [ticket-1069] tour 1 — reviewer démarré
+- 2026-12-02 11:04:34 UTC — [ticket-1069] tour 1 — reviewer terminé (16704ms)
+- 2026-12-02 11:05:03 UTC — [ticket-1069] validateur: fichiers cités joints : lib/format.ts, format.test.ts, components/AgentDetail/chiffres.ts, components/Sidebar/PlafondsDeDepense.tsx, components/Sidebar/RunHistory.tsx, components/AgentPanel/TicketActivity.tsx, components/ChatPanel/index.tsx, components/Editor/TicketRuns.tsx (tronqué) ; non joints (budget épuisé) : components/EnCoursView/lignesDeTessera.ts, lib/budget.ts, design/charts/palette.ts, design/charts/charts.test.tsx, components/StatsView/QualityCard.tsx, PlafondsDeDepense.tsx, backend/
+- 2026-12-02 11:05:03 UTC — [ticket-1069] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff unifie la notation des  (52297ms)
+- 2026-12-02 11:05:05 UTC — [ticket-1069] APPROVED après 1 tour(s)
+- 2026-12-02 11:08:27 UTC — [ticket-1069] documentation: 0 fichier(s) (147764ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 11:08:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 11:08:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 11:15:55 UTC — [ide-core] ticket-1069 PR #1305 confiée au CIWatcher
+- 2026-12-02 10:43:05 UTC — [ide-core] ticket-1068 PR #1304 mergée (CI verte)
+- 2026-12-02 11:16:13 UTC — [ticket-1070] branche ticket-1070-chart-entrance-animations-within-400-ms-transfor
+- 2026-12-02 11:16:23 UTC — [ticket-1070] tour 1 — codeur démarré
+- 2026-12-02 11:17:00 UTC — [ticket-1070] tour 1 — codeur terminé (36438ms)
+- 2026-12-02 11:21:11 UTC — [ticket-1070] testeur: dur�es : tsc 26 s, eslint 27 s, vitest 122 s
+- 2026-12-02 11:21:19 UTC — [ticket-1070] securite: PASS — Le diff ne modifie que des animations CSS : les keyframes `devoile` passent de c (7891ms)
+- 2026-12-02 11:21:21 UTC — [ticket-1070] tour 1 — reviewer démarré
+- 2026-12-02 11:21:35 UTC — [ticket-1070] tour 1 — reviewer terminé (13890ms)
+- 2026-12-02 11:21:38 UTC — [ticket-1070] validateur: fichiers cités joints : frontend/src/index.css, backend/ (dossier, 6 fichiers), frontend/src/components/BureauView/ (dossier, 59 fichiers)
+- 2026-12-02 11:21:38 UTC — [ticket-1070] validateur: APPROVED — Tous les critères sont satisfaits. Le diff applique les changements requis : les (17718ms)
+- 2026-12-02 11:21:39 UTC — [ticket-1070] APPROVED après 1 tour(s)
+- 2026-12-02 11:22:51 UTC — [ticket-1070] documentation: 0 fichier(s) (46157ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 11:22:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 11:22:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 11:26:39 UTC — [ide-core] ticket-1070 PR #1306 confiée au CIWatcher
+- 2026-12-02 11:22:05 UTC — [ide-core] ticket-1069 PR #1305 mergée (CI verte)
+- 2026-12-02 11:26:46 UTC — [ticket-1071] branche ticket-1071-secondary-text-reaches-4-5-1-on-the-cockpit-surf
+- 2026-12-02 11:26:49 UTC — [ticket-1071] tour 1 — codeur démarré
+- 2026-12-02 11:27:22 UTC — [ticket-1071] tour 1 — codeur terminé (32375ms)
+- 2026-12-02 11:31:46 UTC — [ticket-1071] testeur: dur�es : tsc 18 s, eslint 28 s, vitest 173 s
+- 2026-12-02 11:31:53 UTC — [ticket-1071] securite: PASS — Le diff ne change que des classes Tailwind : les couleurs de texte zinc-500, 600 (5922ms)
+- 2026-12-02 11:31:54 UTC — [ticket-1071] tour 1 — reviewer démarré
+- 2026-12-02 11:32:13 UTC — [ticket-1071] tour 1 — reviewer terminé (19016ms)
+- 2026-12-02 11:32:41 UTC — [ticket-1071] validateur: fichiers cités joints : frontend/src/design/coherence.test.ts, components/Sidebar/TicketCard.tsx, components/Sidebar/NavRail.tsx (tronqué) ; absents : .ts, .tsx, src/ ; non joints (budget épuisé) : components/ProjetsView/, backend/
+- 2026-12-02 11:32:41 UTC — [ticket-1071] validateur: APPROVED — Les quatre critères sont satisfaits. Le verrou de cohérence contraste est en pla (47327ms)
+- 2026-12-02 11:32:42 UTC — [ticket-1071] APPROVED après 1 tour(s)
+- 2026-12-02 11:34:32 UTC — [ticket-1071] documentation: 0 fichier(s) (87546ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 11:34:32 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 11:34:32 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 11:43:50 UTC — [ide-core] ticket-1071 PR #1307 mergée (CI verte)
+- 2026-12-02 12:03:08 UTC — [ticket-1073] branche ticket-1073-bureau-room-header-keeps-its-actions-visible-at
+- 2026-12-02 12:03:12 UTC — [ticket-1073] tour 1 — codeur démarré
+- 2026-12-02 12:04:41 UTC — [ticket-1073] tour 1 — codeur terminé (88155ms)
+- 2026-12-02 12:11:00 UTC — [ticket-1073] testeur: dur�es : tsc 18 s, eslint 29 s, vitest 184 s
+- 2026-12-02 12:11:06 UTC — [ticket-1073] securite: PASS — Le diff ne change que deux classes Tailwind de mise en page dans Piece.tsx (flex (5391ms)
+- 2026-12-02 12:11:08 UTC — [ticket-1073] tour 1 — reviewer démarré
+- 2026-12-02 12:11:23 UTC — [ticket-1073] tour 1 — reviewer terminé (14452ms)
+- 2026-12-02 12:11:30 UTC — [ticket-1073] validateur: fichiers cités joints : components/BureauView/Piece.tsx, frontend/src/components/BureauView/ (dossier, 60 fichiers)
+- 2026-12-02 12:11:30 UTC — [ticket-1073] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff ajoute `flex-wrap` à la (22766ms)
+- 2026-12-02 12:11:32 UTC — [ticket-1073] APPROVED après 1 tour(s)
+- 2026-12-02 12:13:11 UTC — [ticket-1073] documentation: 0 fichier(s) (50172ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 12:13:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 12:13:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 12:13:52 UTC — [ide-core] ticket-1073 PR #1308 confiée au CIWatcher
+- 2026-12-02 12:13:58 UTC — [ticket-1074] branche ticket-1074-spend-per-agent-shown-as-share-bars-instead-of-a
+- 2026-12-02 12:14:02 UTC — [ticket-1074] tour 1 — codeur démarré
+- 2026-12-02 12:14:25 UTC — [ticket-1074] tour 1 — codeur terminé (23000ms)
+- 2026-12-02 12:20:16 UTC — [ticket-1074] testeur: dur�es : tsc 33 s, eslint 57 s, vitest 223 s
+- 2026-12-02 12:20:23 UTC — [ticket-1074] securite: PASS — Le diff ne change que l'affichage : la carte « Dépense par agent » passe de Donu (5203ms)
+- 2026-12-02 12:20:24 UTC — [ticket-1074] tour 1 — reviewer démarré
+- 2026-12-02 12:20:41 UTC — [ticket-1074] tour 1 — reviewer terminé (17375ms)
+- 2026-12-02 12:21:03 UTC — [ticket-1074] validateur: fichiers cités joints : components/StatsView/index.tsx, design/charts/Donut.tsx, design/charts/charts.test.tsx, backend/ (dossier, 6 fichiers)
+- 2026-12-02 12:21:03 UTC — [ticket-1074] validateur: APPROVED — Le diff remplace correctement le composant Donut par ShareBars dans la carte « D (39686ms)
+- 2026-12-02 12:21:04 UTC — [ticket-1074] APPROVED après 1 tour(s)
+- 2026-12-02 12:22:45 UTC — [ticket-1074] documentation: 0 fichier(s) (76562ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 12:22:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 12:22:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 12:29:24 UTC — [ide-core] ticket-1074 PR #1309 confiée au CIWatcher
+- 2026-12-02 12:19:48 UTC — [ide-core] ticket-1073 PR #1308 mergée (CI verte)
+- 2026-12-02 12:29:37 UTC — [ticket-1072] branche ticket-1072-markdown-view-keeps-lines-readable-and-its-heade
+- 2026-12-02 12:29:45 UTC — [ticket-1072] tour 1 — codeur démarré
+- 2026-12-02 12:31:24 UTC — [ticket-1072] tour 1 — codeur terminé (98453ms)
+- 2026-12-02 12:37:24 UTC — [ticket-1072] testeur: dur�es : tsc 41 s, eslint 65 s, vitest 170 s
+- 2026-12-02 12:37:35 UTC — [ticket-1072] securite: PASS — Le diff change surtout de l'accessibilité : le `role="group"` du `dl` est rempla (10186ms)
+- 2026-12-02 12:37:36 UTC — [ticket-1072] tour 1 — reviewer démarré
+- 2026-12-02 12:37:55 UTC — [ticket-1072] tour 1 — reviewer terminé (18875ms)
+- 2026-12-02 12:38:03 UTC — [ticket-1072] validateur: fichiers cités joints : MarkdownView.tsx, frontend/src/index.css, MarkdownView.test.tsx, backend/ (dossier, 6 fichiers)
+- 2026-12-02 12:38:03 UTC — [ticket-1072] validateur: APPROVED — Le diff implémente correctement tous les critères : la largeur est limitée à 75c (26858ms)
+- 2026-12-02 12:38:03 UTC — [ticket-1072] APPROVED après 1 tour(s)
+- 2026-12-02 12:39:43 UTC — [ticket-1072] documentation: 0 fichier(s) (75280ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 12:39:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 12:39:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 12:35:08 UTC — [ide-core] ticket-1074 PR #1309 mergée (CI verte)
+- 2026-12-02 12:46:05 UTC — [ide-core] ticket-1072 PR #1310 confiée au CIWatcher
+- 2026-12-02 12:51:26 UTC — [ide-core] ticket-1072 PR #1310 mergée (CI verte)
+- 2026-12-02 13:38:49 UTC — [ticket-1075] branche ticket-1075-drop-the-10-px-text-size-text-micro-becomes-the
+- 2026-12-02 13:39:01 UTC — [ticket-1075] tour 1 — codeur démarré
+- 2026-12-02 13:40:13 UTC — [ticket-1075] tour 1 — codeur terminé (71108ms)
+- 2026-12-02 13:51:41 UTC — [ticket-1075] testeur: tests_instables_relances ['src/components/BureauView/BureauView.test.tsx'] (21218 ms)
+- 2026-12-02 13:51:41 UTC — [ticket-1075] testeur: This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+- 2026-12-02 13:51:52 UTC — [ticket-1075] securite: PASS — Le diff ne fait que remplacer la classe Tailwind `text-micro` par `text-mini` da (9077ms)
+- 2026-12-02 13:51:59 UTC — [ticket-1075] tour 1 — reviewer démarré
+- 2026-12-02 13:52:34 UTC — [ticket-1075] tour 1 — reviewer terminé (34328ms)
+- 2026-12-02 13:52:46 UTC — [ticket-1075] validateur: fichiers cités joints : frontend/src/index.css, frontend/src/design/coherence.test.ts, components/Sidebar/NavRail.tsx (tronqué) ; absents : .ts, .tsx, src/ ; non joints (budget épuisé) : components/Sidebar/TicketCard.tsx, design/ui/PuceFiltre.tsx, backend/
+- 2026-12-02 13:52:46 UTC — [ticket-1075] validateur: APPROVED — Le diff effectue le remplacement mécanique de `text-micro` par `text-mini` sur ~ (46500ms)
+- 2026-12-02 13:52:46 UTC — [ticket-1075] APPROVED après 1 tour(s)
+- 2026-12-02 13:54:28 UTC — [ticket-1075] documentation: 0 fichier(s) (66358ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 13:54:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 14:19:28 UTC — [ide-core] ticket-1076 PR #1317 non surveillée (livraison arrêtée)
+- 2026-12-02 14:02:34 UTC — [ide-core] ticket-1075 PR #1316 mergée (CI verte)
+- 2026-12-02 14:19:44 UTC — [ticket-1077] branche ticket-1077-filled-button-on-violet-600-so-its-white-label-r
+- 2026-12-02 14:19:50 UTC — [ticket-1077] tour 1 — codeur démarré
+- 2026-12-02 14:20:05 UTC — [ticket-1077] tour 1 — codeur terminé (14031ms)
+- 2026-12-02 14:26:15 UTC — [ticket-1077] testeur: dur�es : tsc 42 s, eslint 51 s, vitest 219 s — fichiers en échec : src/components/KanbanView/KanbanView.test.tsx, src/components/SupervisionView/SupervisionView.test.tsx
+- 2026-12-02 14:26:16 UTC — [ticket-1077] tests rouges au tour 1
+- 2026-12-02 14:26:16 UTC — [ticket-1077] tour 2 — codeur démarré
+- 2026-12-02 14:26:33 UTC — [ticket-1077] tour 2 — codeur terminé (16250ms)
+- 2026-12-02 14:32:39 UTC — [ticket-1077] testeur: dur�es : tsc 36 s, eslint 56 s, vitest 197 s
+- 2026-12-02 14:32:50 UTC — [ticket-1077] securite: PASS — Le diff ne touche que l'apparence. Le fond du bouton `plein` passe de `bg-violet (9577ms)
+- 2026-12-02 14:32:51 UTC — [ticket-1077] tour 2 — reviewer démarré
+- 2026-12-02 14:33:03 UTC — [ticket-1077] tour 2 — reviewer terminé (12047ms)
+- 2026-12-02 14:33:13 UTC — [ticket-1077] validateur: fichiers cités joints : frontend/src/design/ui/Button.tsx, frontend/src/design/ui/ui.test.tsx, design/ui/Button.tsx
+- 2026-12-02 14:33:13 UTC — [ticket-1077] validateur: APPROVED — Les trois critères sont satisfaits. Le diff montre que `VARIANTES.plein` a été m (22045ms)
+- 2026-12-02 14:33:14 UTC — [ticket-1077] APPROVED après 2 tour(s)
+- 2026-12-02 14:34:55 UTC — [ticket-1077] leçons: rien à retenir
+- 2026-12-02 14:36:18 UTC — [ticket-1077] documentation: 0 fichier(s) (38156ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 14:36:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 14:36:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 14:37:34 UTC — [ide-core] ticket-1077 PR #1318 confiée au CIWatcher
+- 2026-12-02 14:37:55 UTC — [ticket-1078] branche ticket-1078-bureau-titles-start-at-h2-and-the-ticket-board-s
+- 2026-12-02 14:38:04 UTC — [ticket-1078] tour 1 — codeur démarré
+- 2026-12-02 14:40:24 UTC — [ticket-1078] tour 1 — codeur terminé (138577ms)
+- 2026-12-02 14:46:38 UTC — [ticket-1078] testeur: dur�es : tsc 25 s, eslint 35 s, vitest 212 s
+- 2026-12-02 14:46:48 UTC — [ticket-1078] securite: PASS — Le diff ne touche que l'accessibilité de l'interface. Les titres passent de h3/h (8672ms)
+- 2026-12-02 14:46:49 UTC — [ticket-1078] tour 1 — reviewer démarré
+- 2026-12-02 14:47:10 UTC — [ticket-1078] tour 1 — reviewer terminé (20532ms)
+- 2026-12-02 14:47:19 UTC — [ticket-1078] validateur: fichiers cités joints : components/BureauView/Salle.tsx, Piece.tsx, ColonneAToi.tsx (tronqué) ; non joints (budget épuisé) : PanneauAgentChoisi.tsx, Salles.test.tsx, components/KanbanView/index.tsx, KanbanView.test.tsx, backend/
+- 2026-12-02 14:47:19 UTC — [ticket-1078] validateur: APPROVED — Les trois critères sont satisfaits. Les titres de premier niveau des quatre comp (29467ms)
+- 2026-12-02 14:47:19 UTC — [ticket-1078] APPROVED après 1 tour(s)
+- 2026-12-02 14:48:27 UTC — [ticket-1078] documentation: 0 fichier(s) (38938ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 14:48:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 14:48:27 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 14:52:58 UTC — [ide-core] ticket-1078 PR #1319 confiée au CIWatcher
+- 2026-12-02 14:45:22 UTC — [ide-core] ticket-1077 PR #1318 mergée (CI verte)
+- 2026-12-02 14:53:15 UTC — [ticket-1079] branche ticket-1079-markdown-view-centred-in-the-reading-pane
+- 2026-12-02 14:53:20 UTC — [ticket-1079] tour 1 — codeur démarré
+- 2026-12-02 14:53:54 UTC — [ticket-1079] tour 1 — codeur terminé (32905ms)
+- 2026-12-02 15:00:01 UTC — [ticket-1079] testeur: dur�es : tsc 40 s, eslint 57 s, vitest 207 s
+- 2026-12-02 15:00:11 UTC — [ticket-1079] securite: PASS — Le diff ajoute seulement la classe Tailwind `mx-auto` au conteneur de MarkdownVi (8891ms)
+- 2026-12-02 15:00:14 UTC — [ticket-1079] tour 1 — reviewer démarré
+- 2026-12-02 15:00:24 UTC — [ticket-1079] tour 1 — reviewer terminé (9578ms)
+- 2026-12-02 15:00:30 UTC — [ticket-1079] validateur: fichiers cités joints : components/Editor/MarkdownView.tsx, MarkdownView.test.tsx, backend/ (dossier, 8 fichiers)
+- 2026-12-02 15:00:30 UTC — [ticket-1079] validateur: APPROVED — Le diff ajoute `mx-auto` au conteneur `max-w-[75ch]` du composant `MarkdownView. (17608ms)
+- 2026-12-02 15:00:30 UTC — [ticket-1079] APPROVED après 1 tour(s)
+- 2026-12-02 15:01:34 UTC — [ticket-1079] documentation: 0 fichier(s) (38579ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-02 15:01:34 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (192021 caractères)
+- 2026-12-02 15:01:34 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-02 14:58:33 UTC — [ide-core] ticket-1078 PR #1319 mergée (CI verte)
+- 2026-12-02 15:06:28 UTC — [ide-core] ticket-1079 PR #1320 confiée au CIWatcher
+- 2026-12-02 15:12:24 UTC — [ide-core] ticket-1079 PR #1320 mergée (CI verte)
+- 2026-12-02 15:43:52 UTC — [ticket-1076] branche ticket-1076-frequent-click-targets-reach-24-px-in-height
+- 2026-12-02 15:43:55 UTC — [ticket-1076] tour 1 — codeur démarré
+- 2026-12-02 15:44:16 UTC — [ticket-1076] tour 1 — codeur terminé (20563ms)
+- 2026-12-02 15:56:58 UTC — [ticket-1076] testeur: dur�es : tsc 84 s, eslint 142 s, vitest 487 s
+- 2026-12-02 15:56:59 UTC — [ticket-1076] tests rouges au tour 1
+- 2026-12-02 15:56:59 UTC — [ticket-1076] tour 2 — codeur démarré
+- 2026-12-02 15:57:15 UTC — [ticket-1076] tour 2 — codeur terminé (14875ms)
+- 2026-12-02 16:08:15 UTC — [ticket-1076] testeur: tests_instables_relances ['src/components/BureauView/PieceAnomalie.test.tsx'] (17500 ms)
+- 2026-12-02 16:08:15 UTC — [ticket-1076] testeur: This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+- 2026-12-02 16:08:27 UTC — [ticket-1076] securite: PASS — Aucune vulnérabilité trouvée. Le diff ne fait qu'ajouter des classes Tailwind de (9797ms)
+- 2026-12-02 16:08:30 UTC — [ticket-1076] tour 2 — reviewer démarré
+- 2026-12-02 16:08:51 UTC — [ticket-1076] tour 2 — reviewer terminé (21233ms)
+- 2026-12-02 16:08:56 UTC — [ticket-1076] validateur: fichiers cités joints : design/ui/PuceFiltre.tsx, components/Sidebar/BarreDeFiltres.tsx, components/Sidebar/TicketCard.tsx, components/Sidebar/AgentList.tsx (tronqué) ; non joints (budget épuisé) : backend/
+- 2026-12-02 16:08:56 UTC — [ticket-1076] validateur: APPROVED — Les cinq critères d'acceptation sont satisfaits. Le diff ajoute `min-h-6` à chac (25297ms)
+- 2026-12-02 16:08:56 UTC — [ticket-1076] APPROVED après 2 tour(s)
+- 2026-12-02 16:09:21 UTC — [ticket-1076] leçons: une leçon proposée
+- 2026-12-02 16:09:54 UTC — [ticket-1076] documentation: 0 fichier(s) (170ms)

@@ -29,6 +29,13 @@ function makeEvent(
 }
 
 describe("BottomPanel", () => {
+  it("is a named region", () => {
+    render(<BottomPanel events={[]} />);
+    expect(
+      screen.getByRole("region", { name: "Journal du pipeline" }),
+    ).toBeInTheDocument();
+  });
+
   it("renders empty state when no events", () => {
     render(<BottomPanel events={[]} />);
     expect(screen.getByText(/en attente/i)).toBeTruthy();

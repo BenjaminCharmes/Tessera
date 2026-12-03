@@ -141,7 +141,7 @@ describe("cohérence visuelle", () => {
   });
 
   it("n'utilise aucune taille de texte en valeur arbitraire", () => {
-    // `text-micro` et `text-mini` sont déclarées dans le `@theme` d'index.css :
+    // `text-mini` est déclarée dans le `@theme` d'index.css :
     // une échelle nommée est un choix, `text-[10px]` est une échappatoire.
     const arbitraire = new RegExp("text-\\[\\d+px\\]");
     const fautifs = FICHIERS.filter(({ contenu }) =>
@@ -178,6 +178,43 @@ describe("cohérence visuelle", () => {
         });
     }).map(({ chemin }) => chemin);
 
+    expect(fautifs).toEqual([]);
+  });
+});
+
+describe("contraste du texte secondaire", () => {
+  it("n'emploie aucune teinte de texte sous 4,5:1 (zinc-500, 600, 700)", () => {
+    // Règle 05 : zinc-500 donne 3,67:1 sur zinc-900, zinc-600 2,29:1. Le texte
+    // doux de la charte est zinc-400 ; la hiérarchie passe par taille et graisse.
+    const interdit =
+      /(?<![\w:-])(text-zinc-(500|600|700)|placeholder:text-zinc-(500|600)|placeholder-zinc-600)(?![\w-])/;
+    const sources = (dossier: string): string[] =>
+      readdirSync(dossier).flatMap((nom) => {
+        const chemin = join(dossier, nom);
+        if (statSync(chemin).isDirectory()) return sources(chemin);
+        const ok = /\.tsx?$/.test(chemin) && !/\.test\./.test(chemin);
+        return ok ? [chemin] : [];
+      });
+    const fautifs = sources(RACINE).filter((c) =>
+      interdit.test(readFileSync(c, "utf-8")),
+    );
+    expect(fautifs).toEqual([]);
+  });
+});
+
+describe("échelle de texte", () => {
+  it("n'emploie plus text-micro, la taille de 10 px retirée", () => {
+    // La plus petite taille est la légende de 11 px (`text-mini`).
+    const sources = (dossier: string): string[] =>
+      readdirSync(dossier).flatMap((nom) => {
+        const chemin = join(dossier, nom);
+        if (statSync(chemin).isDirectory()) return sources(chemin);
+        const ok = /\.tsx?$/.test(chemin) && !/\.test\./.test(chemin);
+        return ok ? [chemin] : [];
+      });
+    const fautifs = sources(RACINE).filter((c) =>
+      /text-micro/.test(readFileSync(c, "utf-8")),
+    );
     expect(fautifs).toEqual([]);
   });
 });

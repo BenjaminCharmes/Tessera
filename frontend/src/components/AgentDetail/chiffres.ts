@@ -1,3 +1,4 @@
+import { formatUsd } from "../../lib/format";
 import type { BreakdownLine } from "../../types/api";
 
 /** Ce qu'on affiche quand il n'y a rien à compter : jamais « 0 $ ». */
@@ -25,7 +26,7 @@ export function chiffresDuRole(
 ): ChiffresDuRole {
   const ligne = lignes.find((l) => l.key === role);
   if (!ligne || ligne.calls === 0) return { appels: ABSENT, cout: ABSENT };
-  return { appels: String(ligne.calls), cout: `$${ligne.cost_usd.toFixed(2)}` };
+  return { appels: String(ligne.calls), cout: formatUsd(ligne.cost_usd) };
 }
 
 /**

@@ -13,7 +13,7 @@ interface MenuCategorieProps {
 }
 
 const ITEM =
-  "block w-full truncate rounded-sm px-2 py-1 text-left text-micro text-zinc-300 hover:bg-zinc-800";
+  "block w-full truncate rounded-sm px-2 py-1 text-left text-mini text-zinc-300 hover:bg-zinc-800";
 
 /**
  * Le menu qui change la catégorie d'un projet — ticket-399.
@@ -53,7 +53,7 @@ export default function MenuCategorie({
         aria-label={`Changer la catégorie de ${projet}`}
         aria-expanded={ouvert}
         onClick={() => setOuvert((o) => !o)}
-        className="flex size-6 items-center justify-center rounded-sm text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-zinc-200"
+        className="flex size-6 items-center justify-center rounded-sm text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-200"
       >
         <IconFolder size={14} />
       </button>
@@ -76,12 +76,12 @@ export default function MenuCategorie({
               placeholder="Nouvelle catégorie"
               value={nouvelle}
               onChange={(e) => setNouvelle(e.target.value)}
-              className="min-w-0 flex-1 rounded-sm border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 text-micro text-zinc-300 outline-hidden focus:border-zinc-500"
+              className="min-w-0 flex-1 rounded-sm border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 text-mini text-zinc-300 outline-hidden focus:border-zinc-500"
             />
             <button
               type="submit"
               disabled={nouvelle.trim() === ""}
-              className="rounded-sm bg-zinc-700 px-1.5 text-micro text-zinc-200 hover:bg-zinc-600 disabled:opacity-40"
+              className="rounded-sm bg-zinc-700 px-1.5 text-mini text-zinc-200 hover:bg-zinc-600 disabled:opacity-40"
             >
               Créer
             </button>

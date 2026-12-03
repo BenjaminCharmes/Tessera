@@ -31,7 +31,7 @@ const LIBELLES: Record<MomentAgent, { texte: string; infobulle: string; classe: 
     texte: "jamais appelé",
     infobulle:
       "Rien ne charge ce prompt : ni le pipeline, ni une action, ni le agents.json d'un projet. Le modifier ne changera rien.",
-    classe: "bg-zinc-800 text-zinc-500",
+    classe: "bg-zinc-800 text-zinc-400",
   },
 };
 
@@ -44,7 +44,7 @@ export default function AgentBadge({ moment }: AgentBadgeProps) {
   return (
     <span
       title={libelle.infobulle}
-      className={`shrink-0 rounded-sm px-1.5 py-0.5 text-micro font-medium ${libelle.classe}`}
+      className={`shrink-0 rounded-sm px-1.5 py-0.5 text-mini font-medium ${libelle.classe}`}
     >
       {libelle.texte}
     </span>

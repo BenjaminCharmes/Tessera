@@ -697,3 +697,12 @@ Une ADR qu'aucune règle de `contraintes.md` ni aucun `CLAUDE.md` ne cite part d
 **Décision** : un banc `scripts/banc_codeur*.py` rejoue 20 tickets faits sur trois bras : couple actuel, Opus 5.5, variante de prompt. Chaque cellule part d'une copie sans historique du commit de base et boucle codeur, reviewer, validateur sur trois tours : ni push, ni PR, ni `RunLock`. Avant sa conclusion il ne touche ni `backend/src`, ni `agents.json`, ni `agents/prompts/` ; adopter est une autre ADR. Règle : un bras l'emporte avec 3 approbations de plus au premier tour, sans tests verts en moins, ou 40 % de coût en moins pour 1 approbation de moins au plus ; l'actuel sous 14 reproductions sur 20 : non concluant. Plafond 100 $.
 **Raison** : sur vingt tickets, un écart sans corpus ni règle figés d'avance est du bruit.
 **Alternative rejetée** : rejouer dans le pipeline — il livrerait.
+
+## ADR-096 — Le codeur d'ide-core passe à Opus 5.5, à l'essai
+
+**Date** : 2026-12-02
+**Portée** : architect, codeur
+**Décision** : le rôle `codeur` d'ide-core tourne sur `claude-opus-5-5`. Les autres projets gardent Sonnet 5.5 jusqu'à une relecture sur deux semaines des tours par ticket et du quota réel.
+**Raison** : la règle d'ADR-095, appliquée à l'essai 3 du banc après son alignement sur la production (ticket-1066), conclut « meilleur » : 5 approbations au premier tour sur 9 contre 2, tests verts 9 contre 8, pour 17 % de coût en plus et un quart de temps en moins.
+**Alternative rejetée** : tous les projets d'un coup — l'écart tient sur trois tickets et le quota d'abonnement n'est pas mesuré par le banc.
+**Détail** : `docs/essais/banc-codeur.md`, lecture de l'essai 3.

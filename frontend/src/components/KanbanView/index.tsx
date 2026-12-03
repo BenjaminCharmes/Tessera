@@ -129,7 +129,12 @@ export default function KanbanView({
           </span>
         </div>
       )}
-      <div className="flex-1 flex overflow-x-auto overflow-y-hidden">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Colonnes du tableau"
+        className="flex-1 flex overflow-x-auto overflow-y-hidden focus-violet"
+      >
         {KANBAN_STATUSES.map((status) => (
           <KanbanColumn
             key={status}
@@ -162,13 +167,13 @@ export default function KanbanView({
             {unreadable.map((u) => (
               <li
                 key={u.file_path}
-                className="text-xs text-zinc-500"
+                className="text-xs text-zinc-400"
                 title={u.error}
                 data-testid="kanban-unreadable-item"
               >
                 <IconCross size={10} className="mr-1 inline text-red-500" />
                 <span className="font-mono">{u.file_path.split(/[\\/]/).pop()}</span>
-                <span className="ml-2 text-zinc-600">— {u.error}</span>
+                <span className="ml-2 text-zinc-400">— {u.error}</span>
               </li>
             ))}
           </ul>

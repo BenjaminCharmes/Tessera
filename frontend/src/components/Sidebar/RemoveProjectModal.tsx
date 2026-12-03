@@ -142,7 +142,7 @@ export default function RemoveProjectModal({
           type="button"
           onClick={onClose}
           disabled={busy}
-          className="mt-3 text-xs text-zinc-500 hover:text-zinc-300"
+          className="mt-3 text-xs text-zinc-400 hover:text-zinc-300"
         >
           Annuler
         </button>

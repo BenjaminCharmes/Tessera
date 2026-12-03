@@ -20,7 +20,7 @@ export default function Card({
     >
       <header className="mb-4 flex items-baseline justify-between gap-2">
         <RegionTitle taille="sm">{title}</RegionTitle>
-        {aside && <span className="text-micro text-zinc-500">{aside}</span>}
+        {aside && <span className="text-mini text-zinc-400">{aside}</span>}
       </header>
       {children}
     </section>

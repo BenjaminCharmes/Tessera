@@ -116,7 +116,7 @@ export default function BureauView({
         {/* Une pièce par projet, empilées sur toute la largeur : la vue défile en hauteur. */}
         <div className="flex flex-col gap-3.5" data-mode="pieces">
           {projets.length === 0 && (
-            <p className="rounded-lg border border-dashed border-zinc-800 px-3 py-6 text-center text-xs text-zinc-500">
+            <p className="rounded-lg border border-dashed border-zinc-800 px-3 py-6 text-center text-xs text-zinc-400">
               Aucun run en cours. Lance un ticket depuis le tableau : sa pièce
               apparaîtra ici.
             </p>
