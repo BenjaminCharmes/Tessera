@@ -4,7 +4,7 @@ created: 2026-12-04
 depends_on: []
 estimated_days: 1
 id: ticket-1085
-pr_number: null
+pr_number: 1333
 priority: high
 status: done
 title: En cours and Rituels keep their top bar on error and say it in the same words
