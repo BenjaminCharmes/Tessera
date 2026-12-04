@@ -33,7 +33,7 @@ export default function QuotaBadge({ quota }: QuotaBadgeProps) {
       className={`text-mini tabular-nums ${tone}`}
       title={
         quota.status === "rejected"
-          ? "Quota épuisé — le fournisseur refuse les appels"
+          ? "Quota épuisé : le fournisseur refuse les appels"
           : `Quota d'abonnement consommé${resets ? `, réinitialisé à ${resets}` : ""}`
       }
     >

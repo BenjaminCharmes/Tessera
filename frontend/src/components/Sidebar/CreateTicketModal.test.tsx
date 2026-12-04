@@ -57,6 +57,23 @@ describe("CreateTicketModal", () => {
     ).toBeInTheDocument();
   });
 
+  it("explains each type after a colon, without an em dash", () => {
+    render(
+      <CreateTicketModal
+        projectId="ide-core"
+        onClose={onClose}
+        onCreated={onCreated}
+      />,
+    );
+
+    expect(
+      screen.getByRole("option", { name: "Fonction : une nouvelle fonctionnalité" }),
+    ).toBeInTheDocument();
+    for (const option of screen.getAllByRole("option")) {
+      expect(option.textContent).not.toContain("—");
+    }
+  });
+
   it("names its action Créer le ticket and gives the title an example placeholder", () => {
     render(
       <CreateTicketModal

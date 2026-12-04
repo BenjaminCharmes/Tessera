@@ -13,7 +13,7 @@ export function validateLocalPath(value: string): string | null {
 export function validateGithubUrl(value: string): string | null {
   if (!value.trim()) return "L'URL est requise";
   if (!GITHUB_URL.test(value.trim())) {
-    return "Format invalide — ex : https://github.com/owner/mon-repo";
+    return "Format invalide (ex : https://github.com/owner/mon-repo)";
   }
   return null;
 }

@@ -81,7 +81,7 @@ export default function GitLinkPanel({ project }: GitLinkPanelProps) {
       {status?.uses_parent_repository && (
         <p className="text-zinc-400">
           Ce projet travaille dans le dépôt qui le contient,{" "}
-          <code className="break-all">{status.nested_in}</code> — c'est ce que
+          <code className="break-all">{status.nested_in}</code> : c'est ce que
           déclare son <code>git_root</code>.
         </p>
       )}
@@ -180,7 +180,7 @@ export default function GitLinkPanel({ project }: GitLinkPanelProps) {
           {artifacts.mode === "local" && (
             <p className="mt-1 text-zinc-400">
               Exclus via <code>.git/info/exclude</code>, jamais via{" "}
-              <code>.gitignore</code> — rien n'apparaît dans un diff.
+              <code>.gitignore</code>, rien n'apparaît dans un diff.
             </p>
           )}
           {artifacts.mode === "local" &&

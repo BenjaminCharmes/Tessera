@@ -34,7 +34,7 @@ export default function PipelineSummary({
   const durationStr = durationMs ? `${Math.round(durationMs / 1000)}s` : null;
   const titreApprouve = runClosed
     ? "Pipeline terminé"
-    : "Revue terminée — livraison en cours";
+    : "Revue terminée, livraison en cours";
 
   return (
     <div

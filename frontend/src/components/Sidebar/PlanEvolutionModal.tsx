@@ -115,7 +115,7 @@ export default function PlanEvolutionModal({
               Planifier une évolution
             </TitreDeModale>
             <p className="text-xs text-zinc-400 mb-4">
-              Décris l'évolution souhaitée — l'agent générera une liste de
+              Décris l'évolution souhaitée : l'agent générera une liste de
               tickets ordonnés.
             </p>
 

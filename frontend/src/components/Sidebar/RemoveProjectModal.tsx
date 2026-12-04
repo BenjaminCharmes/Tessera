@@ -82,7 +82,7 @@ export default function RemoveProjectModal({
             )}
             {plan.unpushed_commits > 0 && (
               <p className="text-amber-400">
-                {plan.unpushed_commits} commit(s) non poussé(s) — ils seraient
+                {plan.unpushed_commits} commit(s) non poussé(s) : ils seraient
                 perdus par une suppression définitive.
               </p>
             )}
@@ -118,7 +118,7 @@ export default function RemoveProjectModal({
               </Button>
               <p id={`${ids}-supprimer`} className="mt-1 text-xs text-red-400/80">
                 {plan?.is_symlink
-                  ? "Supprime le lien uniquement — jamais le dossier d'origine."
+                  ? "Supprime le lien uniquement, jamais le dossier d'origine."
                   : "Efface le dossier. Irréversible."}
               </p>
             </div>

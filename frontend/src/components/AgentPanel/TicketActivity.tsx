@@ -189,7 +189,7 @@ export default function TicketActivity({
           </p>
         ) : (
           <p className="mt-1 text-zinc-400">
-            Le merge reste manuel — c'est la seule décision qui n'est pas
+            Le merge reste manuel : c'est la seule décision qui n'est pas
             automatisée. Un projet peut en décider autrement dans son
             agents.json.
           </p>

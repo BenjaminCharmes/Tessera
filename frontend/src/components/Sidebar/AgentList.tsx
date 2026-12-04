@@ -175,7 +175,7 @@ export default function AgentList({
             </h2>
             <p className="mb-4 text-xs text-zinc-400">
               Son prompt système est effacé du disque. C'est la définition
-              entière de l'agent — tout ce qui détermine son comportement — et
+              entière de l'agent (tout ce qui détermine son comportement) et
               elle ne se récupère pas depuis l'IDE.
             </p>
             <div className="flex justify-end gap-2">

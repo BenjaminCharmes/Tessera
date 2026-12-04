@@ -73,7 +73,7 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
           (ticket-116). */}
       {resultat && !erreur && resultat.branch === null && resultat.commit === null && (
         <p className="px-4 py-3 text-xs text-zinc-400">
-          Ce ticket n'a jamais été lancé — aucune branche ni commit ne lui
+          Ce ticket n'a jamais été lancé : aucune branche ni commit ne lui
           correspond.
         </p>
       )}

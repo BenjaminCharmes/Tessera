@@ -123,9 +123,9 @@ export default function PanneauPipeline({ projectId, runEnCours }: PanneauPipeli
           onChange={(e) => changerAutonomie(e.target.value)}
           className={CHAMP}
         >
-          <option value="commit">commit — le travail reste sur sa branche</option>
-          <option value="pr">pr — pousse et ouvre la PR</option>
-          <option value="merge">merge — merge si la CI est verte</option>
+          <option value="commit">commit : le travail reste sur sa branche</option>
+          <option value="pr">pr : pousse et ouvre la PR</option>
+          <option value="merge">merge : merge si la CI est verte</option>
         </select>
       </label>
       {confirmerMerge && (
