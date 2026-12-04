@@ -24,7 +24,7 @@ from tessera.services.verification.minuteur_d_etape import MinuteurDEtape
 from tessera.services.verification.outil_introuvable import outil_introuvable
 from tessera.services.verification.process_registry import CommandeInvalide, resoudre_le_cwd
 from tessera.services.verification.relance_instable import Relance, noter_les_relances, reprendre_l_etape
-from tessera.services.verification.reprise_sac import relancer_apres_refus
+from tessera.services.verification.reprise_sac import refuse_par_sac, relancer_apres_refus
 from tessera.services.verification.resultat_de_test import EtapeCoupee, EtapeTest, TestCommandNotFound, TestResult  # noqa: F401 — réexportés
 from tessera.services.verification.sortie_de_test import extract_counts, extract_errors, extract_failure_details, extract_summary_line
 from tessera.utils.logger import get_logger
@@ -271,9 +271,9 @@ class TestRunnerService:
             result = _parse_failed_step(
                 etapes[-1], sorties[-1].strip(), duration_ms, len(etapes_args) > 1
             )
-            outil = outil_introuvable(sorties[-1], dossier, project_path)
-            if outil:
+            if outil := outil_introuvable(sorties[-1], dossier, project_path):
                 marquer_panne_d_environnement(result, etapes[-1], outil)
+                result.refus_du_poste = refuse_par_sac(sorties[-1])
         else:
             result = _parse_output(code, "\n".join(sorties).strip(), duration_ms)
         result.etapes = etapes
