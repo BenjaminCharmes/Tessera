@@ -1,14 +1,16 @@
 ---
-id: ticket-1086
-title: "A token typed in the banner reloads every failed read: Projets, En cours and Rituels stop showing a 401"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
-depends_on: ["ticket-1085"]
-estimated_days: 1
 created: 2026-12-04
+depends_on:
+- ticket-1085
+estimated_days: 1
+id: ticket-1086
+pr_number: 1334
+priority: high
+status: done
+title: 'A token typed in the banner reloads every failed read: Projets, En cours and
+  Rituels stop showing a 401'
+type: fix
 ---
 
 # ticket-1086 — Le jeton saisi relance les lectures en échec

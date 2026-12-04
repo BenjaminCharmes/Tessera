@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
+import { ecouterJetonSaisi } from "../lib/auth";
 import { usePolling } from "./usePolling";
 import {
   ajouter,
@@ -128,6 +129,8 @@ export function useAppsEnCours(): UseAppsEnCoursResult {
   }, [tick, solder]);
 
   const rafraichir = useCallback(() => setTick((t) => t + 1), []);
+  // Un jeton saisi relit sans attendre le tick suivant (ticket-1086).
+  useEffect(() => ecouterJetonSaisi(rafraichir), [rafraichir]);
   usePolling(rafraichir, {
     cadenceMs: enAttente ? CADENCE_ATTENTE_MS : CADENCE_APPS_MS,
   });

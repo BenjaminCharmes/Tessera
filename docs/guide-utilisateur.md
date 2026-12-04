@@ -114,7 +114,7 @@ Ouvre ce fichier et copie le jeton qu'il contient.
 
 **Sauvegarder pour la prochaine fois** : Après avoir saisi le jeton, le navigateur peut le sauvegarder — à la prochaine ouverture d'onglet, il se remplira automatiquement. Le jeton reste valide jusqu'à la fermeture de l'onglet ; tu n'as rien à faire pour le renouveler sur la même session.
 
-Le jeton n'est jamais affiché à l'écran et jamais enregistré sur le disque : il vit dans le coffre du navigateur.
+Le jeton n'est jamais affiché à l'écran et jamais enregistré sur le disque : il vit dans le coffre du navigateur. Après la saisie, chaque vue qui affichait une erreur `API 401` se réactualise automatiquement — tu n'as rien à faire, ni recharger la page ni cliquer sur un bouton.
 
 ## 2. Ajouter un projet
 

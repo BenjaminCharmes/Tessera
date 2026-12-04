@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { api } from "../lib/api";
+import { EVENEMENT_JETON_SAISI } from "../lib/auth";
 import { CADENCE_APPS_MS, useAppsEnCours } from "./useAppsEnCours";
 import type { AppEnCours } from "../types/api";
 
@@ -117,5 +118,24 @@ describe("useAppsEnCours", () => {
 
     expect(result.current.erreur).toBe("API 404");
     expect(result.current.apps).toHaveLength(1);
+  });
+});
+
+describe("useAppsEnCours jeton saisi", () => {
+  it("reads the inventory again when a token is typed (ticket-1086)", async () => {
+    const lire = vi
+      .spyOn(api.services, "running")
+      .mockRejectedValueOnce(new Error("API 401: unauthorized"))
+      .mockResolvedValue([UNE]);
+
+    const { result } = renderHook(() => useAppsEnCours());
+    await waitFor(() => expect(result.current.erreur).toBe("API 401: unauthorized"));
+
+    act(() => {
+      window.dispatchEvent(new Event(EVENEMENT_JETON_SAISI));
+    });
+
+    await waitFor(() => expect(result.current.apps).toEqual([UNE]));
+    expect(lire).toHaveBeenCalledTimes(2);
   });
 });

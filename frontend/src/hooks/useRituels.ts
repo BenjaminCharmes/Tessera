@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { ecouterJetonSaisi } from "../lib/auth";
 import { lireInterruptions, lireRituels, marquerFait, reporterRituel } from "../lib/apiRituels";
 import type { Interruption, ListeRituels, Rituel } from "../lib/apiRituels";
 import { usePolling } from "./usePolling";
@@ -48,6 +49,8 @@ export function useRituels(): UseRituelsResult {
   }, []);
 
   usePolling(() => void lire(), { cadenceMs: CADENCE_MS, immediat: true });
+  // Un jeton saisi relit tout de suite, sans attendre les cinq minutes (ticket-1086).
+  useEffect(() => ecouterJetonSaisi(() => void lire()), [lire]);
 
   const agir = useCallback(
     async (action: (id: string) => Promise<void>, id: string) => {
