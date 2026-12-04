@@ -3,6 +3,7 @@ import type { Project } from "../../types/api";
 import type { UseRituelsResult } from "../../hooks/useRituels";
 import EnTeteDeVue from "../../design/EnTeteDeVue";
 import RegionTitle from "../../design/RegionTitle";
+import { Erreur } from "../../design/ui/ViewState";
 import CarteRituel from "./CarteRituel";
 import { libelleDeDate, libelleDuRythme } from "./format";
 
@@ -39,7 +40,7 @@ const parDate = (cle: "prochaine" | "fait_le", sens: 1 | -1) => (a: Rituel, b: R
 
 /** La vue Rituels : ce qui est en retard, ce qui vient, ce qui est fait (ticket-903). */
 export default function RituelsView({ rituels, projets, onOpenProject }: RituelsViewProps) {
-  const { rituels: liste, interruptions, erreur, synchro, fait, reporter } = rituels;
+  const { rituels: liste, interruptions, erreur, synchro, fait, reporter, relire } = rituels;
   const aFaire = liste.filter((r) => r.statut === "en_retard");
   const aVenir = liste.filter((r) => r.statut === "a_venir").sort(parDate("prochaine", 1));
   const faits = liste.filter((r) => r.statut === "fait").sort(parDate("fait_le", -1));
@@ -53,14 +54,11 @@ export default function RituelsView({ rituels, projets, onOpenProject }: Rituels
             État gardé sur ce PC seulement : la synchronisation GitHub n'est pas active.
           </p>
         ) : null}
-        {erreur ? (
-          <p role="alert" className="mb-4 rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-200">
-            {erreur}
-          </p>
-        ) : null}
+        {erreur ? <Erreur message={erreur} onRetry={() => void relire()} /> : null}
         <Section titre="À faire">
           {aFaire.length === 0 ? (
-            <p className="text-sm text-zinc-400">Rien en retard.</p>
+            // Une liste vide à cause d'une erreur ne dit pas que rien n'est en retard.
+            erreur ? null : <p className="text-sm text-zinc-400">Rien en retard.</p>
           ) : (
             <ul className="flex flex-col gap-3">
               {aFaire.map((r) => (

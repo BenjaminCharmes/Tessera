@@ -89,6 +89,15 @@ describe("ViewState", () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
+  it("Erreur shows the readable sentence instead of the raw API message", () => {
+    render(<Erreur message="API 500: boom" onRetry={vi.fn()} />);
+
+    expect(
+      screen.getByText("Le backend de Tessera a répondu une erreur (500). Réessaie dans un instant."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/API 500/)).toBeNull();
+  });
+
   it("Vide shows its title, sentence and optional action", () => {
     render(<Vide titre="Rien ici" phrase="Lance un run." action={<button>Go</button>} />);
 

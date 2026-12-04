@@ -138,14 +138,22 @@ describe("EnCoursView", () => {
     expect(screen.getByText("Aucune app de projet ne tourne")).toBeInTheDocument();
   });
 
-  it("shows a loading state before the first read", () => {
+  it("shows a loading state under the top bar before the first read", () => {
     rendre(null);
-    expect(screen.getByText("Chargement…")).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Chargement" })).toBeInTheDocument();
+    expect(screen.getByText("En cours")).toBeInTheDocument();
   });
 
-  it("shows the error when the first read fails", () => {
-    rendre(null, { erreur: "API 500: boom" });
-    expect(screen.getByRole("alert")).toHaveTextContent("API 500: boom");
+  it("keeps the top bar and offers a retry when the first read fails", async () => {
+    const rafraichir = vi.fn();
+    rendre(null, { erreur: "API 500: boom", rafraichir });
+
+    expect(screen.getByText("En cours")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Le backend de Tessera a répondu une erreur (500). Réessaie dans un instant.",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+    expect(rafraichir).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the list visible when a later read fails", () => {

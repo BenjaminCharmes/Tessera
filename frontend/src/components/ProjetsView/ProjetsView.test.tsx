@@ -279,7 +279,7 @@ describe("ProjetsView", () => {
   it("shows an error with a retry button, then the projects after retrying", async () => {
     overview.mockRejectedValueOnce(new Error("API 500: boom"));
     afficher();
-    expect(await screen.findByText(/API 500/)).toBeInTheDocument();
+    expect(await screen.findByText(/Le backend de Tessera a répondu une erreur \(500\)/)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
 

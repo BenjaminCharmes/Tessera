@@ -2,6 +2,8 @@ import { useState } from "react";
 import { api } from "../../lib/api";
 import { useResource } from "../../hooks/useResource";
 import ViewSwitcher, { type OptionVue } from "../../design/ui/ViewSwitcher";
+import { Chargement, Erreur } from "../../design/ui/ViewState";
+import { messageLisible } from "../../lib/messageLisible";
 import type { UseAppsEnCoursResult } from "../../hooks/useAppsEnCours";
 import type { ProjectOverview, RunActif } from "../../types/api";
 import EnTeteDeVue from "../../design/EnTeteDeVue";
@@ -48,12 +50,14 @@ export default function EnCoursView({ appsEnCours, runs = AUCUN_RUN, vueInitiale
   const [vue, setVue] = useState<VueEnCours>(vueInitiale);
 
   if (apps === null) {
-    return erreur ? (
-      <p role="alert" className="p-8 text-center text-sm text-red-300">
-        {erreur}
-      </p>
-    ) : (
-      <Message texte="Chargement…" />
+    // La barre du haut reste : seule la zone de contenu dit l'attente ou l'échec (ticket-1085).
+    return (
+      <div className="flex h-full flex-col overflow-hidden text-zinc-200">
+        <EnTeteDeVue titre="En cours" />
+        <div className="min-h-0 flex-1 overflow-y-auto p-4">
+          {erreur ? <Erreur message={erreur} onRetry={appsEnCours.rafraichir} /> : <Chargement />}
+        </div>
+      </div>
     );
   }
 
@@ -71,7 +75,7 @@ export default function EnCoursView({ appsEnCours, runs = AUCUN_RUN, vueInitiale
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
         {erreur && (
           <p role="alert" className="mb-3 text-sm text-red-300">
-            {erreur}
+            {messageLisible(erreur)}
           </p>
         )}
         {vue === "salles" && (
