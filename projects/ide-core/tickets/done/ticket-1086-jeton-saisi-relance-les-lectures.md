@@ -5,7 +5,7 @@ depends_on:
 - ticket-1085
 estimated_days: 1
 id: ticket-1086
-pr_number: null
+pr_number: 1334
 priority: high
 status: done
 title: 'A token typed in the banner reloads every failed read: Projets, En cours and
