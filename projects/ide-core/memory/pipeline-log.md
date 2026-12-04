@@ -11452,3 +11452,9 @@ error: Please commit or stash them.
 - 2026-12-04 10:03:53 UTC — [ticket-1088] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Les quatre tests attendus sont  (35188ms)
 - 2026-12-04 10:03:56 UTC — [ticket-1088] APPROVED après 1 tour(s)
 - 2026-12-04 10:06:16 UTC — [ticket-1088] documentation: échec — Claude Code returned an error result: You've hit your 5-hour limit · resets 1:10
+- 2026-12-04 10:17:57 UTC — [ide-core] ticket-1088 PR #1336 confiée au CIWatcher
+- 2026-12-04 09:44:48 UTC — [ticket-1087] PR #1335 mise à jour avec develop : d524ee6 → 6cb24ab
+- 2026-12-04 09:50:13 UTC — [ide-core] ticket-1087 PR #1335 mergée (CI verte)
+- 2026-12-04 10:18:06 UTC — [ticket-1092] branche ticket-1092-projets-and-every-creation-dialog-use-the-shared
+- 2026-12-04 10:18:10 UTC — [ticket-1092] tour 1 — codeur démarré
+- 2026-12-04 10:18:14 UTC — [ticket-1092] INTERROMPU au tour 1 — ResultError: Claude Code returned an error result: You've hit your 5-hour limit · resets 1:10pm (Europe/Paris) (exit code: 1)
