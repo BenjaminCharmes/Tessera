@@ -11418,3 +11418,6 @@ error: Please commit or stash them.
 - 2026-12-04 09:37:28 UTC — [ticket-1087] validateur: APPROVED — Les neuf fichiers de vues importent tous EnTeteDeVue et remplacent leurs divs BA (30686ms)
 - 2026-12-04 09:37:28 UTC — [ticket-1087] tour 1 — reviewer terminé (30639ms)
 - 2026-12-04 09:37:32 UTC — [ticket-1087] APPROVED après 1 tour(s)
+- 2026-12-04 09:39:13 UTC — [ticket-1087] documentation: 0 fichier(s) (47530ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-04 09:39:13 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
+- 2026-12-04 09:39:13 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138579 caractères)
