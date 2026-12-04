@@ -14,7 +14,16 @@ _SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent / "scripts"
 if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
-from seconde_revue_lecture import Resultat, composer_entree, corps_du_ticket, designe_le_defaut, leve, lire_resultats, remarques_au_seuil, vers_ligne  # noqa: E402
+from seconde_revue_lecture import (  # noqa: E402
+    Resultat,
+    composer_entree,
+    corps_du_ticket,
+    designe_le_defaut,
+    leve,
+    lire_resultats,
+    remarques_au_seuil,
+    vers_ligne,
+)
 
 
 def _remarque(confiance: int, texte: str = "problème", lieu: str | None = None) -> dict[str, Any]:
