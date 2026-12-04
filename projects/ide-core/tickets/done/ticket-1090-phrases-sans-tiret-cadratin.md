@@ -5,7 +5,7 @@ depends_on:
 - ticket-1089
 estimated_days: 1
 id: ticket-1090
-pr_number: null
+pr_number: 1341
 priority: low
 status: done
 title: Sentences in panels, forms and pipeline options no longer use an em dash
