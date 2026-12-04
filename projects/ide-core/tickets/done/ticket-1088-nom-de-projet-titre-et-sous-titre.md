@@ -5,7 +5,7 @@ depends_on:
 - ticket-1085
 estimated_days: 1
 id: ticket-1088
-pr_number: null
+pr_number: 1336
 priority: medium
 status: done
 title: Project names split at the middle dot again, on the cards and on the project
