@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
 import { api } from "../../lib/api";
 import { useResource } from "../../hooks/useResource";
-import RegionTitle from "../../design/RegionTitle";
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { decouperDiff } from "./parse";
 import type { TicketDiff } from "../../types/api";
 
@@ -54,14 +53,13 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
 
   return (
     <div className="flex h-full flex-col bg-zinc-900">
-      <div className={`${BAND} justify-between gap-2 border-b border-zinc-700 px-4`}>
-        <RegionTitle>Diff du ticket</RegionTitle>
+      <EnTeteDeVue titre="Diff du ticket">
         {(resultat?.branch || resultat?.commit) && (
           <span className="truncate font-mono text-mini text-zinc-400">
             {resultat.branch ?? `commit ${resultat.commit}`}
           </span>
         )}
-      </div>
+      </EnTeteDeVue>
 
       {erreur && (
         <p className="px-4 py-3 text-xs text-red-400">

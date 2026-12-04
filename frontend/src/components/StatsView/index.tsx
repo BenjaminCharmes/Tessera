@@ -2,8 +2,7 @@ import { useMemo, useState } from "react";
 import { useMaintenant } from "../../hooks/useMaintenant";
 import { api } from "../../lib/api";
 import { useResource } from "../../hooks/useResource";
-import RegionTitle from "../../design/RegionTitle";
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import TimeBars from "../../design/charts/TimeBars";
 import TimeLines from "../../design/charts/TimeLines";
 import ShareBars from "../../design/charts/ShareBars";
@@ -61,9 +60,7 @@ export default function StatsView({ projectId, days }: StatsViewProps) {
 
   return (
     <div className="flex h-full flex-col bg-zinc-950">
-      <div className={`${BAND} border-b border-zinc-700 bg-zinc-900 px-4`}>
-        <RegionTitle>{projectId ? "Statistiques" : "Statistiques, tous projets"}</RegionTitle>
-      </div>
+      <EnTeteDeVue titre={projectId ? "Statistiques" : "Statistiques, tous projets"} />
 
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
         {!data && loading && <Chargement lignes={0} />}
