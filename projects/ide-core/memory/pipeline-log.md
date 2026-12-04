@@ -11458,3 +11458,4 @@ error: Please commit or stash them.
 - 2026-12-04 10:18:06 UTC — [ticket-1092] branche ticket-1092-projets-and-every-creation-dialog-use-the-shared
 - 2026-12-04 10:18:10 UTC — [ticket-1092] tour 1 — codeur démarré
 - 2026-12-04 10:18:14 UTC — [ticket-1092] INTERROMPU au tour 1 — ResultError: Claude Code returned an error result: You've hit your 5-hour limit · resets 1:10pm (Europe/Paris) (exit code: 1)
+- 2026-12-04 10:18:42 UTC — [ide-core] file interrompue : ticket-1092 non approuvé
