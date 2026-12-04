@@ -1,14 +1,15 @@
 ---
-id: ticket-1090
-title: "Sentences in panels, forms and pipeline options no longer use an em dash"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
-depends_on: ["ticket-1089"]
-estimated_days: 1
 created: 2026-12-04
+depends_on:
+- ticket-1089
+estimated_days: 1
+id: ticket-1090
+pr_number: 1341
+priority: low
+status: done
+title: Sentences in panels, forms and pipeline options no longer use an em dash
+type: fix
 ---
 
 # ticket-1090 — Des phrases sans tiret cadratin

@@ -122,7 +122,7 @@ export default function AgentPanel({
                 className="ml-2 min-w-0 truncate font-normal normal-case text-zinc-400"
                 title={ticketTitre ?? undefined}
               >
-                — {ticketId}
+                {ticketId}
                 {ticketTitre ? ` · ${ticketTitre}` : ""}
               </span>
             )}

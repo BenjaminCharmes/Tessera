@@ -11518,3 +11518,19 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-04 14:04:25 UTC — [ticket-1089] documentation: 0 fichier(s) (143359ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-04 14:04:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
 - 2026-12-04 14:04:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-04 14:10:32 UTC — [ide-core] ticket-1089 : base réalignée sur develop
+- 2026-12-04 14:10:32 UTC — [ide-core] ticket-1089 PR #1339 confiée au CIWatcher
+- 2026-12-04 14:10:28 UTC — [ide-core] ticket-1089 PR #1339 mergée (CI verte)
+- 2026-12-04 14:10:54 UTC — [ticket-1090] branche ticket-1090-sentences-in-panels-forms-and-pipeline-options-n
+- 2026-12-04 14:11:16 UTC — [ticket-1090] tour 1 — codeur démarré
+- 2026-12-04 14:17:30 UTC — [ticket-1090] tour 1 — codeur terminé (371061ms)
+- 2026-12-04 14:18:47 UTC — [ticket-1090] testeur: en attente d'un créneau de test
+- 2026-12-04 14:26:36 UTC — [ticket-1090] testeur: dur�es : tsc 47 s, eslint 36 s, vitest 217 s
+- 2026-12-04 14:26:50 UTC — [ticket-1090] securite: PASS — Le diff ne change que des textes affichés : chaque tiret cadratin (—) devient un (10907ms)
+- 2026-12-04 14:26:52 UTC — [ticket-1090] tour 1 — reviewer démarré
+- 2026-12-04 14:27:20 UTC — [ticket-1090] tour 1 — reviewer terminé (27735ms)
+- 2026-12-04 14:27:27 UTC — [ticket-1090] validateur: APPROVED — Le codeur a remplacé tous les tirets cadratins des phrases et options par des de (35281ms)
+- 2026-12-04 14:27:35 UTC — [ticket-1090] APPROVED après 1 tour(s)
+- 2026-12-04 14:29:46 UTC — [ticket-1090] documentation: 0 fichier(s) (37907ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-04 14:29:46 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
+- 2026-12-04 14:29:46 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)

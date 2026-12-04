@@ -101,7 +101,7 @@ export default function AgentsDeProduit({ projectId, agents, aUnJournal, onOuvri
                     {agent.depuis ? ` depuis ${formaterHeure(agent.depuis)}` : ""}
                   </p>
                   {agent.libelle && <p className="text-zinc-400">{agent.libelle}</p>}
-                  <p className="text-zinc-400">Service {service}{journal ? " — clic : son journal" : ""}</p>
+                  <p className="text-zinc-400">Service {service}{journal ? " (clic : son journal)" : ""}</p>
                 </>
               }
             >

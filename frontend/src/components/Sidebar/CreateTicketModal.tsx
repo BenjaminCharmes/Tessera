@@ -12,13 +12,13 @@ interface CreateTicketModalProps {
 }
 
 const TYPES: { value: TicketType; label: string }[] = [
-  { value: "feat", label: "Fonction — une nouvelle fonctionnalité" },
-  { value: "fix", label: "Correctif — un bug corrigé" },
-  { value: "chore", label: "Entretien — maintenance, CI" },
-  { value: "docs", label: "Docs — documentation" },
-  { value: "refactor", label: "Refonte — restructurer sans changer le comportement" },
-  { value: "test", label: "Tests — ajouter ou corriger des tests" },
-  { value: "design", label: "Conception — architecture" },
+  { value: "feat", label: "Fonction : une nouvelle fonctionnalité" },
+  { value: "fix", label: "Correctif : un bug corrigé" },
+  { value: "chore", label: "Entretien : maintenance, CI" },
+  { value: "docs", label: "Docs : documentation" },
+  { value: "refactor", label: "Refonte : restructurer sans changer le comportement" },
+  { value: "test", label: "Tests : ajouter ou corriger des tests" },
+  { value: "design", label: "Conception : architecture" },
 ];
 
 const PRIORITIES: { value: TicketPriority; label: string }[] = (

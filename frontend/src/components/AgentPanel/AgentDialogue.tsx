@@ -96,7 +96,7 @@ export default function AgentDialogue({
               className="mb-1 text-mini uppercase tracking-wide text-zinc-400"
               data-testid="question-expiree"
             >
-              Question expirée à {expireLabel} — l'agent a repris sur une hypothèse
+              Question expirée à {expireLabel} : l'agent a repris sur une hypothèse
             </p>
           ) : (
             <p className="mb-1 text-mini uppercase tracking-wide text-amber-500">

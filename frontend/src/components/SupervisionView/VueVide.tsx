@@ -11,7 +11,7 @@ export default function VueVide({ connecte, avecServices }: VueVideProps) {
         {!connecte
           ? "En attente du canal d'observation…"
           : avecServices
-            ? "Aucun run en cours — mais des services tournent."
+            ? "Aucun run en cours, mais des services tournent."
             : "Aucun run en cours."}
       </p>
       <p className="max-w-sm text-xs text-zinc-400">
