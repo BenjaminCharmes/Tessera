@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 from tessera.services.git_workspace.liens import LienNonDeclare
 from tessera.services.noyau.diff_changements import lire_diff
 from tessera.services.noyau.pipeline_events import EventType, PipelineResult
+from tessera.services.pipeline.arret_poste import finish_environment_refused
 from tessera.services.pipeline.pipeline_outcomes import finish_timeout_expired
 from tessera.services.pipeline.pipeline_run import PipelineRun, emit
 from tessera.services.verification.detail_du_delai import detail_du_delai, ligne_de_delai
@@ -64,7 +65,8 @@ async def run_tests(
     Rend ``True`` quand les tests passent, ou quand il n'y a pas de testeur.
     Rend un ``PipelineResult`` (blocked) quand le délai expire deux fois de
     suite : aucun code n'est en cause, et il serait inutile d'invoquer le
-    codeur (ticket-349).
+    codeur (ticket-349), ou quand Smart App Control refuse le lanceur du venv
+    (ticket-1083).
 
     Rend ``True`` quand il n'y a pas de testeur, ou pas de commande détectée :
     l'absence de test n'est pas un échec de test.
@@ -128,6 +130,9 @@ async def run_tests(
             f"\n\n## Résultats des tests {badge}\n{result.output_summary}\n{details}"
         )
         orch._log(f"[{run.ticket_id}] testeur: {ligne_du_testeur(result)}")
+        if result.refus_du_poste and not reprise:
+            # Le poste refuse le lanceur : le codeur n'y peut rien (ticket-1083).
+            return await finish_environment_refused(orch, run, result)
         return bool(result.passed)
     except TestCommandNotFound:
         orch._log(f"[{run.ticket_id}] testeur: commande non détectée, ignoré")

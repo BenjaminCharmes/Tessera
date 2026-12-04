@@ -867,6 +867,13 @@ Cette vérification est une optimisation (ticket-413) : elle évite de dépenser
 
 L'enregistrement du pipeline écrit « testeur: délai dépassé, suite relancée » dans le `pipeline-log.md` à chaque relance.
 
+**Cas 4 : Lanceur refusé par Smart App Control** (`refus_du_poste=True`, ticket-1083)
+- Smart App Control refuse l'exécutable `python.exe` d'un `.venv`, même après la réparation du venv (ticket-948)
+- Cet échec relève du poste, pas du code : renvoyer le codeur ne corrige rien
+- Le run se termine en `blocked` dès le premier tour sans appel au codeur et sans consommation de tour
+- La raison journalisée nomme Smart App Control et la commande refusée
+- Exemple : `testeur: lanceur refusé par Smart App Control sur l'étape \`uv run pytest\` (poste, pas le code)`
+
 
 #### Destruction d'arbres de processus à l'expiration (ticket-507)
 
@@ -896,6 +903,21 @@ Quand une suite de tests dépasse son délai `test_timeout_s`, le résultat ne d
 Exemple d'affichage au journal : `testeur: délai dépassé (420 s) — install 6 s, lint 28 s, …, check:build coupé après 190 s`.
 
 Chaque `EtapeTest` porte un champ `duree_ms` renseigné pendant l'exécution.
+
+
+#### Refus du lanceur par Smart App Control (ticket-1083)
+
+Quand Smart App Control refuse le lanceur `python.exe` d'un `.venv`, même après la réparation du venv (ticket-948), `test_runner.py` pose `refus_du_poste=True` sur le résultat de test. Cette condition est distincte d'une commande introuvable (ticket-157) : c'est le poste qui refuse, pas le code qui manque une dépendance.
+
+Le pipeline reconnaît cette situation via `refuse_par_sac`, qui vérifie le motif de refus (code d'erreur Windows 4551 et `.venv` dans le chemin). Quand ce refus est détecté et que l'étape s'est déclarée non démarrée (`demarree=False`), le run se termine immédiatement en `blocked` sans appel au codeur.
+
+Le module `arret_poste.py` contient `finish_environment_refused`, qui :
+1. Met le ticket en `blocked`
+2. Crée un commit non approuvé avec message de travail
+3. Émet les événements `ERROR` et `PIPELINE_DONE` avec raison `test_environment_refused`
+4. Journalise : `testeur: lanceur refusé par Smart App Control sur l'étape \`<commande>\` (poste, pas le code)`
+
+En mode `reprise` (relance après correction), le refus rend `False` au lieu de terminer le run : seule la première exécution du testeur le termine.
 
 ### Audit de sécurité
 

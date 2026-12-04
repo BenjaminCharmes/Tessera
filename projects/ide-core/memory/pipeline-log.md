@@ -11377,3 +11377,19 @@ error: Please commit or stash them.
 - 2026-12-03 17:27:42 UTC — [ticket-1084] documentation: 0 fichier(s) (182625ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-03 17:27:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (193222 caractères)
 - 2026-12-03 17:27:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-04 07:46:46 UTC — [ticket-1083] branche ticket-1083-a-test-step-refused-by-smart-app-control-blocks
+- 2026-12-04 07:56:17 UTC — [ticket-1083] testeur: dur�es : ruff 1 s, pytest 510 s ; impact depuis base : 93 fichier(s) de test
+- 2026-12-04 07:56:17 UTC — [ticket-1083] branche reprise (1 commit(s)) — tests red, codeur en premier
+- 2026-12-04 07:56:17 UTC — [ticket-1083] tour 1 — codeur démarré
+- 2026-12-04 07:58:38 UTC — [ticket-1083] tour 1 — codeur terminé (138952ms)
+- 2026-12-04 08:05:25 UTC — [ticket-1083] testeur: dur�es : ruff 0 s, mypy 54 s, mypy-linux 47 s, pytest 366 s ; impact depuis base : 94 fichier(s) de test
+- 2026-12-04 08:05:42 UTC — [ticket-1083] securite: PASS — Verdict PASS. Le diff ajoute un arrêt anticipé en `blocked` quand Smart App Cont (15047ms)
+- 2026-12-04 08:05:42 UTC — [ticket-1083] tour 1 — reviewer démarré
+- 2026-12-04 08:06:04 UTC — [ticket-1083] tour 1 — reviewer terminé (21702ms)
+- 2026-12-04 08:06:35 UTC — [ticket-1083] validateur: fichiers cités joints : resultat_de_test.py, test_runner.py (tronqué) ; non joints (budget épuisé) : backend/src/tessera/services/pipeline/arret_poste.py, arret_poste.py
+- 2026-12-04 08:06:35 UTC — [ticket-1083] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le code ajoute le champ `refus_ (52171ms)
+- 2026-12-04 08:06:37 UTC — [ticket-1083] APPROVED après 1 tour(s)
+- 2026-12-04 08:07:37 UTC — [ticket-1083] leçons: refusée — preuve absente du retour du run
+- 2026-12-04 08:13:28 UTC — [ticket-1083] documentation: 2 fichier(s) (315530ms)
+- 2026-12-04 08:13:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (193222 caractères)
+- 2026-12-04 08:13:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)

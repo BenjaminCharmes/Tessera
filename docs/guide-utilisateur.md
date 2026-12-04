@@ -2139,12 +2139,13 @@ du projet, avec un timeout de 120 s.
 
 **Panne d'environnement vs. test échoué**
 
-Le testeur peut s'arrêter sur deux raisons différentes :
+Le testeur peut s'arrêter sur trois raisons différentes :
 
 - **Panne d'environnement** : un outil que l'étape appelle (tsc, vitest, next…) n'a pu démarrer. Le message le nomme. C'est généralement `node_modules` cassé — un lien symbolique mort (fréquent après un renommage de dossier), des dépendances manquantes ou mal installées. **Tu ne dois pas corriger le code.** Réinstalle les dépendances (`pnpm install --frozen-lockfile` ou `npm install`) depuis la racine du projet, puis relance le ticket.
+- **Refus du lanceur par Smart App Control** : le lanceur du `.venv` est bloqué par le système de sécurité du poste. Le message affiche clairement « lanceur refusé par Smart App Control » et nomme l'étape. **Tu ne dois pas corriger le code.** C'est une limitation du poste ; le run s'arrête en `blocked` sans relancer le codeur.
 - **Test échoué** : un test a démarré normalement mais a échoué, ce qui signale une erreur dans le code à corriger.
 
-Le message du testeur l'indique clairement : il dit « panne d'environnement » si c'est une absence d'outil, ou affiche le test cassé sinon.
+Le message dans le journal l'indique clairement : il dit « panne d'environnement » si c'est une absence d'outil, « lanceur refusé par Smart App Control » si c'est une limitation du poste, ou affiche le test cassé sinon.
 
 ### La PR s'est ouverte mais le ticket passe en `blocked`
 
