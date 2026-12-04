@@ -4,7 +4,7 @@ created: 2026-12-04
 depends_on: []
 estimated_days: 1
 id: ticket-1089
-pr_number: null
+pr_number: 1339
 priority: medium
 status: done
 title: 'Titles and labels separate their parts with a middle dot, not an em dash:
