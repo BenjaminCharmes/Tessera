@@ -11407,3 +11407,17 @@ error: Please commit or stash them.
 - 2026-12-04 08:36:28 UTC — [ticket-1085] documentation: 1 fichier(s) (264313ms) — après tour de correction — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : règle « preuve » — la ligne « expect(screen.getByRole("button", { name: "Réessayer" })) » de l'extrait « expect(
 - 2026-12-04 08:36:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (193222 caractères)
 - 2026-12-04 08:36:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-04 08:51:32 UTC — [ide-core] ticket-1085 : base réalignée sur develop
+- 2026-12-04 08:51:32 UTC — [ide-core] ticket-1085 PR #1333 confiée au CIWatcher
+- 2026-12-04 08:51:28 UTC — [ide-core] ticket-1085 PR #1333 mergée (CI verte)
+- 2026-12-04 08:52:02 UTC — [ticket-1086] branche ticket-1086-a-token-typed-in-the-banner-reloads-every-failed
+- 2026-12-04 08:52:08 UTC — [ticket-1086] tour 1 — codeur démarré
+- 2026-12-04 08:55:37 UTC — [ticket-1086] tour 1 — codeur terminé (208125ms)
+- 2026-12-04 08:57:59 UTC — [ticket-1086] testeur: en attente d'un créneau de test
+- 2026-12-04 09:08:14 UTC — [ticket-1086] testeur: dur�es : tsc 36 s, eslint 61 s, vitest 267 s
+- 2026-12-04 09:08:42 UTC — [ticket-1086] securite: PASS — Le diff ajoute un événement `window` sans donnée, émis quand on saisit un jeton. (22375ms)
+- 2026-12-04 09:08:55 UTC — [ticket-1086] tour 1 — reviewer démarré
+- 2026-12-04 09:09:34 UTC — [ticket-1086] tour 1 — reviewer terminé (38344ms)
+- 2026-12-04 09:09:44 UTC — [ticket-1086] validateur: fichiers cités joints : frontend/src/lib/auth.ts, frontend/src/lib/auth.test.ts, frontend/src/hooks/useResource.test.ts (tronqué) ; non joints (budget épuisé) : frontend/src/hooks/useRituels.test.ts, frontend/src/hooks/useAppsEnCours.test.ts
+- 2026-12-04 09:09:44 UTC — [ticket-1086] validateur: APPROVED — Tous les critères sont satisfaits. L'export de `EVENEMENT_JETON_SAISI` et sa fon (48594ms)
+- 2026-12-04 09:09:50 UTC — [ticket-1086] APPROVED après 1 tour(s)
