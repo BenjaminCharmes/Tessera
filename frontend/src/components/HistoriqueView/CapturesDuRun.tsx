@@ -40,7 +40,7 @@ export default function CapturesDuRun({ projectId, ticketId }: CapturesDuRunProp
                 <button
                   type="button"
                   onClick={() => setOuverte(c)}
-                  aria-label={`${ecran} — ${legende(c)}`}
+                  aria-label={`${ecran} · ${legende(c)}`}
                   className="flex w-32 flex-col gap-1 rounded-sm border border-zinc-800 bg-zinc-900 p-1.5 text-left hover:border-zinc-600"
                 >
                   <ImageDeCapture
@@ -64,7 +64,7 @@ export default function CapturesDuRun({ projectId, ticketId }: CapturesDuRunProp
           pied={<Button onClick={() => setOuverte(null)}>Fermer</Button>}
         >
           <p id="capture-ouverte" className="font-mono text-xs text-zinc-300">
-            {ouverte.ecran} — {legende(ouverte)}
+            {ouverte.ecran} · {legende(ouverte)}
           </p>
           <ImageDeCapture
             projectId={projectId}

@@ -207,11 +207,11 @@ export default function Piece({
               {ticketCourant && (
                 <p
                   data-testid="ticket-en-cours"
-                  title={ticketCourant.titre ? `${ticketCourant.id} — ${ticketCourant.titre}` : ticketCourant.id}
+                  title={ticketCourant.titre ? `${ticketCourant.id} · ${ticketCourant.titre}` : ticketCourant.id}
                   className="truncate text-mini text-zinc-400"
                 >
                   <span className="font-mono text-zinc-300">{ticketCourant.id}</span>
-                  {ticketCourant.titre && ` — ${ticketCourant.titre}`}
+                  {ticketCourant.titre && ` · ${ticketCourant.titre}`}
                 </p>
               )}
             </div>

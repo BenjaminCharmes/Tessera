@@ -117,7 +117,7 @@ describe("FichiersView", () => {
     expect(screen.getByLabelText("Rechercher un fichier")).toBeInTheDocument();
     // Sans ticket sélectionné : le dernier ticket terminé.
     expect(
-      await screen.findByText("Touchés par le dernier run — ticket-7"),
+      await screen.findByText("Touchés par le dernier run · ticket-7"),
     ).toBeInTheDocument();
     expect(await screen.findByText("src/app.py")).toBeInTheDocument();
     expect(screen.getByText("+2")).toBeInTheDocument();

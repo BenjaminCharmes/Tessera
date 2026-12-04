@@ -88,7 +88,7 @@ export default function SalleReunion({
                 key={`${projet}-resolveur`}
                 data-agent="resolveur"
                 data-objet="pr"
-                title={`${visiteur(projet, "resolveur", nomDuPoste("resolveur"))} — PR #${reunion.pr} à relire`}
+                title={`${visiteur(projet, "resolveur", nomDuPoste("resolveur"))} · PR #${reunion.pr} à relire`}
               >
                 <Agrandi>
                   <AgentDebout projet={projet} role="resolveur" feuille sansTasse />

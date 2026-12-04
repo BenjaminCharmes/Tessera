@@ -53,7 +53,7 @@ export function SectionTouches({
   return (
     <section aria-label="Touchés par le dernier run">
       <h2 className={TITRE}>
-        Touchés par le dernier run{ticketId ? ` — ${ticketId}` : ""}
+        Touchés par le dernier run{ticketId ? ` · ${ticketId}` : ""}
       </h2>
       {ticketId === null && (
         <Vide titre="Aucun ticket terminé pour l'instant." phrase="Les fichiers touchés apparaîtront après un premier run." />

@@ -168,7 +168,7 @@ export default function KanbanView({
               >
                 <IconCross size={10} className="mr-1 inline text-red-500" />
                 <span className="font-mono">{u.file_path.split(/[\\/]/).pop()}</span>
-                <span className="ml-2 text-zinc-400">— {u.error}</span>
+                <span className="ml-2 text-zinc-400">· {u.error}</span>
               </li>
             ))}
           </ul>

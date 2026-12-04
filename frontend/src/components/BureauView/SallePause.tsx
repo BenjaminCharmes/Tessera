@@ -57,7 +57,7 @@ export default function SallePause({ occupants, maintenant, employe = null }: Sa
             key={`${projet}-${poste}`}
             data-agent={poste}
             data-objet={pr ? "pr" : undefined}
-            title={`${visiteur(projet, poste, nomDuPoste(poste))} — ${pause.libelle}`}
+            title={`${visiteur(projet, poste, nomDuPoste(poste))} · ${pause.libelle}`}
           >
             <Agrandi>
               <AgentDebout projet={projet} role={poste} feuille={pr} sansTasse={pr} />

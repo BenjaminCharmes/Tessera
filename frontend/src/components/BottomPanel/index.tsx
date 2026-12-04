@@ -79,11 +79,11 @@ function eventToLine(ev: OrchestratorEvent): string | null {
     case "agent_done":
       return `[${t}] ${ev.agent ?? "?"} terminé`;
     case "pipeline_done":
-      return `[${t}] Pipeline terminé — ${ev.data["approved"] ? "APPROVED" : "CHANGES_REQUESTED"} : ${String(ev.data["final_status"] ?? "")}`;
+      return `[${t}] Pipeline terminé · ${ev.data["approved"] ? "APPROVED" : "CHANGES_REQUESTED"} : ${String(ev.data["final_status"] ?? "")}`;
     case "livraison_done":
       return `[${t}] ${livraisonLisible(ev)}`;
     case "documentation_failed":
-      return `[${t}] Documentation : échec — ${String(ev.data["error"] ?? "raison inconnue")}`;
+      return `[${t}] Documentation : échec, ${String(ev.data["error"] ?? "raison inconnue")}`;
     case "security_audit_started":
       return `[${t}] Audit sécurité : démarré`;
     case "security_audit_done": {
@@ -114,7 +114,7 @@ function eventToLine(ev: OrchestratorEvent): string | null {
       // (ticket-098) ; sans ligne dans le log, trois tours de codeur s'affichaient
       // d'affilée sans raison apparente (ticket-279).
       const passed = ev.data["passed"] === true;
-      return `[${t}] Tests : ${passed ? "verts" : "rouges — retour au codeur"}`;
+      return `[${t}] Tests : ${passed ? "verts" : "rouges, retour au codeur"}`;
     }
     case "error":
       return `[${t}] Erreur : ${raisonLisible(ev)}`;
@@ -177,7 +177,7 @@ export default function BottomPanel({ events, projetLabel }: BottomPanelProps) {
           deplie ? "h-10 border-b border-zinc-700" : "h-8"
         }`}
       >
-        <RegionTitle>Journal{projetLabel ? ` — ${projetLabel}` : ""}</RegionTitle>
+        <RegionTitle>Journal{projetLabel ? ` · ${projetLabel}` : ""}</RegionTitle>
         {enCours && (
           <span
             role="img"
@@ -186,7 +186,7 @@ export default function BottomPanel({ events, projetLabel }: BottomPanelProps) {
           />
         )}
         <span className="min-w-0 flex-1 truncate text-xs font-mono text-zinc-400">
-          {deplie ? "" : (derniere ?? "— en attente d'un pipeline —")}
+          {deplie ? "" : (derniere ?? "En attente d'un pipeline")}
         </span>
         <span className="inline-flex shrink-0 items-center gap-1 text-xs text-zinc-400">
           {deplie ? "Réduire" : "Déplier"}
@@ -196,7 +196,7 @@ export default function BottomPanel({ events, projetLabel }: BottomPanelProps) {
       {deplie && (
         <div className="flex-1 overflow-y-auto px-4 py-2 text-xs font-mono">
           {lines.length === 0 ? (
-            <span className="text-zinc-400">— en attente d'un pipeline —</span>
+            <span className="text-zinc-400">En attente d'un pipeline</span>
           ) : (
             lines.map((line, i) => (
               <div key={i} className="text-zinc-400 leading-5">

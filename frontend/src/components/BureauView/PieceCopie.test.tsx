@@ -45,7 +45,7 @@ describe("Piece review handed back to the coder", () => {
     const etat = etatAuTourDeux("reviewer");
     render(<Piece projet="ide-core" etat={etat} maintenant={T0 + 1_000} />);
 
-    expect(screen.getByText("tour 2 — le reviewer rend sa copie")).toBeInTheDocument();
+    expect(screen.getByText("tour 2 · le reviewer rend sa copie")).toBeInTheDocument();
   });
 
   it("sends the reviewer back to its own desk 15 s later", () => {
@@ -71,7 +71,7 @@ describe("Piece review handed back to the coder", () => {
     const validateur = agent(container, "validateur");
     expect(validateur).toHaveAttribute("data-objet", "feuille");
     expect(validateur.style.transform).toMatch(TRANSLATE_128);
-    expect(screen.getByText("tour 2 — le validateur rend sa copie")).toBeInTheDocument();
+    expect(screen.getByText("tour 2 · le validateur rend sa copie")).toBeInTheDocument();
     expect(container.querySelector('[data-agent="reviewer"]')).not.toHaveAttribute("data-objet");
   });
 });

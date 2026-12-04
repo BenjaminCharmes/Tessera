@@ -42,7 +42,7 @@ function LigneDuCritere({ ligne, rang }: { ligne: LigneDuTableau; rang: number }
       <span aria-hidden="true" className={`mt-1.5 size-1.5 shrink-0 rounded-full ${PUCES[ligne.etat]}`} />
       <span>
         <TexteDuCritere texte={ligne.texte || `Critère ${rang + 1}`} />
-        <span className="text-zinc-400"> — {etatDit(ligne.etat)}</span>
+        <span className="text-zinc-400"> · {etatDit(ligne.etat)}</span>
       </span>
     </li>
   );
