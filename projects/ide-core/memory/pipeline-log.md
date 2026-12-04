@@ -11459,3 +11459,26 @@ error: Please commit or stash them.
 - 2026-12-04 10:18:10 UTC — [ticket-1092] tour 1 — codeur démarré
 - 2026-12-04 10:18:14 UTC — [ticket-1092] INTERROMPU au tour 1 — ResultError: Claude Code returned an error result: You've hit your 5-hour limit · resets 1:10pm (Europe/Paris) (exit code: 1)
 - 2026-12-04 10:18:42 UTC — [ide-core] file interrompue : ticket-1092 non approuvé
+- 2026-12-04 10:22:52 UTC — [ide-core] ticket-1088 PR #1336 mergée (CI verte)
+- 2026-12-04 12:14:36 UTC — [ticket-1092] branche ticket-1092-projets-and-every-creation-dialog-use-the-shared
+- 2026-12-04 12:15:54 UTC — [ticket-1092] testeur: en attente d'un créneau de test
+- 2026-12-04 12:30:27 UTC — [ticket-1092] testeur: OK (exit 0)
+- 2026-12-04 12:30:27 UTC — [ticket-1092] branche reprise (2 commit(s)) — tests green, codeur sauté
+- 2026-12-04 12:31:05 UTC — [ticket-1092] securite: PASS — La section « Code à auditer » est vide : aucun diff ne m'a été transmis, donc au (10312ms)
+- 2026-12-04 12:31:08 UTC — [ticket-1092] tour 1 — reviewer démarré
+- 2026-12-04 12:31:43 UTC — [ticket-1092] validateur: fichiers cités joints : frontend/src/design/ui/Button.tsx, ProjetsView/index.tsx
+- 2026-12-04 12:31:43 UTC — [ticket-1092] validateur: CHANGES_REQUESTED — Le diff git n'est pas fourni (il est vide ou tronqué au-delà de 120 k caractères (36953ms)
+- 2026-12-04 12:32:02 UTC — [ticket-1092] tour 1 — reviewer terminé (54234ms)
+- 2026-12-04 12:32:02 UTC — [ticket-1092] CHANGES_REQUESTED tour 1: Reviewer : 1. Je n'ai reçu aucun diff de code à relire. La branche a été reprise avec le codeur sauté, et ses deux commits ne figurent pas dans ce qui m'a été remis. Je ne peux vérifier aucun critère 
+- 2026-12-04 12:32:02 UTC — [ticket-1092] tour 2 — codeur démarré
+- 2026-12-04 12:35:48 UTC — [ticket-1092] tour 2 — codeur terminé (224780ms)
+- 2026-12-04 12:37:04 UTC — [ticket-1092] testeur: en attente d'un créneau de test
+- 2026-12-04 12:53:54 UTC — [ticket-1092] testeur: dur�es : tsc 21 s, eslint 39 s, vitest 199 s
+- 2026-12-04 12:54:05 UTC — [ticket-1092] securite: PASS — Le diff ne touche que la présentation : les boutons des modales et de la vue Pro (10015ms)
+- 2026-12-04 12:54:06 UTC — [ticket-1092] tour 2 — reviewer démarré
+- 2026-12-04 12:54:36 UTC — [ticket-1092] tour 2 — reviewer terminé (29639ms)
+- 2026-12-04 12:56:09 UTC — [ticket-1092] validateur: fichiers cités joints : frontend/src/design/ui/Button.tsx, ProjetsView/index.tsx
+- 2026-12-04 12:56:09 UTC — [ticket-1092] validateur: APPROVED — 
+Le diff applique correctement l'unification sur le composant Button réutilisabl (122483ms)
+- 2026-12-04 12:56:10 UTC — [ticket-1092] APPROVED après 2 tour(s)
+- 2026-12-04 12:56:43 UTC — [ticket-1092] leçons: une leçon proposée
