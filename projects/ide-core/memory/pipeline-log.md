@@ -11404,3 +11404,6 @@ error: Please commit or stash them.
 - 2026-12-04 08:31:30 UTC — [ticket-1085] validateur: fichiers cités joints : frontend/src/lib/messageLisible.ts, frontend/src/lib/messageLisible.test.ts, frontend/src/design/ui/ViewState.tsx, frontend/src/hooks/useRituels.test.ts
 - 2026-12-04 08:31:30 UTC — [ticket-1085] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le fichier `messageLisible.ts`  (48719ms)
 - 2026-12-04 08:31:30 UTC — [ticket-1085] APPROVED après 1 tour(s)
+- 2026-12-04 08:36:28 UTC — [ticket-1085] documentation: 1 fichier(s) (264313ms) — après tour de correction — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : règle « preuve » — la ligne « expect(screen.getByRole("button", { name: "Réessayer" })) » de l'extrait « expect(
+- 2026-12-04 08:36:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (193222 caractères)
+- 2026-12-04 08:36:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
