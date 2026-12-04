@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Ticket, TicketDraft } from "../../types/api";
 import { api } from "../../lib/api";
 import Modale, { TitreDeModale } from "../../design/ui/Modale";
+import Button from "../../design/ui/Button";
 
 type ModalState = "idle" | "planning" | "review" | "creating" | "error";
 
@@ -145,25 +146,19 @@ export default function PlanEvolutionModal({
             )}
 
             <div className="flex gap-3 justify-end">
-              <button
-                type="button"
-                onClick={onClose}
-                disabled={isLoading}
-                className="px-4 py-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors disabled:opacity-50"
-              >
+              <Button variante="discret" onClick={onClose} disabled={isLoading}>
                 Annuler
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variante="plein"
                 onClick={handlePlan}
                 disabled={isLoading || !description.trim()}
-                className="px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 text-white rounded-sm transition-colors disabled:opacity-50 flex items-center gap-2"
               >
                 {state === "planning" && (
                   <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
                 )}
                 Planifier
-              </button>
+              </Button>
             </div>
           </>
         )}
@@ -228,26 +223,24 @@ export default function PlanEvolutionModal({
             </div>
 
             <div className="flex gap-3 justify-between items-center">
-              <button
-                type="button"
+              <Button
+                variante="discret"
                 onClick={() => setState("idle")}
                 disabled={state === "creating"}
-                className="px-3 py-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors disabled:opacity-50"
               >
                 Retour
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variante="plein"
                 onClick={handleCreate}
                 disabled={state === "creating" || selectedCount === 0}
-                className="px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 text-white rounded-sm transition-colors disabled:opacity-50 flex items-center gap-2"
               >
                 {state === "creating" && (
                   <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
                 )}
                 Créer {selectedCount} ticket{selectedCount !== 1 ? "s" : ""}{" "}
                 sélectionné{selectedCount !== 1 ? "s" : ""}
-              </button>
+              </Button>
             </div>
           </>
         )}

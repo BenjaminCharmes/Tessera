@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { signalerATessera } from "../../lib/api";
 import Modale, { TitreDeModale } from "../../design/ui/Modale";
+import Button from "../../design/ui/Button";
 import type { Project, SignalementNature } from "../../types/api";
 
 interface SignalementModalProps {
@@ -67,13 +68,9 @@ export default function SignalementModal({
               Signalé : {ticketId}
             </p>
             <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={onClose}
-                className="rounded-sm bg-zinc-700 px-4 py-2 text-sm text-white transition-colors hover:bg-zinc-600"
-              >
+              <Button variante="discret" onClick={onClose}>
                 Fermer
-              </button>
+              </Button>
             </div>
           </div>
         ) : (
@@ -140,21 +137,16 @@ export default function SignalementModal({
             )}
 
             <div className="flex justify-end gap-3">
-              <button
-                type="button"
-                onClick={onClose}
-                disabled={envoi}
-                className="px-4 py-2 text-sm text-zinc-400 transition-colors hover:text-zinc-200 disabled:opacity-50"
-              >
+              <Button variante="discret" onClick={onClose} disabled={envoi}>
                 Annuler
-              </button>
-              <button
+              </Button>
+              <Button
+                variante="plein"
                 type="submit"
                 disabled={incomplet || envoi}
-                className="rounded-sm bg-zinc-700 px-4 py-2 text-sm text-white transition-colors hover:bg-zinc-600 disabled:opacity-50"
               >
                 Envoyer
-              </button>
+              </Button>
             </div>
           </form>
         )}

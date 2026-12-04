@@ -1,4 +1,5 @@
 import InfoTip from "../../design/InfoTip";
+import Button from "../../design/ui/Button";
 import type { ImportMode, SourceType } from "./importValidation";
 
 const CHAMP =
@@ -172,19 +173,12 @@ export default function ImportSaisie(props: SaisieProps) {
         )}
 
         <div className="flex gap-3 justify-end">
-          <button
-            type="button"
-            onClick={props.onClose}
-            className="px-4 py-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors"
-          >
+          <Button variante="discret" onClick={props.onClose}>
             Annuler
-          </button>
-          <button
-            type="submit"
-            className="px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 text-white rounded-sm transition-colors flex items-center gap-2"
-          >
+          </Button>
+          <Button variante="plein" type="submit">
             {sourceType === "local" ? "Importer" : "Cloner"}
-          </button>
+          </Button>
         </div>
       </form>
     </>

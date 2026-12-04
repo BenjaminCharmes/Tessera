@@ -98,6 +98,16 @@ describe("ProjetsView — top bar (ticket-1084)", () => {
     expect(barre.getByRole("button", { name: "Importer un projet" })).toBeInTheDocument();
     expect(barre.getByRole("button", { name: "Créer un projet" })).toBeInTheDocument();
   });
+
+  it("draws Créer un projet as the main action and Importer un projet as a secondary one (ticket-1092)", async () => {
+    afficher();
+    await screen.findAllByRole("article");
+
+    expect(screen.getByRole("button", { name: "Créer un projet" })).toHaveClass("bg-violet-600");
+    expect(screen.getByRole("button", { name: "Importer un projet" })).not.toHaveClass(
+      "bg-violet-600",
+    );
+  });
 });
 
 describe("ProjetsView — adding a project (ticket-586)", () => {

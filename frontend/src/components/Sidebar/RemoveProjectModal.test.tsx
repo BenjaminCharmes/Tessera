@@ -179,5 +179,7 @@ describe("RemoveProjectModal", () => {
     expect(bouton).toHaveClass("border-red-500/60");
     expect(bouton).not.toHaveClass("bg-red-800");
     expect(bouton).not.toHaveClass("bg-red-700");
+    // Une suppression n'est jamais l'action principale violette (ticket-1092).
+    expect(bouton).not.toHaveClass("bg-violet-600");
   });
 });

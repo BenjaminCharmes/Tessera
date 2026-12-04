@@ -5,6 +5,7 @@ Pièges observés sur ce projet, une ligne chacun. Le service écrit sous `## Pr
 ## Proposées
 - Quand un timeout de worker vitest touche un fichier de test spécifique, s'assurer que la correction modifie ce fichier ou son composant, pas juste d'autres fichiers. (source : ticket-1076, 2026-12-02)
 - Quand on retourne une Response brute au lieu du modèle Pydantic attendu dans une route FastAPI, retirer response_model du decorator pour éviter les erreurs de validation. (source : ticket-1082, 2026-12-03)
+- Quand la branche est reprise et le codeur sauté, transmettre explicitement au reviewer l'intégralité du diff produit par le codeur, sinon ses commits restent invisibles. (source : ticket-1092, 2026-12-04)
 
 ## En vigueur
 - Quand un verrou protège un état global partagé, intégrer un test de sa présence pour prévenir sa suppression accidentelle. (source : ticket-1023, 2026-11-20)

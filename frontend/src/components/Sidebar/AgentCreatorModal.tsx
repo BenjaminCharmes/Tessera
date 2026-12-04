@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { api } from "../../lib/api";
 import Modale, { TitreDeModale } from "../../design/ui/Modale";
+import Button from "../../design/ui/Button";
 import type { ConversationMessage } from "../../types/api";
 
 interface AgentCreatorModalProps {
@@ -107,24 +108,19 @@ export default function AgentCreatorModal({
           )}
 
           <div className="flex gap-3 justify-end mt-4">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={loading}
-              className="px-4 py-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors disabled:opacity-50"
-            >
+            <Button variante="discret" onClick={onClose} disabled={loading}>
               Annuler
-            </button>
-            <button
+            </Button>
+            <Button
+              variante="plein"
               type="submit"
               disabled={loading || !input.trim()}
-              className="px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 text-white rounded-sm transition-colors disabled:opacity-50 flex items-center gap-2"
             >
               {loading && (
                 <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
               )}
               {hasMessages ? "Envoyer" : "Créer"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>
