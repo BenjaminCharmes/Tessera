@@ -33,7 +33,7 @@ describe("lignesDeLAgent", () => {
     expect(lignes(etatComplet())).toEqual({
       Rôle: "Codeur",
       Projet: "ide-core",
-      Ticket: "ticket-001 — Le panneau",
+      Ticket: "ticket-001 · Le panneau",
       Tour: "2 / 3",
       "Dernier signe de vie": "il y a 12 s",
       "Il fait": "travaille",
@@ -47,7 +47,7 @@ describe("lignesDeLAgent", () => {
   it("falls back on the run for the ticket", () => {
     const etat = { ...etatComplet(), ticketId: null, ticketTitre: null };
 
-    expect(lignes(etat, { ...RUN, ticket_titre: "Du run" }).Ticket).toBe("ticket-001 — Du run");
+    expect(lignes(etat, { ...RUN, ticket_titre: "Du run" }).Ticket).toBe("ticket-001 · Du run");
     expect(lignes(etat)).not.toHaveProperty("Ticket");
   });
 

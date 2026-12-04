@@ -1,14 +1,15 @@
 ---
-id: ticket-1089
-title: "Titles and labels separate their parts with a middle dot, not an em dash: Chat, Journal, Bureau, Supervision, Fichiers, Historique"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-04
 depends_on: []
 estimated_days: 1
-created: 2026-12-04
+id: ticket-1089
+pr_number: 1339
+priority: medium
+status: done
+title: 'Titles and labels separate their parts with a middle dot, not an em dash:
+  Chat, Journal, Bureau, Supervision, Fichiers, Historique'
+type: fix
 ---
 
 # ticket-1089 — Le point médian sépare, plus le tiret cadratin

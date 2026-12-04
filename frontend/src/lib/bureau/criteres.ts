@@ -106,5 +106,5 @@ export function etatDit(etat: EtatCase): string {
 
 /** Une ligne de l'infobulle : le critère et son état, en toutes lettres. */
 export function ligneDeLInfobulle({ texte, etat }: LigneDuTableau, rang: number): string {
-  return `${texte || `Critère ${rang + 1}`} — ${ETAT_DITS[etat]}`;
+  return `${texte || `Critère ${rang + 1}`} · ${ETAT_DITS[etat]}`;
 }

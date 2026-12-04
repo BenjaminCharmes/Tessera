@@ -55,7 +55,7 @@ function ListeDesRestants({ restants, titres }: ListeProps) {
               <span>
                 <code className="font-mono text-zinc-100">{ticket}</code>
                 {titre && (
-                  <span className="text-zinc-300">{` — ${titre}`}</span>
+                  <span className="text-zinc-300">{` · ${titre}`}</span>
                 )}
               </span>
             </li>

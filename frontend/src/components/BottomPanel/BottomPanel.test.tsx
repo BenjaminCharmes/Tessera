@@ -41,6 +41,17 @@ describe("BottomPanel", () => {
     expect(screen.getByText(/en attente/i)).toBeTruthy();
   });
 
+  it("reads the empty state without any em dash, expanded or collapsed", () => {
+    const { unmount } = render(<BottomPanel events={[]} />);
+    expect(screen.getByText("En attente d'un pipeline")).toBeInTheDocument();
+    unmount();
+    window.localStorage.setItem(CLE_JOURNAL, "false");
+    render(<BottomPanel events={[]} projetLabel="Tessera" />);
+    expect(screen.getByText("En attente d'un pipeline")).toBeInTheDocument();
+    expect(screen.getByText("Journal · Tessera")).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("—");
+  });
+
   it("renders ticket_status_changed event", () => {
     const ev = makeEvent(
       "ticket_status_changed",
@@ -202,7 +213,7 @@ describe("BottomPanel — étapes du pipeline (ticket-256)", () => {
 describe("BottomPanel — test_result et validation_done (ticket-279)", () => {
   it("affiche une ligne rouge pour test_result echoue", () => {
     render(<BottomPanel events={[makeEvent("test_result", { passed: false })]} />);
-    expect(screen.getByText(/rouges — retour au codeur/)).toBeTruthy();
+    expect(screen.getByText(/rouges, retour au codeur/)).toBeTruthy();
   });
 
   it("affiche une ligne verte pour test_result reussi", () => {

@@ -124,7 +124,7 @@ describe("copieVisible", () => {
 
 describe("libelleDeLaCopie", () => {
   it("writes the round and the agent", () => {
-    expect(libelleDeLaCopie({ poste: "reviewer", tour: 2 })).toBe("tour 2 — le reviewer rend sa copie");
-    expect(libelleDeLaCopie({ poste: "validateur", tour: 3 })).toBe("tour 3 — le validateur rend sa copie");
+    expect(libelleDeLaCopie({ poste: "reviewer", tour: 2 })).toBe("tour 2 · le reviewer rend sa copie");
+    expect(libelleDeLaCopie({ poste: "validateur", tour: 3 })).toBe("tour 3 · le validateur rend sa copie");
   });
 });

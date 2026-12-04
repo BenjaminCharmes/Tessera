@@ -60,7 +60,7 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
         titre={
           <>
             Chat{" "}
-            <span className="font-normal text-zinc-400">— {project.id}</span>
+            <span className="font-normal text-zinc-400">· {project.id}</span>
           </>
         }
       >
@@ -140,7 +140,7 @@ export default function ChatPanel({ project, conversationId }: ChatPanelProps) {
               chat.lastRun.approved ? "text-green-400" : "text-amber-400"
             }`}
           >
-            {chat.lastRun.ticket_id} —{" "}
+            {chat.lastRun.ticket_id} ·{" "}
             {chat.lastRun.approved ? "approuvé" : "non approuvé"} après{" "}
             {chat.lastRun.rounds} tour(s)
             {chat.lastRun.branch ? ` sur ${chat.lastRun.branch}` : ""}

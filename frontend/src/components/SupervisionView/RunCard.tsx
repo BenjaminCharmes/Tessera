@@ -218,7 +218,7 @@ export default function RunCard({
             {etat.ciMerge === null ? (
               <StatusPill
                 etat="attention"
-                libelle={`PR #${etat.livraisonPrNumber} — en attente de CI`}
+                libelle={`PR #${etat.livraisonPrNumber} · en attente de CI`}
               />
             ) : etat.ciMerge.merged ? (
               <StatusPill etat="reussi" libelle={`PR #${etat.livraisonPrNumber} mergée`} />

@@ -89,7 +89,7 @@ export default function BranchCleanup({ projectId }: BranchCleanupProps) {
         <ul className="mt-2 space-y-0.5">
           {plan.conservees.map(([branche, raison]) => (
             <li key={branche} className="text-mini text-zinc-400">
-              <span className="font-mono text-zinc-400">{branche}</span> — conservée :{" "}
+              <span className="font-mono text-zinc-400">{branche}</span> · conservée :{" "}
               {raison}
             </li>
           ))}

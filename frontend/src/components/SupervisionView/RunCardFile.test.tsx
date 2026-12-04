@@ -123,8 +123,8 @@ describe("RunCard — état CI de la PR livrée (ticket-308)", () => {
         onSelect={vi.fn()}
       />,
     );
-    expect(screen.getByText("PR #42 — en attente de CI")).toBeInTheDocument();
-    expect(screen.getByText("PR #42 — en attente de CI").className).toMatch(/amber/);
+    expect(screen.getByText("PR #42 · en attente de CI")).toBeInTheDocument();
+    expect(screen.getByText("PR #42 · en attente de CI").className).toMatch(/amber/);
   });
 
   it("affiche 'PR #N mergée' apres ci_merge_done avec merged: true", () => {

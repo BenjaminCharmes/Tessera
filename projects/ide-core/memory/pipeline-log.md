@@ -11501,3 +11501,20 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-04 13:28:28 UTC — [ticket-1093] documentation: 1 fichier(s) (197937ms) — doc-technique : aucune édition proposée
 - 2026-12-04 13:28:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
 - 2026-12-04 13:28:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139020 caractères)
+- 2026-12-04 13:36:24 UTC — [ide-core] ticket-1093 : base réalignée sur develop
+- 2026-12-04 13:36:24 UTC — [ide-core] ticket-1093 PR #1338 confiée au CIWatcher
+- 2026-12-04 13:31:11 UTC — [ticket-1093] livraison: nouvelle tentative de la PR #1338 après une erreur réseau (ConnectTimeout), PR non mergée
+- 2026-12-04 13:36:21 UTC — [ide-core] ticket-1093 PR #1338 mergée (CI verte)
+- 2026-12-04 13:36:33 UTC — [ticket-1089] branche ticket-1089-titles-and-labels-separate-their-parts-with-a-mi
+- 2026-12-04 13:36:37 UTC — [ticket-1089] tour 1 — codeur démarré
+- 2026-12-04 13:42:23 UTC — [ticket-1089] tour 1 — codeur terminé (345407ms)
+- 2026-12-04 13:43:39 UTC — [ticket-1089] testeur: en attente d'un créneau de test
+- 2026-12-04 13:59:08 UTC — [ticket-1089] testeur: dur�es : tsc 32 s, eslint 62 s, vitest 183 s
+- 2026-12-04 13:59:28 UTC — [ticket-1089] securite: PASS — Le diff ne change que du texte affiché : le tiret cadratin « — » devient « · » o (15110ms)
+- 2026-12-04 13:59:37 UTC — [ticket-1089] tour 1 — reviewer démarré
+- 2026-12-04 14:00:44 UTC — [ticket-1089] tour 1 — reviewer terminé (65562ms)
+- 2026-12-04 14:00:56 UTC — [ticket-1089] validateur: APPROVED — Les cinq critères sont satisfaits. Le diff retire systématiquement « — » de tous (80125ms)
+- 2026-12-04 14:01:00 UTC — [ticket-1089] APPROVED après 1 tour(s)
+- 2026-12-04 14:04:25 UTC — [ticket-1089] documentation: 0 fichier(s) (143359ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-04 14:04:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
+- 2026-12-04 14:04:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
