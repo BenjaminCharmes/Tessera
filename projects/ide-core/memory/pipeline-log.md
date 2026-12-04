@@ -11390,3 +11390,6 @@ error: Please commit or stash them.
 - 2026-12-04 08:06:35 UTC — [ticket-1083] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le code ajoute le champ `refus_ (52171ms)
 - 2026-12-04 08:06:37 UTC — [ticket-1083] APPROVED après 1 tour(s)
 - 2026-12-04 08:07:37 UTC — [ticket-1083] leçons: refusée — preuve absente du retour du run
+- 2026-12-04 08:13:28 UTC — [ticket-1083] documentation: 2 fichier(s) (315530ms)
+- 2026-12-04 08:13:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (193222 caractères)
+- 2026-12-04 08:13:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
