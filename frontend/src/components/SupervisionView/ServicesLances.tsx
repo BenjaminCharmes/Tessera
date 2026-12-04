@@ -7,6 +7,7 @@ import {
   etatDuService,
 } from "../../design/etatDuService";
 import type { ServiceActif } from "../../types/api";
+import { VALEUR_ABSENTE } from "../../lib/format";
 
 /**
  * Les services lancés, leur adresse et leur sortie — ticket-145.
@@ -88,7 +89,7 @@ export default function ServicesLances({
                 type="button"
                 onClick={() => basculer(cle(service))}
                 aria-pressed={ouvert}
-                title={`${service.project_id} · pid ${service.pid ?? "—"}`}
+                title={`${service.project_id} · pid ${service.pid ?? VALEUR_ABSENTE}`}
                 className={`rounded-sm px-2 py-0.5 text-mini transition-colors hover:brightness-125 ${classeDeLEtat(service)}`}
               >
                 {service.nom}

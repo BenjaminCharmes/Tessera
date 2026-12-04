@@ -77,7 +77,7 @@ describe("runs helpers", () => {
       finished_at: "2026-10-14T22:25:00Z",
     });
     expect(etatDuRun(interrompu)).toBe("interrompu");
-    expect(formatDuree(interrompu)).toBe("—");
+    expect(formatDuree(interrompu)).toBe("n. d.");
     // Un blocage avec sa propre cause, ou après un tour, n'est pas une interruption.
     expect(etatDuRun({ ...interrompu, arret: "tests failed" })).toBe("bloque");
     expect(etatDuRun({ ...interrompu, rounds: 1 })).toBe("bloque");

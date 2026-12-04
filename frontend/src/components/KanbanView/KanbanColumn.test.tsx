@@ -85,7 +85,7 @@ describe("KanbanColumn", () => {
     expect(screen.getByText("En cours")).toBeTruthy();
   });
 
-  it("shows empty placeholder when no tickets", () => {
+  it("says Aucun ticket when the column is empty", () => {
     render(
       <KanbanColumn
         status="done"
@@ -96,7 +96,7 @@ describe("KanbanColumn", () => {
         onRunPipeline={vi.fn()}
       />,
     );
-    expect(screen.getByText("—")).toBeTruthy();
+    expect(screen.getByText("Aucun ticket")).toBeTruthy();
   });
 
   it("renders a TicketCard for each ticket", () => {

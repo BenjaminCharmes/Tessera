@@ -1,5 +1,6 @@
 /** Les séparateurs du nom, dans l'ordre : le point médian depuis le ticket-1080, le tiret pour un nom ancien. */
-const SEPARATEURS = [" · ", " — "] as const;
+// Le tiret s'écrit échappé : il se lit dans un nom saisi, il ne s'affiche pas (ticket-1091).
+const SEPARATEURS = [" · ", " \u2014 "] as const;
 
 /**
  * « Kadoomi · listes d'envies » → le nom, puis ce qu'il fait ; sans séparateur,

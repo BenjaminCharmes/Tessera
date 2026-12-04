@@ -17,7 +17,7 @@ describe("formater", () => {
   it("ne pretend rien sur une date invalide", () => {
     // `Date.parse` d'une chaine vide rend NaN : « NaNs » a l'ecran serait pire
     // que de ne rien dire.
-    expect(formater(NaN)).toBe("—");
-    expect(formater(-5)).toBe("—");
+    expect(formater(NaN)).toBe("n. d.");
+    expect(formater(-5)).toBe("n. d.");
   });
 });

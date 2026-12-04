@@ -1,5 +1,5 @@
 import { formatCount } from "../../design/charts/palette";
-import { formatDurationMs, formatUsd } from "../../lib/format";
+import { formatDurationMs, formatUsd, VALEUR_ABSENTE } from "../../lib/format";
 import type { RunQuality, UsageTotals } from "../../types/api";
 
 function Tile({ label, value, sub }: { label: string; value: string; sub?: string }) {
@@ -36,7 +36,7 @@ export default function KpiRow({ totals, quality }: { totals: UsageTotals; quali
       />
       <Tile
         label="Taux d'approbation"
-        value={rate === null ? "—" : `${Math.round(rate * 100)} %`}
+        value={rate === null ? VALEUR_ABSENTE : `${Math.round(rate * 100)} %`}
         sub={`${quality.finished_runs} run${quality.finished_runs > 1 ? "s" : ""} terminé${quality.finished_runs > 1 ? "s" : ""}`}
       />
     </div>

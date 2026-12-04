@@ -2,7 +2,7 @@ import { useState } from "react";
 import PuceFiltre from "../../design/ui/PuceFiltre";
 import StatusPill from "../../design/ui/StatusPill";
 import LienTicket from "../../design/ui/LienTicket";
-import { formatDate, formatUsdOuTiret } from "../../lib/format";
+import { formatDate, formatUsdOuTiret, VALEUR_ABSENTE } from "../../lib/format";
 import type { PipelineRun, Ticket } from "../../types/api";
 import {
   etatDuRun,
@@ -80,7 +80,7 @@ export default function TousLesRuns({
               onClick={() => onOpen(run.id)}
               className="col-span-5 grid grid-cols-subgrid items-center text-left"
             >
-              <span className="truncate">{titres.get(run.ticket_id) ?? "—"}</span>
+              <span className="truncate">{titres.get(run.ticket_id) ?? VALEUR_ABSENTE}</span>
               <span>
                 <StatusPill
                   etat={pastilleDuRun(run)}

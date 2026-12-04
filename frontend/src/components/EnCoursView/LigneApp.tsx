@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { AppEnCours } from "../../types/api";
-import { formatElapsed } from "../../lib/format";
+import { formatElapsed, TITRE_VALEUR_ABSENTE, VALEUR_ABSENTE } from "../../lib/format";
 import { formaterMo } from "./format";
 import Button from "../../design/ui/Button";
 import StatusPill, { type EtatPastille } from "../../design/ui/StatusPill";
@@ -21,7 +21,13 @@ const ORIGINES: Record<AppEnCours["origine"], { etat: EtatPastille; libelle: str
 };
 
 function Ports({ ports }: { ports: number[] }) {
-  if (ports.length === 0) return <span className="text-zinc-400">—</span>;
+  if (ports.length === 0) {
+    return (
+      <span className="text-zinc-400" title={TITRE_VALEUR_ABSENTE}>
+        {VALEUR_ABSENTE}
+      </span>
+    );
+  }
   return (
     <span className="flex gap-2">
       {ports.map((port) => (

@@ -7,14 +7,22 @@ import {
   formatElapsed,
   formatUsd,
   formatUsdOuTiret,
+  VALEUR_ABSENTE,
 } from "./format";
 
+describe("VALEUR_ABSENTE", () => {
+  it("reads n. d., as rendered for an unknown duration", () => {
+    expect(VALEUR_ABSENTE).toBe("n. d.");
+    expect(formatDurationMs(null)).toBe(VALEUR_ABSENTE);
+  });
+});
+
 describe("formatDurationMs", () => {
-  it("returns a dash for null, negative or non-finite values", () => {
-    expect(formatDurationMs(null)).toBe("—");
-    expect(formatDurationMs(-1)).toBe("—");
-    expect(formatDurationMs(Number.NaN, "fil")).toBe("—");
-    expect(formatDurationMs(-5_000, "run")).toBe("—");
+  it("returns the missing value for null, negative or non-finite values", () => {
+    expect(formatDurationMs(null)).toBe("n. d.");
+    expect(formatDurationMs(-1)).toBe("n. d.");
+    expect(formatDurationMs(Number.NaN, "fil")).toBe("n. d.");
+    expect(formatDurationMs(-5_000, "run")).toBe("n. d.");
   });
 
   it("writes zero and under a minute", () => {
@@ -45,9 +53,9 @@ describe("formatDurationMs", () => {
 describe("formatElapsed", () => {
   const now = Date.parse("2026-10-13T12:00:00Z");
 
-  it("returns a dash when the start is unknown or unreadable", () => {
-    expect(formatElapsed(null, now)).toBe("—");
-    expect(formatElapsed("pas une date", now)).toBe("—");
+  it("returns the missing value when the start is unknown or unreadable", () => {
+    expect(formatElapsed(null, now)).toBe("n. d.");
+    expect(formatElapsed("pas une date", now)).toBe("n. d.");
   });
 
   it("never goes negative and says « < 1 min » under a minute", () => {
@@ -91,16 +99,16 @@ describe("formatUsd", () => {
     expect(texte.endsWith("\u00a0$")).toBe(true);
   });
 
-  it("returns a dash for a negative or non-finite amount", () => {
-    expect(formatUsd(-1)).toBe("—");
-    expect(formatUsd(Number.NaN)).toBe("—");
+  it("returns the missing value for a negative or non-finite amount", () => {
+    expect(formatUsd(-1)).toBe("n. d.");
+    expect(formatUsd(Number.NaN)).toBe("n. d.");
   });
 });
 
 describe("formatUsdOuTiret", () => {
-  it("returns a dash for zero or a negative amount", () => {
-    expect(formatUsdOuTiret(0)).toBe("—");
-    expect(formatUsdOuTiret(-1)).toBe("—");
+  it("returns the missing value for zero or a negative amount", () => {
+    expect(formatUsdOuTiret(0)).toBe("n. d.");
+    expect(formatUsdOuTiret(-1)).toBe("n. d.");
   });
 
   it("writes a positive amount like formatUsd", () => {
