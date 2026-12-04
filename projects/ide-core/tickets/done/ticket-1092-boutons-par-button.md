@@ -1,14 +1,15 @@
 ---
-id: ticket-1092
-title: "Projets and every creation dialog use the shared Button: the main action is plain violet, cancel is discreet"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-04
 depends_on: []
 estimated_days: 1
-created: 2026-12-04
+id: ticket-1092
+pr_number: 1337
+priority: medium
+status: done
+title: 'Projets and every creation dialog use the shared Button: the main action is
+  plain violet, cancel is discreet'
+type: fix
 ---
 
 # ticket-1092 — Un seul bouton, l'action principale en plein

@@ -42,9 +42,6 @@ const lireVueDEnsemble = () => api.projects.overview();
 
 const GRILLE = "grid gap-3 grid-cols-[repeat(auto-fill,minmax(18rem,1fr))]";
 
-const BOUTON =
-  "rounded-sm bg-zinc-700 px-3 py-1 text-xs text-zinc-200 transition-colors hover:bg-zinc-600";
-
 /**
  * La vue Projets du centre : une carte par projet — ticket-399.
  *
@@ -191,12 +188,12 @@ export default function ProjetsView({
   return (
     <div className="flex h-full flex-col overflow-hidden">
       <EnTeteDeVue titre="Projets">
-        <button type="button" onClick={() => setModale("import")} className={BOUTON}>
+        <Button variante="borde" taille="compact" onClick={() => setModale("import")}>
           Importer un projet
-        </button>
-        <button type="button" onClick={() => setModale("creation")} className={BOUTON}>
+        </Button>
+        <Button variante="plein" taille="compact" onClick={() => setModale("creation")}>
           Créer un projet
-        </button>
+        </Button>
       </EnTeteDeVue>
       <BarreProjets
         filtres={filtres}

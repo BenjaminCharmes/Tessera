@@ -57,6 +57,21 @@ describe("CreateTicketModal", () => {
     ).toBeInTheDocument();
   });
 
+  it("draws Créer as the main action and Annuler as a discreet one (ticket-1092)", () => {
+    render(
+      <CreateTicketModal
+        projectId="ide-core"
+        onClose={onClose}
+        onCreated={onCreated}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "Créer" })).toHaveClass("bg-violet-600");
+    expect(screen.getByRole("button", { name: "Annuler" })).not.toHaveClass(
+      "bg-violet-600",
+    );
+  });
+
   it("shows validation error when title is empty", async () => {
     render(
       <CreateTicketModal

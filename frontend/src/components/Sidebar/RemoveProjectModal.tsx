@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { api } from "../../lib/api";
 import Modale, { TitreDeModale } from "../../design/ui/Modale";
+import Button from "../../design/ui/Button";
 import type { Project, RemovalPlan } from "../../types/api";
 
 interface RemoveProjectModalProps {
@@ -26,6 +27,8 @@ export default function RemoveProjectModal({
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Chaque action garde sa phrase d'explication hors du bouton, liée par aria-describedby.
+  const ids = useId();
 
   useEffect(() => {
     let cancelled = false;
@@ -87,34 +90,38 @@ export default function RemoveProjectModal({
         )}
 
         <div className="space-y-2">
-          <button
-            type="button"
-            onClick={() => void run("detach")}
-            disabled={busy}
-            className="w-full rounded-sm bg-zinc-700 px-3 py-1.5 text-left hover:bg-zinc-600 disabled:opacity-40"
-          >
-            Retirer de l'IDE
-            <span className="block text-xs text-zinc-400">
+          <div>
+            <Button
+              variante="borde"
+              onClick={() => void run("detach")}
+              disabled={busy}
+              aria-describedby={`${ids}-retirer`}
+            >
+              Retirer de l'IDE
+            </Button>
+            <p id={`${ids}-retirer`} className="mt-1 text-xs text-zinc-400">
               {plan?.is_symlink
                 ? "Supprime le lien. Le dossier d'origine reste intact."
                 : "Déplace le dossier hors du workspace. Rien n'est perdu."}
-            </span>
-          </button>
+            </p>
+          </div>
 
           {!confirmDelete ? (
-            <button
-              type="button"
-              onClick={() => setConfirmDelete(true)}
-              disabled={busy}
-              className="w-full rounded-sm border border-red-900 px-3 py-1.5 text-left text-red-300 hover:bg-red-950/40 disabled:opacity-40"
-            >
-              Supprimer définitivement
-              <span className="block text-xs text-red-400/80">
+            <div>
+              <Button
+                variante="arret"
+                onClick={() => setConfirmDelete(true)}
+                disabled={busy}
+                aria-describedby={`${ids}-supprimer`}
+              >
+                Supprimer définitivement
+              </Button>
+              <p id={`${ids}-supprimer`} className="mt-1 text-xs text-red-400/80">
                 {plan?.is_symlink
                   ? "Supprime le lien uniquement — jamais le dossier d'origine."
                   : "Efface le dossier. Irréversible."}
-              </span>
-            </button>
+              </p>
+            </div>
           ) : (
             <div className="rounded-sm border border-red-900 bg-red-950/40 p-2">
               <p className="mb-2 text-xs text-red-300">
@@ -122,14 +129,14 @@ export default function RemoveProjectModal({
                   ? `Le lien sera supprimé. ${plan.real_path} ne sera pas touché.`
                   : `${plan?.real_path} sera effacé définitivement.`}
               </p>
-              <button
-                type="button"
+              <Button
+                variante="arret"
+                taille="compact"
                 onClick={() => void run("remove")}
                 disabled={busy}
-                className="rounded-sm border border-red-500/60 px-3 py-1 text-red-300 hover:bg-red-950/40 disabled:opacity-40"
               >
                 Confirmer la suppression
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -138,14 +145,11 @@ export default function RemoveProjectModal({
           <p className="mt-2 wrap-break-word text-xs text-amber-300">{errorMessage}</p>
         )}
 
-        <button
-          type="button"
-          onClick={onClose}
-          disabled={busy}
-          className="mt-3 text-xs text-zinc-400 hover:text-zinc-300"
-        >
-          Annuler
-        </button>
+        <div className="mt-3">
+          <Button variante="discret" taille="compact" onClick={onClose} disabled={busy}>
+            Annuler
+          </Button>
+        </div>
       </div>
     </Modale>
   );
