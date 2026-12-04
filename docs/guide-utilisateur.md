@@ -229,8 +229,9 @@ Un menu te propose plusieurs ordres :
 
 Chaque carte affiche :
 - L'**icône** du projet (ou l'initiale si pas d'icône)
-- Le **nom**, l'**identifiant** et la **catégorie**
-- La **description**, limitée à 3 lignes
+- Le **nom court** du projet en titre — avant le point médian (par exemple « Kadoomi »)
+- Ce qu'il fait, en sous-titre — après le point médian (par exemple « listes d'envies »)
+- L'**identifiant** et la **catégorie**
 - Le **lien du dépôt** : clique dessus pour l'ouvrir dans un nouvel onglet, sans quitter l'IDE
 - Les **dates** : création et dernière activité, en relatif (« il y a 2 j ») avec la date exacte en info-bulle
 - Les **compteurs** : nombre de tickets à faire, en cours, bloqués et faits
@@ -348,6 +349,8 @@ L'onglet que tu consultais avant le changement se maintient : si tu regardais un
 Le fichier ouvert se ferme ; le flux du run affiché réinitialise.
 
 Quand tu ouvres l'onglet **Tickets**, **Fichiers**, **Historique**, **Agents** ou **Chat** sans avoir choisi de projet, Tessera ne te montre pas une vue vide. À la place, l'écran affiche « Sur quel projet travailles-tu ? » et te liste tous tes projets, avec leurs noms et descriptions. Tu en choisis un.
+
+Si la liste n'a pas pu être lue (erreur réseau, par exemple), l'écran affiche le message d'erreur et un bouton « Réessayer » pour relancer la lecture.
 
 ### Démarrer ou arrêter l'app d'une carte de projet
 
