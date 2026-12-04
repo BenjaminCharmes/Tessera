@@ -11438,3 +11438,16 @@ error: Please commit or stash them.
 - 2026-12-04 09:12:03 UTC — [ticket-1086] documentation: 1 fichier(s) (85594ms) — doc-technique : aucune édition proposée
 - 2026-12-04 09:12:03 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
 - 2026-12-04 09:12:03 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138579 caractères)
+- 2026-12-04 09:40:57 UTC — [ide-core] ticket-1087 PR #1335 confiée au CIWatcher
+- 2026-12-04 09:17:03 UTC — [ticket-1086] livraison: nouvelle tentative de la PR #1334 après une erreur réseau (ConnectTimeout), PR non mergée
+- 2026-12-04 09:18:58 UTC — [ticket-1086] livraison: arrêt — PR #1334 non mergée : erreur inattendue : ConnectTimeout
+- 2026-12-04 09:41:07 UTC — [ticket-1088] branche ticket-1088-project-names-split-at-the-middle-dot-again-on-t
+- 2026-12-04 09:41:14 UTC — [ticket-1088] tour 1 — codeur démarré
+- 2026-12-04 09:44:45 UTC — [ticket-1088] tour 1 — codeur terminé (210155ms)
+- 2026-12-04 09:47:11 UTC — [ticket-1088] testeur: en attente d'un créneau de test
+- 2026-12-04 10:02:53 UTC — [ticket-1088] testeur: dur�es : tsc 29 s, eslint 50 s, vitest 219 s
+- 2026-12-04 10:03:16 UTC — [ticket-1088] securite: PASS — Le diff ne touche que l'affichage : un nouveau découpage du nom de projet et un  (17547ms)
+- 2026-12-04 10:03:18 UTC — [ticket-1088] tour 1 — reviewer démarré
+- 2026-12-04 10:03:41 UTC — [ticket-1088] tour 1 — reviewer terminé (22750ms)
+- 2026-12-04 10:03:53 UTC — [ticket-1088] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Les quatre tests attendus sont  (35188ms)
+- 2026-12-04 10:03:56 UTC — [ticket-1088] APPROVED après 1 tour(s)
