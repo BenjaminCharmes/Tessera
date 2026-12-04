@@ -110,11 +110,11 @@ Où trouver ton jeton :
   - Windows : `~\AppData\Local\Tessera\jeton-de-session`
   - macOS/Linux : `~/.local/state/tessera/jeton-de-session`
 
-Ouvre ce fichier et copie le jeton qu'il contient.
+Ouvre ce fichier et copie le jeton qu'il contient, puis saisis-le dans le champ du bandeau. Clique sur le bouton « Enregistrer le jeton ».
 
-**Sauvegarder pour la prochaine fois** : Après avoir saisi le jeton, le navigateur peut le sauvegarder — à la prochaine ouverture d'onglet, il se remplira automatiquement. Le jeton reste valide jusqu'à la fermeture de l'onglet ; tu n'as rien à faire pour le renouveler sur la même session.
+**Sauvegarder pour la prochaine fois** : Le navigateur peut sauvegarder le jeton — à la prochaine ouverture d'onglet, il se remplira automatiquement. Le jeton reste valide jusqu'à la fermeture de l'onglet ; tu n'as rien à faire pour le renouveler sur la même session.
 
-Le jeton n'est jamais affiché à l'écran et jamais enregistré sur le disque : il vit dans le coffre du navigateur. Après la saisie, chaque vue qui affichait une erreur `API 401` se réactualise automatiquement — tu n'as rien à faire, ni recharger la page ni cliquer sur un bouton.
+Le jeton n'est jamais affiché à l'écran et jamais enregistré sur le disque : il vit dans le coffre du navigateur. Après l'enregistrement, chaque vue qui affichait une erreur `API 401` se réactualise automatiquement — tu n'as rien d'autre à faire.
 
 ## 2. Ajouter un projet
 
