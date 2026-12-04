@@ -4979,3 +4979,4 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-04 14:46:06 UTC — [ticket-1091] testeur: en attente d'un créneau de test
 - 2026-12-04 14:53:35 UTC — [ticket-1091] testeur: dur�es : tsc 49 s, eslint 76 s, vitest 197 s
 - 2026-12-04 14:53:52 UTC — [ticket-1091] securite: BLOCK — Audit sécurité indisponible : Claude Code returned an error result: You've hit y (14030ms)
+- 2026-12-04 14:54:48 UTC — [ide-core] file interrompue : ticket-1091 non approuvé
