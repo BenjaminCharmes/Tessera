@@ -53,12 +53,12 @@ describe("StatsView", () => {
 
     render(<StatsView projectId="p" days={30} />);
 
-    const tile = (await screen.findByText("Tokens entrants")).parentElement;
+    const tile = (await screen.findByText("Jetons entrants")).parentElement;
     expect(tile).toHaveTextContent("3 779");
     expect(screen.getByText("dont chat 0,10 $")).toBeInTheDocument();
     expect(screen.getByText("Taux d'approbation").parentElement).toHaveTextContent("50 %");
     expect(screen.getByRole("region", { name: "Dépense par jour" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Tokens par jour" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Jetons par jour" })).toBeInTheDocument();
     const runs = screen.getByRole("region", { name: "Runs récents" });
     expect(within(runs).getByText("ticket-007")).toBeInTheDocument();
     // Un seul projet : le ventiler par projet n'apprendrait rien.
@@ -88,7 +88,7 @@ describe("StatsView", () => {
   it("calls the api with the days prop it receives", async () => {
     stats.mockResolvedValue(payload());
     render(<StatsView projectId={null} days={90} />);
-    await screen.findByText("Tokens entrants");
+    await screen.findByText("Jetons entrants");
 
     expect(stats).toHaveBeenCalledWith(90, null);
   });
@@ -125,7 +125,7 @@ describe("StatsView", () => {
   it("draws its title in the shared top bar (ticket-1087)", async () => {
     stats.mockResolvedValue(payload());
     render(<StatsView projectId="p" days={30} />);
-    await screen.findByText("Tokens entrants");
+    await screen.findByText("Jetons entrants");
 
     expect(screen.getByText("Statistiques").closest("header")).not.toBeNull();
   });
@@ -133,21 +133,22 @@ describe("StatsView", () => {
   it("does not render a period selector (moved to the sidebar)", async () => {
     stats.mockResolvedValue(payload());
     render(<StatsView projectId="p" days={30} />);
-    await screen.findByText("Tokens entrants");
+    await screen.findByText("Jetons entrants");
 
     expect(screen.queryByRole("group", { name: "Période" })).toBeNull();
   });
 
   it("keeps KpiRow at the top of the view", async () => {
-    // Les tuiles de KpiRow (Runs, Tokens entrants, Coût total…) doivent rester
+    // Les tuiles de KpiRow (Runs, Jetons entrants, Coût total…) doivent rester
     // au-dessus des graphiques dans StatsView (critère d'acceptation ticket-253).
     stats.mockResolvedValue(payload());
     render(<StatsView projectId="p" days={30} />);
 
     // Toutes les tuiles de KpiRow sont présentes.
     expect(await screen.findByText("Runs")).toBeInTheDocument();
-    expect(screen.getByText("Tokens entrants")).toBeInTheDocument();
-    expect(screen.getByText("Tokens sortants")).toBeInTheDocument();
+    expect(screen.getByText("Jetons entrants")).toBeInTheDocument();
+    expect(screen.getByText("Jetons sortants")).toBeInTheDocument();
+    expect(screen.queryByText("Tokens entrants")).toBeNull();
     expect(screen.getByText("Coût total")).toBeInTheDocument();
     expect(screen.getByText("Taux d'approbation")).toBeInTheDocument();
 

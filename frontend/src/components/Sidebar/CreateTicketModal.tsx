@@ -88,7 +88,7 @@ export default function CreateTicketModal({
                 setTitle(e.target.value);
                 setTitleError(null);
               }}
-              placeholder="Implémenter la fonctionnalité X"
+              placeholder="Par exemple : afficher la date du dernier run"
               maxLength={100}
               className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400"
               disabled={loading}
@@ -180,7 +180,7 @@ export default function CreateTicketModal({
               {loading && (
                 <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
               )}
-              Créer
+              Créer le ticket
             </Button>
           </div>
         </form>

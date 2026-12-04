@@ -127,7 +127,7 @@ function Dashboard({ data, onSelectRun }: DashboardProps) {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-3">
-        <Card title="Tokens par jour" aside="la lecture en cache est dans le total" className="xl:col-span-2">
+        <Card title="Jetons par jour" aside="la lecture en cache est dans le total" className="xl:col-span-2">
           <TimeLines
             labels={labels}
             series={[

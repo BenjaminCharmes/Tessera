@@ -125,10 +125,9 @@ export default function AgentList({
         </RegionTitle>
         <button
           onClick={() => setShowModal(true)}
-          title="Créer un agent"
           className="text-zinc-400 hover:text-zinc-200 text-xs transition-colors"
         >
-          + Nouveau
+          Créer un agent
         </button>
       </div>
 

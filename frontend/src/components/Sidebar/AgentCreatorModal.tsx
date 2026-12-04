@@ -119,7 +119,7 @@ export default function AgentCreatorModal({
               {loading && (
                 <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
               )}
-              {hasMessages ? "Envoyer" : "Créer"}
+              {hasMessages ? "Envoyer" : "Créer l'agent"}
             </Button>
           </div>
         </form>

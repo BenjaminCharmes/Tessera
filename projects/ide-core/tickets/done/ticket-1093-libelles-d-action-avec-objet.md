@@ -1,14 +1,16 @@
 ---
-id: ticket-1093
-title: "Action labels name their object and say « jetons »: Créer un agent, Créer le ticket, Enregistrer le jeton"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
-depends_on: ["ticket-1092"]
-estimated_days: 1
 created: 2026-12-04
+depends_on:
+- ticket-1092
+estimated_days: 1
+id: ticket-1093
+pr_number: 1338
+priority: low
+status: done
+title: 'Action labels name their object and say « jetons »: Créer un agent, Créer
+  le ticket, Enregistrer le jeton'
+type: fix
 ---
 
 # ticket-1093 — Un verbe et son objet, le même mot partout

@@ -57,7 +57,7 @@ describe("CreateTicketModal", () => {
     ).toBeInTheDocument();
   });
 
-  it("draws Créer as the main action and Annuler as a discreet one (ticket-1092)", () => {
+  it("names its action Créer le ticket and gives the title an example placeholder", () => {
     render(
       <CreateTicketModal
         projectId="ide-core"
@@ -66,7 +66,21 @@ describe("CreateTicketModal", () => {
       />,
     );
 
-    expect(screen.getByRole("button", { name: "Créer" })).toHaveClass("bg-violet-600");
+    expect(screen.getByRole("button", { name: "Créer le ticket" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Créer" })).toBeNull();
+    expect(screen.getByLabelText(/titre/i).getAttribute("placeholder")).toMatch(/^Par exemple/);
+  });
+
+  it("draws Créer le ticket as the main action and Annuler as a discreet one (ticket-1092)", () => {
+    render(
+      <CreateTicketModal
+        projectId="ide-core"
+        onClose={onClose}
+        onCreated={onCreated}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "Créer le ticket" })).toHaveClass("bg-violet-600");
     expect(screen.getByRole("button", { name: "Annuler" })).not.toHaveClass(
       "bg-violet-600",
     );
