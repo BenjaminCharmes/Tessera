@@ -11482,3 +11482,6 @@ error: Please commit or stash them.
 Le diff applique correctement l'unification sur le composant Button réutilisabl (122483ms)
 - 2026-12-04 12:56:10 UTC — [ticket-1092] APPROVED après 2 tour(s)
 - 2026-12-04 12:56:43 UTC — [ticket-1092] leçons: une leçon proposée
+- 2026-12-04 13:01:17 UTC — [ticket-1092] documentation: 1 fichier(s) (200375ms) — doc-technique : aucune édition proposée
+- 2026-12-04 13:01:17 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
+- 2026-12-04 13:01:17 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138744 caractères)
