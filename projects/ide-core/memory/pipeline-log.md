@@ -11421,3 +11421,6 @@ error: Please commit or stash them.
 - 2026-12-04 09:09:44 UTC — [ticket-1086] validateur: fichiers cités joints : frontend/src/lib/auth.ts, frontend/src/lib/auth.test.ts, frontend/src/hooks/useResource.test.ts (tronqué) ; non joints (budget épuisé) : frontend/src/hooks/useRituels.test.ts, frontend/src/hooks/useAppsEnCours.test.ts
 - 2026-12-04 09:09:44 UTC — [ticket-1086] validateur: APPROVED — Tous les critères sont satisfaits. L'export de `EVENEMENT_JETON_SAISI` et sa fon (48594ms)
 - 2026-12-04 09:09:50 UTC — [ticket-1086] APPROVED après 1 tour(s)
+- 2026-12-04 09:12:03 UTC — [ticket-1086] documentation: 1 fichier(s) (85594ms) — doc-technique : aucune édition proposée
+- 2026-12-04 09:12:03 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
+- 2026-12-04 09:12:03 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138579 caractères)
