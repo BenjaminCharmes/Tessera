@@ -4970,3 +4970,12 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 14:55:06 UTC — [ticket-1098] documentation: 2 fichier(s) (188250ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-12 14:55:06 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195825 caractères)
 - 2026-12-12 14:55:06 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-04 14:37:47 UTC — [ide-core] ticket-1090 : base réalignée sur develop
+- 2026-12-04 14:37:47 UTC — [ide-core] ticket-1090 PR #1341 confiée au CIWatcher
+- 2026-12-04 14:37:38 UTC — [ide-core] ticket-1090 PR #1341 mergée (CI verte)
+- 2026-12-04 14:37:59 UTC — [ticket-1091] branche ticket-1091-a-missing-value-reads-n-d-instead-of-an-em-dash
+- 2026-12-04 14:38:05 UTC — [ticket-1091] tour 1 — codeur démarré
+- 2026-12-04 14:44:39 UTC — [ticket-1091] tour 1 — codeur terminé (393250ms)
+- 2026-12-04 14:46:06 UTC — [ticket-1091] testeur: en attente d'un créneau de test
+- 2026-12-04 14:53:35 UTC — [ticket-1091] testeur: dur�es : tsc 49 s, eslint 76 s, vitest 197 s
+- 2026-12-04 14:53:52 UTC — [ticket-1091] securite: BLOCK — Audit sécurité indisponible : Claude Code returned an error result: You've hit y (14030ms)
