@@ -1,6 +1,5 @@
 import { useMemo } from "react";
-import { BAND } from "../../design/layout";
-import RegionTitle from "../../design/RegionTitle";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { IconCross } from "../../design/icons";
 import Button from "../../design/ui/Button";
 import StatusPill from "../../design/ui/StatusPill";
@@ -94,11 +93,7 @@ export default function KanbanView({
 
   return (
     <div className="h-full flex flex-col bg-zinc-900">
-      <div className={`${BAND} border-b border-zinc-700 px-4`}>
-        <RegionTitle>
-          Tableau des tickets
-        </RegionTitle>
-      </div>
+      <EnTeteDeVue titre="Tableau des tickets" />
       {!!(onToggleQueue ?? onRunQueue ?? onClearQueue) && (
         <QueueBar
           selection={selection}

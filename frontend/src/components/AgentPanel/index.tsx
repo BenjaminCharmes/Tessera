@@ -1,5 +1,4 @@
-import { BAND } from "../../design/layout";
-import RegionTitle from "../../design/RegionTitle";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { IconCross } from "../../design/icons";
 import RoundBadge from "./RoundBadge";
 import { resumeDuCout } from "../../lib/budget";
@@ -114,19 +113,22 @@ export default function AgentPanel({
   return (
     <div className="flex h-full flex-col bg-zinc-900">
       {/* Header */}
-      <div className={`${BAND} justify-between border-b border-zinc-700 px-4`}>
-        <RegionTitle>
-          Agents
-          {ticketId && (
-            <span
-              className="ml-2 min-w-0 truncate font-normal normal-case text-zinc-400"
-              title={ticketTitre ?? undefined}
-            >
-              — {ticketId}
-              {ticketTitre ? ` · ${ticketTitre}` : ""}
-            </span>
-          )}
-        </RegionTitle>
+      <EnTeteDeVue
+        titre={
+          <>
+            Agents
+            {ticketId && (
+              <span
+                className="ml-2 min-w-0 truncate font-normal normal-case text-zinc-400"
+                title={ticketTitre ?? undefined}
+              >
+                — {ticketId}
+                {ticketTitre ? ` · ${ticketTitre}` : ""}
+              </span>
+            )}
+          </>
+        }
+      >
         <div className="flex items-center gap-2">
           <QuotaBadge quota={quota} />
           {project && !ticketId && (
@@ -143,7 +145,7 @@ export default function AgentPanel({
             </button>
           )}
         </div>
-      </div>
+      </EnTeteDeVue>
 
       {/* Body */}
       <div className="flex-1 overflow-y-auto">

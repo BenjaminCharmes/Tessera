@@ -5,8 +5,7 @@ import MarkdownView from "../Editor/MarkdownView";
 import { api } from "../../lib/api";
 import { useResource } from "../../hooks/useResource";
 import { useAgents } from "../../hooks/useAgents";
-import RegionTitle from "../../design/RegionTitle";
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import type { AgentDetail as AgentDetailData } from "../../types/api";
 import { diffLignes } from "./diff";
 import { phraseDuRole } from "./chiffres";
@@ -84,8 +83,7 @@ export default function Definition({ role }: { role: string }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-zinc-900">
-      <div className={`${BAND} justify-between gap-3 border-b border-zinc-700 px-4`}>
-        <RegionTitle>{role}</RegionTitle>
+      <EnTeteDeVue titre={role}>
         {detail && (
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-0.5" role="tablist" aria-label="Affichage du prompt">
@@ -109,7 +107,7 @@ export default function Definition({ role }: { role: string }) {
             <AgentBadge moment={detail.moment ?? "jamais"} />
           </div>
         )}
-      </div>
+      </EnTeteDeVue>
 
       {erreur && (
         <p className="px-4 py-3 text-xs text-red-400">

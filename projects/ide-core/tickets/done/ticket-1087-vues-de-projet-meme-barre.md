@@ -1,14 +1,15 @@
 ---
-id: ticket-1087
-title: "Project views open with the same top bar as the main views: one EnTeteDeVue for Tickets, Fichiers, Historique, Agents and Statistiques"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-04
 depends_on: []
 estimated_days: 1
-created: 2026-12-04
+id: ticket-1087
+pr_number: 1335
+priority: medium
+status: done
+title: 'Project views open with the same top bar as the main views: one EnTeteDeVue
+  for Tickets, Fichiers, Historique, Agents and Statistiques'
+type: fix
 ---
 
 # ticket-1087 — Une seule barre du haut, vues de projet comprises

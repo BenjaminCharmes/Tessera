@@ -122,6 +122,14 @@ describe("StatsView", () => {
     expect(await screen.findByText("Statistiques indisponibles.")).toBeInTheDocument();
   });
 
+  it("draws its title in the shared top bar (ticket-1087)", async () => {
+    stats.mockResolvedValue(payload());
+    render(<StatsView projectId="p" days={30} />);
+    await screen.findByText("Tokens entrants");
+
+    expect(screen.getByText("Statistiques").closest("header")).not.toBeNull();
+  });
+
   it("does not render a period selector (moved to the sidebar)", async () => {
     stats.mockResolvedValue(payload());
     render(<StatsView projectId="p" days={30} />);

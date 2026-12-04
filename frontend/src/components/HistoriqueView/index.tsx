@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { BAND } from "../../design/layout";
-import RegionTitle from "../../design/RegionTitle";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { Chargement, Erreur, Vide } from "../../design/ui/ViewState";
 import ViewSwitcher, { type OptionVue } from "../../design/ui/ViewSwitcher";
 import type { PipelineRun, Project, Ticket } from "../../types/api";
@@ -64,15 +63,14 @@ export default function HistoriqueView({
 
   return (
     <div className="flex h-full flex-col bg-zinc-900">
-      <div className={`${BAND} justify-between border-b border-zinc-700 px-4`}>
-        <RegionTitle>Historique</RegionTitle>
+      <EnTeteDeVue titre="Historique">
         <ViewSwitcher
           options={VUES}
           valeur={vue}
           onChange={setVue}
           label="Vue de l'historique"
         />
-      </div>
+      </EnTeteDeVue>
 
       {error ? (
         <Erreur message={error} onRetry={() => window.location.reload()} />

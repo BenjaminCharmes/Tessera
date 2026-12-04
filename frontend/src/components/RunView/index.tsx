@@ -1,5 +1,4 @@
-import RegionTitle from "../../design/RegionTitle";
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import LienTicket from "../../design/ui/LienTicket";
 import PipelineSummary from "../AgentPanel/PipelineSummary";
 import { resumeDuCout } from "../../lib/budget";
@@ -27,8 +26,7 @@ export default function RunView({ stream, projectId }: RunViewProps) {
 
   return (
     <div className="flex h-full flex-col bg-zinc-900">
-      <div className={`${BAND} justify-between gap-3 border-b border-zinc-700 px-4`}>
-        <RegionTitle>Run en cours</RegionTitle>
+      <EnTeteDeVue titre="Run en cours">
         <div className="flex items-center gap-3 text-mini text-zinc-400">
           {queue && (
             <span className="text-zinc-300">
@@ -58,7 +56,7 @@ export default function RunView({ stream, projectId }: RunViewProps) {
             />
           )}
         </div>
-      </div>
+      </EnTeteDeVue>
 
       <div className="min-h-0 flex-1 overflow-y-auto py-3">
         {entries.length === 0 && (
