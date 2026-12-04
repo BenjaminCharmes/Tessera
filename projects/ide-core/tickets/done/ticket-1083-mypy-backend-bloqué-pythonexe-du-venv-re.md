@@ -4,7 +4,7 @@ created: '2026-12-03'
 depends_on: []
 estimated_days: 1
 id: ticket-1083
-pr_number: null
+pr_number: 1332
 priority: high
 status: done
 title: A test step refused by Smart App Control blocks the run at once instead of
