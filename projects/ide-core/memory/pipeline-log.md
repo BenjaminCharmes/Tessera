@@ -11393,3 +11393,14 @@ error: Please commit or stash them.
 - 2026-12-04 08:13:28 UTC — [ticket-1083] documentation: 2 fichier(s) (315530ms)
 - 2026-12-04 08:13:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (193222 caractères)
 - 2026-12-04 08:13:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-04 08:20:30 UTC — [ticket-1083] livraison: arrêt — PR #1332 non mergée : tête de la PR #1332 illisible (ConnectTimeout) : elle reste ouverte
+- 2026-12-04 08:20:56 UTC — [ticket-1085] branche ticket-1085-en-cours-and-rituels-keep-their-top-bar-on-error
+- 2026-12-04 08:21:01 UTC — [ticket-1085] tour 1 — codeur démarré
+- 2026-12-04 08:23:46 UTC — [ticket-1085] tour 1 — codeur terminé (165030ms)
+- 2026-12-04 08:30:26 UTC — [ticket-1085] testeur: dur�es : tsc 25 s, eslint 35 s, vitest 277 s
+- 2026-12-04 08:30:39 UTC — [ticket-1085] securite: PASS — Aucune faille trouvée : le diff ne touche que l'affichage des erreurs côté front (11188ms)
+- 2026-12-04 08:30:41 UTC — [ticket-1085] tour 1 — reviewer démarré
+- 2026-12-04 08:31:03 UTC — [ticket-1085] tour 1 — reviewer terminé (22469ms)
+- 2026-12-04 08:31:30 UTC — [ticket-1085] validateur: fichiers cités joints : frontend/src/lib/messageLisible.ts, frontend/src/lib/messageLisible.test.ts, frontend/src/design/ui/ViewState.tsx, frontend/src/hooks/useRituels.test.ts
+- 2026-12-04 08:31:30 UTC — [ticket-1085] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le fichier `messageLisible.ts`  (48719ms)
+- 2026-12-04 08:31:30 UTC — [ticket-1085] APPROVED après 1 tour(s)
