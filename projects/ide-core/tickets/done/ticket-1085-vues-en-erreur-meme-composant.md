@@ -1,14 +1,15 @@
 ---
-id: ticket-1085
-title: "En cours and Rituels keep their top bar on error and say it in the same words as Projets, with a retry"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
+created: 2026-12-04
 depends_on: []
 estimated_days: 1
-created: 2026-12-04
+id: ticket-1085
+pr_number: 1333
+priority: high
+status: done
+title: En cours and Rituels keep their top bar on error and say it in the same words
+  as Projets, with a retry
+type: fix
 ---
 
 # ticket-1085 — Une erreur de lecture dite partout de la même façon

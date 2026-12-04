@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Button from "./Button";
+import { messageLisible } from "../../lib/messageLisible";
 
 /**
  * Les trois états d'une vue — ticket-439. Un vide dit quoi faire ensuite, un
@@ -44,7 +45,7 @@ interface ErreurProps {
 export function Erreur({ message, onRetry }: ErreurProps) {
   return (
     <div role="alert" className="flex flex-col items-center gap-3 px-4 py-10 text-center">
-      <p className="text-xs text-red-300">{message}</p>
+      <p className="text-xs text-red-300">{messageLisible(message)}</p>
       <Button variante="borde" onClick={onRetry}>
         Réessayer
       </Button>

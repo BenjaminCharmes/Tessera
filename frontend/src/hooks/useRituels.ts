@@ -18,6 +18,8 @@ export interface UseRituelsResult {
   synchro?: ListeRituels["synchro"];
   fait: (id: string) => Promise<void>;
   reporter: (id: string) => Promise<void>;
+  /** Relit les rituels tout de suite : le « Réessayer » de la vue (ticket-1085). */
+  relire: () => Promise<void>;
 }
 
 const VIDE: ListeRituels = { rituels: [], erreur: null, synchro: "github" };
@@ -68,5 +70,6 @@ export function useRituels(): UseRituelsResult {
     synchro: liste.synchro,
     fait: (id) => agir(marquerFait, id),
     reporter: (id) => agir(reporterRituel, id),
+    relire: lire,
   };
 }
