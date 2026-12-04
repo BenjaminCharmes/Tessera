@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
+import { ecouterJetonSaisi } from "../lib/auth";
 
 export interface UseResourceResult<T> {
   data: T;
@@ -163,6 +164,11 @@ export function useResource<T>(
 
   const memeRequete = reponse !== null && reponse.fetcher === fetcher;
   const aJour = memeRequete && reponse.tick === tick;
+  const enErreur = aJour && reponse.error !== null;
+
+  // Un jeton saisi relit une lecture en échec, sans attendre un `refresh`
+  // (ticket-1086) ; l'écouteur n'existe que le temps de l'erreur.
+  useEffect(() => (enErreur ? ecouterJetonSaisi(refresh) : undefined), [enErreur, refresh]);
 
   // Donnée en cache : utilisée quand le fetcher a changé et qu'on n'a pas
   // encore reçu la réponse pour la clé courante.

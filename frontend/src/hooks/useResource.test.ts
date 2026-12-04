@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, waitFor, act } from "@testing-library/react";
 import { useMemo } from "react";
 import { useResource, _viderCacheResource } from "./useResource";
+import { EVENEMENT_JETON_SAISI } from "../lib/auth";
 
 /** Une promesse qu'on résout à la main, pour ordonner les réponses. */
 function differee<T>() {
@@ -377,5 +378,52 @@ describe("useResource", () => {
     });
     expect(result.current.data).toBe(AUCUN);
     expect(result.current.loading).toBe(false);
+  });
+});
+
+describe("useResource — jeton saisi (ticket-1086)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    _viderCacheResource();
+  });
+
+  const emettre = () => window.dispatchEvent(new Event(EVENEMENT_JETON_SAISI));
+
+  it("reads again a failed read when a token is typed", async () => {
+    fetchListe.mockRejectedValueOnce(new Error("API 401: unauthorized"));
+    fetchListe.mockResolvedValueOnce(["p1"]);
+    const { result } = renderHook(() => useListe("a"));
+    await waitFor(() => expect(result.current.error).toBe("API 401: unauthorized"));
+
+    act(() => emettre());
+
+    await waitFor(() => expect(result.current.data).toEqual(["p1"]));
+    expect(fetchListe).toHaveBeenCalledTimes(2);
+    expect(result.current.error).toBeNull();
+  });
+
+  it("does not read again a successful read when a token is typed", async () => {
+    fetchListe.mockResolvedValue(["p1"]);
+    const { result } = renderHook(() => useListe("a"));
+    await waitFor(() => expect(result.current.data).toEqual(["p1"]));
+
+    act(() => emettre());
+
+    expect(fetchListe).toHaveBeenCalledTimes(1);
+    expect(result.current.loading).toBe(false);
+  });
+
+  it("removes its listener on unmount", async () => {
+    fetchListe.mockRejectedValue(new Error("API 401: unauthorized"));
+    const retrait = vi.spyOn(window, "removeEventListener");
+    const { result, unmount } = renderHook(() => useListe("a"));
+    await waitFor(() => expect(result.current.error).not.toBeNull());
+
+    unmount();
+    emettre();
+
+    expect(fetchListe).toHaveBeenCalledTimes(1);
+    expect(retrait).toHaveBeenCalledWith(EVENEMENT_JETON_SAISI, expect.any(Function));
+    retrait.mockRestore();
   });
 });
