@@ -11485,3 +11485,16 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-04 13:01:17 UTC — [ticket-1092] documentation: 1 fichier(s) (200375ms) — doc-technique : aucune édition proposée
 - 2026-12-04 13:01:17 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
 - 2026-12-04 13:01:17 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138744 caractères)
+- 2026-12-04 13:08:10 UTC — [ide-core] ticket-1092 : base réalignée sur develop
+- 2026-12-04 13:08:10 UTC — [ide-core] ticket-1092 PR #1337 confiée au CIWatcher
+- 2026-12-04 13:08:02 UTC — [ide-core] ticket-1092 PR #1337 mergée (CI verte)
+- 2026-12-04 13:08:20 UTC — [ticket-1093] branche ticket-1093-action-labels-name-their-object-and-say-jetons-c
+- 2026-12-04 13:08:24 UTC — [ticket-1093] tour 1 — codeur démarré
+- 2026-12-04 13:11:52 UTC — [ticket-1093] tour 1 — codeur terminé (207046ms)
+- 2026-12-04 13:12:40 UTC — [ticket-1093] testeur: en attente d'un créneau de test
+- 2026-12-04 13:23:31 UTC — [ticket-1093] testeur: dur�es : tsc 27 s, eslint 34 s, vitest 192 s
+- 2026-12-04 13:23:41 UTC — [ticket-1093] securite: PASS — Je n'ai trouvé aucune vulnérabilité dans ce diff. Il ne change que du texte affi (7890ms)
+- 2026-12-04 13:23:43 UTC — [ticket-1093] tour 1 — reviewer démarré
+- 2026-12-04 13:24:05 UTC — [ticket-1093] tour 1 — reviewer terminé (22405ms)
+- 2026-12-04 13:24:08 UTC — [ticket-1093] validateur: APPROVED — Le ticket harmonise les libellés d'action en nommant leur objet (« Créer un agen (24483ms)
+- 2026-12-04 13:24:08 UTC — [ticket-1093] APPROVED après 1 tour(s)
