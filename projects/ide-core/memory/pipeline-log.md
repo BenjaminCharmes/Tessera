@@ -11498,3 +11498,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-04 13:24:05 UTC — [ticket-1093] tour 1 — reviewer terminé (22405ms)
 - 2026-12-04 13:24:08 UTC — [ticket-1093] validateur: APPROVED — Le ticket harmonise les libellés d'action en nommant leur objet (« Créer un agen (24483ms)
 - 2026-12-04 13:24:08 UTC — [ticket-1093] APPROVED après 1 tour(s)
+- 2026-12-04 13:28:28 UTC — [ticket-1093] documentation: 1 fichier(s) (197937ms) — doc-technique : aucune édition proposée
+- 2026-12-04 13:28:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
+- 2026-12-04 13:28:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139020 caractères)
