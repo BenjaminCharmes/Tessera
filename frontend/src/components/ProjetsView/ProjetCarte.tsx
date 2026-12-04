@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from "react";
 import { IconExternal } from "../../design/icons";
 import { lienDuDepot } from "../../lib/lienDuDepot";
+import { titreEtSousTitre } from "../../lib/titreDuProjet";
 import type { ProjectOverview } from "../../types/api";
 import { dateExacte, ilYa } from "./dates";
 import BoutonMiseEnLigne from "../MiseEnLigne/BoutonMiseEnLigne";
@@ -119,6 +120,8 @@ export default function ProjetCarte({
   function surClavier(e: KeyboardEvent<HTMLElement>) {
     if (e.key === "Enter" && e.target === e.currentTarget) onSelect();
   }
+  // Le nom court en titre, ce qu'il fait dessous, comme sur l'écran de choix (ticket-1088).
+  const { titre, sousTitre } = titreEtSousTitre(projet.name);
 
   return (
     <article
@@ -146,8 +149,11 @@ export default function ProjetCarte({
       <div className="flex items-start gap-3">
         <IconeDuProjet projet={projet} />
         <div className="min-w-0 flex-1">
-          <h3 className="flex items-center gap-2 truncate text-sm font-medium text-zinc-100">
-            {projet.name}
+          <h3
+            title={projet.name}
+            className="flex items-center gap-2 truncate text-sm font-medium text-zinc-100"
+          >
+            {titre}
             {projet.run_actif && (
               <span
                 role="status"
@@ -166,6 +172,9 @@ export default function ProjetCarte({
               />
             )}
           </h3>
+          {sousTitre && (
+            <p className="truncate text-xs text-zinc-300">{sousTitre}</p>
+          )}
           <p className="truncate text-mini text-zinc-400">
             {projet.id} · {projet.category?.trim() || "Sans catégorie"}
           </p>

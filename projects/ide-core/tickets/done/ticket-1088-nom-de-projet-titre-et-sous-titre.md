@@ -1,14 +1,16 @@
 ---
-id: ticket-1088
-title: "Project names split at the middle dot again, on the cards and on the project chooser, which says when the project list failed"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
-depends_on: ["ticket-1085"]
-estimated_days: 1
 created: 2026-12-04
+depends_on:
+- ticket-1085
+estimated_days: 1
+id: ticket-1088
+pr_number: 1336
+priority: medium
+status: done
+title: Project names split at the middle dot again, on the cards and on the project
+  chooser, which says when the project list failed
+type: fix
 ---
 
 # ticket-1088 — Nom de projet : un titre, un sous-titre, et une vraie erreur

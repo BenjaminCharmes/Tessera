@@ -5,25 +5,61 @@ import ChoixDuProjet from "./ChoixDuProjet";
 import { api } from "../lib/api";
 import { titreEtSousTitre } from "../lib/titreDuProjet";
 import type { Project } from "../types/projets";
+import { useProjects } from "../hooks/useProjects";
+
+vi.mock("../hooks/useProjects", () => ({ useProjects: vi.fn() }));
+
+const lireLesProjets = vi.mocked(useProjects);
 
 function projet(id: string, name: string): Project {
   return { id, name, path: `/p/${id}`, description: "", active_agents: [], stack: null, raw_claude_md: "", github_remote: null };
 }
 
+function etatDeLaListe(projects: Project[], error: string | null, refresh = vi.fn()) {
+  lireLesProjets.mockReturnValue({ projects, loading: false, error, refresh });
+  return refresh;
+}
+
+beforeEach(() => {
+  vi.spyOn(api.projects, "overview").mockResolvedValue([]);
+  etatDeLaListe([], null);
+});
+
 describe("titreEtSousTitre", () => {
-  it("splits a name on its em dash", () => {
+  it("splits a name on its middle dot", () => {
+    expect(titreEtSousTitre("Kadoomi · listes d'envies")).toEqual({ titre: "Kadoomi", sousTitre: "listes d'envies" });
+  });
+
+  it("splits an older name on its em dash", () => {
     expect(titreEtSousTitre("Kadoomi — listes d'envies")).toEqual({ titre: "Kadoomi", sousTitre: "listes d'envies" });
   });
 
-  it("keeps a name without dash whole", () => {
-    expect(titreEtSousTitre("FluentDB")).toEqual({ titre: "FluentDB", sousTitre: null });
+  it("keeps a name without separator whole", () => {
+    expect(titreEtSousTitre("Finances")).toEqual({ titre: "Finances", sousTitre: null });
+  });
+});
+
+describe("ChoixDuProjet — failed list", () => {
+  it("shows an error with a retry instead of the invitation", async () => {
+    const refresh = etatDeLaListe([], "API 500: boom");
+    render(<ChoixDuProjet vue="ses tickets" projets={[]} onSelectProject={vi.fn()} />);
+
+    expect(screen.queryByText("Sur quel projet travailles-tu ?")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+    expect(refresh).toHaveBeenCalledOnce();
+  });
+
+  it("still invites to choose when the list is read", () => {
+    const vigie = projet("v", "Vigie · veille tech");
+    etatDeLaListe([vigie], null);
+    render(<ChoixDuProjet vue="ses tickets" projets={[vigie]} onSelectProject={vi.fn()} />);
+
+    expect(screen.getByRole("heading", { name: "Sur quel projet travailles-tu ?" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Réessayer" })).not.toBeInTheDocument();
   });
 });
 
 describe("ChoixDuProjet", () => {
-  beforeEach(() => {
-    vi.spyOn(api.projects, "overview").mockResolvedValue([]);
-  });
 
   it("says which view waits for a project and lists the projects by name", () => {
     render(<ChoixDuProjet vue="ses tickets" projets={[projet("v", "Vigie"), projet("a", "Affût")]} onSelectProject={vi.fn()} />);

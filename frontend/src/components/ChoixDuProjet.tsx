@@ -1,5 +1,7 @@
 import { api } from "../lib/api";
 import { useResource } from "../hooks/useResource";
+import { useProjects } from "../hooks/useProjects";
+import { Erreur } from "../design/ui/ViewState";
 import type { Project } from "../types/projets";
 import type { ProjectOverview } from "../types/api";
 import { titreEtSousTitre } from "../lib/titreDuProjet";
@@ -25,6 +27,16 @@ export default function ChoixDuProjet({ vue, projets, onSelectProject }: ChoixDu
   // Les icônes viennent des aperçus ; tant qu'ils ne sont pas lus, l'initiale tient la place.
   const { data: apercus } = useResource(lireLesApercus, AUCUN);
   const iconeDe = (id: string) => apercus.find((a) => a.id === id)?.icon ?? false;
+  // Une liste vide parce que sa lecture a échoué n'est pas une absence de choix :
+  // l'écran le dit et propose de relire (ticket-1088).
+  const { projects, error, refresh } = useProjects();
+  if (error !== null && projects.length === 0 && projets.length === 0) {
+    return (
+      <section aria-label="Projets illisibles" className="flex h-full min-h-0 flex-col items-center justify-center px-6 py-12">
+        <Erreur message={error} onRetry={refresh} />
+      </section>
+    );
+  }
   return (
     <section
       aria-labelledby="choix-du-projet"
