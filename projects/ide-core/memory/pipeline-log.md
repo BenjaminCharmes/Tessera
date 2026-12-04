@@ -11407,3 +11407,14 @@ error: Please commit or stash them.
 - 2026-12-04 08:36:28 UTC — [ticket-1085] documentation: 1 fichier(s) (264313ms) — après tour de correction — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : règle « preuve » — la ligne « expect(screen.getByRole("button", { name: "Réessayer" })) » de l'extrait « expect(
 - 2026-12-04 08:36:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (193222 caractères)
 - 2026-12-04 08:36:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (138169 caractères)
+- 2026-12-04 09:14:03 UTC — [ide-core] ticket-1086 PR #1334 confiée au CIWatcher
+- 2026-12-04 09:14:24 UTC — [ticket-1087] branche ticket-1087-project-views-open-with-the-same-top-bar-as-the
+- 2026-12-04 09:14:33 UTC — [ticket-1087] tour 1 — codeur démarré
+- 2026-12-04 09:22:07 UTC — [ticket-1087] tour 1 — codeur terminé (454000ms)
+- 2026-12-04 09:23:29 UTC — [ticket-1087] testeur: en attente d'un créneau de test
+- 2026-12-04 09:36:12 UTC — [ticket-1087] testeur: dur�es : tsc 38 s, eslint 49 s, vitest 255 s
+- 2026-12-04 09:36:56 UTC — [ticket-1087] securite: PASS — Le diff est une refonte d'interface sans effet sur la sécurité. Neuf vues rempla (37561ms)
+- 2026-12-04 09:36:57 UTC — [ticket-1087] tour 1 — reviewer démarré
+- 2026-12-04 09:37:28 UTC — [ticket-1087] validateur: APPROVED — Les neuf fichiers de vues importent tous EnTeteDeVue et remplacent leurs divs BA (30686ms)
+- 2026-12-04 09:37:28 UTC — [ticket-1087] tour 1 — reviewer terminé (30639ms)
+- 2026-12-04 09:37:32 UTC — [ticket-1087] APPROVED après 1 tour(s)
