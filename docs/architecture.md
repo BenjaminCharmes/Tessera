@@ -639,6 +639,8 @@ Le frontend centralise les composants visuels dans `frontend/src/design/ui/`, po
 
 Les trois sélecteurs de vue du frontend (Historique, Fichiers, Agents) utilisent `ViewSwitcher`, éliminant les copies locales et garantissant la cohérence visuelle.
 
+Le composant `Erreur` humanise les messages d'erreur bruts en phrases lisibles — `API 500: boom` devient « Le backend de Tessera a répondu une erreur (500). Réessaie dans un instant. » — via la fonction `messageLisible` (ticket-1085). Les trois vues principales (Projets, En cours, Rituels) utilisent ce composant, éliminant les duplications et garantissant une expérience d'erreur cohérente.
+
 ### Limite de silence des agents (ticket-381)
 
 Un processus d'agent qui n'émet aucun message pendant plus de `AGENT_SILENCE_MAX_S` secondes (défaut : 1200 s, soit 20 min) est interrompu.
@@ -1717,6 +1719,11 @@ Une carte de rituel en retard affiche maintenant :
 - **Période d'interruption**, si elle couvre l'échéance : « Tessera n'a pas tourné du <début> au <fin> ».
 
 Les interruptions viennent de `GET /api/v1/rituels/interruptions` (ticket-1046), avec `debut` et `fin` en heures locales sans fuseau. Le frontend les charge indépendamment de la liste des rituels ; leur absence ne bloque pas l'affichage.
+
+
+### Gestion des erreurs (ticket-1085)
+
+Quand la lecture des rituels échoue, la vue affiche le composant `Erreur` au lieu du encadré rouge brut — avec un message lisible (« Le backend de Tessera ne répond pas ») et un bouton « Réessayer » qui relance la lecture. Le texte vide « Rien en retard. » n'apparaît que quand il n'y a ni erreur ni rituel, jamais pendant une erreur. Cela unifie l'affichage des erreurs entre Projets, En cours et Rituels.
 
 ## Caching des statuts GitHub (ticket-364)
 
