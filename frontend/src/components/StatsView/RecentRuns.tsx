@@ -62,7 +62,7 @@ export default function RecentRuns({
             <th className={th}>Début</th>
             {showProject && <th className={th}>Projet</th>}
             <th className={th}>Ticket</th>
-            <th className={`${th} text-right`}>Tokens entrants / sortants</th>
+            <th className={`${th} text-right`}>Jetons entrants / sortants</th>
             <th className={`${th} text-right`}>Coût</th>
             <th className={`${th} text-right`}>Durée</th>
             <th className={th}>Résultat</th>

@@ -19,11 +19,11 @@ export default function KpiRow({ totals, quality }: { totals: UsageTotals; quali
     <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
       <Tile label="Runs" value={formatCount(totals.runs)} sub={`${totals.calls} appels d'agent`} />
       <Tile
-        label="Tokens entrants"
+        label="Jetons entrants"
         value={formatCount(totals.input_tokens)}
         sub={`${formatCount(totals.cache_read_tokens)} lus en cache`}
       />
-      <Tile label="Tokens sortants" value={formatCount(totals.output_tokens)} />
+      <Tile label="Jetons sortants" value={formatCount(totals.output_tokens)} />
       <Tile
         label="Coût total"
         value={formatUsd(totals.cost_usd)}

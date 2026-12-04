@@ -59,7 +59,7 @@ export default function BandeauJeton() {
         className="min-w-64 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-zinc-100"
       />
       <Button type="submit" variante="plein" taille="compact">
-        Valider
+        Enregistrer le jeton
       </Button>
       <span className="text-xs text-amber-200">
         Avec <code>STATIC_TOKEN</code> défini, c'est sa valeur. Sinon, le backend

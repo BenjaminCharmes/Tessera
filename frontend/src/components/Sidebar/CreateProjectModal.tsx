@@ -263,7 +263,7 @@ export default function CreateProjectModal({
               {loading && (
                 <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
               )}
-              Créer
+              Créer le projet
             </Button>
           </div>
         </form>

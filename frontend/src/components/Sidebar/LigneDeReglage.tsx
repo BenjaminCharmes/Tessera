@@ -87,6 +87,7 @@ export default function LigneDeReglage({ reglage, onEcrire, onRetirer }: LignePr
           type="button"
           disabled={!valide || occupe}
           onClick={() => agir(() => onEcrire(nom, type === "bool" ? coche : nombre))}
+          aria-label={`Appliquer ${libelle}`}
           className="rounded-md bg-violet-500/15 px-2 py-1 text-mini text-zinc-100 ring-1 ring-inset ring-violet-500/40 hover:bg-violet-500/25 disabled:opacity-40"
         >
           Appliquer

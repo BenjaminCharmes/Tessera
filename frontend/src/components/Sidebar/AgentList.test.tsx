@@ -132,9 +132,10 @@ describe("AgentList", () => {
     expect(screen.getByText(/aucun agent/i)).toBeInTheDocument();
   });
 
-  it("opens AgentCreatorModal when + Nouveau is clicked", async () => {
+  it("opens AgentCreatorModal when Créer un agent is clicked", async () => {
     render(<AgentList onAgentCreated={onAgentCreated} />);
-    await userEvent.click(screen.getByRole("button", { name: /nouveau/i }));
+    expect(screen.queryByRole("button", { name: /nouveau/i })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Créer un agent" }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 });
