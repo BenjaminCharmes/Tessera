@@ -1609,6 +1609,8 @@ Sur un projet déclarant `merge_without_ci: true` (merge sans attendre la CI), l
 
 Quand le projet est configuré pour fusionner sans CI, la file **attend le merge** du ticket courant avant de lancer le ticket suivant, indépendamment de ses dépendances déclarées. Un plafond `ATTENTE_MERGE_MAX_S` (2 700 secondes par défaut) prévient une attente infinie : au-delà de ce délai, le ticket suivant démarre et le fichier de log enregistre l'abandon.
 
+Avant le ticket-1098, une PR ouverte mais non surveillée par le watcher était lue comme échouée, ce qui causait un saut en cascade de ses dépendants (le diagnostic du 04/12 sur `affut` le montre : PR encore en phase 2, file sautant tous ses dépendants). Maintenant, l'IDE distingue trois états : *mergée* (succès), *échouée* (bloquée ou fermée), ou *en cours* (ouverte, livraison non achevée). Seule une PR échouée déclenche le saut ; les dépendants d'une PR en cours attendent son merge ou son échec, borné par `ATTENTE_MERGE_MAX_S`. Le délai de 2 700 secondes aligne cette attente sur celle du watcher d'ADR-065 (phase 2 complète) : c'était 600 s avant, ce qui coupait les livraisons en cours.
+
 Après le merge du ticket précédent (ou l'expiration du plafond), la base du ticket suivant est réalignée sur la base distante (`sync_base_depuis_distant`) avant la création de sa branche. Cette réalignement garantit que le nouveau ticket part du dernier état du dépôt distant.
 
 Cette mécanique prévient les conflits causés par plusieurs tickets qui réécrivent les mêmes fichiers — en particulier `memory/architecture.md` et les guides de documentation — sans voir le changement du ticket précédent, qui a déjà fusionné.
