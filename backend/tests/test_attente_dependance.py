@@ -11,7 +11,7 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
 from tessera.models.ticket import Ticket, TicketPriority, TicketStatus, TicketType
-from tessera.services.livraison.attente_dependance import dependants_a_sauter
+from tessera.services.livraison.attente_dependance import dependants_a_sauter, sauter_dependants
 from tessera.services.livraison.ci_watcher import CIWatcher
 from tessera.services.livraison.livraison import Livraison
 from tessera.services.noyau.pipeline_events import PipelineResult
@@ -200,3 +200,26 @@ async def test_dependants_a_sauter_vide_sans_dependant() -> None:
     svc = _service({"b": [], "c": ["b"]})
 
     assert await dependants_a_sauter(svc, "a", ["b", "c"]) == {}
+
+
+async def test_sauter_dependants_drops_direct_and_transitive_dependents() -> None:
+    svc = _service({"b": ["a"], "c": ["b"], "d": []})
+    file = ["a", "b", "c", "d"]
+    lignes: list[str] = []
+
+    reste = await sauter_dependants(svc, "proj", "a", file, 1, lignes.append)
+
+    assert reste is True
+    assert file == ["a", "d"]
+    assert lignes == [
+        "[proj] b sauté : dépend de a, non mergé",
+        "[proj] c sauté : dépend de b, sauté",
+    ]
+
+
+async def test_sauter_dependants_says_when_the_queue_is_empty() -> None:
+    svc = _service({"b": ["a"]})
+    file = ["a", "b"]
+
+    assert await sauter_dependants(svc, "proj", "a", file, 1, lambda _: None) is False
+    assert file == ["a"]
