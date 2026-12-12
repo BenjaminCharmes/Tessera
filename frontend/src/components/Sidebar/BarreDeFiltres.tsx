@@ -109,7 +109,7 @@ export default function BarreDeFiltres({
           <button
             type="button"
             onClick={() => onChange({ ...FILTRES_VIDES, tri: filtres.tri })}
-            className="text-mini text-zinc-400 hover:text-zinc-300"
+            className="min-h-6 text-mini text-zinc-400 hover:text-zinc-300"
           >
             effacer
           </button>

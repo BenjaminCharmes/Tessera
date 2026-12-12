@@ -50,7 +50,7 @@ function RunRow({ run, onSelectTicket, selected, onSelectRun }: RunRowProps) {
           setExpanded((v) => !v);
         }}
         aria-pressed={selected}
-        className={`w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-zinc-800 transition-colors ${
+        className={`w-full min-h-6 flex items-center gap-2 px-3 py-2 text-left hover:bg-zinc-800 transition-colors ${
           selected ? "bg-zinc-800" : ""
         }`}
       >
@@ -107,7 +107,7 @@ function RunRow({ run, onSelectTicket, selected, onSelectRun }: RunRowProps) {
                 e.stopPropagation();
                 onSelectTicket(run.ticket_id);
               }}
-              className="text-mini text-blue-400 hover:text-blue-300 underline mt-1"
+              className="min-h-6 text-mini text-blue-400 hover:text-blue-300 underline mt-1"
             >
               Voir le ticket
             </button>

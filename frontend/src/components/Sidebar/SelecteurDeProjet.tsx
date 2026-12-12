@@ -58,7 +58,7 @@ export default function SelecteurDeProjet({
         aria-haspopup="listbox"
         aria-expanded={ouvert}
         title={project ? titreDuProjet(project) : undefined}
-        className={`flex min-w-0 max-w-full items-center gap-1 truncate text-sm font-medium transition-colors ${
+        className={`flex min-h-6 min-w-0 max-w-full items-center gap-1 truncate text-sm font-medium transition-colors ${
           project
             ? "text-zinc-100 hover:text-zinc-50"
             : "text-zinc-400 hover:text-zinc-200"

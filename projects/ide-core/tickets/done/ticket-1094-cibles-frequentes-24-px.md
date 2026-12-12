@@ -1,14 +1,16 @@
 ---
-id: ticket-1094
-title: "Frequent controls are at least 24 px tall: project picker, ticket filters, status selects, agent and run lines, period buttons"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
-depends_on: ["ticket-1093"]
-estimated_days: 1
 created: 2026-12-04
+depends_on:
+- ticket-1093
+estimated_days: 1
+id: ticket-1094
+pr_number: 1347
+priority: low
+status: done
+title: 'Frequent controls are at least 24 px tall: project picker, ticket filters,
+  status selects, agent and run lines, period buttons'
+type: fix
 ---
 
 # ticket-1094 — Des cibles d'au moins 24 px

@@ -39,7 +39,7 @@ export default function BandeAutonome({
         dépendances.
       </p>
       {githubLie && (
-        <label className="mb-2 flex items-center gap-1.5 text-mini text-zinc-400">
+        <label className="mb-2 flex min-h-6 cursor-pointer items-center gap-1.5 text-mini text-zinc-400">
           <input
             type="checkbox"
             checked={depuisGithub}
