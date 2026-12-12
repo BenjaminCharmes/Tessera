@@ -4,6 +4,7 @@ Measures what grows or ages in each project's memory: file sizes, ADRs that no
 other file cites, the age of the pipeline log, and tickets asleep in
 `tickets/blocked/`. No LLM; nothing is written, archived or deleted.
 """
+import os
 import re
 import subprocess
 from dataclasses import dataclass
@@ -16,7 +17,10 @@ _TITRE_ADR = re.compile(r"^##\s+(ADR-\d+)\b", re.MULTILINE)
 _NUMERO_ADR = re.compile(r"ADR-\d+(?!\d)")
 _DATE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 _SUFFIXES = frozenset({".md", ".py", ".json", ".ts", ".tsx", ".txt", ".toml", ".yml", ".yaml"})
-_DOSSIERS_IGNORES = frozenset({".git", "node_modules", ".venv", "__pycache__", "dist"})
+_DOSSIERS_IGNORES = frozenset({
+    ".git", "node_modules", ".venv", "__pycache__", "dist",
+    ".next", ".mypy_cache", ".pytest_cache", ".ruff_cache", "build", "target",
+})
 _TAILLE_MAX_LECTURE = 2_000_000
 
 
@@ -51,11 +55,16 @@ def fichiers_memoire(projet: Path) -> list[FichierMemoire]:
 
 
 def _fichiers_du_projet(projet: Path) -> list[Path]:
+    """Files of the project with a known suffix, outside ignored folders."""
     trouves = []
-    for chemin in projet.rglob("*"):
-        relatif = chemin.relative_to(projet).parts
-        if chemin.is_file() and chemin.suffix in _SUFFIXES and not _DOSSIERS_IGNORES.intersection(relatif):
-            trouves.append(chemin)
+    # Élaguer `dirnames` sur place empêche os.walk de descendre dans les
+    # dépendances et caches : les exclure après coup les parcourait en entier.
+    for dossier, sous_dossiers, fichiers in os.walk(projet, followlinks=False):
+        sous_dossiers[:] = [d for d in sous_dossiers if d not in _DOSSIERS_IGNORES]
+        for nom in fichiers:
+            chemin = Path(dossier) / nom
+            if chemin.suffix in _SUFFIXES:
+                trouves.append(chemin)
     return trouves
 
 
