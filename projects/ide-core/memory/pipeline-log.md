@@ -4998,3 +4998,15 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 15:47:29 UTC — [ticket-1091] documentation: 0 fichier(s) (151391ms) — après tour de correction — doc-technique : aucune édition proposée — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : texte introuvable — « Pour chaque app tu vois son nom et celui de son projet, son ». L'agent a proposé une modif
 - 2026-12-12 15:47:29 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
 - 2026-12-12 15:47:29 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-12 15:48:10 UTC — [ide-core] ticket-1091 PR #1346 confiée au CIWatcher
+- 2026-12-12 15:48:17 UTC — [ticket-1094] branche ticket-1094-frequent-controls-are-at-least-24-px-tall-projec
+- 2026-12-12 15:48:21 UTC — [ticket-1094] tour 1 — codeur démarré
+- 2026-12-12 15:51:02 UTC — [ticket-1094] tour 1 — codeur terminé (160172ms)
+- 2026-12-12 15:52:12 UTC — [ticket-1094] testeur: en attente d'un créneau de test
+- 2026-12-12 15:56:20 UTC — [ticket-1094] testeur: dur�es : tsc 20 s, eslint 29 s, vitest 131 s
+- 2026-12-12 15:56:33 UTC — [ticket-1094] securite: PASS — Le diff ne modifie que des classes Tailwind (min-h-6, min-w-6, flex, items-cente (12375ms)
+- 2026-12-12 15:56:37 UTC — [ticket-1094] tour 1 — reviewer démarré
+- 2026-12-12 15:57:07 UTC — [ticket-1094] tour 1 — reviewer terminé (30516ms)
+- 2026-12-12 15:57:14 UTC — [ticket-1094] validateur: fichiers cités joints : SelecteurDeProjet.tsx, BarreDeFiltres.tsx, TicketCard.tsx, AgentList.tsx (tronqué) ; non joints (budget épuisé) : RunHistory.tsx, PanneauUsage.tsx, RecentRunsCard.tsx, BandeAutonome.tsx, BoutonLumiere.tsx
+- 2026-12-12 15:57:14 UTC — [ticket-1094] validateur: APPROVED — Tous les critères d'accessibilité sont satisfaits : la hauteur minimale de 24 px (36766ms)
+- 2026-12-12 15:57:15 UTC — [ticket-1094] APPROVED après 1 tour(s)
