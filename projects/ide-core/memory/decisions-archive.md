@@ -225,3 +225,13 @@ filesystem à définir. Le contrôle de chemin vit entièrement dans
 **Raison** : Le nom du dossier est un identifiant technique (`ide-core`) ; le titre H1 est le nom lisible (`CLAUDE.md — projet ide-core`). Les deux coexistent.  
 **Archivée** : 2026-11-11 (ticket-938) — aucune règle ne la cite plus : son comportement est tenu par les tests du `ProjectLoader`, et la place de `contraintes.md` est allée à ADR-084.  
 **Alternative rejetée** : Utiliser uniquement le nom du dossier comme `name` (perd l'intention du CLAUDE.md).
+
+---
+
+## ADR-097 — Un dépendant de file attend la livraison en cours de sa dépendance
+
+**Date** : 2026-12-12
+**Décision** : complète ADR-065. Sous `merge_without_ci`, une PR de file est mergée, échouée ou en cours. Le watcher tranche une PR qu'il suit ou connaît ; sinon elle est relue, et seule « open » est en cours. Une PR en cours fait attendre ses dépendants, relue toutes les 30 s jusqu'à `attente_merge_max_s` (2 700 s, comme ADR-065) ; au-delà, ils sautent avec « délai d'attente du merge dépassé ». Fermée, illisible ou bloquée : ils sautent aussitôt (ADR-039). Sans dépendant, rien n'attend une PR hors du watcher.
+**Raison** : le 04/12, une PR ouverte hors du watcher passait pour un échec, et la file sautait en cascade ses dépendants.
+**Alternative rejetée** : la relecture sur le chemin sans `merge_without_ci` — une PR ouverte hors du watcher y vient d'une livraison arrêtée, que rien ne merge seul (ticket-451).
+**Archivée** : 2026-12-12 (ticket-1098) — écrite ici dès sa création : le ticket interdit de toucher `contraintes.md`, et aucune règle ne la cite ; le comportement est tenu par les tests de `test_pipeline_file.py`.

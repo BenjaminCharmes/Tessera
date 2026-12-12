@@ -5,9 +5,11 @@ functions take the orchestrator as their first argument, like the other
 `pipeline_*` modules; `Orchestrator` is only imported for typing.
 """
 import asyncio
+from collections.abc import Awaitable
 from typing import TYPE_CHECKING
 
 from tessera.services.git_workspace import journal_attente
+from tessera.services.livraison.issue_du_merge import attendre_l_issue
 from tessera.services.livraison.livraison_evenements import attente_annoncee
 from tessera.services.noyau.pipeline_events import EventCallback
 from tessera.utils.logger import get_logger
@@ -28,21 +30,28 @@ async def attendre_merge_et_syncer(
     ticket_id: str,
     pr_number: int | None = None,
     on_event: EventCallback | None = None,
+    suivre_pr_ouverte: bool = False,
 ) -> bool:
     """Wait for the merge, then realign the local base; True only when merged.
 
     Called before every next ticket under merge_without_ci (ticket-382). A timeout
     is logged and counts as not merged: only the dependents skip (ticket-666).
+    With `suivre_pr_ouverte`, an open PR the watcher does not hold is still in
+    progress and is re-read until it merges or fails (ticket-1098).
     """
     assert orch._ci_watcher is not None
+    attente: Awaitable[bool]
+    if suivre_pr_ouverte:
+        attente = attendre_l_issue(
+            orch._ci_watcher, project_id, ticket_id, pr_number, orch._etat_pr
+        )
+    else:
+        attente = orch._ci_watcher.attendre_merge(
+            project_id, ticket_id, pr_number=pr_number, etat_pr=orch._etat_pr
+        )
     try:
         async with attente_annoncee(on_event, ticket_id, pr_number):
-            merged = await asyncio.wait_for(
-                orch._ci_watcher.attendre_merge(
-                    project_id, ticket_id, pr_number=pr_number, etat_pr=orch._etat_pr
-                ),
-                timeout=orch._attente_merge_max_s,
-            )
+            merged = await asyncio.wait_for(attente, timeout=orch._attente_merge_max_s)
     except TimeoutError:
         orch._log(
             f"[{project_id}] {ticket_id} : délai d'attente du merge dépassé"

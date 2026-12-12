@@ -4940,3 +4940,33 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-04 14:29:46 UTC — [ticket-1090] documentation: 0 fichier(s) (37907ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-04 14:29:46 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195823 caractères)
 - 2026-12-04 14:29:46 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-12 13:24:29 UTC — [ticket-1098] branche ticket-1098-dans-une-file-un-ticket-qui-d-pend-d-un-ticket-a
+- 2026-12-12 13:24:35 UTC — [ticket-1098] tour 1 — codeur démarré
+- 2026-12-12 13:34:38 UTC — [ticket-1098] tour 1 — codeur terminé (602187ms)
+- 2026-12-12 13:35:51 UTC — [ticket-1098] testeur: en attente d'un créneau de test
+- 2026-12-12 13:47:35 UTC — [ticket-1098] testeur: 1 failed, 1317 passed, 3 skipped, 73 warnings in 380.39s (0:06:20) — fichiers en échec : tests/test_consignes_coherentes.py
+- 2026-12-12 13:47:36 UTC — [ticket-1098] tests rouges au tour 1
+- 2026-12-12 13:47:36 UTC — [ticket-1098] tour 2 — codeur démarré
+- 2026-12-12 13:57:07 UTC — [ticket-1098] tour 2 — codeur terminé (571297ms)
+- 2026-12-12 13:58:05 UTC — [ticket-1098] testeur: en attente d'un créneau de test
+- 2026-12-12 14:21:51 UTC — [ticket-1098] testeur: dur�es : ruff 0 s, mypy 12 s, mypy-linux 11 s, pytest 1078 s ; impact depuis base : 381 fichier(s) de test
+- 2026-12-12 14:22:13 UTC — [ticket-1098] securite: PASS — Le diff allonge un délai et ajoute une relecture bornée de l'état d'une PR. Aucu (20233ms)
+- 2026-12-12 14:22:18 UTC — [ticket-1098] tour 2 — reviewer démarré
+- 2026-12-12 14:23:05 UTC — [ticket-1098] tour 2 — reviewer terminé (47358ms)
+- 2026-12-12 14:25:03 UTC — [ticket-1098] validateur: fichiers cités joints : backend/tests/test_pipeline_file.py, backend/tests/test_attente_dependance.py, services/livraison/suivi_des_merges.py (tronqué) ; non joints (budget épuisé) : services/livraison/ci_watcher.py, services/file/pipeline_file_livraison.py, services/pipeline/pipeline_fin_de_file.py, agents.json, memory/contraintes.md, memory/decisions.md
+- 2026-12-12 14:25:03 UTC — [ticket-1098] validateur: CHANGES_REQUESTED — 9 critères sur 10 satisfaits. Le codeur a implémenté correctement la distinction (168515ms)
+- 2026-12-12 14:25:05 UTC — [ticket-1098] CHANGES_REQUESTED tour 2: Validateur : 9 critères sur 10 satisfaits. Le codeur a implémenté correctement la distinction entre trois états de PR (mergée, échouée, en cours) et fait attendre les dépendants pour une PR ouverte. L
+- 2026-12-12 14:25:05 UTC — [ticket-1098] tour 3 — codeur démarré
+- 2026-12-12 14:26:19 UTC — [ticket-1098] tour 3 — codeur terminé (72077ms)
+- 2026-12-12 14:27:43 UTC — [ticket-1098] testeur: en attente d'un créneau de test
+- 2026-12-12 14:48:42 UTC — [ticket-1098] testeur: dur�es : ruff 0 s, mypy 12 s, mypy-linux 11 s, pytest 1074 s ; impact depuis base : 381 fichier(s) de test
+- 2026-12-12 14:49:05 UTC — [ticket-1098] securite: PASS — Le diff ne change que la manière dont la file attend et relit une PR sous `merge (17639ms)
+- 2026-12-12 14:49:07 UTC — [ticket-1098] tour 3 — reviewer démarré
+- 2026-12-12 14:49:41 UTC — [ticket-1098] tour 3 — reviewer terminé (34045ms)
+- 2026-12-12 14:50:20 UTC — [ticket-1098] validateur: fichiers cités joints : backend/tests/test_pipeline_file.py, backend/tests/test_attente_dependance.py, services/livraison/suivi_des_merges.py (tronqué) ; non joints (budget épuisé) : services/livraison/ci_watcher.py, services/file/pipeline_file_livraison.py, services/pipeline/pipeline_fin_de_file.py, agents.json, memory/contraintes.md, memory/decisions.md
+- 2026-12-12 14:50:20 UTC — [ticket-1098] validateur: APPROVED — Le codeur a implémenté correctement la distinction entre trois états de PR (merg (73062ms)
+- 2026-12-12 14:50:21 UTC — [ticket-1098] APPROVED après 3 tour(s)
+- 2026-12-12 14:51:08 UTC — [ticket-1098] leçons: une leçon proposée
+- 2026-12-12 14:55:06 UTC — [ticket-1098] documentation: 2 fichier(s) (188250ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-12 14:55:06 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195825 caractères)
+- 2026-12-12 14:55:06 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)

@@ -8,6 +8,7 @@ to clear that ticket's state.
 """
 import asyncio
 from collections.abc import Awaitable, Callable
+from typing import Literal
 
 from tessera.services.livraison.controle_tete import decrire_exception
 from tessera.utils.logger import get_logger
@@ -17,21 +18,39 @@ _logger = get_logger(__name__)
 #: Une PR et un ticket : ce que chaque événement et chaque résultat désigne.
 CleMerge = tuple[str, str, int]
 
+#: Ce qu'une relecture dit d'une PR (ticket-1098) : une PR encore ouverte
+#: n'est ni fermée ni illisible, et seule « illisible » couvre l'erreur.
+EtatRelu = Literal["merged", "open", "closed", "illisible"]
 
-async def pr_mergee(
+
+async def lire_etat_pr(
     etat_pr: Callable[[int], Awaitable[str]] | None, pr_number: int
-) -> bool:
-    """Re-read the PR; False when it cannot be read or is not merged."""
+) -> EtatRelu:
+    """Re-read the PR: merged, open, closed, or ``illisible`` (no reader, error, unknown)."""
     if etat_pr is None:
-        return False
+        return "illisible"
     try:
-        return await etat_pr(pr_number) == "merged"
+        etat = await etat_pr(pr_number)
     except Exception as exc:  # noqa: BLE001 — relecture best effort
         _logger.warning(
             "ci_watcher_relecture_pr_echouee",
             extra={"pr": pr_number, "erreur": decrire_exception(exc)},
         )
-        return False
+        return "illisible"
+    if etat == "merged":
+        return "merged"
+    if etat == "open":
+        return "open"
+    if etat == "closed":
+        return "closed"
+    return "illisible"
+
+
+async def pr_mergee(
+    etat_pr: Callable[[int], Awaitable[str]] | None, pr_number: int
+) -> bool:
+    """Re-read the PR; False when it cannot be read or is not merged."""
+    return await lire_etat_pr(etat_pr, pr_number) == "merged"
 
 
 class SuiviDesMerges:

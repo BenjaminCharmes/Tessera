@@ -89,7 +89,7 @@ class Orchestrator:
         ci_watcher: Any | None = None,
         base_branch: str | None = None,
         merge_without_ci: bool = False,
-        attente_merge_max_s: float = 600.0,
+        attente_merge_max_s: float = 2700.0,
         worktree: "RunWorktree | None" = None,
         depot: Path | None = None,
         chemins_absents: tuple[str, ...] = (),

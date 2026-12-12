@@ -234,7 +234,9 @@ class Settings(BaseSettings):
     attente_fusionnabilite_max_s: float = 300.0
     # Sur un projet merge_without_ci, délai maximum d'attente du merge du
     # ticket précédent avant de lancer le suivant d'une file (ticket-382).
-    attente_merge_max_s: float = 600.0
+    # Aligné sur l'attente des merges en cours d'ADR-065 (2 700 s), qui couvre
+    # une phase 2 : 600 s coupaient une livraison encore en cours (ticket-1098).
+    attente_merge_max_s: float = 2700.0
     # Délai de grâce avant de lire une CI « none » comme un verdict (ticket-405).
     # GitHub inscrit les checks après l'ouverture de la PR, parfois tard quand
     # son API est lente : 120 s coupaient une CI qui existait bel et bien.

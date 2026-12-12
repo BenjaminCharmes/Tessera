@@ -1,14 +1,15 @@
 ---
-id: ticket-1098
-title: "Dans une file, un ticket qui dépend d'un ticket approuvé dont la livraison est en cours attend son merge au lieu d'être sauté"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
+created: 2026-12-04
 depends_on: []
 estimated_days: 1
-created: 2026-12-04
+id: ticket-1098
+pr_number: 1344
+priority: high
+status: done
+title: Dans une file, un ticket qui dépend d'un ticket approuvé dont la livraison
+  est en cours attend son merge au lieu d'être sauté
+type: fix
 ---
 
 # ticket-1098 — Un dépendant de file attend la livraison en cours de sa dépendance
