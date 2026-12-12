@@ -4,7 +4,7 @@ created: 2026-12-12
 depends_on: []
 estimated_days: 1
 id: ticket-1099
-pr_number: null
+pr_number: 1351
 priority: medium
 status: done
 title: The housekeeping report prunes heavy folders while walking, so a full run ends
