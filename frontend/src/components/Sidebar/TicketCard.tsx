@@ -160,7 +160,7 @@ const TicketCard = memo(function TicketCard({
                     ? PR_STATE_LABEL[prStatus.state]
                     : `PR #${ticket.pr_number}`
                 }
-                className="text-mini px-1.5 py-0.5 rounded-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition-colors"
+                className="inline-flex min-h-6 items-center text-mini px-1.5 py-0.5 rounded-sm font-medium bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition-colors"
               >
                 PR #{ticket.pr_number}
               </a>

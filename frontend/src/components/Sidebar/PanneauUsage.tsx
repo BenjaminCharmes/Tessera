@@ -42,7 +42,7 @@ export default function PanneauUsage({
               type="button"
               aria-pressed={days === p}
               onClick={() => setDays(p)}
-              className={`flex-1 rounded-sm px-2 py-0.5 text-mini ${
+              className={`min-h-6 flex-1 rounded-sm px-2 py-0.5 text-mini ${
                 days === p
                   ? "bg-zinc-700 text-zinc-100"
                   : "text-zinc-400 hover:text-zinc-200"
@@ -67,7 +67,7 @@ export default function PanneauUsage({
             aria-pressed={portee === "projet"}
             disabled={projetActifId === null}
             onClick={() => setPortee("projet")}
-            className={`flex-1 rounded-sm px-2 py-0.5 text-mini disabled:cursor-not-allowed disabled:text-zinc-600 ${
+            className={`min-h-6 flex-1 rounded-sm px-2 py-0.5 text-mini disabled:cursor-not-allowed disabled:text-zinc-600 ${
               portee === "projet"
                 ? "bg-zinc-700 text-zinc-100"
                 : "text-zinc-400 hover:text-zinc-200"
@@ -79,7 +79,7 @@ export default function PanneauUsage({
             type="button"
             aria-pressed={portee === "tous"}
             onClick={() => setPortee("tous")}
-            className={`flex-1 rounded-sm px-2 py-0.5 text-mini ${
+            className={`min-h-6 flex-1 rounded-sm px-2 py-0.5 text-mini ${
               portee === "tous"
                 ? "bg-zinc-700 text-zinc-100"
                 : "text-zinc-400 hover:text-zinc-200"

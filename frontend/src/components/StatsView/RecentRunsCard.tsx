@@ -70,7 +70,7 @@ export default function RecentRunsCard({ initial, days, projectId, onSelect }: R
         <button
           type="button"
           onClick={() => setLimite((l) => l + PAS)}
-          className="mt-2 text-xs text-zinc-400 hover:text-zinc-200"
+          className="mt-2 min-h-6 text-xs text-zinc-400 hover:text-zinc-200"
         >
           Afficher plus
         </button>

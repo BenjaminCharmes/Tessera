@@ -49,7 +49,7 @@ function AgentRow({
           onClick={() => onDelete(agent.role)}
           disabled={deleting}
           title={`Supprimer ${agent.role}`}
-          className="shrink-0 text-zinc-400 hover:text-red-400 transition-colors disabled:opacity-40 text-xs opacity-0 group-hover:opacity-100"
+          className="flex min-h-6 min-w-6 shrink-0 items-center justify-center text-zinc-400 hover:text-red-400 transition-colors disabled:opacity-40 text-xs opacity-0 group-hover:opacity-100"
           aria-label={`Supprimer ${agent.role}`}
         >
           <IconCross size={14} />
@@ -125,7 +125,7 @@ export default function AgentList({
         </RegionTitle>
         <button
           onClick={() => setShowModal(true)}
-          className="text-zinc-400 hover:text-zinc-200 text-xs transition-colors"
+          className="min-h-6 text-zinc-400 hover:text-zinc-200 text-xs transition-colors"
         >
           Créer un agent
         </button>
