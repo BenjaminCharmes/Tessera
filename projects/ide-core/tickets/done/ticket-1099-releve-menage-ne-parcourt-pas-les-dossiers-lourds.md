@@ -1,14 +1,14 @@
 ---
-id: ticket-1099
-title: "The housekeeping report prunes heavy folders while walking, so a full run ends"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-12
 depends_on: []
 estimated_days: 1
-created: 2026-12-12
+id: ticket-1099
+pr_number: 1351
+priority: medium
+status: done
+title: The housekeeping report prunes heavy folders while walking, so a full run ends
+type: fix
 ---
 
 # ticket-1099 — Le relevé de ménage ne descend plus dans les dossiers lourds

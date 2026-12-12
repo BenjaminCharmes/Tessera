@@ -5065,3 +5065,19 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 18:59:48 UTC — [ticket-1097] documentation: 0 fichier(s) (59172ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-12 18:59:48 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
 - 2026-12-12 18:59:48 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-12 19:05:20 UTC — [ide-core] ticket-1097 PR #1350 confiée au CIWatcher
+- 2026-12-12 18:53:28 UTC — [ide-core] ticket-1096 PR #1349 mergée (CI verte)
+- 2026-12-12 19:05:29 UTC — [ticket-1099] branche ticket-1099-the-housekeeping-report-prunes-heavy-folders-whi
+- 2026-12-12 19:05:33 UTC — [ticket-1099] tour 1 — codeur démarré
+- 2026-12-12 19:08:42 UTC — [ticket-1099] tour 1 — codeur terminé (187625ms)
+- 2026-12-12 19:10:40 UTC — [ticket-1099] testeur: dur�es : ruff 0 s, mypy 16 s, mypy-linux 16 s, pytest 34 s ; impact depuis base : 6 fichier(s) de test
+- 2026-12-12 19:10:56 UTC — [ticket-1099] securite: PASS — Ce diff remplace rglob par os.walk avec élagage des dossiers ignorés et sans sui (14688ms)
+- 2026-12-12 19:11:02 UTC — [ticket-1099] tour 1 — reviewer démarré
+- 2026-12-12 19:11:20 UTC — [ticket-1099] tour 1 — reviewer terminé (18468ms)
+- 2026-12-12 19:11:26 UTC — [ticket-1099] validateur: fichiers cités joints : releve_menage.py, backend/tests/test_releve_menage.py, test_releve_menage.py
+- 2026-12-12 19:11:26 UTC — [ticket-1099] validateur: APPROVED — Le diff remplace correctement l'appel `rglob` par `os.walk` avec élagage de `dir (27563ms)
+- 2026-12-12 19:11:28 UTC — [ticket-1099] APPROVED après 1 tour(s)
+- 2026-12-12 19:12:59 UTC — [ticket-1099] documentation: 0 fichier(s) (55703ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-12 19:12:59 UTC — [ticket-1099] documentation: pas de diff retrouvable, non documenté
+- 2026-12-12 19:12:59 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 19:12:59 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
