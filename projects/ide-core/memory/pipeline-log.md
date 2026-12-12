@@ -5013,3 +5013,7 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 15:58:35 UTC — [ticket-1094] documentation: 0 fichier(s) (45579ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-12 15:58:35 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
 - 2026-12-12 15:58:35 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-12 15:59:16 UTC — [ide-core] ticket-1095 retiré de la file
+- 2026-12-12 15:59:16 UTC — [ide-core] ticket-1096 retiré de la file
+- 2026-12-12 15:59:16 UTC — [ide-core] ticket-1097 retiré de la file
+- 2026-12-12 15:59:16 UTC — [ide-core] ticket-1099 retiré de la file

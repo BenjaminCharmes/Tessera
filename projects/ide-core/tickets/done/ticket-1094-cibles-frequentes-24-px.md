@@ -5,7 +5,7 @@ depends_on:
 - ticket-1093
 estimated_days: 1
 id: ticket-1094
-pr_number: null
+pr_number: 1347
 priority: low
 status: done
 title: 'Frequent controls are at least 24 px tall: project picker, ticket filters,
