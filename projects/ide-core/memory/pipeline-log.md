@@ -5017,3 +5017,20 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 15:59:16 UTC — [ide-core] ticket-1096 retiré de la file
 - 2026-12-12 15:59:16 UTC — [ide-core] ticket-1097 retiré de la file
 - 2026-12-12 15:59:16 UTC — [ide-core] ticket-1099 retiré de la file
+- 2026-12-12 15:54:08 UTC — [ide-core] ticket-1091 PR #1346 mergée (CI verte)
+- 2026-12-12 16:02:40 UTC — [ide-core] ticket-1094 PR #1347 confiée au CIWatcher
+- 2026-12-12 16:08:22 UTC — [ide-core] ticket-1094 PR #1347 mergée (CI verte)
+- 2026-12-12 18:12:48 UTC — [ticket-1095] branche ticket-1095-keyboard-focus-is-visible-on-searches-filter-sel
+- 2026-12-12 18:12:54 UTC — [ticket-1095] tour 1 — codeur démarré
+- 2026-12-12 18:15:46 UTC — [ticket-1095] tour 1 — codeur terminé (171547ms)
+- 2026-12-12 18:16:54 UTC — [ticket-1095] testeur: en attente d'un créneau de test
+- 2026-12-12 18:24:32 UTC — [ticket-1095] testeur: dur�es : tsc 53 s, eslint 52 s, vitest 265 s
+- 2026-12-12 18:24:43 UTC — [ticket-1095] securite: PASS — Le diff ne touche que l'accessibilité. Il ajoute des classes CSS, des `tabIndex= (9766ms)
+- 2026-12-12 18:24:48 UTC — [ticket-1095] tour 1 — reviewer démarré
+- 2026-12-12 18:25:12 UTC — [ticket-1095] tour 1 — reviewer terminé (24329ms)
+- 2026-12-12 18:25:20 UTC — [ticket-1095] validateur: fichiers cités joints : BarreProjets.tsx, BarreDeFiltres.tsx, ProjetCarte.tsx, PanneauServices.tsx (tronqué) ; non joints (budget épuisé) : RecentRuns.tsx
+- 2026-12-12 18:25:20 UTC — [ticket-1095] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff ajoute `focus-violet` à (36187ms)
+- 2026-12-12 18:25:21 UTC — [ticket-1095] APPROVED après 1 tour(s)
+- 2026-12-12 18:27:45 UTC — [ticket-1095] documentation: 0 fichier(s) (71782ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-12 18:27:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 18:27:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)

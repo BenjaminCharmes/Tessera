@@ -135,8 +135,9 @@ function LigneDeService({
 
       {ouvert ? (
         <pre
+          tabIndex={0}
           aria-label={`Sortie de ${service.nom}`}
-          className="max-h-48 overflow-auto whitespace-pre-wrap border-t border-zinc-800 bg-zinc-950 p-2 text-mini leading-relaxed text-zinc-400"
+          className="max-h-48 overflow-auto whitespace-pre-wrap border-t border-zinc-800 bg-zinc-950 p-2 text-mini leading-relaxed text-zinc-400 focus-violet"
         >
           {lignes.length > 0
             ? lignes.join("\n")
@@ -168,7 +169,11 @@ function RienDeclare({
             Ajoute une liste <code className="text-zinc-300">services</code>{" "}
             dans son <code className="text-zinc-300">agents.json</code> :
           </p>
-          <pre className="overflow-x-auto rounded-sm bg-zinc-950 p-2 text-mini leading-relaxed text-zinc-400">
+          <pre
+            tabIndex={0}
+            aria-label="Exemple de déclaration de services"
+            className="overflow-x-auto rounded-sm bg-zinc-950 p-2 text-mini leading-relaxed text-zinc-400 focus-violet"
+          >
             {EXEMPLE}
           </pre>
           <span className="flex items-center gap-1 text-mini text-zinc-400">

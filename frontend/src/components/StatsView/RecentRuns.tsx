@@ -55,7 +55,11 @@ export default function RecentRuns({
   const th = "px-2 py-1.5 text-left font-normal text-zinc-400";
   const td = "px-2 py-1.5";
   return (
-    <div className="overflow-x-auto">
+    <div
+      tabIndex={0}
+      aria-label="Tableau des runs récents (défilant)"
+      className="overflow-x-auto focus-violet"
+    >
       <table className="w-full text-xs">
         <thead className="border-b border-zinc-800 text-mini">
           <tr>

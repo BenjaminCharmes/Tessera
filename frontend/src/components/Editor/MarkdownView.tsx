@@ -25,6 +25,11 @@ DOMPurify.addHook("afterSanitizeAttributes", (noeud) => {
   if (noeud.tagName === "INPUT" && noeud.getAttribute("type") === "checkbox") {
     noeud.setAttribute("aria-label", noeud.hasAttribute("checked") ? "Fait" : "À faire");
   }
+  // Un bloc de code qui défile doit s'atteindre au clavier, avec un nom (axe scrollable-region-focusable).
+  if (noeud.tagName === "PRE") {
+    noeud.setAttribute("tabindex", "0");
+    noeud.setAttribute("aria-label", "Bloc de code");
+  }
 });
 
 interface MarkdownViewProps {

@@ -1,14 +1,16 @@
 ---
-id: ticket-1095
-title: "Keyboard focus is visible on searches, filter selects and project cards, and scrolling code blocks can be reached with Tab"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
-depends_on: ["ticket-1094"]
-estimated_days: 1
 created: 2026-12-04
+depends_on:
+- ticket-1094
+estimated_days: 1
+id: ticket-1095
+pr_number: 1348
+priority: low
+status: done
+title: Keyboard focus is visible on searches, filter selects and project cards, and
+  scrolling code blocks can be reached with Tab
+type: fix
 ---
 
 # ticket-1095 — Un contour de focus partout, des blocs défilants atteignables
