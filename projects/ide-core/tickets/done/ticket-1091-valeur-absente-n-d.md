@@ -1,14 +1,16 @@
 ---
-id: ticket-1091
-title: "A missing value reads « n. d. » instead of an em dash, and a coherence test keeps the em dash out of displayed text"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
-depends_on: ["ticket-1090"]
-estimated_days: 1
 created: 2026-12-04
+depends_on:
+- ticket-1090
+estimated_days: 1
+id: ticket-1091
+pr_number: 1346
+priority: low
+status: done
+title: A missing value reads « n. d. » instead of an em dash, and a coherence test
+  keeps the em dash out of displayed text
+type: fix
 ---
 
 # ticket-1091 — « n. d. » pour une valeur absente, et un verrou

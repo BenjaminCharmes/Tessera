@@ -102,7 +102,7 @@ describe("Fiche d'un rôle", () => {
   it("affiche « — » pour un rôle absent de per_agent, jamais 0 $", async () => {
     render(<AgentDetail role="codeur" projectId="p" />);
 
-    await waitFor(() => expect(screen.getAllByText("—")).toHaveLength(2));
+    await waitFor(() => expect(screen.getAllByText("n. d.")).toHaveLength(2));
     expect(screen.queryByText(/\$0/)).toBeNull();
   });
 
@@ -157,7 +157,7 @@ describe("Comparer les rôles", () => {
     expect(screen.queryByRole("button", { name: /^testeur/ })).toBeNull();
     await waitFor(() => expect(within(reviewer).getByText("17")).toBeInTheDocument());
     expect(within(reviewer).getByText("3,42 $")).toBeInTheDocument();
-    expect(within(codeur).getAllByText("—")).toHaveLength(2);
+    expect(within(codeur).getAllByText("n. d.")).toHaveLength(2);
   });
 
   it("ouvre la fiche du rôle au clic sur sa ligne", async () => {
@@ -192,8 +192,8 @@ describe("chiffres.ts", () => {
     const lignes = [ligne("reviewer", 3, 1.5), ligne("codeur", 0, 0)];
 
     expect(chiffresDuRole(lignes, "reviewer")).toEqual({ appels: "3", cout: "1,50\u00a0$" });
-    expect(chiffresDuRole(lignes, "codeur")).toEqual({ appels: "—", cout: "—" });
-    expect(chiffresDuRole(lignes, "inconnu")).toEqual({ appels: "—", cout: "—" });
+    expect(chiffresDuRole(lignes, "codeur")).toEqual({ appels: "n. d.", cout: "n. d." });
+    expect(chiffresDuRole(lignes, "inconnu")).toEqual({ appels: "n. d.", cout: "n. d." });
   });
 
   it("phraseDuRole préfère la description, sinon la première ligne non titre", () => {

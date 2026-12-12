@@ -4970,3 +4970,31 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 14:55:06 UTC — [ticket-1098] documentation: 2 fichier(s) (188250ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-12 14:55:06 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195825 caractères)
 - 2026-12-12 14:55:06 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-04 14:37:47 UTC — [ide-core] ticket-1090 : base réalignée sur develop
+- 2026-12-04 14:37:47 UTC — [ide-core] ticket-1090 PR #1341 confiée au CIWatcher
+- 2026-12-04 14:37:38 UTC — [ide-core] ticket-1090 PR #1341 mergée (CI verte)
+- 2026-12-04 14:37:59 UTC — [ticket-1091] branche ticket-1091-a-missing-value-reads-n-d-instead-of-an-em-dash
+- 2026-12-04 14:38:05 UTC — [ticket-1091] tour 1 — codeur démarré
+- 2026-12-04 14:44:39 UTC — [ticket-1091] tour 1 — codeur terminé (393250ms)
+- 2026-12-04 14:46:06 UTC — [ticket-1091] testeur: en attente d'un créneau de test
+- 2026-12-04 14:53:35 UTC — [ticket-1091] testeur: dur�es : tsc 49 s, eslint 76 s, vitest 197 s
+- 2026-12-04 14:53:52 UTC — [ticket-1091] securite: BLOCK — Audit sécurité indisponible : Claude Code returned an error result: You've hit y (14030ms)
+- 2026-12-04 14:54:48 UTC — [ide-core] file interrompue : ticket-1091 non approuvé
+- 2026-12-12 15:11:33 UTC — [ide-core] ticket-1098 PR #1344 confiée au CIWatcher
+- 2026-12-12 15:16:23 UTC — [ide-core] ticket-1098 PR #1344 mergée (CI verte)
+- 2026-12-12 15:27:29 UTC — [ticket-1091] branche ticket-1091-a-missing-value-reads-n-d-instead-of-an-em-dash
+- 2026-12-12 15:27:37 UTC — [ticket-1091] branche reprise (3 commit(s)) — refus précédent : securite, codeur en premier
+- 2026-12-12 15:27:37 UTC — [ticket-1091] tour 1 — codeur démarré
+- 2026-12-12 15:36:39 UTC — [ticket-1091] tour 1 — codeur terminé (541686ms)
+- 2026-12-12 15:38:04 UTC — [ticket-1091] testeur: en attente d'un créneau de test
+- 2026-12-12 15:41:46 UTC — [ticket-1091] testeur: dur�es : tsc 21 s, eslint 56 s, vitest 129 s
+- 2026-12-12 15:41:55 UTC — [ticket-1091] securite: PASS — Le diff ne touche que des libellés : le tiret « — » cède la place à une constant (7656ms)
+- 2026-12-12 15:41:56 UTC — [ticket-1091] tour 1 — reviewer démarré
+- 2026-12-12 15:42:15 UTC — [ticket-1091] tour 1 — reviewer terminé (19547ms)
+- 2026-12-12 15:42:31 UTC — [ticket-1091] validateur: fichiers cités joints : frontend/src/lib/format.ts, frontend/src/design/coherence.test.ts, frontend/src/ (dossier, 8 fichiers)
+- 2026-12-12 15:42:31 UTC — [ticket-1091] validateur: APPROVED — Tous les critères d'acceptation du ticket-1091 sont satisfaits. La constante `VA (35061ms)
+- 2026-12-12 15:42:31 UTC — [ticket-1091] APPROVED après 1 tour(s)
+- 2026-12-12 15:42:57 UTC — [ticket-1091] leçons: une leçon proposée
+- 2026-12-12 15:47:29 UTC — [ticket-1091] documentation: 0 fichier(s) (151391ms) — après tour de correction — doc-technique : aucune édition proposée — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : texte introuvable — « Pour chaque app tu vois son nom et celui de son projet, son ». L'agent a proposé une modif
+- 2026-12-12 15:47:29 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 15:47:29 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)

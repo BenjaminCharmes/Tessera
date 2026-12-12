@@ -5,7 +5,14 @@
  * components all import from this module, and none imports the other way.
  */
 
-const DASH = "—";
+/**
+ * What every cell shows when a value is missing (ticket-1091), as in Vigie.
+ * Une cellule qui l'affiche porte `TITRE_VALEUR_ABSENTE` en `title`.
+ */
+export const VALEUR_ABSENTE = "n. d.";
+
+/** The `title` of a cell that shows `VALEUR_ABSENTE`. */
+export const TITRE_VALEUR_ABSENTE = "non disponible";
 
 /** `run`: « 1m 05s » · `stats`: « 2 min 05 », « 1 h 05 » · `fil`: « 2 min 50 s ». */
 export type DurationNotation = "stats" | "fil" | "run";
@@ -14,9 +21,9 @@ function pad2(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-/** A run's length in milliseconds. Null, negative or non-finite gives a dash. */
+/** A run's length in milliseconds. Null, negative or non-finite gives `VALEUR_ABSENTE`. */
 export function formatDurationMs(ms: number | null, notation: DurationNotation = "stats"): string {
-  if (ms === null || !Number.isFinite(ms) || ms < 0) return DASH;
+  if (ms === null || !Number.isFinite(ms) || ms < 0) return VALEUR_ABSENTE;
   // La notation `run` tronque (119,6 s : « 1m 59s »), les autres arrondissent.
   const s = notation === "run" ? Math.floor(ms / 1000) : Math.round(ms / 1000);
   const m = Math.floor(s / 60);
@@ -27,11 +34,11 @@ export function formatDurationMs(ms: number | null, notation: DurationNotation =
   return `${Math.floor(m / 60)} h ${pad2(m % 60)}`;
 }
 
-/** Time elapsed since `since` (ISO), or a dash when the instant is unknown. */
+/** Time elapsed since `since` (ISO), or `VALEUR_ABSENTE` when the instant is unknown. */
 export function formatElapsed(since: string | null, now: number): string {
-  if (since === null) return DASH;
+  if (since === null) return VALEUR_ABSENTE;
   const start = Date.parse(since);
-  if (Number.isNaN(start)) return DASH;
+  if (Number.isNaN(start)) return VALEUR_ABSENTE;
   const minutes = Math.max(0, Math.floor((now - start) / 60_000));
   if (minutes < 1) return "< 1 min";
   if (minutes < 60) return `${minutes} min`;
@@ -80,14 +87,14 @@ export function formatDecimal(n: number): string {
   return UNE_DECIMALE.format(n);
 }
 
-/** Cost: « 0,42 $ », cents under one cent (« 0,40 ¢ »), a dash when negative or not finite. */
+/** Cost: « 0,42 $ », cents under one cent (« 0,40 ¢ »), `VALEUR_ABSENTE` when negative or not finite. */
 export function formatUsd(usd: number): string {
-  if (usd < 0 || !Number.isFinite(usd)) return DASH;
+  if (usd < 0 || !Number.isFinite(usd)) return VALEUR_ABSENTE;
   if (usd > 0 && usd < 0.01) return `${DEUX_DECIMALES.format(usd * 100)}${NBSP}¢`;
   return `${DEUX_DECIMALES.format(usd)}${NBSP}$`;
 }
 
-/** Cost of a history row: like `formatUsd`, but a dash at zero. */
+/** Cost of a history row: like `formatUsd`, but `VALEUR_ABSENTE` at zero. */
 export function formatUsdOuTiret(usd: number): string {
-  return usd > 0 ? formatUsd(usd) : DASH;
+  return usd > 0 ? formatUsd(usd) : VALEUR_ABSENTE;
 }

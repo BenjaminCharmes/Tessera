@@ -7,6 +7,7 @@ import CompteARebours from "../AgentPanel/CompteARebours";
 import { CLASSES_DE_BUDGET, couleurDuBudget, resumeDuCout } from "../../lib/budget";
 import type { StreamState } from "../../hooks/streamState";
 import type { RunActif } from "../../types/api";
+import { VALEUR_ABSENTE } from "../../lib/format";
 
 /**
  * Un run, tel qu'on le lit d'un coup d'œil — ticket-129.
@@ -107,7 +108,7 @@ export default function RunCard({
         <span className="mt-1 flex items-baseline justify-between gap-2">
           <span className="truncate text-xs text-zinc-400">
             {estUnChat || !run.ticket_id ? (
-              estUnChat ? "conversation" : "—"
+              estUnChat ? "conversation" : VALEUR_ABSENTE
             ) : (
               <LienTicket projectId={run.project_id} ticketId={run.ticket_id} />
             )}
@@ -156,7 +157,7 @@ export default function RunCard({
                   {run.ticket_id ? (
                     <LienTicket projectId={run.project_id} ticketId={run.ticket_id} />
                   ) : (
-                    "—"
+                    VALEUR_ABSENTE
                   )}
                 </span>
                 {(run.file_restants ?? []).map((t) => (

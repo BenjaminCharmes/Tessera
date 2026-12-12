@@ -7,6 +7,7 @@ Pièges observés sur ce projet, une ligne chacun. Le service écrit sous `## Pr
 - Quand on retourne une Response brute au lieu du modèle Pydantic attendu dans une route FastAPI, retirer response_model du decorator pour éviter les erreurs de validation. (source : ticket-1082, 2026-12-03)
 - Quand la branche est reprise et le codeur sauté, transmettre explicitement au reviewer l'intégralité du diff produit par le codeur, sinon ses commits restent invisibles. (source : ticket-1092, 2026-12-04)
 - Quand on ajoute une contrainte à memory/contraintes.md pour une ADR, ne pas augmenter la portée de l'ADR sans augmenter son budget estimé. (source : ticket-1098, 2026-12-12)
+- Quand l'audit échoue sur une erreur outil, valider la reprise du service avant de renvoyer du code. (source : ticket-1091, 2026-12-12)
 
 ## En vigueur
 - Quand un verrou protège un état global partagé, intégrer un test de sa présence pour prévenir sa suppression accidentelle. (source : ticket-1023, 2026-11-20)

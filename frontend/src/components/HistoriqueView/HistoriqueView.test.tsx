@@ -188,7 +188,7 @@ describe("HistoriqueView", () => {
     expect(centre().getAllByText("ticket-10")).toHaveLength(1);
   });
 
-  it("shows an interrupted run as such, with a dash for the duration", async () => {
+  it("shows an interrupted run as such, with the missing value for the duration", async () => {
     const interrompu = run("r-int", "ticket-10", {
       approved: false,
       final_status: "blocked",
@@ -198,7 +198,7 @@ describe("HistoriqueView", () => {
     });
     render(<Cockpit runs={[interrompu]} />);
     expect(centre().getByText("Interrompu")).toBeInTheDocument();
-    expect(centre().getByText("Durée").nextElementSibling).toHaveTextContent("—");
+    expect(centre().getByText("Durée").nextElementSibling).toHaveTextContent("n. d.");
     expect(centre().queryByText(/min/)).not.toBeInTheDocument();
 
     await userEvent.click(centre().getByRole("button", { name: "Tous les runs" }));

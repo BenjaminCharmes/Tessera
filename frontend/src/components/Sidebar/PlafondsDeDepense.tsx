@@ -1,8 +1,8 @@
 import { useLimites } from "../../hooks/useLimites";
-import { formatUsd } from "../../lib/format";
+import { formatUsd, VALEUR_ABSENTE } from "../../lib/format";
 
 function montant(plafond: number | undefined): string {
-  if (plafond === undefined) return "—";
+  if (plafond === undefined) return VALEUR_ABSENTE;
   return plafond === 0 ? "aucun plafond" : formatUsd(plafond);
 }
 

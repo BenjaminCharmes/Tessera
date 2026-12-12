@@ -1,4 +1,5 @@
 import type { Interruption, RythmeRituel } from "../../lib/apiRituels";
+import { VALEUR_ABSENTE } from "../../lib/format";
 
 const heure = (h: string): string => h.slice(0, 5);
 
@@ -12,9 +13,9 @@ export function libelleDuRythme(r: RythmeRituel): string {
   return `Du ${r.du} au ${r.au}`;
 }
 
-/** Une date lisible en français ; un tiret quand la date manque. */
+/** Une date lisible en français ; `VALEUR_ABSENTE` quand la date manque. */
 export function libelleDeDate(iso: string | null): string {
-  if (iso === null) return "—";
+  if (iso === null) return VALEUR_ABSENTE;
   return new Date(iso).toLocaleString("fr-FR", {
     weekday: "short",
     day: "numeric",

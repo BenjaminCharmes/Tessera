@@ -2,7 +2,7 @@ import { BAND } from "../../design/layout";
 import RegionTitle from "../../design/RegionTitle";
 import { IconBlocked, IconCheck, IconDot } from "../../design/icons";
 import { useState } from "react";
-import { formatUsd } from "../../lib/format";
+import { formatUsd, VALEUR_ABSENTE } from "../../lib/format";
 import type { PipelineRun } from "../../types/api";
 import { formatDate } from "../../lib/format";
 import { estInterrompu, formatDuree, runsDeTicket } from "../HistoriqueView/runs";
@@ -64,7 +64,7 @@ function RunRow({ run, onSelectTicket, selected, onSelectRun }: RunRowProps) {
         <span className="shrink-0 text-mini text-zinc-400">
           {run.rounds != null
             ? `${run.rounds} tour${run.rounds > 1 ? "s" : ""}`
-            : "—"}
+            : VALEUR_ABSENTE}
         </span>
         <span className="shrink-0 text-mini text-zinc-400 ml-1">
           {formatDuree(run)}

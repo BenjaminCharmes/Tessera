@@ -1,6 +1,7 @@
 import Agrandi from "../../design/bureau/Agrandi";
 import BaieHaute from "../../design/bureau/BaieHaute";
 import type { AppEnCours } from "../../types/api";
+import { VALEUR_ABSENTE } from "../../lib/format";
 import AvecInfobulle from "../BureauView/AvecInfobulle";
 import type { BaieDeSalle } from "./baies";
 import { formaterHeure, formaterMo } from "./format";
@@ -31,7 +32,7 @@ export default function BaieAvecFiche({ baie, app }: BaieAvecFicheProps) {
               <dt className="text-zinc-400">pid</dt>
               <dd>{app.pid}</dd>
               <dt className="text-zinc-400">ports</dt>
-              <dd>{app.ports.length ? app.ports.map((p) => `:${p}`).join(" ") : "—"}</dd>
+              <dd>{app.ports.length ? app.ports.map((p) => `:${p}`).join(" ") : VALEUR_ABSENTE}</dd>
               <dt className="text-zinc-400">mémoire</dt>
               <dd>{formaterMo(app.memoire_mo)}</dd>
               <dt className="text-zinc-400">démarré à</dt>

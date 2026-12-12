@@ -1,4 +1,5 @@
 import type { QuotaWindowReading } from "../../lib/quota";
+import { VALEUR_ABSENTE } from "../../lib/format";
 
 /** Les fenêtres affichées, dans l'ordre : la session puis la semaine. Une autre fenêtre ne s'invente pas. */
 const FENETRES: readonly { cle: string; libelle: string }[] = [
@@ -11,7 +12,7 @@ const SEUIL_AMBRE = 0.85;
 
 function remiseAZero(iso: string | null): string {
   const t = iso === null ? Number.NaN : Date.parse(iso);
-  if (Number.isNaN(t)) return "—";
+  if (Number.isNaN(t)) return VALEUR_ABSENTE;
   return new Date(t).toLocaleString("fr-FR", { weekday: "short", hour: "2-digit", minute: "2-digit" });
 }
 

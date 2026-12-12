@@ -202,6 +202,35 @@ describe("contraste du texte secondaire", () => {
   });
 });
 
+/** A source with its comments removed: `/* … *\/`, `{/* … *\/}` and `// …` (not `://`). */
+function sansCommentaires(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:\\])\/\/.*$/gm, "$1");
+}
+
+describe("tiret cadratin", () => {
+  it("strips block, JSX and line comments but keeps URLs", () => {
+    const source = 'a /* x\n y */ b {/* z */} c // d\n"https://e.f"';
+    expect(sansCommentaires(source)).toBe('a  b {} c \n"https://e.f"');
+  });
+
+  it("n'écrit aucun « — » hors commentaire dans une source non-test", () => {
+    // Ticket-1091 : une valeur absente se lit `VALEUR_ABSENTE` (« n. d. »), un
+    // titre se sépare d'un point médian (ticket-1089), une phrase se ponctue
+    // sans tiret (ticket-1090). Un tiret à lire dans une donnée s'écrit `—`.
+    const sources = (dossier: string): string[] =>
+      readdirSync(dossier).flatMap((nom) => {
+        const chemin = join(dossier, nom);
+        if (statSync(chemin).isDirectory()) return sources(chemin);
+        const ok = /\.tsx?$/.test(chemin) && !/\.test\./.test(chemin);
+        return ok ? [chemin] : [];
+      });
+    const fautifs = sources(RACINE)
+      .filter((c) => sansCommentaires(readFileSync(c, "utf-8")).includes("—"))
+      .map((c) => c.slice(RACINE.length + 1).replace(/\\/g, "/"));
+    expect(fautifs).toEqual([]);
+  });
+});
+
 describe("échelle de texte", () => {
   it("n'emploie plus text-micro, la taille de 10 px retirée", () => {
     // La plus petite taille est la légende de 11 px (`text-mini`).

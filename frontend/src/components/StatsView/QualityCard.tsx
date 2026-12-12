@@ -1,4 +1,4 @@
-import { formatDecimal, formatDurationMs } from "../../lib/format";
+import { formatDecimal, formatDurationMs, VALEUR_ABSENTE } from "../../lib/format";
 import type { RunQuality } from "../../types/api";
 
 /**
@@ -41,11 +41,11 @@ export default function QualityCard({ quality }: { quality: RunQuality }) {
       <div className="grid grid-cols-3 gap-3">
         <Figure
           label="Approuvés"
-          value={quality.approval_rate === null ? "—" : `${Math.round(quality.approval_rate * 100)} %`}
+          value={quality.approval_rate === null ? VALEUR_ABSENTE : `${Math.round(quality.approval_rate * 100)} %`}
         />
         <Figure
           label="Tours moyens"
-          value={quality.avg_rounds === null ? "—" : formatDecimal(quality.avg_rounds)}
+          value={quality.avg_rounds === null ? VALEUR_ABSENTE : formatDecimal(quality.avg_rounds)}
         />
         <Figure label="Durée moyenne" value={formatDurationMs(quality.avg_run_duration_ms)} />
       </div>

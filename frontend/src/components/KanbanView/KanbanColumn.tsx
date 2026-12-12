@@ -120,7 +120,7 @@ export default function KanbanColumn({
       </div>
       <div className="flex-1 overflow-y-auto py-1">
         {totalCount === 0 ? (
-          <div className="px-3 py-4 text-zinc-400 text-xs">—</div>
+          <div className="px-3 py-4 text-zinc-400 text-xs">Aucun ticket</div>
         ) : (
           <>
             {visibleTickets.map((ticket) => (
