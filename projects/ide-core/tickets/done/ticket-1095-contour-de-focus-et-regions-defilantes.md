@@ -5,7 +5,7 @@ depends_on:
 - ticket-1094
 estimated_days: 1
 id: ticket-1095
-pr_number: null
+pr_number: 1348
 priority: low
 status: done
 title: Keyboard focus is visible on searches, filter selects and project cards, and
