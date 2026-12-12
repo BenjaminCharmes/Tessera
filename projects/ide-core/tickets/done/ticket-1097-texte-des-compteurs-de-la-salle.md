@@ -4,7 +4,7 @@ created: 2026-12-04
 depends_on: []
 estimated_days: 1
 id: ticket-1097
-pr_number: null
+pr_number: 1350
 priority: low
 status: done
 title: Text on the Tessera room counters in En cours reaches 4.5:1 contrast
