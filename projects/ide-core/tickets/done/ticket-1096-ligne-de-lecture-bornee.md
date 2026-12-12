@@ -1,14 +1,16 @@
 ---
-id: ticket-1096
-title: "Long texts keep a readable line length on wide screens: ritual details, chat messages and the run thread"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
-depends_on: ["ticket-1095"]
-estimated_days: 1
 created: 2026-12-04
+depends_on:
+- ticket-1095
+estimated_days: 1
+id: ticket-1096
+pr_number: 1349
+priority: low
+status: done
+title: 'Long texts keep a readable line length on wide screens: ritual details, chat
+  messages and the run thread'
+type: fix
 ---
 
 # ticket-1096 — Une ligne de lecture bornée

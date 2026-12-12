@@ -40,7 +40,7 @@ export default function EntreeTesteurView({
 
       {ouvert && (
         <div className="p-3">
-          <p className="mb-2 text-xs text-zinc-400">{entry.output_summary}</p>
+          <p className="mb-2 max-w-[75ch] text-xs text-zinc-400">{entry.output_summary}</p>
           {!entry.passed && entry.errors.length > 0 && (
             <ul className="space-y-1">
               {entry.errors.map((err, i) => (

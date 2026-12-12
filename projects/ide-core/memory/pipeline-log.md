@@ -5034,3 +5034,20 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 18:27:45 UTC — [ticket-1095] documentation: 0 fichier(s) (71782ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-12 18:27:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
 - 2026-12-12 18:27:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-12 18:34:43 UTC — [ide-core] ticket-1095 : base réalignée sur develop
+- 2026-12-12 18:34:43 UTC — [ide-core] ticket-1095 PR #1348 confiée au CIWatcher
+- 2026-12-12 18:34:36 UTC — [ide-core] ticket-1095 PR #1348 mergée (CI verte)
+- 2026-12-12 18:34:51 UTC — [ticket-1096] branche ticket-1096-long-texts-keep-a-readable-line-length-on-wide-s
+- 2026-12-12 18:34:55 UTC — [ticket-1096] tour 1 — codeur démarré
+- 2026-12-12 18:36:36 UTC — [ticket-1096] tour 1 — codeur terminé (99812ms)
+- 2026-12-12 18:37:48 UTC — [ticket-1096] testeur: en attente d'un créneau de test
+- 2026-12-12 18:42:32 UTC — [ticket-1096] testeur: dur�es : tsc 27 s, eslint 48 s, vitest 178 s
+- 2026-12-12 18:42:42 UTC — [ticket-1096] securite: PASS — Le diff ne change que des classes Tailwind de largeur maximale (max-w-[75ch], ma (7827ms)
+- 2026-12-12 18:42:43 UTC — [ticket-1096] tour 1 — reviewer démarré
+- 2026-12-12 18:43:00 UTC — [ticket-1096] validateur: fichiers cités joints : CarteRituel.tsx, ChatMessageView.tsx
+- 2026-12-12 18:43:00 UTC — [ticket-1096] validateur: APPROVED — Tous les critères sont satisfaits. Le diff applique `max-w-[75ch]` au paragraphe (17327ms)
+- 2026-12-12 18:43:08 UTC — [ticket-1096] tour 1 — reviewer terminé (25045ms)
+- 2026-12-12 18:43:09 UTC — [ticket-1096] APPROVED après 1 tour(s)
+- 2026-12-12 18:47:39 UTC — [ticket-1096] documentation: 0 fichier(s) (213828ms) — après tour de correction — doc-technique : refusé — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : projects/ide-core/memory/contraintes.md n'est pas de la documentation : un agent de documentation ne touche ni au code, ni aux tickets, ni aux A
+- 2026-12-12 18:47:39 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 18:47:39 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
