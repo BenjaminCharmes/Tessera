@@ -5,7 +5,7 @@ depends_on:
 - ticket-1095
 estimated_days: 1
 id: ticket-1096
-pr_number: null
+pr_number: 1349
 priority: low
 status: done
 title: 'Long texts keep a readable line length on wide screens: ritual details, chat
