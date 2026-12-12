@@ -5051,3 +5051,17 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 18:47:39 UTC — [ticket-1096] documentation: 0 fichier(s) (213828ms) — après tour de correction — doc-technique : refusé — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : projects/ide-core/memory/contraintes.md n'est pas de la documentation : un agent de documentation ne touche ni au code, ni aux tickets, ni aux A
 - 2026-12-12 18:47:39 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
 - 2026-12-12 18:47:39 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-12 18:48:54 UTC — [ide-core] ticket-1096 PR #1349 confiée au CIWatcher
+- 2026-12-12 18:49:04 UTC — [ticket-1097] branche ticket-1097-text-on-the-tessera-room-counters-in-en-cours-re
+- 2026-12-12 18:49:09 UTC — [ticket-1097] tour 1 — codeur démarré
+- 2026-12-12 18:50:13 UTC — [ticket-1097] tour 1 — codeur terminé (63842ms)
+- 2026-12-12 18:56:37 UTC — [ticket-1097] testeur: dur�es : tsc 32 s, eslint 39 s, vitest 218 s
+- 2026-12-12 18:56:50 UTC — [ticket-1097] securite: PASS — Le diff change deux classes Tailwind (`text-zinc-400` → `text-zinc-300`) dans `S (8579ms)
+- 2026-12-12 18:56:55 UTC — [ticket-1097] tour 1 — reviewer démarré
+- 2026-12-12 18:57:15 UTC — [ticket-1097] validateur: fichiers cités joints : SalleTessera.tsx
+- 2026-12-12 18:57:15 UTC — [ticket-1097] validateur: APPROVED — Le diff remplace strictement les deux occurrences de `text-zinc-400` par `text-z (19641ms)
+- 2026-12-12 18:57:15 UTC — [ticket-1097] tour 1 — reviewer terminé (20530ms)
+- 2026-12-12 18:57:18 UTC — [ticket-1097] APPROVED après 1 tour(s)
+- 2026-12-12 18:59:48 UTC — [ticket-1097] documentation: 0 fichier(s) (59172ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-12 18:59:48 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 18:59:48 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)

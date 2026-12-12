@@ -1,14 +1,14 @@
 ---
-id: ticket-1097
-title: "Text on the Tessera room counters in En cours reaches 4.5:1 contrast"
-type: fix
-status: todo
-pr_number: null
-priority: low
 agent: codeur
+created: 2026-12-04
 depends_on: []
 estimated_days: 1
-created: 2026-12-04
+id: ticket-1097
+pr_number: 1350
+priority: low
+status: done
+title: Text on the Tessera room counters in En cours reaches 4.5:1 contrast
+type: fix
 ---
 
 # ticket-1097 — Les compteurs de la salle Tessera lisibles

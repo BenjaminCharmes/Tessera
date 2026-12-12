@@ -46,7 +46,7 @@ function Compteur({ titre, children }: { titre: string; children: React.ReactNod
   return (
     <div className="relative w-52 rounded-sm border-[3px] border-zinc-800 bg-zinc-700 px-2.5 pb-1.5 pt-2.5 font-mono text-mini text-zinc-200 shadow-[0_3px_0_rgb(0_0_0/0.3)]">
       <span aria-hidden="true" className="absolute left-1/2 top-0.5 size-1.5 -translate-x-1/2 rounded-full bg-zinc-400" />
-      <div className="mb-1 text-zinc-400">{titre}</div>
+      <div className="mb-1 text-zinc-300">{titre}</div>
       {children}
     </div>
   );
@@ -142,7 +142,7 @@ export default function SalleTessera({ nom, lueA }: SalleTesseraProps) {
               <div>
                 {salle.runs_du_jour} run{salle.runs_du_jour > 1 ? "s" : ""} aujourd&apos;hui
               </div>
-              <div className="text-zinc-400">tessera.db {formaterMo(salle.base_mo)}</div>
+              <div className="text-zinc-300">tessera.db {formaterMo(salle.base_mo)}</div>
             </Compteur>
           </span>
           <span className="flex items-end gap-4">
