@@ -4980,3 +4980,18 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-04 14:53:35 UTC — [ticket-1091] testeur: dur�es : tsc 49 s, eslint 76 s, vitest 197 s
 - 2026-12-04 14:53:52 UTC — [ticket-1091] securite: BLOCK — Audit sécurité indisponible : Claude Code returned an error result: You've hit y (14030ms)
 - 2026-12-04 14:54:48 UTC — [ide-core] file interrompue : ticket-1091 non approuvé
+- 2026-12-12 15:11:33 UTC — [ide-core] ticket-1098 PR #1344 confiée au CIWatcher
+- 2026-12-12 15:16:23 UTC — [ide-core] ticket-1098 PR #1344 mergée (CI verte)
+- 2026-12-12 15:27:29 UTC — [ticket-1091] branche ticket-1091-a-missing-value-reads-n-d-instead-of-an-em-dash
+- 2026-12-12 15:27:37 UTC — [ticket-1091] branche reprise (3 commit(s)) — refus précédent : securite, codeur en premier
+- 2026-12-12 15:27:37 UTC — [ticket-1091] tour 1 — codeur démarré
+- 2026-12-12 15:36:39 UTC — [ticket-1091] tour 1 — codeur terminé (541686ms)
+- 2026-12-12 15:38:04 UTC — [ticket-1091] testeur: en attente d'un créneau de test
+- 2026-12-12 15:41:46 UTC — [ticket-1091] testeur: dur�es : tsc 21 s, eslint 56 s, vitest 129 s
+- 2026-12-12 15:41:55 UTC — [ticket-1091] securite: PASS — Le diff ne touche que des libellés : le tiret « — » cède la place à une constant (7656ms)
+- 2026-12-12 15:41:56 UTC — [ticket-1091] tour 1 — reviewer démarré
+- 2026-12-12 15:42:15 UTC — [ticket-1091] tour 1 — reviewer terminé (19547ms)
+- 2026-12-12 15:42:31 UTC — [ticket-1091] validateur: fichiers cités joints : frontend/src/lib/format.ts, frontend/src/design/coherence.test.ts, frontend/src/ (dossier, 8 fichiers)
+- 2026-12-12 15:42:31 UTC — [ticket-1091] validateur: APPROVED — Tous les critères d'acceptation du ticket-1091 sont satisfaits. La constante `VA (35061ms)
+- 2026-12-12 15:42:31 UTC — [ticket-1091] APPROVED après 1 tour(s)
+- 2026-12-12 15:42:57 UTC — [ticket-1091] leçons: une leçon proposée
