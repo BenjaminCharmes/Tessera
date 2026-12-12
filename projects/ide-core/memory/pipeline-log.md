@@ -5077,3 +5077,7 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 19:11:26 UTC — [ticket-1099] validateur: fichiers cités joints : releve_menage.py, backend/tests/test_releve_menage.py, test_releve_menage.py
 - 2026-12-12 19:11:26 UTC — [ticket-1099] validateur: APPROVED — Le diff remplace correctement l'appel `rglob` par `os.walk` avec élagage de `dir (27563ms)
 - 2026-12-12 19:11:28 UTC — [ticket-1099] APPROVED après 1 tour(s)
+- 2026-12-12 19:12:59 UTC — [ticket-1099] documentation: 0 fichier(s) (55703ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-12 19:12:59 UTC — [ticket-1099] documentation: pas de diff retrouvable, non documenté
+- 2026-12-12 19:12:59 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 19:12:59 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
