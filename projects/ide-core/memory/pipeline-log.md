@@ -4967,3 +4967,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 14:50:20 UTC — [ticket-1098] validateur: APPROVED — Le codeur a implémenté correctement la distinction entre trois états de PR (merg (73062ms)
 - 2026-12-12 14:50:21 UTC — [ticket-1098] APPROVED après 3 tour(s)
 - 2026-12-12 14:51:08 UTC — [ticket-1098] leçons: une leçon proposée
+- 2026-12-12 14:55:06 UTC — [ticket-1098] documentation: 2 fichier(s) (188250ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-12 14:55:06 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (195825 caractères)
+- 2026-12-12 14:55:06 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
