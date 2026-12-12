@@ -5048,3 +5048,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 18:43:00 UTC — [ticket-1096] validateur: APPROVED — Tous les critères sont satisfaits. Le diff applique `max-w-[75ch]` au paragraphe (17327ms)
 - 2026-12-12 18:43:08 UTC — [ticket-1096] tour 1 — reviewer terminé (25045ms)
 - 2026-12-12 18:43:09 UTC — [ticket-1096] APPROVED après 1 tour(s)
+- 2026-12-12 18:47:39 UTC — [ticket-1096] documentation: 0 fichier(s) (213828ms) — après tour de correction — doc-technique : refusé — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : projects/ide-core/memory/contraintes.md n'est pas de la documentation : un agent de documentation ne touche ni au code, ni aux tickets, ni aux A
+- 2026-12-12 18:47:39 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 18:47:39 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
