@@ -5031,3 +5031,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 18:25:20 UTC — [ticket-1095] validateur: fichiers cités joints : BarreProjets.tsx, BarreDeFiltres.tsx, ProjetCarte.tsx, PanneauServices.tsx (tronqué) ; non joints (budget épuisé) : RecentRuns.tsx
 - 2026-12-12 18:25:20 UTC — [ticket-1095] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff ajoute `focus-violet` à (36187ms)
 - 2026-12-12 18:25:21 UTC — [ticket-1095] APPROVED après 1 tour(s)
+- 2026-12-12 18:27:45 UTC — [ticket-1095] documentation: 0 fichier(s) (71782ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-12 18:27:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 18:27:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
