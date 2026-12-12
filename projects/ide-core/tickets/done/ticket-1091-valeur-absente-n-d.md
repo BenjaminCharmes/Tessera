@@ -5,7 +5,7 @@ depends_on:
 - ticket-1090
 estimated_days: 1
 id: ticket-1091
-pr_number: null
+pr_number: 1346
 priority: low
 status: done
 title: A missing value reads « n. d. » instead of an em dash, and a coherence test
