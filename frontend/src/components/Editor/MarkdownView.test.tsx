@@ -26,6 +26,15 @@ describe("MarkdownView", () => {
     expect(screen.getByText("du code").tagName).toBe("CODE");
   });
 
+  it("makes code blocks reachable by keyboard with an accessible name", () => {
+    render(<MarkdownView source={"```\nune ligne de code\n```"} />);
+
+    const bloc = screen.getByLabelText("Bloc de code");
+    expect(bloc.tagName).toBe("PRE");
+    expect(bloc.tabIndex).toBe(0);
+    expect(bloc).toHaveAccessibleName("Bloc de code");
+  });
+
   it("n'execute pas le HTML trouve dans le document", () => {
     // Les tickets et la mémoire sont écrits par des agents. Rendre leur HTML
     // tel quel donnerait à un texte généré le pouvoir d'exécuter du script

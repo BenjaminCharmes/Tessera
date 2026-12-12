@@ -15,7 +15,7 @@ interface BarreProjetsProps {
 }
 
 const CHAMP =
-  "rounded-sm border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs text-zinc-300 outline-hidden focus:border-zinc-500";
+  "rounded-sm border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs text-zinc-300 outline-hidden focus:border-zinc-500 focus-violet";
 
 function Pastille({
   libelle,
