@@ -5010,3 +5010,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 15:57:14 UTC — [ticket-1094] validateur: fichiers cités joints : SelecteurDeProjet.tsx, BarreDeFiltres.tsx, TicketCard.tsx, AgentList.tsx (tronqué) ; non joints (budget épuisé) : RunHistory.tsx, PanneauUsage.tsx, RecentRunsCard.tsx, BandeAutonome.tsx, BoutonLumiere.tsx
 - 2026-12-12 15:57:14 UTC — [ticket-1094] validateur: APPROVED — Tous les critères d'accessibilité sont satisfaits : la hauteur minimale de 24 px (36766ms)
 - 2026-12-12 15:57:15 UTC — [ticket-1094] APPROVED après 1 tour(s)
+- 2026-12-12 15:58:35 UTC — [ticket-1094] documentation: 0 fichier(s) (45579ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-12 15:58:35 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 15:58:35 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
