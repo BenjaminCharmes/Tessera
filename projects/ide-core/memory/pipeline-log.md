@@ -4995,3 +4995,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 15:42:31 UTC — [ticket-1091] validateur: APPROVED — Tous les critères d'acceptation du ticket-1091 sont satisfaits. La constante `VA (35061ms)
 - 2026-12-12 15:42:31 UTC — [ticket-1091] APPROVED après 1 tour(s)
 - 2026-12-12 15:42:57 UTC — [ticket-1091] leçons: une leçon proposée
+- 2026-12-12 15:47:29 UTC — [ticket-1091] documentation: 0 fichier(s) (151391ms) — après tour de correction — doc-technique : aucune édition proposée — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : texte introuvable — « Pour chaque app tu vois son nom et celui de son projet, son ». L'agent a proposé une modif
+- 2026-12-12 15:47:29 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-12 15:47:29 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
