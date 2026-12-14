@@ -5104,3 +5104,15 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-14 11:20:42 UTC — [ticket-1101] documentation: pas de diff retrouvable, non documenté
 - 2026-12-14 11:20:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
 - 2026-12-14 11:20:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-14 11:21:21 UTC — [ide-core] ticket-1102 PR #1355 confiée au CIWatcher
+- 2026-12-14 11:21:29 UTC — [ticket-1103] branche ticket-1103-a-round-whose-only-test-failures-are-timeouts-in
+- 2026-12-14 11:22:22 UTC — [ticket-1103] plan rendu (50093ms)
+- 2026-12-14 11:22:23 UTC — [ticket-1103] tour 1 — codeur démarré
+- 2026-12-14 11:26:03 UTC — [ticket-1103] tour 1 — codeur terminé (220077ms)
+- 2026-12-14 11:29:53 UTC — [ticket-1103] testeur: dur�es : ruff 0 s, mypy 16 s, mypy-linux 16 s, pytest 187 s ; impact depuis base : 75 fichier(s) de test
+- 2026-12-14 11:30:06 UTC — [ticket-1103] securite: PASS — Le diff ajoute un arrêt en `blocked` quand les tests n'ont fait qu'expirer hors  (12125ms)
+- 2026-12-14 11:30:07 UTC — [ticket-1103] tour 1 — reviewer démarré
+- 2026-12-14 11:30:36 UTC — [ticket-1103] tour 1 — reviewer terminé (28906ms)
+- 2026-12-14 11:30:53 UTC — [ticket-1103] validateur: fichiers cités joints : backend/src/tessera/services/verification/resultat_de_test.py, backend/tests/test_relance_instable.py
+- 2026-12-14 11:30:53 UTC — [ticket-1103] validateur: APPROVED — Tous les critères sont satisfaits. `TestResult` porte le champ `delais_hors_diff (45531ms)
+- 2026-12-14 11:30:53 UTC — [ticket-1103] APPROVED après 1 tour(s)
