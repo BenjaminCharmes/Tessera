@@ -5116,3 +5116,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-14 11:30:53 UTC — [ticket-1103] validateur: fichiers cités joints : backend/src/tessera/services/verification/resultat_de_test.py, backend/tests/test_relance_instable.py
 - 2026-12-14 11:30:53 UTC — [ticket-1103] validateur: APPROVED — Tous les critères sont satisfaits. `TestResult` porte le champ `delais_hors_diff (45531ms)
 - 2026-12-14 11:30:53 UTC — [ticket-1103] APPROVED après 1 tour(s)
+- 2026-12-14 11:35:44 UTC — [ticket-1103] documentation: 1 fichier(s) (267016ms) — après tour de correction — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : règle « preuve » — la ligne « final_status=TicketStatus.blocked, approved=False, » de l'extrait « final_status=T
+- 2026-12-14 11:35:44 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-14 11:35:44 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
