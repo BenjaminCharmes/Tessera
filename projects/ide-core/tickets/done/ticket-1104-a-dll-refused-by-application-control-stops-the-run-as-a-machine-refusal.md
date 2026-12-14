@@ -1,14 +1,15 @@
 ---
-id: ticket-1104
-title: "A DLL refused by Windows application control inside a test step stops the run as a machine refusal instead of sending the work back to the coder"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-14
 depends_on: []
 estimated_days: 1
-created: 2026-12-14
+id: ticket-1104
+pr_number: 1360
+priority: medium
+status: done
+title: A DLL refused by Windows application control inside a test step stops the run
+  as a machine refusal instead of sending the work back to the coder
+type: fix
 ---
 
 # ticket-1104 — Une DLL refusée par le contrôle d'application arrête le run comme un refus du poste

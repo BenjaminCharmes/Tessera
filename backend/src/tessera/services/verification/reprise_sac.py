@@ -19,8 +19,12 @@ _logger = get_logger(__name__)
 T = TypeVar("T")
 
 CODE_REFUS = 4551
+# Windows écrit souvent sa sortie dans une page de code que le décodage ne
+# suit pas : « ô », l'apostrophe et « é » arrivent en U+FFFD, parfois en deux
+# caractères (ticket-1104). Le marqueur tolère donc un ou deux caractères
+# quelconques à leur place.
 _MARQUEURS = re.compile(
-    r"os error 4551|WinError 4551|contr[ôo]le d.application a bloqu|"
+    r"os error 4551|WinError 4551|contr.{1,2}le d.{1,2}application a bloqu|"
     r"Application Control policy has blocked",
     re.IGNORECASE,
 )
@@ -31,8 +35,14 @@ def _est_windows() -> bool:
 
 
 def refuse_par_sac(sortie: str) -> bool:
-    """Return True when ``sortie`` shows a refused launcher of a ``.venv``."""
-    return bool(_MARQUEURS.search(sortie)) and ".venv" in sortie.replace("\\", "/")
+    """Return True when ``sortie`` shows a refused launcher or DLL of a ``.venv``.
+
+    A blocking marker is always required: ``DLL load failed`` alone is also
+    what a merely missing DLL prints.
+    """
+    if ".venv" not in sortie.replace("\\", "/"):
+        return False
+    return bool(_MARQUEURS.search(sortie))
 
 
 def erreur_de_refus(exc: OSError) -> bool:

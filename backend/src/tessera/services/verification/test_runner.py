@@ -273,7 +273,7 @@ class TestRunnerService:
             )
             if outil := outil_introuvable(sorties[-1], dossier, project_path):
                 marquer_panne_d_environnement(result, etapes[-1], outil)
-                result.refus_du_poste = refuse_par_sac(sorties[-1])
+            result.refus_du_poste = refuse_par_sac(sorties[-1])  # DLL comprise (ticket-1104)
         else:
             result = _parse_output(code, "\n".join(sorties).strip(), duration_ms)
         result.etapes = etapes
