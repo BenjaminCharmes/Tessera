@@ -37,7 +37,7 @@ une consigne (garde ajoutée dans « Comment écrire »). La version reprise res
 | --- | --- |
 | Dépôt | `pbakaus/impeccable` |
 | Version reprise | `cli-v4.8.0` du 26/10/2026, commit `df3a4abe7d08` |
-| Version relue | `skill-v4.12.0` du 28/11/2026, relue le 30/11/2026 (ticket-1062) |
+| Version relue | `skill-v4.13.14` du 14/12/2026, relue le 14/12/2026 (ticket-1101) |
 | Date de reprise | 30/10/2026 (ticket-715) |
 | Mode | `idées réécrites` |
 | Licence | à confirmer sur le dépôt ; sans effet tant que rien n'est recopié |
@@ -63,3 +63,13 @@ n'est reprise : les notes ne donnent le texte d'aucune règle, et la seconde
 recoupe ce que `contraintes.md` fait déjà par rôle. La version reprise reste
 `cli-v4.8.0`. La comparaison des fichiers de guidance reste à faire en local à
 la prochaine version.
+
+`skill-v4.12.1` (30/11/2026) à `skill-v4.13.14` (14/12/2026) relues le
+14/12/2026 sur leurs notes de version (ticket-1101). Presque tout est de
+l'outillage : moteur épinglé, crochets Codex et Windows, rapports écrits dans
+un fichier plutôt qu'en ligne de commande, télémétrie sur accord explicite.
+Deux idées touchent la guidance : poser deux ou trois questions sur le produit
+avant une page nouvelle (4.13.4), et explorer trois directions de mise en page
+avant d'ajouter une page à un site (4.13.6). Aucune n'est reprise : le §0 de
+`design-ui` part déjà de la maquette validée dans `design/maquette/`, qui
+tranche la direction avant le code. La version reprise reste `cli-v4.8.0`.
