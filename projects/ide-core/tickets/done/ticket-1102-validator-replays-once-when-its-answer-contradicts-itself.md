@@ -5,7 +5,7 @@ depends_on: []
 estimated_days: 1
 id: ticket-1102
 plan: true
-pr_number: null
+pr_number: 1355
 priority: medium
 status: done
 title: The validator is asked once more when its answer contradicts itself, instead
