@@ -1,5 +1,5 @@
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
@@ -7,6 +7,7 @@ from tessera.services.noyau.modeles_par_defaut import MODELE_JUGEMENT
 from tessera.services.providers.base import LLMProvider
 from tessera.services.usage.quota_exhaustion import is_quota_exhausted
 from tessera.services.verdicts.validator_cited_files import CitedFilesReport, build_cited_files_section, extract_file_refs, format_cited_files_log
+from tessera.services.verdicts.validator_contradiction import NOTE_NON_JUGE, build_rejudge_suffix, find_contradictions
 from tessera.services.verdicts.validator_decisions import Exchanges, build_decisions_section
 from tessera.services.verdicts.validator_schema import VALIDATOR_SCHEMA
 from tessera.utils.logger import get_logger
@@ -52,6 +53,8 @@ class ValidationResult:
     feedback: str
     # What the validator received of the cited files (ticket-434).
     cited_files: CitedFilesReport | None = None
+    # Critères (index base 1) qui ont valu une seconde question (ticket-1102).
+    rejudged: list[int] = field(default_factory=list)
 
 
 class ValidatorService:
@@ -103,13 +106,23 @@ class ValidatorService:
             criteria, code_produced, test_result, project_root, refus, exchanges
         )
 
+        parsed = await self._ask(system_prompt, user_message, criteria)
+        rejudged = find_contradictions(parsed.criteria) if not parsed.all_passed else []
+        if rejudged:
+            # Une seule seconde question, définitive : contradictoire à son
+            # tour, elle refuse (ADR-098, ADR-039).
+            suffix = build_rejudge_suffix(rejudged, parsed.criteria)
+            parsed = await self._ask(system_prompt, user_message + suffix, criteria)
+            parsed.rejudged = rejudged
+        parsed.cited_files = cited_files
+        return parsed
+
+    async def _ask(self, system: str, user: str, criteria: list[str]) -> ValidationResult:
+        """Ask the provider once and read its structured answer."""
         try:
             result = await self._provider.complete(
-                system=system_prompt,
-                user=user_message,
-                model=self._model,
-                max_tokens=_MAX_TOKENS,
-                schema=VALIDATOR_SCHEMA,
+                system=system, user=user, model=self._model,
+                max_tokens=_MAX_TOKENS, schema=VALIDATOR_SCHEMA,
             )
         except Exception as exc:
             # Same policy as unreadable JSON: a validation that did not happen
@@ -124,12 +137,8 @@ class ValidatorService:
                 criteria=[],
                 verdict="CHANGES_REQUESTED",
                 feedback=f"Validation indisponible : {exc}",
-                cited_files=cited_files,
             )
-
-        parsed = self._parse_structured(result.structured, result.content, criteria)
-        parsed.cited_files = cited_files
-        return parsed
+        return self._parse_structured(result.structured, result.content, criteria)
 
     def _load_system_prompt(self) -> str:
         prompt_path = self._prompts_dir / _PROMPT_FILE
@@ -254,13 +263,7 @@ def _reconcile_criteria(
             # Texte envoyé : la sortie structurée n'exige que `index` (ticket-662).
             criteria.append(CriterionResult(sent, matched.passed, matched.note))
         else:
-            criteria.append(
-                CriterionResult(
-                    criterion=sent,
-                    passed=False,
-                    note="non jugé par le validateur",
-                )
-            )
+            criteria.append(CriterionResult(sent, False, NOTE_NON_JUGE))
     return criteria
 
 

@@ -1,15 +1,16 @@
 ---
-id: ticket-1102
-title: "The validator is asked once more when its answer contradicts itself, instead of spending a review round"
-type: feat
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-14
 depends_on: []
 estimated_days: 1
-created: 2026-12-14
+id: ticket-1102
 plan: true
+pr_number: 1355
+priority: medium
+status: done
+title: The validator is asked once more when its answer contradicts itself, instead
+  of spending a review round
+type: feat
 ---
 
 # ticket-1102 — Le validateur rejoue une fois quand sa sortie se contredit

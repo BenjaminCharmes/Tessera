@@ -5081,3 +5081,26 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-12 19:12:59 UTC — [ticket-1099] documentation: pas de diff retrouvable, non documenté
 - 2026-12-12 19:12:59 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
 - 2026-12-12 19:12:59 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-12 19:10:43 UTC — [ide-core] ticket-1097 PR #1350 mergée (CI verte)
+- 2026-12-12 19:14:59 UTC — [ide-core] ticket-1099 PR #1351 confiée au CIWatcher
+- 2026-12-12 19:20:47 UTC — [ide-core] ticket-1099 PR #1351 mergée (CI verte)
+- 2026-12-14 11:01:19 UTC — [ticket-1102] branche ticket-1102-the-validator-is-asked-once-more-when-its-answer
+- 2026-12-14 11:02:07 UTC — [ticket-1102] plan rendu (44937ms)
+- 2026-12-14 11:02:08 UTC — [ticket-1102] tour 1 — codeur démarré
+- 2026-12-14 11:06:26 UTC — [ticket-1102] tour 1 — codeur terminé (257140ms)
+- 2026-12-14 11:09:12 UTC — [ticket-1102] testeur: 1 failed, 281 passed, 16 warnings in 114.85s (0:01:54) — fichiers en échec : tests/test_consignes_coherentes.py
+- 2026-12-14 11:09:13 UTC — [ticket-1102] tests rouges au tour 1
+- 2026-12-14 11:09:13 UTC — [ticket-1102] tour 2 — codeur démarré
+- 2026-12-14 11:11:39 UTC — [ticket-1102] tour 2 — codeur terminé (145516ms)
+- 2026-12-14 11:14:27 UTC — [ticket-1102] testeur: dur�es : ruff 0 s, mypy 4 s, mypy-linux 3 s, pytest 125 s ; impact depuis base : 70 fichier(s) de test
+- 2026-12-14 11:14:42 UTC — [ticket-1102] securite: PASS — Verdict PASS : je n'ai relevé aucune faille, seulement deux remarques INFO. Le r (14108ms)
+- 2026-12-14 11:14:43 UTC — [ticket-1102] tour 2 — reviewer démarré
+- 2026-12-14 11:15:04 UTC — [ticket-1102] tour 2 — reviewer terminé (20813ms)
+- 2026-12-14 11:15:28 UTC — [ticket-1102] validateur: fichiers cités joints : backend/tests/test_validator.py (tronqué) ; non joints (budget épuisé) : backend/src/tessera/services/verdicts/, projects/ide-core/memory/decisions.md
+- 2026-12-14 11:15:28 UTC — [ticket-1102] validateur: APPROVED — Le ticket implémente correctement le rejeu du validateur en cas de contradiction (45640ms)
+- 2026-12-14 11:15:29 UTC — [ticket-1102] APPROVED après 2 tour(s)
+- 2026-12-14 11:16:23 UTC — [ticket-1102] leçons: rien à retenir
+- 2026-12-14 11:20:42 UTC — [ticket-1102] documentation: 1 fichier(s) (234000ms) — après tour de correction — doc-fonctionnelle : aucune édition proposée
+- 2026-12-14 11:20:42 UTC — [ticket-1101] documentation: pas de diff retrouvable, non documenté
+- 2026-12-14 11:20:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-14 11:20:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
