@@ -5119,3 +5119,16 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-14 11:35:44 UTC — [ticket-1103] documentation: 1 fichier(s) (267016ms) — après tour de correction — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : règle « preuve » — la ligne « final_status=TicketStatus.blocked, approved=False, » de l'extrait « final_status=T
 - 2026-12-14 11:35:44 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
 - 2026-12-14 11:35:44 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-14 11:27:12 UTC — [ide-core] ticket-1102 PR #1355 mergée (CI verte)
+- 2026-12-14 11:39:21 UTC — [ide-core] ticket-1103 PR #1356 confiée au CIWatcher
+- 2026-12-14 11:44:22 UTC — [ide-core] ticket-1103 PR #1356 mergée (CI verte)
+- 2026-12-14 15:01:36 UTC — [ticket-1104] branche ticket-1104-a-dll-refused-by-windows-application-control-ins
+- 2026-12-14 15:01:40 UTC — [ticket-1104] tour 1 — codeur démarré
+- 2026-12-14 15:04:57 UTC — [ticket-1104] tour 1 — codeur terminé (196483ms)
+- 2026-12-14 15:10:09 UTC — [ticket-1104] testeur: dur�es : ruff 0 s, mypy 25 s, mypy-linux 23 s, pytest 226 s ; impact depuis base : 102 fichier(s) de test
+- 2026-12-14 15:10:26 UTC — [ticket-1104] securite: PASS — Le diff élargit la détection d'un refus de Smart App Control (SAC) : regex borné (16202ms)
+- 2026-12-14 15:10:27 UTC — [ticket-1104] tour 1 — reviewer démarré
+- 2026-12-14 15:10:43 UTC — [ticket-1104] tour 1 — reviewer terminé (15875ms)
+- 2026-12-14 15:11:09 UTC — [ticket-1104] validateur: fichiers cités joints : backend/tests/test_reprise_sac.py, backend/tests/test_refus_du_poste_runner.py, backend/src/tessera/services/pipeline/arret_poste.py
+- 2026-12-14 15:11:09 UTC — [ticket-1104] validateur: APPROVED — Tous les critères sont satisfaits. La solution détecte correctement les DLL refu (42514ms)
+- 2026-12-14 15:11:10 UTC — [ticket-1104] APPROVED après 1 tour(s)
