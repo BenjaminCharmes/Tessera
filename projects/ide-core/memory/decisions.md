@@ -706,3 +706,13 @@ Une ADR qu'aucune règle de `contraintes.md` ni aucun `CLAUDE.md` ne cite part d
 **Raison** : la règle d'ADR-095, appliquée à l'essai 3 du banc après son alignement sur la production (ticket-1066), conclut « meilleur » : 5 approbations au premier tour sur 9 contre 2, tests verts 9 contre 8, pour 17 % de coût en plus et un quart de temps en moins.
 **Alternative rejetée** : tous les projets d'un coup — l'écart tient sur trois tickets et le quota d'abonnement n'est pas mesuré par le banc.
 **Détail** : `docs/essais/banc-codeur.md`, lecture de l'essai 3.
+
+---
+
+## ADR-098 — Le validateur qui se contredit est interrogé une seconde fois
+
+**Date** : 2026-12-14
+**Portée** : validateur
+**Décision** : un `CHANGES_REQUESTED` qui se contredit vaut **une** seconde question au validateur, avec les critères en cause à rejuger. La seconde réponse est définitive : contradictoire encore, elle refuse (ADR-039). Deux contradictions se lisent (`verdicts/validator_contradiction.py`) : un critère refusé dont la note commence par un mot d'une liste fermée (« satisfait », « conforme », « vérifié », « respecté », « ok ») ; un critère non jugé parmi des jugés. Sans `criteria`, refus sans rejeu. Le journal nomme les critères rejoués.
+**Raison** : le 12/12, un refus démenti par sa note a brûlé un tour. **Le texte ne donne jamais un verdict** (ADR-061) : il déclenche une question, le verdict reste `criteria[].passed`.
+**Alternative rejetée** : approuver d'après la note, ou une liste ouverte — lire le verdict dans le texte ; rejouer en boucle — coût sans borne.

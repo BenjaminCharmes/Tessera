@@ -12,6 +12,7 @@ section. (ADR-055)
 
 - **Le banc du codeur rejoue dans une copie sans historique, hors `IDE_WORKTREES_DIR`, sans push, PR ni `RunLock`, et ne touche ni `backend/src`, ni `agents.json`, ni `agents/prompts/` avant sa conclusion.** Corpus, bras et règle sont figés avant le premier appel mesuré. (ADR-095)
 - **Le codeur d'ide-core tourne sur Opus 5.5 ; les autres projets gardent Sonnet 5.5 jusqu'à la relecture de deux semaines (tours par ticket, quota réel).** (ADR-096, ADR-095)
+- **Un validateur qui se contredit est interrogé une seconde fois, une seule ; sa note ne donne jamais le verdict.** (ADR-098, ADR-061)
 
 ## Git et périmètre d'écriture
 

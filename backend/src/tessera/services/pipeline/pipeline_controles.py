@@ -224,6 +224,9 @@ async def run_validation(
         cited_line = format_cited_files_log(validation.cited_files)
         if cited_line:
             orch._log(f"[{run.ticket_id}] {cited_line}")
+    if validation.rejudged:
+        rejoues = ", ".join(str(i) for i in validation.rejudged)
+        orch._log(f"[{run.ticket_id}] validateur rejoué — critères {rejoues} contradictoires")
     orch._log(
         f"[{run.ticket_id}] validateur: {validation.verdict} — "
         f"{validation.feedback[:80]} ({validation_ms}ms)"
