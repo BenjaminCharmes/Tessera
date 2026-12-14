@@ -9,6 +9,12 @@ from tessera.services.verification import reprise_sac
 from tessera.services.verification.test_runner import TestRunnerService
 
 REFUS = "error: failed to spawn .venv\\Scripts\\python.exe: os error 4551"
+# Sortie réelle du ticket-1104 : accents et apostrophe décodés en U+FFFD.
+DLL_REFUSEE = (
+    "C:\\projet\\.venv\\Scripts\\python.exe: Error while finding module specification "
+    "for 'mypy.__main__' (ImportError: DLL load failed while importing mypy: "
+    "Une strat\ufffdgie de contr\ufffdle d\ufffdapplication a bloqu\ufffd ce fichier.)"
+)
 
 
 def _projet(racine: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
@@ -103,6 +109,23 @@ def test_refusal_needs_a_venv_and_a_marker() -> None:
     assert reprise_sac.refuse_par_sac(REFUS)
     assert not reprise_sac.refuse_par_sac("os error 4551 on C:\\tools\\x.exe")
     assert not reprise_sac.refuse_par_sac("1 failed in .venv tests")
+
+
+def test_a_dll_refused_with_replacement_characters_is_a_refusal() -> None:
+    assert reprise_sac.refuse_par_sac(DLL_REFUSEE)
+
+
+def test_a_dll_refused_with_proper_accents_is_a_refusal() -> None:
+    lisible = "C:\\projet\\.venv\\x.pyd: Une stratégie de contrôle d'application a bloqué ce fichier."
+    assert reprise_sac.refuse_par_sac(lisible)
+
+
+def test_a_missing_dll_in_a_venv_is_not_a_refusal() -> None:
+    absente = (
+        "C:\\projet\\.venv\\Scripts\\python.exe: ImportError: DLL load failed "
+        "while importing x: Le module spécifié est introuvable."
+    )
+    assert not reprise_sac.refuse_par_sac(absente)
 
 
 async def test_service_launch_retries_once_after_a_4551_error(
