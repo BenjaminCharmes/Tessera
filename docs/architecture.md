@@ -1024,6 +1024,15 @@ Dans les journaux de pipeline, l'entrée est marquée comme dossier : « `design
 
 Le validateur retourne son jugement validé par un schéma JSON (draft-07, ADR-061). Le fournisseur reçoit `schema=VALIDATOR_SCHEMA`, et le validateur lit directement `result.structured` sans passer par `extract_json`. Une sortie structurée absente ou sans champ `criteria` requis provoque un refus fermé.
 
+#### Rejeu du validateur sur contradiction (ticket-1102)
+
+Quand la sortie structurée du validateur se contredit, l'IDE lui repose la question une seule fois, pour qu'un tour de revue ne soit pas brûlé par une réponse mal remplie. Deux formes de contradiction sont détectées sans interprétation du fond :
+
+- un critère envoyé qui ne revient pas jugé (`note: "non jugé par le validateur"`) alors que d'autres critères sont jugés ;
+- un critère `passed: false` dont la note commence par un mot d'accord fermé (`satisfait`, `conforme`, `vérifié`, `respecté`, `ok`).
+
+La détection vit dans un module séparé (`services/verdicts/validator_contradiction.py`), fonction pure. Le texte ne donne jamais un verdict : la contradiction ne déclenche qu'une seconde question au provider, suivi du même chemin de lecture. La deuxième réponse est définitive — contradictoire à son tour, elle refuse sans troisième appel (ADR-098, ADR-061). Une ligne du journal du run indique les critères rejugés.
+
 ### Feedback du reviewer au codeur (ticket-474, ADR-009)
 
 Après chaque passe du reviewer, le retour au codeur comprend le verdict et une raison détaillée.
