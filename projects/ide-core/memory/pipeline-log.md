@@ -5132,3 +5132,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-14 15:11:09 UTC — [ticket-1104] validateur: fichiers cités joints : backend/tests/test_reprise_sac.py, backend/tests/test_refus_du_poste_runner.py, backend/src/tessera/services/pipeline/arret_poste.py
 - 2026-12-14 15:11:09 UTC — [ticket-1104] validateur: APPROVED — Tous les critères sont satisfaits. La solution détecte correctement les DLL refu (42514ms)
 - 2026-12-14 15:11:10 UTC — [ticket-1104] APPROVED après 1 tour(s)
+- 2026-12-14 15:13:42 UTC — [ticket-1104] documentation: 0 fichier(s) (127985ms) — après tour de correction — doc-technique : aucune édition proposée — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : règle « jeton vérifiable » — guillemets « refusé par smart app control » n'est ni dans le texte remplacé, ni dan
+- 2026-12-14 15:13:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-14 15:13:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
