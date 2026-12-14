@@ -5100,3 +5100,7 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-14 11:15:28 UTC — [ticket-1102] validateur: APPROVED — Le ticket implémente correctement le rejeu du validateur en cas de contradiction (45640ms)
 - 2026-12-14 11:15:29 UTC — [ticket-1102] APPROVED après 2 tour(s)
 - 2026-12-14 11:16:23 UTC — [ticket-1102] leçons: rien à retenir
+- 2026-12-14 11:20:42 UTC — [ticket-1102] documentation: 1 fichier(s) (234000ms) — après tour de correction — doc-fonctionnelle : aucune édition proposée
+- 2026-12-14 11:20:42 UTC — [ticket-1101] documentation: pas de diff retrouvable, non documenté
+- 2026-12-14 11:20:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (196522 caractères)
+- 2026-12-14 11:20:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
