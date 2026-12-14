@@ -1,6 +1,6 @@
 # Contraintes en vigueur
 
-Chaque règle porte son ADR, raconté dans `decisions.md`.
+Chaque règle porte son ADR (`decisions.md`).
 
 ---
 
@@ -27,7 +27,7 @@ section. (ADR-055)
 ## Livraison et autonomie
 
 - **Chaque run, et le chat (`chat-<horodatage>`), a sa branche et finit par un commit** : approuvé, type du ticket ; sinon `chore: … — unapproved work (…)`. (ADR-018, ADR-019)
-- **Ne jamais forcer un push** : un refus est une information. (ADR-022)
+- **Ne jamais forcer un push.** (ADR-022)
 - **Déclarer le niveau d'autonomie dans `agents.json`** (`autonomy: commit | pr | merge`, défaut : `commit`). Merge sur CI verte seulement, sauf `merge_without_ci: true`. (ADR-029, ADR-045)
 - **Une approbation vaut pour un commit précis.** Avant le push, seuls des commits de rangement (`tickets/**`, `memory/pipeline-log.md`) peuvent suivre `approved_sha`, sinon `blocked` sans push. `CIWatcher` ne merge qu'une PR dont la tête relue est encore `pushed_sha`, merge lié à ce SHA ; sinon `blocked`, PR ouverte. (ADR-039)
 - **Un run non approuvé ne se livre jamais.** Les exceptions de livraison restent dans `Livraison.arret` et ne font pas échouer le run. (ADR-030)
@@ -69,8 +69,7 @@ section. (ADR-055)
 
 - **Un run démarre par `POST /orchestrator/run` et s'observe sur `WS /orchestrator/observe`** ; `RunRegistry` tient les runs vivants et leur dialogue. (ADR-041)
 - **L'orchestrateur est instancié à chaque requête, sans état interne** ; `RunLock` et `RunRegistry` vivent hors de lui. (ADR-008)
-- **Le verdict du reviewer, de l'audit sécurité et du validateur se lit dans une sortie validée par un schéma, jamais dans le texte** ; absente, hors schéma ou contradictoire, elle refuse. (ADR-061, ADR-009)
-- **Un validateur qui se contredit est interrogé une seconde fois, une seule ; sa note ne donne jamais le verdict.** (ADR-098, ADR-061)
+- **Le verdict du reviewer, de l'audit sécurité et du validateur se lit dans une sortie validée par schéma, jamais dans le texte** ; absente, hors schéma ou contradictoire, elle refuse, validateur rejoué une fois. (ADR-061, ADR-098, ADR-009)
 - **Un module de `services/` vit dans son domaine et n'importe que son domaine ou un plus bas** (`ORDRE` de `test_domaines_services.py`). Aucun paquet de premier niveau hors `models`, `services`, `routers`, `utils`. (ADR-076)
 - **Seuls les cinq réglages de `reglages.py` se changent depuis l'interface**, lus par `reglages.courants()` et figés à l'ouverture d'un run. Écrire exige un `Origin` déclaré ; aucun agent n'appelle `/api/v1/reglages`. (ADR-075, ADR-031)
 - **`github-sync` passe par `POST /api/v1/agents/run`**, sans endpoint dédié ; sous `worktree.compte_agent`, `agents/run` et `/stream` refusent tout autre rôle. (ADR-010, ADR-094)
