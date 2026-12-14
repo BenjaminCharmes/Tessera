@@ -876,6 +876,14 @@ L'enregistrement du pipeline écrit « testeur: délai dépassé, suite relancé
 - La raison journalisée nomme Smart App Control et la commande refusée
 - Exemple : `testeur: lanceur refusé par Smart App Control sur l'étape \`uv run pytest\` (poste, pas le code)`
 
+**Cas 5 : Délais de tests hors du diff, même à la relance seule** (`delais_hors_diff=True`, ticket-1103)
+- Des tests expirés dans des fichiers que le run n'a pas modifiés (typage lent partagé, composant rendu plus lent par un changement ailleurs…)
+- Relancés seuls, ils restent rouges : le phénomène persiste
+- Cet échec relève du poste (charge, veille, ressources), pas du code
+- Le run se termine en `blocked` sans nouvel appel au codeur et sans consommation de tour
+- La raison journalisée nomme les fichiers restés rouges
+- Exemple : `testeur: délais de tests dépassés hors du diff, restés rouges à la relance seule : src/play-screen.test.tsx, src/StatsView/RecentRunsCard.test.tsx (machine, pas le code)`
+
 
 #### Destruction d'arbres de processus à l'expiration (ticket-507)
 
