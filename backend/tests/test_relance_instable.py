@@ -123,6 +123,63 @@ async def test_unknown_diff_never_reruns(monkeypatch: pytest.MonkeyPatch, tmp_pa
     assert len(executeur.args) == 1
 
 
+VITEST_ASSERT_AUTRE = """
+ FAIL  src/StatsView/RecentRunsCard.test.tsx > RecentRunsCard > counts
+AssertionError: expected 1 to be 2
+"""
+
+
+async def test_red_rerun_of_timeouts_outside_diff_flags_the_machine(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    result, executeur = await _lancer(
+        monkeypatch, tmp_path, VITEST_TIMEOUT, VITEST_TIMEOUT, 1, ["backend/x.py"]
+    )
+    assert not result.passed
+    assert len(executeur.args) == 2
+    assert result.delais_hors_diff is True
+    assert result.instables_rouges == ["src/play-screen.test.tsx"]
+
+
+async def test_timeout_in_diff_does_not_flag_the_machine(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    result, _ = await _lancer(
+        monkeypatch, tmp_path, VITEST_TIMEOUT, VITEST_TIMEOUT, 1,
+        ["frontend/src/play-screen.test.tsx"],
+    )
+    assert not result.passed
+    assert result.delais_hors_diff is False
+    assert result.instables_rouges == []
+
+
+async def test_timeout_next_to_an_assertion_does_not_flag_the_machine(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    result, executeur = await _lancer(
+        monkeypatch, tmp_path, VITEST_TIMEOUT + VITEST_ASSERT_AUTRE, VITEST_TIMEOUT, 1, []
+    )
+    assert not result.passed
+    assert len(executeur.args) == 1
+    assert result.delais_hors_diff is False
+
+
+async def test_rerun_red_on_an_assertion_does_not_flag_the_machine(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    result, executeur = await _lancer(monkeypatch, tmp_path, VITEST_TIMEOUT, VITEST_ASSERT, 1, [])
+    assert not result.passed
+    assert len(executeur.args) == 2
+    assert result.delais_hors_diff is False
+
+
+async def test_unreadable_red_rerun_does_not_flag_the_machine(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    result, _ = await _lancer(monkeypatch, tmp_path, VITEST_TIMEOUT, "Test timed out again", 1, [])
+    assert result.delais_hors_diff is False
+
+
 def test_fichiers_a_relancer_reads_each_kind() -> None:
     assert fichiers_a_relancer(VITEST_TIMEOUT, []) == {"vitest": ["src/play-screen.test.tsx"]}
     assert fichiers_a_relancer(PYTEST_TIMEOUT, []) == {"pytest": ["tests/test_slow.py"]}

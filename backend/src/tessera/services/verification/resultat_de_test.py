@@ -52,6 +52,13 @@ class TestResult:
     #: Fichiers expirés relancés seuls, puis verts (ticket-971) ; vide sinon.
     instables_relances: list[str] = field(default_factory=list)
     instables_relances_ms: int = 0
+    #: L'étape rouge ne porte que des expirations hors du diff, restées rouges
+    #: à la relance seule, sans échec étranger : la machine est en cause, pas
+    #: le code. Le run s'arrête en ``blocked`` sans rappeler le codeur
+    #: (ticket-1103).
+    delais_hors_diff: bool = False
+    #: Quand ``delais_hors_diff`` : les fichiers relancés, restés rouges.
+    instables_rouges: list[str] = field(default_factory=list)
 
 
 @dataclass

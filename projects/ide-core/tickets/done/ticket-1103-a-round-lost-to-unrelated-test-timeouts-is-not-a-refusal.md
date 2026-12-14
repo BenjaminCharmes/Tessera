@@ -1,15 +1,16 @@
 ---
-id: ticket-1103
-title: "A round whose only test failures are timeouts in files the run did not touch does not count as a code refusal"
-type: feat
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-14
 depends_on: []
 estimated_days: 1
-created: 2026-12-14
+id: ticket-1103
 plan: true
+pr_number: 1356
+priority: medium
+status: done
+title: A round whose only test failures are timeouts in files the run did not touch
+  does not count as a code refusal
+type: feat
 ---
 
 # ticket-1103 — Un tour perdu sur des délais de tests hors diff n'est pas un refus
