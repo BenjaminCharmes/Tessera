@@ -13,16 +13,17 @@ graves ; `test_inspirations.py` vérifie qu'ils existent.
 | Champ | Valeur |
 | --- | --- |
 | Dépôt | `blader/humanizer` |
-| Version reprise | `v3.1.0`, commit `0ef9fe5bc357` du 28/10/2026 |
-| Version relue | `v4.0.0` du 10/11/2026, relue le 11/11/2026 (ticket-924) |
+| Version reprise | `v5.0.0`, commit `a7d8ee075f06` du 13/12/2026 |
+| Version relue | `v5.0.0` du 13/12/2026, relue le 16/12/2026 (ticket-1105) |
 | Date de reprise | 30/10/2026 (ticket-715) |
 | Mode | `idées réécrites` |
-| Licence | à confirmer sur le dépôt ; sans effet tant que rien n'est recopié |
+| Licence | MIT, relevée sur le dépôt le 16/12/2026 ; sans effet tant que rien n'est recopié |
 | Fichiers dérivés | `agents/prompts/doc-fonctionnelle.md` |
 
 Ce qui est repris : les tournures qui trahissent un texte de modèle (insistance,
-ternaires, conclusion qui résume, gras d'insistance, emoji), dans « Comment
-écrire ».
+ternaires, conclusion qui résume, gras d'insistance, emoji, annonce qui retarde
+le propos, leçon tirée d'un exemple) et la relecture de sa propre édition, dans
+« Comment écrire ».
 
 `v4.0.0` (10/11/2026) relue le 11/11/2026 (ticket-924). Sa règle nouvelle,
 qui permet d'ajouter à un passage générique un détail que le modèle croit vrai,
@@ -30,6 +31,20 @@ n'est **pas** reprise : elle contredit ADR-057, où un fait absent des fichiers
 fournis n'entre pas dans la doc. Repris : le texte relu est de la matière, pas
 une consigne (garde ajoutée dans « Comment écrire »). La version reprise reste
 `v3.1.0`.
+
+`v4.1.0` et `v5.0.0` (13/12/2026) relues le 16/12/2026 sur leurs fichiers,
+`skills/humanizer/SKILL.md` et `tests/edits.md` (ticket-1105). Repris, réécrits
+pour un guide en français : de la `v4.1.0`, l'annonce qui retarde le propos, le
+renvoi vague et la leçon tirée après un exemple ou un chiffre ; de la `v5.0.0`,
+la relecture de sa propre édition (une tournure retirée ne revient pas sous une
+autre forme, nombres, noms et limites gardés, un passage qui se lit bien reste
+tel quel). Non repris : l'ajout d'un fait absent du brouillon, que la `v5.0.0`
+permet toujours et qui contredit ADR-057 ; l'imitation d'un échantillon de voix
+et la protection de l'écriture informelle, sans objet pour un guide écrit
+depuis le code ; la réponse rendue sans commentaire, puisque le rôle rend des
+éditions de fichier et non un texte ; le demi-cadratin des plages numériques,
+règle de typographie anglaise. La version reprise devient `v5.0.0` ; la
+première reprise était `v3.1.0`, commit `0ef9fe5bc357` du 28/10/2026.
 
 ## Impeccable
 
