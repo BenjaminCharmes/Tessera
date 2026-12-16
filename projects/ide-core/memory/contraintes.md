@@ -11,7 +11,6 @@ s'écrit ici, avec son ADR ; un humain l'accepte en la déplaçant dans sa
 section. (ADR-055)
 
 - **Le banc du codeur rejoue dans une copie sans historique, hors `IDE_WORKTREES_DIR`, sans push, PR ni `RunLock`, et ne touche ni `backend/src`, ni `agents.json`, ni `agents/prompts/` avant sa conclusion.** Corpus, bras et règle sont figés avant le premier appel mesuré. (ADR-095)
-- **Le codeur d'ide-core tourne sur Opus 5.5 ; les autres projets gardent Sonnet 5.5 jusqu'à la relecture de deux semaines (tours par ticket, quota réel).** (ADR-096, ADR-095)
 
 ## Git et périmètre d'écriture
 
@@ -68,11 +67,12 @@ section. (ADR-055)
 *(architect, codeur, reviewer)*
 
 - **Un run démarre par `POST /orchestrator/run` et s'observe sur `WS /orchestrator/observe`** ; `RunRegistry` tient les runs vivants et leur dialogue. (ADR-041)
-- **L'orchestrateur est instancié à chaque requête, sans état interne** ; `RunLock` et `RunRegistry` vivent hors de lui. (ADR-008)
+- **L'orchestrateur est instancié à chaque requête, sans état interne** ; `RunLock` vit hors de lui. (ADR-008)
+- **Codeur : Opus sur ide-core, Sonnet ailleurs.** (ADR-099)
 - **Le verdict du reviewer, de l'audit sécurité et du validateur se lit dans une sortie validée par schéma, jamais dans le texte** ; absente, hors schéma ou contradictoire, elle refuse, validateur rejoué une fois. (ADR-061, ADR-098, ADR-009)
-- **Un module de `services/` vit dans son domaine et n'importe que son domaine ou un plus bas** (`ORDRE` de `test_domaines_services.py`). Aucun paquet de premier niveau hors `models`, `services`, `routers`, `utils`. (ADR-076)
+- **Un module de `services/` vit dans son domaine et n'importe que lui ou un plus bas** (`ORDRE` de `test_domaines_services.py`). Aucun paquet de premier niveau hors `models`, `services`, `routers`, `utils`. (ADR-076)
 - **Seuls les cinq réglages de `reglages.py` se changent depuis l'interface**, lus par `reglages.courants()` et figés à l'ouverture d'un run. Écrire exige un `Origin` déclaré ; aucun agent n'appelle `/api/v1/reglages`. (ADR-075, ADR-031)
-- **`github-sync` passe par `POST /api/v1/agents/run`**, sans endpoint dédié ; sous `worktree.compte_agent`, `agents/run` et `/stream` refusent tout autre rôle. (ADR-010, ADR-094)
+- **`github-sync` passe par `POST /api/v1/agents/run`** ; sous `worktree.compte_agent`, `agents/run` et `/stream` refusent tout autre rôle. (ADR-010, ADR-094)
 
 ## Confidentialité
 
