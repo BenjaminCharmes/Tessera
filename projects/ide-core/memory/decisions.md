@@ -698,14 +698,14 @@ Une ADR qu'aucune règle de `contraintes.md` ni aucun `CLAUDE.md` ne cite part d
 **Raison** : sur vingt tickets, un écart sans corpus ni règle figés d'avance est du bruit.
 **Alternative rejetée** : rejouer dans le pipeline — il livrerait.
 
-## ADR-096 — Le codeur d'ide-core passe à Opus 5.5, à l'essai
+## ADR-099 — Garder Opus 5.5 pour le codeur d'ide-core, Sonnet 5.5 ailleurs
 
-**Date** : 2026-12-02
+**Date** : 2026-12-16
 **Portée** : architect, codeur
-**Décision** : le rôle `codeur` d'ide-core tourne sur `claude-opus-5-5`. Les autres projets gardent Sonnet 5.5 jusqu'à une relecture sur deux semaines des tours par ticket et du quota réel.
-**Raison** : la règle d'ADR-095, appliquée à l'essai 3 du banc après son alignement sur la production (ticket-1066), conclut « meilleur » : 5 approbations au premier tour sur 9 contre 2, tests verts 9 contre 8, pour 17 % de coût en plus et un quart de temps en moins.
-**Alternative rejetée** : tous les projets d'un coup — l'écart tient sur trois tickets et le quota d'abonnement n'est pas mesuré par le banc.
-**Détail** : `docs/essais/banc-codeur.md`, lecture de l'essai 3.
+**Décision** : l'essai d'ADR-096 est conclu. Le rôle `codeur` d'ide-core reste sur `claude-opus-5-5`, celui des autres projets sur Sonnet 5.5. Un projet qui enchaîne les refus après trois tours se réexamine sur ses chiffres.
+**Raison** : sur ide-core, 22 runs sur Opus : 77 % approuvés au premier tour contre 48 % sur les 78 runs Sonnet d'avant, 1,23 tour par run contre 1,69, pour 3,64 $ par ticket approuvé contre 3,52 $. Les autres projets, restés sur Sonnet, passent de 66 % à 57 % au premier tour : le gain ne vient pas du calendrier.
+**Alternative rejetée** : Opus partout — un ticket y coûte 1,41 $ sur Sonnet et rien ne mesure qu'Opus y réduirait les tours ; 22 runs ne fondent pas une règle générale.
+**Détail** : `tickets/done/ticket-1106-opus-coder-trial-is-concluded.md`.
 
 ---
 
