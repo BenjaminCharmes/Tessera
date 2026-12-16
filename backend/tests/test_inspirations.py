@@ -61,7 +61,7 @@ def test_register_lists_humanizer_and_impeccable_at_their_commit() -> None:
     sections = _sections(_REGISTRE.read_text(encoding="utf-8"))
 
     assert "blader/humanizer" in _ligne(sections["Humanizer"], "Dépôt")
-    assert "0ef9fe5bc357" in _ligne(sections["Humanizer"], "Version reprise")
+    assert "a7d8ee075f06" in _ligne(sections["Humanizer"], "Version reprise")
     assert "pbakaus/impeccable" in _ligne(sections["Impeccable"], "Dépôt")
     assert "df3a4abe7d08" in _ligne(sections["Impeccable"], "Version reprise")
 
