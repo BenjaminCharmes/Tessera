@@ -5135,3 +5135,19 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-14 15:13:42 UTC — [ticket-1104] documentation: 0 fichier(s) (127985ms) — après tour de correction — doc-technique : aucune édition proposée — doc-fonctionnelle : refusé — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : règle « jeton vérifiable » — guillemets « refusé par smart app control » n'est ni dans le texte remplacé, ni dan
 - 2026-12-14 15:13:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
 - 2026-12-14 15:13:42 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-14 15:19:41 UTC — [ide-core] ticket-1104 PR #1360 mergée (CI verte)
+- 2026-12-21 17:06:16 UTC — [ticket-1109] branche ticket-1109-the-agent-sdk-moves-to-0-2-200-and-its-current-b
+- 2026-12-21 17:06:21 UTC — [ticket-1109] tour 1 — codeur démarré
+- 2026-12-21 17:09:40 UTC — [ticket-1109] tour 1 — codeur terminé (197547ms)
+- 2026-12-21 17:16:50 UTC — [ticket-1109] testeur: 1 failed, 1756 passed, 3 skipped, 129 warnings in 325.40s (0:05:25) — fichiers en échec : tests/test_agent_compte_ligne_courte.py
+- 2026-12-21 17:16:50 UTC — [ticket-1109] tests rouges au tour 1
+- 2026-12-21 17:16:50 UTC — [ticket-1109] tour 2 — codeur démarré
+- 2026-12-21 17:23:57 UTC — [ticket-1109] tour 2 — codeur terminé (426280ms)
+- 2026-12-21 17:41:48 UTC — [ticket-1109] testeur: dur�es : ruff 0 s, mypy 35 s, mypy-linux 41 s, pytest 1009 s ; impact depuis base : suite compl�te
+- 2026-12-21 17:42:00 UTC — [ticket-1109] securite: PASS — Le diff monte claude-agent-sdk à 0.2.200 au minimum et adapte le report des long (11171ms)
+- 2026-12-21 17:42:01 UTC — [ticket-1109] tour 2 — reviewer démarré
+- 2026-12-21 17:42:19 UTC — [ticket-1109] tour 2 — reviewer terminé (18125ms)
+- 2026-12-21 17:43:48 UTC — [ticket-1109] validateur: fichiers cités joints : backend/pyproject.toml, backend/uv.lock (diff)
+- 2026-12-21 17:43:48 UTC — [ticket-1109] validateur: APPROVED — Les quatre critères sont satisfaits. Le SDK Agent a été mis à jour de 0.2.179 à  (106968ms)
+- 2026-12-21 17:43:49 UTC — [ticket-1109] APPROVED après 2 tour(s)
+- 2026-12-21 17:45:51 UTC — [ticket-1109] leçons: refusée — preuve absente du retour du run
