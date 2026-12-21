@@ -5151,3 +5151,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-21 17:43:48 UTC — [ticket-1109] validateur: APPROVED — Les quatre critères sont satisfaits. Le SDK Agent a été mis à jour de 0.2.179 à  (106968ms)
 - 2026-12-21 17:43:49 UTC — [ticket-1109] APPROVED après 2 tour(s)
 - 2026-12-21 17:45:51 UTC — [ticket-1109] leçons: refusée — preuve absente du retour du run
+- 2026-12-21 17:47:28 UTC — [ticket-1109] documentation: 0 fichier(s) (67937ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-21 17:47:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-21 17:47:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
