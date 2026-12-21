@@ -14,7 +14,7 @@ graves ; `test_inspirations.py` vérifie qu'ils existent.
 | --- | --- |
 | Dépôt | `blader/humanizer` |
 | Version reprise | `v5.0.0`, commit `a7d8ee075f06` du 13/12/2026 |
-| Version relue | `v5.0.0` du 13/12/2026, relue le 16/12/2026 (ticket-1105) |
+| Version relue | `v5.0.2` du 19/12/2026, relue le 21/12/2026 (ticket-1108) |
 | Date de reprise | 30/10/2026 (ticket-715) |
 | Mode | `idées réécrites` |
 | Licence | MIT, relevée sur le dépôt le 16/12/2026 ; sans effet tant que rien n'est recopié |
@@ -46,13 +46,19 @@ depuis le code ; la réponse rendue sans commentaire, puisque le rôle rend des
 règle de typographie anglaise. La version reprise devient `v5.0.0` ; la
 première reprise était `v3.1.0`, commit `0ef9fe5bc357` du 28/10/2026.
 
+`v5.0.1` et `v5.0.2` (19/12/2026) relues le 21/12/2026 sur le diff de
+`SKILL.md` depuis `v5.0.0` (ticket-1108). Les exemples avant/après sont
+remplacés, la ponctuation des énumérations anglaises est uniformisée, et la
+phrase sur le détail précis qui personnalise un bénéfice générique disparaît.
+Aucun motif nouveau : rien à reprendre. La version reprise reste `v5.0.0`.
+
 ## Impeccable
 
 | Champ | Valeur |
 | --- | --- |
 | Dépôt | `pbakaus/impeccable` |
 | Version reprise | `cli-v4.8.0` du 26/10/2026, commit `df3a4abe7d08` |
-| Version relue | `skill-v4.13.14` du 14/12/2026, relue le 14/12/2026 (ticket-1101) |
+| Version relue | `skill-v4.13.16` du 14/12/2026, relue le 21/12/2026 (ticket-1108) |
 | Date de reprise | 30/10/2026 (ticket-715) |
 | Mode | `idées réécrites` |
 | Licence | à confirmer sur le dépôt ; sans effet tant que rien n'est recopié |
@@ -88,3 +94,13 @@ avant une page nouvelle (4.13.4), et explorer trois directions de mise en page
 avant d'ajouter une page à un site (4.13.6). Aucune n'est reprise : le §0 de
 `design-ui` part déjà de la maquette validée dans `design/maquette/`, qui
 tranche la direction avant le code. La version reprise reste `cli-v4.8.0`.
+
+`skill-v4.13.15` et `skill-v4.13.16` (14/12/2026) relues le 21/12/2026 sur le
+diff des fichiers de guidance depuis `skill-v4.13.14` (ticket-1108). Presque
+tout est de l'outillage : aperçus de composants Vue, parcours suivis dans le
+navigateur, arguments de commande mis entre apostrophes. Une idée touche la
+guidance, dans la relecture finale : une correction visuelle se vérifie en
+regardant de nouveau la zone corrigée, sur une capture plus récente que la
+dernière édition. Reprise, réécrite, dans le §8 de `design-ui` : après une
+correction, l'écran corrigé se relit en entier. La version reprise reste
+`cli-v4.8.0`.
