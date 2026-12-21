@@ -4,7 +4,7 @@ created: 2026-12-21
 depends_on: []
 estimated_days: 0.5
 id: ticket-1109
-pr_number: null
+pr_number: 1366
 preuve_reelle: true
 priority: medium
 status: done
