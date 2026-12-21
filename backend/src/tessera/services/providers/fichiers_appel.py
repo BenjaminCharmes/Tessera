@@ -33,21 +33,34 @@ def _a_deporter(option: str, valeur: str) -> bool:
     return option in ("--system-prompt", "--append-system-prompt") or valeur.lstrip().startswith("{")
 
 
+def _option_et_valeur(commande: Sequence[str], i: int) -> tuple[str, str | None, int]:
+    """Returns the option at ``i``, its value and how many arguments they take.
+
+    Le SDK 0.2.200 écrit `--option=valeur` en un seul argument, les versions
+    précédentes `--option valeur` en deux : les deux formes se lisent.
+    """
+    argument = commande[i]
+    option, egal, valeur = argument.partition("=")
+    if egal and option in _VERS_FICHIER:
+        return option, valeur, 1
+    suivant = commande[i + 1] if i + 1 < len(commande) else None
+    return argument, suivant, 2
+
+
 def deporter_les_valeurs(commande: Sequence[str], dossier: Path) -> list[str]:
     """Returns ``commande`` with its long values replaced by files under ``dossier``."""
     sortie: list[str] = []
     i = 0
     while i < len(commande):
-        option = commande[i]
-        valeur = commande[i + 1] if i + 1 < len(commande) else None
+        option, valeur, pris = _option_et_valeur(commande, i)
         if valeur is not None and _a_deporter(option, valeur):
             nouvelle, extension = _VERS_FICHIER[option]
             fichier = dossier / f"{len(sortie)}{extension}"
             fichier.write_text(valeur, encoding="utf-8")
             sortie += [nouvelle, str(fichier)]
-            i += 2
+            i += pris
         else:
-            sortie.append(option)
+            sortie.append(commande[i])
             i += 1
     return sortie
 
