@@ -148,7 +148,9 @@ async def test_transport_passes_account_and_environment_to_the_launcher(compte: 
 async def test_transport_keeps_the_sdk_command_flags(compte: None) -> None:
     commande = (await _appel(LanceurDouble()))["commande"]
     assert isinstance(commande, list)
-    assert "--input-format" in commande and "--model" in commande
+    # Depuis le SDK 0.2.200, une option peut porter sa valeur : `--model=m`.
+    options = {str(a).partition("=")[0] for a in commande}
+    assert "--input-format" in options and "--model" in options
 
 
 def test_logon_message_never_carries_the_password() -> None:
