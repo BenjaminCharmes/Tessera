@@ -5178,3 +5178,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-22 20:31:28 UTC — [ticket-1112] validateur: fichiers cités joints : backend/src/tessera/coffre_cli.py, backend/tests/test_coffre_cli.py (tronqué)
 - 2026-12-22 20:31:28 UTC — [ticket-1112] validateur: APPROVED — Le diff implémente correctement le refus des valeurs trop courtes. La constante  (20890ms)
 - 2026-12-22 20:31:29 UTC — [ticket-1112] APPROVED après 1 tour(s)
+- 2026-12-22 20:34:00 UTC — [ticket-1112] documentation: 1 fichier(s) (117750ms) — doc-technique : aucune édition proposée
+- 2026-12-22 20:34:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-22 20:34:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
