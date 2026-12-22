@@ -48,6 +48,8 @@ def livraison_interrompue(exc: Exception) -> Livraison:
         arret=arret,
         pr_number=exc.pr_number,
         pr_orpheline=True,
+        # La tête poussée, pour que le watcher puisse merger (ticket-1111).
+        pushed_sha=exc.pushed_sha,
     )
 
 

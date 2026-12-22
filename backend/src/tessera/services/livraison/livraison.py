@@ -41,12 +41,11 @@ _ATTENTE_CI_MAX_S = 2100.0
 
 
 class LivraisonInterrompue(Exception):
-    """Phase 1 failed after the PR was opened; carries its number and cause."""
+    """Phase 1 failed after the PR was opened; carries its number, cause and pushed head."""
 
-    def __init__(self, pr_number: int, cause: Exception) -> None:
+    def __init__(self, pr_number: int, cause: Exception, pushed_sha: str | None = None) -> None:
         super().__init__(f"PR #{pr_number} ouverte, puis {type(cause).__name__}")
-        self.pr_number = pr_number
-        self.cause = cause
+        self.pr_number, self.cause, self.pushed_sha = pr_number, cause, pushed_sha
 
 
 class LivraisonService:
@@ -151,7 +150,8 @@ class LivraisonService:
                 ticket_id, pr_number, branch, tete, tuple(etapes), tuple(durees_ms), resolus
             )
         except Exception as exc:  # noqa: BLE001 — relevée avec le numéro de PR
-            raise LivraisonInterrompue(pr_number, exc) from exc
+            # Le push a précédé la PR : sa tête reste lisible, None sinon (ticket-1111).
+            raise LivraisonInterrompue(pr_number, exc, await sha_pousse(self._git, tete)) from exc
 
     async def livrer_intervention(
         self, branche: str, sha: str, *, controle: ControleDuDiff, titre: str = "supervisor intervention"
