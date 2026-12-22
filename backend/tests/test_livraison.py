@@ -648,6 +648,96 @@ async def test_phase_1_exception_avant_la_pr_n_est_pas_enveloppee(
 
 
 # ------------------------------------------------------------------
+# Une livraison interrompue garde la tête poussée — ticket-1111
+# ------------------------------------------------------------------
+
+_POUSSE = "b2" * 20
+
+
+class _GitQuiLitLaTete(_FauxGit):
+    """Fake git whose remote head of each branch is `_POUSSE`."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.lues: list[str] = []
+
+    async def sha_distant(self, branch: str) -> str:
+        self.lues.append(branch)
+        return _POUSSE
+
+
+async def _apres_ouverture_en_echec(*args: object) -> Livraison:
+    raise TimeoutError("ReadTimeout")
+
+
+async def test_interrupted_phase_1_carries_the_pushed_head(tmp_path: Path) -> None:
+    """An exception after the PR opening keeps the remote head of the branch."""
+    from tessera.services.livraison.livraison import LivraisonInterrompue
+
+    git = _GitQuiLitLaTete()
+    svc, _git, _workflow = _service(tmp_path, "merge", git=git)
+    svc._apres_ouverture = _apres_ouverture_en_echec  # type: ignore[method-assign]
+
+    with pytest.raises(LivraisonInterrompue) as info:
+        await _phase_1(svc)
+
+    assert info.value.pr_number == 7
+    assert isinstance(info.value.cause, TimeoutError)
+    assert info.value.pushed_sha == _POUSSE
+    # La tête lue est celle de la PR, rendue par l'ouverture.
+    assert git.lues == ["ticket-001-x"]
+
+
+async def test_interrupted_phase_1_without_readable_head_has_no_pushed_sha(
+    tmp_path: Path,
+) -> None:
+    """A remote head that cannot be read gives None, as before (ADR-039)."""
+    from tessera.services.livraison.livraison import LivraisonInterrompue
+
+    # `_FauxGit` n'a pas de `sha_distant` : la lecture échoue.
+    svc, _git, _workflow = _service(tmp_path, "merge")
+    svc._apres_ouverture = _apres_ouverture_en_echec  # type: ignore[method-assign]
+
+    with pytest.raises(LivraisonInterrompue) as info:
+        await _phase_1(svc)
+
+    assert info.value.pushed_sha is None
+
+
+def test_interrupted_delivery_copies_pushed_sha_and_stays_orphan() -> None:
+    """livraison_interrompue keeps the pushed head of a LivraisonInterrompue."""
+    from tessera.services.livraison.livraison import LivraisonInterrompue
+    from tessera.services.pipeline.livreur_run import livraison_interrompue
+
+    exc = LivraisonInterrompue(7, TimeoutError("ReadTimeout"), _POUSSE)
+
+    livraison = livraison_interrompue(exc)
+
+    assert livraison.pushed_sha == _POUSSE
+    assert livraison.pr_orpheline is True
+    assert livraison.pr_number == 7
+
+
+def test_interrupted_delivery_from_plain_exception_has_no_pushed_sha() -> None:
+    """An ordinary exception leaves pushed_sha to None."""
+    from tessera.services.pipeline.livreur_run import livraison_interrompue
+
+    livraison = livraison_interrompue(RuntimeError("GitHub injoignable"))
+
+    assert livraison.pushed_sha is None
+    assert livraison.pr_number is None
+
+
+def test_interrupted_delivery_defaults_pushed_sha_to_none() -> None:
+    """LivraisonInterrompue without a pushed head keeps None."""
+    from tessera.services.livraison.livraison import LivraisonInterrompue
+
+    exc = LivraisonInterrompue(7, TimeoutError())
+
+    assert exc.pushed_sha is None
+
+
+# ------------------------------------------------------------------
 # Un merge qui expire relit la PR avant d'arrêter — ticket-713
 # ------------------------------------------------------------------
 

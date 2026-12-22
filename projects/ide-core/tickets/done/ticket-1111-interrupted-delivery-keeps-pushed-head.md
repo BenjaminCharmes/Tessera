@@ -1,14 +1,14 @@
 ---
-id: ticket-1111
-title: "A delivery interrupted after the PR opening still records the pushed head"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
+created: 2026-12-22
 depends_on: []
 estimated_days: 1
-created: 2026-12-22
+id: ticket-1111
+pr_number: 1370
+priority: high
+status: done
+title: A delivery interrupted after the PR opening still records the pushed head
+type: fix
 ---
 
 # ticket-1111 — A delivery interrupted after the PR opening still records the pushed head
