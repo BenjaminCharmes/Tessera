@@ -5154,3 +5154,13 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-21 17:47:28 UTC — [ticket-1109] documentation: 0 fichier(s) (67937ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-21 17:47:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
 - 2026-12-21 17:47:28 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-22 20:11:48 UTC — [ticket-1111] branche ticket-1111-a-delivery-interrupted-after-the-pr-opening-stil
+- 2026-12-22 20:11:53 UTC — [ticket-1111] tour 1 — codeur démarré
+- 2026-12-22 20:13:49 UTC — [ticket-1111] tour 1 — codeur terminé (115047ms)
+- 2026-12-22 20:22:14 UTC — [ticket-1111] testeur: dur�es : ruff 0 s, mypy 22 s, mypy-linux 21 s, pytest 455 s ; impact depuis base : 159 fichier(s) de test
+- 2026-12-22 20:22:43 UTC — [ticket-1111] securite: PASS — Le diff reprend sur le chemin d'exception la même lecture de la tête distante qu (28062ms)
+- 2026-12-22 20:22:48 UTC — [ticket-1111] tour 1 — reviewer démarré
+- 2026-12-22 20:23:17 UTC — [ticket-1111] tour 1 — reviewer terminé (28687ms)
+- 2026-12-22 20:24:58 UTC — [ticket-1111] validateur: fichiers cités joints : backend/src/tessera/services/livraison/livraison.py (tronqué) ; non joints (budget épuisé) : backend/src/tessera/services/pipeline/livreur_run.py, backend/tests/test_livraison.py
+- 2026-12-22 20:24:58 UTC — [ticket-1111] validateur: APPROVED — Les cinq critères sont satisfaits. `LivraisonInterrompue` reçoit et garde `pushe (130015ms)
+- 2026-12-22 20:24:59 UTC — [ticket-1111] APPROVED après 1 tour(s)
