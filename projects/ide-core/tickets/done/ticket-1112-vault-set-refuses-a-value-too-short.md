@@ -4,7 +4,7 @@ created: 2026-12-22
 depends_on: []
 estimated_days: 1
 id: ticket-1112
-pr_number: null
+pr_number: 1371
 priority: medium
 status: done
 title: The vault refuses to store a secret shorter than eight characters
