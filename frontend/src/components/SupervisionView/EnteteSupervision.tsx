@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { BAND } from "../../design/layout";
-import RegionTitle from "../../design/RegionTitle";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import StatusPill from "../../design/ui/StatusPill";
 import type { EntreeMenuFermer } from "./MenuFermer";
 import MenuFermer from "./MenuFermer";
@@ -31,16 +30,13 @@ export default function EnteteSupervision({
 }: EnteteSupervisionProps) {
   const totalClos = entrees.find((e) => e.issue === null)?.count ?? 0;
   return (
-    <div className={`${BAND} justify-between border-b border-zinc-800 px-3`}>
-      <RegionTitle>Supervision</RegionTitle>
-      <div className="flex items-center gap-3">
-        {selecteur}
-        {totalClos > 0 && <MenuFermer entrees={entrees} onFermer={onFermer} />}
-        <StatusPill
-          etat={!connecte ? "attention" : nombreDeRuns > 0 ? "en-cours" : "neutre"}
-          libelle={connecte ? etiquette(nombreDeRuns) : "hors ligne"}
-        />
-      </div>
-    </div>
+    <EnTeteDeVue titre="Supervision">
+      {selecteur}
+      {totalClos > 0 && <MenuFermer entrees={entrees} onFermer={onFermer} />}
+      <StatusPill
+        etat={!connecte ? "attention" : nombreDeRuns > 0 ? "en-cours" : "neutre"}
+        libelle={connecte ? etiquette(nombreDeRuns) : "hors ligne"}
+      />
+    </EnTeteDeVue>
   );
 }

@@ -1,6 +1,5 @@
 import { useMemo } from "react";
-import { BAND } from "../../design/layout";
-import RegionTitle from "../../design/RegionTitle";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { IconCross } from "../../design/icons";
 import Button from "../../design/ui/Button";
 import StatusPill from "../../design/ui/StatusPill";
@@ -94,11 +93,7 @@ export default function KanbanView({
 
   return (
     <div className="h-full flex flex-col bg-zinc-900">
-      <div className={`${BAND} border-b border-zinc-700 px-4`}>
-        <RegionTitle>
-          Tableau des tickets
-        </RegionTitle>
-      </div>
+      <EnTeteDeVue titre="Tableau des tickets" />
       {!!(onToggleQueue ?? onRunQueue ?? onClearQueue) && (
         <QueueBar
           selection={selection}
@@ -129,7 +124,12 @@ export default function KanbanView({
           </span>
         </div>
       )}
-      <div className="flex-1 flex overflow-x-auto overflow-y-hidden">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Colonnes du tableau"
+        className="flex-1 flex overflow-x-auto overflow-y-hidden focus-violet"
+      >
         {KANBAN_STATUSES.map((status) => (
           <KanbanColumn
             key={status}
@@ -162,13 +162,13 @@ export default function KanbanView({
             {unreadable.map((u) => (
               <li
                 key={u.file_path}
-                className="text-xs text-zinc-500"
+                className="text-xs text-zinc-400"
                 title={u.error}
                 data-testid="kanban-unreadable-item"
               >
                 <IconCross size={10} className="mr-1 inline text-red-500" />
                 <span className="font-mono">{u.file_path.split(/[\\/]/).pop()}</span>
-                <span className="ml-2 text-zinc-600">— {u.error}</span>
+                <span className="ml-2 text-zinc-400">· {u.error}</span>
               </li>
             ))}
           </ul>

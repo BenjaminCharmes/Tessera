@@ -1,16 +1,19 @@
 """Housekeeping report — ticket-913.
 
 Couverture : tri des fichiers de memory/, ADR citées ou non, plus vieille ligne
-du journal, tickets bloqués selon l'âge, script en ligne de commande.
+du journal, tickets bloqués selon l'âge, script en ligne de commande, élagage
+des dossiers lourds pendant le parcours (ticket-1099).
 """
 import os
 import subprocess
 import sys
+from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
+from tessera.services.projets import releve_menage as module
 from tessera.services.projets.releve_menage import releve_menage
 
 _SCRIPTS = Path(__file__).resolve().parent.parent.parent / "scripts"
@@ -81,3 +84,41 @@ def test_script_runs_on_a_temporary_folder(racine: Path, capsys: pytest.CaptureF
 
 def test_script_rejects_missing_folder(tmp_path: Path) -> None:
     assert main(["--racine", str(tmp_path / "absent")]) == 2
+
+
+def test_citation_inside_node_modules_is_ignored(racine: Path) -> None:
+    _ecrire(racine / "demo" / "node_modules" / "paquet" / "index.ts", "// ADR-001\n")
+    assert "ADR-001 — cited by no other file" in releve_menage(racine, 30)
+
+
+def test_walk_never_enters_ignored_folders(racine: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    projet = racine / "demo"
+    _ecrire(projet / "node_modules" / "paquet" / "index.ts", "// ADR-001\n")
+    _ecrire(projet / ".next" / "cache.json", "{}")
+    vrai_walk = os.walk
+    vrai_lire = module._lire
+    parcourus: list[Path] = []
+    lus: list[Path] = []
+
+    def walk_espion(top: Path, followlinks: bool = False) -> Iterator[tuple[str, list[str], list[str]]]:
+        for entree in vrai_walk(top, followlinks=followlinks):
+            parcourus.append(Path(entree[0]))
+            yield entree
+
+    def lire_espion(chemin: Path) -> str:
+        lus.append(chemin)
+        return vrai_lire(chemin)
+
+    monkeypatch.setattr(os, "walk", walk_espion)
+    monkeypatch.setattr(module, "_lire", lire_espion)
+    fichiers = module._fichiers_du_projet(projet)
+    module.adr_et_orphelines(projet)
+    ignores = {"node_modules", ".next"}
+    for chemin in [*parcourus, *fichiers, *lus]:
+        assert not ignores.intersection(chemin.relative_to(projet).parts), chemin
+    assert projet / "CLAUDE.md" in fichiers
+
+
+def test_new_heavy_folders_are_ignored() -> None:
+    attendus = {".next", ".mypy_cache", ".pytest_cache", ".ruff_cache", "build", "target"}
+    assert attendus <= module._DOSSIERS_IGNORES

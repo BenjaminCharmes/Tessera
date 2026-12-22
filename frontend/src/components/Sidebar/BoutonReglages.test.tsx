@@ -27,6 +27,17 @@ describe("BoutonReglages", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
+  it("moves_focus_into_the_dialog_and_back_on_escape", async () => {
+    render(<BoutonReglages />);
+    const bouton = screen.getByRole("button", { name: "Réglages" });
+    await userEvent.click(bouton);
+    const dialogue = await screen.findByRole("dialog", { name: "Réglages globaux" });
+    expect(dialogue).toContainElement(document.activeElement as HTMLElement);
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(bouton).toHaveFocus();
+  });
+
   it("closes_on_a_click_outside", async () => {
     render(
       <div>

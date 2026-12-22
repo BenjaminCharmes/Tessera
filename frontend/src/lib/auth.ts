@@ -86,11 +86,26 @@ export async function jetonDeSession(): Promise<string> {
   return jeton;
 }
 
+/**
+ * Évènement de `window` émis quand un jeton est saisi (ticket-1086) : les vues
+ * dont une lecture a échoué en 401 relisent aussitôt, sans attendre leur tick.
+ */
+export const EVENEMENT_JETON_SAISI = "tessera:jeton-saisi";
+
 /** Jeton saisi à la main : rangé en `sessionStorage`, servi à la requête suivante. */
 export function saisirJeton(jeton: string): void {
   const propre = jeton.trim();
   enMemoire = propre;
-  if (propre) ecrireStockage(propre);
+  if (!propre) return;
+  ecrireStockage(propre);
+  window.dispatchEvent(new Event(EVENEMENT_JETON_SAISI));
+}
+
+/** Appelle `rappel` à chaque jeton saisi ; rend la fonction qui retire l'écouteur. */
+export function ecouterJetonSaisi(rappel: () => void): () => void {
+  const ecouteur = (): void => rappel();
+  window.addEventListener(EVENEMENT_JETON_SAISI, ecouteur);
+  return () => window.removeEventListener(EVENEMENT_JETON_SAISI, ecouteur);
 }
 
 /** Oublie le jeton en mémoire et dans les stockages (jeton périmé, tests). */

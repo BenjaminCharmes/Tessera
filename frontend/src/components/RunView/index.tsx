@@ -1,5 +1,4 @@
-import RegionTitle from "../../design/RegionTitle";
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import LienTicket from "../../design/ui/LienTicket";
 import PipelineSummary from "../AgentPanel/PipelineSummary";
 import { resumeDuCout } from "../../lib/budget";
@@ -27,8 +26,7 @@ export default function RunView({ stream, projectId }: RunViewProps) {
 
   return (
     <div className="flex h-full flex-col bg-zinc-900">
-      <div className={`${BAND} justify-between gap-3 border-b border-zinc-700 px-4`}>
-        <RegionTitle>Run en cours</RegionTitle>
+      <EnTeteDeVue titre="Run en cours">
         <div className="flex items-center gap-3 text-mini text-zinc-400">
           {queue && (
             <span className="text-zinc-300">
@@ -36,7 +34,7 @@ export default function RunView({ stream, projectId }: RunViewProps) {
             </span>
           )}
           {stream.ticketId && (
-            <span className="font-mono text-zinc-500">
+            <span className="font-mono text-zinc-400">
               <LienTicket projectId={projectId ?? null} ticketId={stream.ticketId} />
             </span>
           )}
@@ -58,11 +56,11 @@ export default function RunView({ stream, projectId }: RunViewProps) {
             />
           )}
         </div>
-      </div>
+      </EnTeteDeVue>
 
       <div className="min-h-0 flex-1 overflow-y-auto py-3">
         {entries.length === 0 && (
-          <p className="px-4 text-xs text-zinc-500">
+          <p className="px-4 text-xs text-zinc-400">
             Le run démarre : la branche se crée et le premier agent se prépare.
           </p>
         )}

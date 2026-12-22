@@ -23,7 +23,7 @@ export default function BaieDeServeurs({ services }: BaieDeServeursProps) {
 
   return (
     <AvecInfobulle
-      label={adresse ? `Services — ouvrir ${adresse}` : "Services"}
+      label={adresse ? `Services · ouvrir ${adresse}` : "Services"}
       className="block"
       onActiver={
         adresse
@@ -35,7 +35,7 @@ export default function BaieDeServeurs({ services }: BaieDeServeursProps) {
           {services.services.map((s) => (
             <li key={s.nom}>
               {s.nom}{" "}
-              <span className="text-zinc-400">— {libelleDeLEtat(s)}</span>
+              <span className="text-zinc-400">· {libelleDeLEtat(s)}</span>
             </li>
           ))}
         </ul>

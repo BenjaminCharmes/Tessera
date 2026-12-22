@@ -50,19 +50,23 @@ export default function RecentRuns({
   vide = "Aucun run sur la période.",
 }: RecentRunsProps) {
   if (runs.length === 0) {
-    return <p className="text-xs text-zinc-500">{vide}</p>;
+    return <p className="text-xs text-zinc-400">{vide}</p>;
   }
-  const th = "px-2 py-1.5 text-left font-normal text-zinc-500";
+  const th = "px-2 py-1.5 text-left font-normal text-zinc-400";
   const td = "px-2 py-1.5";
   return (
-    <div className="overflow-x-auto">
+    <div
+      tabIndex={0}
+      aria-label="Tableau des runs récents (défilant)"
+      className="overflow-x-auto focus-violet"
+    >
       <table className="w-full text-xs">
         <thead className="border-b border-zinc-800 text-mini">
           <tr>
             <th className={th}>Début</th>
             {showProject && <th className={th}>Projet</th>}
             <th className={th}>Ticket</th>
-            <th className={`${th} text-right`}>Tokens entrants / sortants</th>
+            <th className={`${th} text-right`}>Jetons entrants / sortants</th>
             <th className={`${th} text-right`}>Coût</th>
             <th className={`${th} text-right`}>Durée</th>
             <th className={th}>Résultat</th>

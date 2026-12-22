@@ -23,7 +23,7 @@ interface ColonneAToiProps {
 function Groupe({ titre, enfants }: { titre: string; enfants: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <h4 className="text-micro uppercase tracking-wide text-zinc-500">{titre}</h4>
+      <h3 className="text-mini uppercase tracking-wide text-zinc-400">{titre}</h3>
       {enfants}
     </div>
   );
@@ -53,10 +53,10 @@ function CarteQuestion({ question, maintenant, onAnswer }: CarteQuestionProps) {
 
   return (
     <li className="rounded-md border border-amber-900/60 bg-amber-950/30 p-2">
-      <p className="text-micro text-zinc-400">{question.projet}</p>
+      <p className="text-mini text-zinc-400">{question.projet}</p>
       <p className="text-xs text-amber-100">{question.question}</p>
       {attente && (
-        <p className="mt-1 text-micro text-amber-600" data-testid="compte-a-rebours">
+        <p className="mt-1 text-mini text-amber-600" data-testid="compte-a-rebours">
           {attente}
         </p>
       )}
@@ -104,10 +104,10 @@ export default function ColonneAToi({ contenu, maintenant, onAnswer, son }: Colo
       className="flex flex-col gap-3 rounded-lg border border-zinc-800 bg-zinc-900 p-3"
     >
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-corps font-semibold text-zinc-200">À toi</h3>
+        <h2 className="text-corps font-semibold text-zinc-200">À toi</h2>
         <InterrupteurSon son={son} />
       </div>
-      {vide && <p className="text-micro text-zinc-500">Rien n'attend ta réponse.</p>}
+      {vide && <p className="text-mini text-zinc-400">Rien n'attend ta réponse.</p>}
       {questions.length > 0 && (
         <Groupe
           titre="Questions"
@@ -158,7 +158,7 @@ export default function ColonneAToi({ contenu, maintenant, onAnswer, son }: Colo
               {lecons.map(({ projet, nombre }) => (
                 <li key={projet} className="flex flex-col text-xs text-zinc-300">
                   <span>{projet}</span>
-                  <span className="text-micro text-zinc-500">
+                  <span className="text-mini text-zinc-400">
                     {`${nombre} ${nombre > 1 ? "leçons" : "leçon"} à valider`} · memory/lecons.md
                   </span>
                 </li>

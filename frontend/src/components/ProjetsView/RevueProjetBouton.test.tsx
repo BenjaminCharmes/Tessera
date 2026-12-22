@@ -43,8 +43,8 @@ describe("RevueProjetBouton", () => {
   it("shows the estimated cost and the cap before the confirmation", async () => {
     render(<RevueProjetBouton projet={projet()} onLancee={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", OUVRIR));
-    expect(await screen.findByText(/Coût estimé/)).toHaveTextContent("3.00 $");
-    expect(screen.getByText(/Plafond de la revue/)).toHaveTextContent("3.00 $");
+    expect(await screen.findByText(/Coût estimé/)).toHaveTextContent("3,00 $");
+    expect(screen.getByText(/Plafond de la revue/)).toHaveTextContent("3,00 $");
     expect(run).not.toHaveBeenCalled();
   });
 
@@ -52,7 +52,7 @@ describe("RevueProjetBouton", () => {
     limits.mockResolvedValue({ run_max_budget_usd: 1.5, llm_max_budget_usd: 1 });
     render(<RevueProjetBouton projet={projet()} onLancee={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", OUVRIR));
-    expect(await screen.findByText(/Coût estimé/)).toHaveTextContent("1.50 $");
+    expect(await screen.findByText(/Coût estimé/)).toHaveTextContent("1,50 $");
   });
 
   it("starts a review run once the user confirms", async () => {

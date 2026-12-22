@@ -41,6 +41,18 @@ function Branchee({ ouvrir }: { ouvrir: (id: string) => void }) {
 describe("Cloche", () => {
   beforeEach(() => window.localStorage.clear());
 
+  it("moves_focus_into_the_dialog_and_back_on_escape", async () => {
+    render(<Cloche cloche={donnees()} />);
+    const bouton = screen.getByRole("button", { name: "Notifications" });
+    await userEvent.click(bouton);
+    const dialogue = screen.getByRole("dialog", { name: "Notifications" });
+    expect(dialogue).toContainElement(document.activeElement as HTMLElement);
+    expect(document.activeElement).not.toBe(dialogue);
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(bouton).toHaveFocus();
+  });
+
   it("opens the rituels panel when a ritual entry is clicked", async () => {
     const maintenant = new Date();
     ecrireHistorique(

@@ -40,7 +40,7 @@ export function libelleDeLEtat(service: ServiceActif): string {
     case "en-cours":
       return "en cours";
     case "echoue":
-      return `arrêté — code ${codeDeSortieLisible(service.code_de_sortie ?? 0)}`;
+      return `arrêté · code ${codeDeSortieLisible(service.code_de_sortie ?? 0)}`;
     case "jamais-lance":
       return "pas lancé par l'IDE";
     default:

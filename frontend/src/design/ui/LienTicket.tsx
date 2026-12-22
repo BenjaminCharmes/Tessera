@@ -46,7 +46,7 @@ export default function LienTicket({
         {ticketId}
       </button>
       {introuvable ? (
-        <span role="status" className="ml-2 text-micro text-amber-300">
+        <span role="status" className="ml-2 text-mini text-amber-300">
           Ticket introuvable
         </span>
       ) : null}

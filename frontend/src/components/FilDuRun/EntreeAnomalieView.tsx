@@ -21,7 +21,7 @@ export default function EntreeAnomalieView({ entry }: EntreeAnomalieViewProps) {
         <span className="font-semibold text-amber-300">ANOMALIE</span>
         <span className="text-amber-300">{libelleDeRegle(entry.regle)}</span>
       </div>
-      <p className="px-3 py-2 text-xs text-amber-200">{entry.message}</p>
+      <p className="max-w-[75ch] px-3 py-2 text-xs text-amber-200">{entry.message}</p>
     </div>
   );
 }

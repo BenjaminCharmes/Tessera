@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { ecouterJetonSaisi } from "../lib/auth";
 import { lireInterruptions, lireRituels, marquerFait, reporterRituel } from "../lib/apiRituels";
 import type { Interruption, ListeRituels, Rituel } from "../lib/apiRituels";
 import { usePolling } from "./usePolling";
@@ -18,6 +19,8 @@ export interface UseRituelsResult {
   synchro?: ListeRituels["synchro"];
   fait: (id: string) => Promise<void>;
   reporter: (id: string) => Promise<void>;
+  /** Relit les rituels tout de suite : le « Réessayer » de la vue (ticket-1085). */
+  relire: () => Promise<void>;
 }
 
 const VIDE: ListeRituels = { rituels: [], erreur: null, synchro: "github" };
@@ -46,6 +49,8 @@ export function useRituels(): UseRituelsResult {
   }, []);
 
   usePolling(() => void lire(), { cadenceMs: CADENCE_MS, immediat: true });
+  // Un jeton saisi relit tout de suite, sans attendre les cinq minutes (ticket-1086).
+  useEffect(() => ecouterJetonSaisi(() => void lire()), [lire]);
 
   const agir = useCallback(
     async (action: (id: string) => Promise<void>, id: string) => {
@@ -68,5 +73,6 @@ export function useRituels(): UseRituelsResult {
     synchro: liste.synchro,
     fait: (id) => agir(marquerFait, id),
     reporter: (id) => agir(reporterRituel, id),
+    relire: lire,
   };
 }

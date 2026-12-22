@@ -7,6 +7,11 @@ import type { SidebarPanel } from "./panels";
 import type { DonneesDeLaCloche } from "../../hooks/useNotificationsSysteme";
 import { reglagesParDefaut } from "../../lib/reglagesNotifications";
 
+function boutonsDuNav(): HTMLElement[] {
+  const nav = screen.getByRole("navigation", { name: "Navigation principale" });
+  return within(nav).getAllByRole("button");
+}
+
 describe("NavRail", () => {
   it("affiche le nom du produit dans la zone d'identite", () => {
     render(<NavRail activePanel="projects" onChangePanel={() => {}} />);
@@ -23,20 +28,23 @@ describe("NavRail", () => {
 
   it("rend les dix destinations sans regression", () => {
     render(<NavRail activePanel="projects" onChangePanel={() => {}} />);
-    const tabs = screen.getAllByRole("tab");
-    expect(tabs).toHaveLength(10);
+    const boutons = boutonsDuNav();
+    expect(boutons).toHaveLength(10);
+    expect(boutons.filter((b) => b.getAttribute("aria-current") === "page")).toHaveLength(1);
+    expect(screen.queryByRole("tablist", { name: "Navigation principale" })).toBeNull();
+    expect(screen.queryAllByRole("tab")).toHaveLength(0);
   });
 
   it("place En cours juste apres Projets", () => {
     render(<NavRail activePanel="projects" onChangePanel={() => {}} />);
-    const noms = screen.getAllByRole("tab").map((t) => t.textContent);
+    const noms = boutonsDuNav().map((t) => t.textContent);
     expect(noms[0]).toMatch(/Projets/);
     expect(noms[1]).toMatch(/En cours/);
   });
 
   it("ordonne les dix destinations par groupe", () => {
     render(<NavRail activePanel="projects" onChangePanel={() => {}} />);
-    const noms = screen.getAllByRole("tab").map((t) => t.textContent ?? "");
+    const noms = boutonsDuNav().map((t) => t.textContent ?? "");
     const attendu = [
       "Projets",
       "En cours",
@@ -64,10 +72,10 @@ describe("NavRail", () => {
     ];
     for (const [titre, premier, dernier] of groupes) {
       const intitule = screen.getByText(titre);
-      expect(ordre(intitule, screen.getByRole("tab", { name: premier }))).toBe(
+      expect(ordre(intitule, screen.getByRole("button", { name: premier }))).toBe(
         true,
       );
-      expect(ordre(intitule, screen.getByRole("tab", { name: dernier }))).toBe(
+      expect(ordre(intitule, screen.getByRole("button", { name: dernier }))).toBe(
         true,
       );
     }
@@ -87,11 +95,11 @@ describe("NavRail", () => {
 
   it("marque la destination active par aria-current", () => {
     render(<NavRail activePanel="files" onChangePanel={() => {}} />);
-    expect(screen.getByRole("tab", { name: /Fichiers/ })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /Fichiers/ })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    expect(screen.getByRole("tab", { name: /Tickets/ })).not.toHaveAttribute(
+    expect(screen.getByRole("button", { name: /Tickets/ })).not.toHaveAttribute(
       "aria-current",
     );
   });
@@ -99,7 +107,7 @@ describe("NavRail", () => {
   it("remonte la destination En cours", async () => {
     const onChangePanel = vi.fn();
     render(<NavRail activePanel="projects" onChangePanel={onChangePanel} />);
-    await userEvent.click(screen.getByRole("tab", { name: /En cours/ }));
+    await userEvent.click(screen.getByRole("button", { name: /En cours/ }));
     expect(onChangePanel).toHaveBeenCalledWith<[SidebarPanel]>("running");
   });
 
@@ -120,7 +128,7 @@ describe("NavRail", () => {
 
   it("propose une entree Chat", () => {
     render(<NavRail activePanel="projects" onChangePanel={() => {}} />);
-    expect(screen.getByRole("tab", { name: /Chat/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Chat/ })).toBeInTheDocument();
   });
 
   it("affiche un libelle visible pour chaque destination", () => {
@@ -145,11 +153,11 @@ describe("NavRail", () => {
   it("signale la destination courante aux lecteurs d'ecran", () => {
     render(<NavRail activePanel="history" onChangePanel={() => {}} />);
 
-    const courant = screen.getByRole("tab", { name: /Historique/ });
-    expect(courant).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tab", { name: /Projets/ })).toHaveAttribute(
-      "aria-selected",
-      "false",
+    const courant = screen.getByRole("button", { name: /Historique/ });
+    expect(courant).toHaveAttribute("aria-current", "page");
+    expect(courant).not.toHaveAttribute("aria-selected");
+    expect(screen.getByRole("button", { name: /Projets/ })).not.toHaveAttribute(
+      "aria-current",
     );
   });
 
@@ -157,7 +165,7 @@ describe("NavRail", () => {
     const onChangePanel = vi.fn();
     render(<NavRail activePanel="projects" onChangePanel={onChangePanel} />);
 
-    await userEvent.click(screen.getByRole("tab", { name: /Agents/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Agents/ }));
 
     expect(onChangePanel).toHaveBeenCalledWith<[SidebarPanel]>("agents");
   });
@@ -232,15 +240,15 @@ describe("NavRail — la cloche porte aussi le réglage global des notifications
     vi.restoreAllMocks();
   });
 
-  it("renders_the_settings_button_below_the_bell_outside_the_tablist", () => {
+  it("renders_the_settings_button_below_the_bell_outside_the_nav", () => {
     // Ticket-810 : le bouton retiré par le ticket-779 revient, pour les réglages globaux.
     render(<NavRail activePanel="projects" onChangePanel={() => {}} notifications={notifications} cloche={cloche} />);
 
     const reglages = screen.getByRole("button", { name: "Réglages" });
     const cloc = screen.getByRole("button", { name: "Notifications" });
     expect(cloc.compareDocumentPosition(reglages) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole("tablist", { name: "Navigation principale" })).not.toContainElement(reglages);
-    expect(screen.getAllByRole("tab")).toHaveLength(10);
+    expect(screen.getByRole("navigation", { name: "Navigation principale" })).not.toContainElement(reglages);
+    expect(boutonsDuNav()).toHaveLength(10);
   });
 
   it("shows the global switch at the top of the bell's Réglages tab", async () => {
@@ -285,7 +293,7 @@ describe("NavRail — la cloche porte aussi le réglage global des notifications
 
     expect(screen.getByRole("button", { name: "Notifications, 4 non lues" })).toBeInTheDocument();
     expect(screen.getByText("4")).toBeInTheDocument();
-    expect(screen.getAllByRole("tab")).toHaveLength(10);
+    expect(boutonsDuNav()).toHaveLength(10);
   });
 
   it("shows no bell without notification data", () => {
@@ -295,13 +303,13 @@ describe("NavRail — la cloche porte aussi le réglage global des notifications
 
   it("montre sur Rituels le nombre de rituels en retard", () => {
     render(<NavRail activePanel="projects" onChangePanel={() => {}} rituelsEnRetard={2} />);
-    const onglet = screen.getByRole("tab", { name: /Rituels/ });
+    const onglet = screen.getByRole("button", { name: /Rituels/ });
     expect(within(onglet).getByText("2")).toBeInTheDocument();
   });
 
   it("n'affiche aucune pastille sur Rituels quand rien n'est en retard", () => {
     render(<NavRail activePanel="projects" onChangePanel={() => {}} rituelsEnRetard={0} />);
-    const onglet = screen.getByRole("tab", { name: /Rituels/ });
+    const onglet = screen.getByRole("button", { name: /Rituels/ });
     expect(within(onglet).queryByText("0")).not.toBeInTheDocument();
     expect(onglet.querySelector("span[title]")).toBeNull();
   });

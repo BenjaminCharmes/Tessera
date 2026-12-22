@@ -119,7 +119,7 @@ export default function LancerFile({
 
   if (ajout && n <= 0 && projet.tickets.todo > 0) {
     return (
-      <span role="status" className="text-micro text-zinc-400">
+      <span role="status" className="text-mini text-zinc-400">
         Tout est dans la file
       </span>
     );

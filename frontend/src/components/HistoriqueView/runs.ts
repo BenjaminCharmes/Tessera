@@ -1,5 +1,5 @@
 import type { EtatPastille } from "../../design/ui/StatusPill";
-import { formatDurationMs } from "../../lib/format";
+import { formatDurationMs, VALEUR_ABSENTE } from "../../lib/format";
 import type { PipelineRun } from "../../types/api";
 
 /** Where a run stands, from the point of view of the History tab. */
@@ -88,7 +88,7 @@ export function pastilleDuRun(run: PipelineRun): EtatPastille {
 }
 
 export function libelleDesTours(rounds: number | null): string {
-  if (rounds === null) return "—";
+  if (rounds === null) return VALEUR_ABSENTE;
   return `${rounds} tour${rounds > 1 ? "s" : ""}`;
 }
 
@@ -131,7 +131,7 @@ export function runAffiche(
 export function formatDuree(run: PipelineRun): string {
   if (run.finished_at === null) return "En cours…";
   // Un run interrompu est resté ouvert des heures : sa durée ne dit rien.
-  if (estInterrompu(run)) return "—";
+  if (estInterrompu(run)) return VALEUR_ABSENTE;
   const ms = new Date(run.finished_at).getTime() - new Date(run.started_at).getTime();
   return formatDurationMs(ms, "run");
 }

@@ -139,6 +139,18 @@ def test_only_long_json_and_prompts_move_to_files(tmp_path: Path) -> None:
     assert fichier.read_text(encoding="utf-8") == long_json
 
 
+def test_values_joined_with_equals_also_move_to_files(tmp_path: Path) -> None:
+    # Le SDK 0.2.200 écrit `--system-prompt=<prompt>` en un seul argument.
+    prompt = "règle = détail " * 40
+    commande = ["cli", "--system-prompt=court", f"--system-prompt={prompt}",
+                "--model=m", "--verbose"]
+    sortie = deporter_les_valeurs(commande, tmp_path)
+    assert sortie[:2] == ["cli", "--system-prompt=court"]
+    assert sortie[-2:] == ["--model=m", "--verbose"]
+    fichier = Path(sortie[sortie.index("--system-prompt-file") + 1])
+    assert fichier.read_text(encoding="utf-8") == prompt
+
+
 class LanceurQuiReussit(LanceurEspion):
     """Starts a fake process; records the call files that exist at launch."""
 

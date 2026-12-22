@@ -131,8 +131,10 @@ describe("PanneauUsage", () => {
       />,
     );
 
-    expect(await screen.findByText("$1.50")).toBeInTheDocument();
-    expect(screen.getByText("$10.00")).toBeInTheDocument();
+    expect(await screen.findByText("1,50 $")).toBeInTheDocument();
+    expect(screen.getByText("10,00 $")).toBeInTheDocument();
+    expect(screen.getByText("Par appel")).toBeInTheDocument();
+    expect(screen.queryByText("Global")).toBeNull();
   });
 });
 

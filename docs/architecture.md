@@ -639,6 +639,8 @@ Le frontend centralise les composants visuels dans `frontend/src/design/ui/`, po
 
 Les trois sélecteurs de vue du frontend (Historique, Fichiers, Agents) utilisent `ViewSwitcher`, éliminant les copies locales et garantissant la cohérence visuelle.
 
+Le composant `Erreur` humanise les messages d'erreur bruts en phrases lisibles — `API 500: boom` devient « Le backend de Tessera a répondu une erreur (500). Réessaie dans un instant. » — via la fonction `messageLisible` (ticket-1085). Les trois vues principales (Projets, En cours, Rituels) utilisent ce composant, éliminant les duplications et garantissant une expérience d'erreur cohérente.
+
 ### Limite de silence des agents (ticket-381)
 
 Un processus d'agent qui n'émet aucun message pendant plus de `AGENT_SILENCE_MAX_S` secondes (défaut : 1200 s, soit 20 min) est interrompu.
@@ -867,6 +869,21 @@ Cette vérification est une optimisation (ticket-413) : elle évite de dépenser
 
 L'enregistrement du pipeline écrit « testeur: délai dépassé, suite relancée » dans le `pipeline-log.md` à chaque relance.
 
+**Cas 4 : Lanceur refusé par Smart App Control** (`refus_du_poste=True`, ticket-1083)
+- Smart App Control refuse l'exécutable `python.exe` d'un `.venv`, même après la réparation du venv (ticket-948)
+- Cet échec relève du poste, pas du code : renvoyer le codeur ne corrige rien
+- Le run se termine en `blocked` dès le premier tour sans appel au codeur et sans consommation de tour
+- La raison journalisée nomme Smart App Control et la commande refusée
+- Exemple : `testeur: lanceur refusé par Smart App Control sur l'étape \`uv run pytest\` (poste, pas le code)`
+
+**Cas 5 : Délais de tests hors du diff, même à la relance seule** (`delais_hors_diff=True`, ticket-1103)
+- Des tests expirés dans des fichiers que le run n'a pas modifiés (typage lent partagé, composant rendu plus lent par un changement ailleurs…)
+- Relancés seuls, ils restent rouges : le phénomène persiste
+- Cet échec relève du poste (charge, veille, ressources), pas du code
+- Le run se termine en `blocked` sans nouvel appel au codeur et sans consommation de tour
+- La raison journalisée nomme les fichiers restés rouges
+- Exemple : `testeur: délais de tests dépassés hors du diff, restés rouges à la relance seule : src/play-screen.test.tsx, src/StatsView/RecentRunsCard.test.tsx (machine, pas le code)`
+
 
 #### Destruction d'arbres de processus à l'expiration (ticket-507)
 
@@ -896,6 +913,21 @@ Quand une suite de tests dépasse son délai `test_timeout_s`, le résultat ne d
 Exemple d'affichage au journal : `testeur: délai dépassé (420 s) — install 6 s, lint 28 s, …, check:build coupé après 190 s`.
 
 Chaque `EtapeTest` porte un champ `duree_ms` renseigné pendant l'exécution.
+
+
+#### Refus du lanceur par Smart App Control (ticket-1083)
+
+Quand Smart App Control refuse le lanceur `python.exe` d'un `.venv`, même après la réparation du venv (ticket-948), `test_runner.py` pose `refus_du_poste=True` sur le résultat de test. Cette condition est distincte d'une commande introuvable (ticket-157) : c'est le poste qui refuse, pas le code qui manque une dépendance.
+
+Le pipeline reconnaît cette situation via `refuse_par_sac`, qui vérifie le motif de refus (code d'erreur Windows 4551 et `.venv` dans le chemin). Quand ce refus est détecté et que l'étape s'est déclarée non démarrée (`demarree=False`), le run se termine immédiatement en `blocked` sans appel au codeur.
+
+Le module `arret_poste.py` contient `finish_environment_refused`, qui :
+1. Met le ticket en `blocked`
+2. Crée un commit non approuvé avec message de travail
+3. Émet les événements `ERROR` et `PIPELINE_DONE` avec raison `test_environment_refused`
+4. Journalise : `testeur: lanceur refusé par Smart App Control sur l'étape \`<commande>\` (poste, pas le code)`
+
+En mode `reprise` (relance après correction), le refus rend `False` au lieu de terminer le run : seule la première exécution du testeur le termine.
 
 ### Audit de sécurité
 
@@ -999,6 +1031,15 @@ Dans les journaux de pipeline, l'entrée est marquée comme dossier : « `design
 #### Validation par schéma JSON
 
 Le validateur retourne son jugement validé par un schéma JSON (draft-07, ADR-061). Le fournisseur reçoit `schema=VALIDATOR_SCHEMA`, et le validateur lit directement `result.structured` sans passer par `extract_json`. Une sortie structurée absente ou sans champ `criteria` requis provoque un refus fermé.
+
+#### Rejeu du validateur sur contradiction (ticket-1102)
+
+Quand la sortie structurée du validateur se contredit, l'IDE lui repose la question une seule fois, pour qu'un tour de revue ne soit pas brûlé par une réponse mal remplie. Deux formes de contradiction sont détectées sans interprétation du fond :
+
+- un critère envoyé qui ne revient pas jugé (`note: "non jugé par le validateur"`) alors que d'autres critères sont jugés ;
+- un critère `passed: false` dont la note commence par un mot d'accord fermé (`satisfait`, `conforme`, `vérifié`, `respecté`, `ok`).
+
+La détection vit dans un module séparé (`services/verdicts/validator_contradiction.py`), fonction pure. Le texte ne donne jamais un verdict : la contradiction ne déclenche qu'une seconde question au provider, suivi du même chemin de lecture. La deuxième réponse est définitive — contradictoire à son tour, elle refuse sans troisième appel (ADR-098, ADR-061). Une ligne du journal du run indique les critères rejugés.
 
 ### Feedback du reviewer au codeur (ticket-474, ADR-009)
 
@@ -1583,7 +1624,9 @@ Quand le statut `mergeable` d'une PR n'est pas encore calculé par GitHub (valeu
 
 Sur un projet déclarant `merge_without_ci: true` (merge sans attendre la CI), le pipeline évite les conflits de rebase en file.
 
-Quand le projet est configuré pour fusionner sans CI, la file **attend le merge** du ticket courant avant de lancer le ticket suivant, indépendamment de ses dépendances déclarées. Un plafond `ATTENTE_MERGE_MAX_S` (600 secondes par défaut) prévient une attente infinie : au-delà de ce délai, le ticket suivant démarre et le fichier de log enregistre l'abandon.
+Quand le projet est configuré pour fusionner sans CI, la file **attend le merge** du ticket courant avant de lancer le ticket suivant, indépendamment de ses dépendances déclarées. Un plafond `ATTENTE_MERGE_MAX_S` (2 700 secondes par défaut) prévient une attente infinie : au-delà de ce délai, le ticket suivant démarre et le fichier de log enregistre l'abandon.
+
+Avant le ticket-1098, une PR ouverte mais non surveillée par le watcher était lue comme échouée, ce qui causait un saut en cascade de ses dépendants (le diagnostic du 04/12 sur `affut` le montre : PR encore en phase 2, file sautant tous ses dépendants). Maintenant, l'IDE distingue trois états : *mergée* (succès), *échouée* (bloquée ou fermée), ou *en cours* (ouverte, livraison non achevée). Seule une PR échouée déclenche le saut ; les dépendants d'une PR en cours attendent son merge ou son échec, borné par `ATTENTE_MERGE_MAX_S`. Le délai de 2 700 secondes aligne cette attente sur celle du watcher d'ADR-065 (phase 2 complète) : c'était 600 s avant, ce qui coupait les livraisons en cours.
 
 Après le merge du ticket précédent (ou l'expiration du plafond), la base du ticket suivant est réalignée sur la base distante (`sync_base_depuis_distant`) avant la création de sa branche. Cette réalignement garantit que le nouveau ticket part du dernier état du dépôt distant.
 
@@ -1695,6 +1738,11 @@ Une carte de rituel en retard affiche maintenant :
 - **Période d'interruption**, si elle couvre l'échéance : « Tessera n'a pas tourné du <début> au <fin> ».
 
 Les interruptions viennent de `GET /api/v1/rituels/interruptions` (ticket-1046), avec `debut` et `fin` en heures locales sans fuseau. Le frontend les charge indépendamment de la liste des rituels ; leur absence ne bloque pas l'affichage.
+
+
+### Gestion des erreurs (ticket-1085)
+
+Quand la lecture des rituels échoue, la vue affiche le composant `Erreur` au lieu du encadré rouge brut — avec un message lisible (« Le backend de Tessera ne répond pas ») et un bouton « Réessayer » qui relance la lecture. Le texte vide « Rien en retard. » n'apparaît que quand il n'y a ni erreur ni rituel, jamais pendant une erreur. Cela unifie l'affichage des erreurs entre Projets, En cours et Rituels.
 
 ## Caching des statuts GitHub (ticket-364)
 
@@ -2004,6 +2052,56 @@ WAL mode activé pour éviter les locks en écriture concurrente.
 
 Les tests du backend (`pytest`) redirectent `settings.ide_db_path` vers un fichier SQLite temporaire pour chacune de leurs exécutions (fixture `autouse` dans `backend/tests/conftest.py`, ticket-422). Aucun run de test n'écrit jamais dans `backend/tessera.db`, même quand les tests lancent le serveur complet via `TestClient(app)`.
 
+## Banc du codeur (ADR-095, ticket-1055, ticket-1056, ticket-1057, ticket-1060)
+
+Évaluer une stratégie du codeur sur un corpus stable — comparer les modèles, les prompts ou les limites sans toucher au pipeline de production.
+
+### Cellules et corpus
+
+Un **corpus** fixe l'ensemble d'entrées (fichiers de test du dépôt à une ref stable), et les **bras** déclarent des configurations du codeur (modèle, provider, prompt). Chaque (entrée, bras) est une **cellule**, relancée dans une copie sans historique git, isolée sous `~/.tessera/banc-codeur/<essai>/<cellule>/`.
+
+**Setup d'une copie** : `copier_sans_historique()` extrait le snapshot du dépôt à `base_sha` via `git archive`, puis pose une branche locale unique pointant `origin/develop` sur le commit de base. Cela permet au testeur de lancer `verifier.py --impact base`, qui ne compare que le diff sans l'historique ni le checkout. La solution du ticket (diff `base_sha..sha` du dépôt réel) est ensuite appliquée via `poser_solution()`, qui lance `git apply` sur la copie — c'est la **référence à valider** : ses tests doivent passer (et signent l'entrée `ok` ou l'invalident `echec_env`).
+
+La cellule s'exécute **trois tours au maximum** : codeur, tests, puis reviewer et validateur.
+
+**Corpus gelé** : avant chaque essai réel, le corpus et les bras sont figés (`gel_sha256` du corpus enregistré dans chaque résultat JSONL). Un relancement avec un corpus différent refuse de démarrer (ticket-1058).
+
+**Mode pilote** : un corpus peut marquer des entrées comme `pilote: True` (hors du gel d'essai réel). Lancé avec `--pilote`, le banc relit seulement ces entrées, chacune sur les trois bras, sous un budget limité (`--budget-usd`, par exemple 15 $). C'est un démarrage à coût limité qui détecte les problèmes (env cassé, Smart App Control) avant le gel réel.
+
+**Essai réel** : lancé sans `--pilote`, le banc relit le minimum de **9 entrées non-pilote** du corpus, sur trois bras, soit 27 cellules au plus. Les seuils de décision s'adaptent à cette taille : A est concluant s'il reproduit au moins 7 entrées au premier tour (14 sur 20 en proportion selon ADR-095), avec au maximum 2 exclusions par bras et écart minimum de 2 sur T1. Le budget estimé est d'environ 85 $.
+
+### Garanties
+
+- Pas de push, PR, `RunLock` ni base SQLite : l'outil n'interfère jamais avec la production
+- Idempotent : une cellule déjà `ok` n'est pas relancée ; un `gel_sha256` différent arrête le script
+- Budget : plafond par cellule (6 $) et global (paramètre `--budget-usd`), vérifié avant chaque cellule
+- Reprise : résultats en JSONL pour arrêter et relancer sans dupliquer
+- **Environnement partagé** : les cellules d'un essai réutilisent un seul `.venv` désigné par `BANC_VENV`. Cette variable doit pointer un chemin absolu contenant `Scripts/python.exe` (Windows) ou `bin/python` (POSIX). Le banc refuse de démarrer si elle est absente, relative, sans interpréteur ou égale au `.venv` du backend de Tessera lui-même. Une fonction `env_des_commandes(venv)` retourne un dict modifié à chaque commande (`uv sync`, `uv run`), sans toucher `os.environ` du processus du banc.
+
+### Traces et sortie des tests
+
+Chaque cellule enregistre ce que chaque tour a dit : le retour du contrôle (reviewer ou validateur) et la sortie des tests filtrée (stdout + stderr sans les avertissements). Ces traces ne modifient pas le verdict final — elles restent du contexte de débogage — mais permettent de lire ce qui s'est passé quand une cellule s'est arrêtée.
+
+La structure `Trace` porte le numéro du tour (1, 2 ou 3), le message du contrôle, et les 4 000 derniers caractères de la **sortie filtrée** des tests. `extraire_echec()` obtient cette sortie filtrée : elle utilise d'abord le détail de l'erreur si elle existe (fonction de production `extract_failure_details`), sinon elle retire les avertissements Python (`PytestDeprecationWarning`, etc.) et garde le reste, tronqué par la fin où les verdicts se concentrent (ruff, mypy, tsc, pytest).
+
+Les tests rouges d'un tour arrivent au codeur au tour suivant via `_retour_du_tour()`, qui ajoute la sortie filtrée au retour du contrôle sous une section `## Tests en échec`. Cela permet au codeur de voir ce qui a échoué sans relancer les tests lui-même.
+
+Si le provider du reviewer ou du validateur est indisponible (timeout réseau, service fermé), l'erreur `ProviderIndisponible` est attrapée et convertie en `IndisponibleErreur`, ce qui marque la cellule comme `indisponible` plutôt que de l'arrêter net. Les traces enregistrées jusqu'à ce point restent lisibles.
+
+### Rôles réels en cellule
+
+Le banc exécute le codeur, le reviewer et le validateur dans le contexte du corpus temporaire. Contrairement au mode de test du banc (doubles des rôles), le banc réel utilise les mêmes instances qu'en production (ticket-1066) :
+
+- **Reviewer** : reçoit `OUTILS_DE_RELECTURE` (accès en lecture au dépôt et au diff complet), et non pas `allow_tools=False`. Il valide le code produit par le codeur et les résultats des tests.
+- **Validateur** : reçoit un `TestResult` (non `None`) construit depuis le verdict et la sortie filtrée des tests de la copie. Il juge chaque critère du ticket en ayant connaissance de l'état réel des tests.
+- **Contexte du reviewer** : il voit le diff complet et le verdict des tests (verts ou rouges, avec l'extrait d'erreur si rouges).
+
+Cet alignement avec la production garantit que les résultats du banc refont ce que le codeur, le reviewer et le validateur font réellement lors d'un run d'ide-core.
+
+### Décision et rapport
+
+`banc_codeur_decision.py` lit le corpus et les résultats JSONL, applique la règle de décision (ADR-095, §6, adaptée au corpus réduit) : non concluant → meilleur → moins cher → garder A. Pour 9 entrées réelles : A est concluant si 7 au moins sont reproductibles au premier tour (14 sur 20 en proportion selon l'ADR, ticket-1058) ; max 2 exclusions par bras (au lieu de 4) ; écart minimum de 2 sur T1 (au lieu de 3). Elle produit un rapport Markdown avec tableau des mesures par bras et recommandation, humaine par essence.
+
 ## Récupération de l'historique d'un run (ticket-280, ticket-281, ticket-327)
 
 Un run qui quitte la supervision — fermé ou au redémarrage du backend — disparaît 
@@ -2228,19 +2326,28 @@ contexte projet, lit et écrit les fichiers, et streame sa réponse.
 Trames WebSocket : `start`, `token`, `tool_use`, `done`, `budget_exceeded`,
 `error`.
 
-**Outils** : `Read`, `Write`, `Edit`, `Glob`, `Grep`. **Aucun outil shell** —
+**Outils** : par défaut, `Read`, `Write`, `Edit`, `Glob`, `Grep`. **Aucun outil shell** —
 un agent conversationnel exécutant des commandes arbitraires dans le dépôt de
-l'utilisateur est une surface d'attaque refusée par le ticket.
+l'utilisateur est une surface d'attaque refusée par le ticket. Dans un projet où
+`worktree.compte_agent` est déclaré, le chat fonctionne sans aucun outil : il
+répond en lisant le contexte CLAUDE.md, les tickets ouverts et les contraintes,
+sans pouvoir lire ni modifier les fichiers du projet (ADR-094). L'interface
+affiche un bandeau « Sans accès aux fichiers sur ce projet ».
 
 **Cohabitation git (ADR-019)** : les écritures du chat sont commitées sur une
 branche `chat-<horodatage>`, exactement comme un run de pipeline sur la branche
 de son ticket. Sans ça, l'arbre resterait sale et le ticket suivant partirait
-en `blocked` sans qu'aucun agent n'ait tourné (ADR-018). Un tour purement
-conversationnel ne crée ni branche ni commit.
+en `blocked` sans qu'aucun agent n'ait tourné (ADR-018). Hors compte agent,
+si le chat n'écrit rien, ni branche ni commit ne sont créés.
 
 **Coût** : `llm_max_budget_usd` borne *un appel*. Une conversation a son propre
 plafond, `chat_max_conversation_usd` (défaut 2 USD), et son total cumulé est
 affiché dans l'UI.
+
+**Restriction des agents lancés depuis l'API en compte agent** : dans un projet où
+`worktree.compte_agent` est déclaré, l'endpoint `POST /api/v1/agents/run` (et
+`WS /api/v1/agents/stream`) refuse tout rôle sauf `github-sync` : seul le
+pipeline a accès aux agents outillés (ticket-1051).
 
 ## OrchestratorEvents (WebSocket)
 
@@ -2291,6 +2398,16 @@ Le streaming des tokens peut générer des centaines d'événements par seconde.
 Ces trois changements réduisent les rendus de plusieurs centaines par seconde à **un seul** par cycle d'image, tout en préservant la cohérence de l'état et la traçabilité des événements critiques.
 
 
+## Compression Gzip des réponses volumineuses (ticket-1082)
+
+Les listes de tickets peuvent être volumineuses : `/api/v1/projects/{project_id}/tickets` répond en JSON non compressé qui peut atteindre plusieurs Mo pour les gros projets (3 Mo observé pour 1 050 tickets). Sans compression, la latence approchait 2 secondes, dont 0,3 s seulement pour lire les fichiers depuis le disque.
+
+Le middleware `ImageSafeGZipMiddleware` (dans `backend/src/tessera/utils/compression.py`) compresse toutes les réponses au-dessus de 1 Ko avec Gzip, **sauf les images**. Les images sont déjà compressées : les repasser en Gzip coûte du CPU sans gain appréciable. Le middleware inspecte le `Content-Type` pour identifier et exclure toutes les `image/*`.
+
+Parallèlement, `list_tickets` retourne une `Response` avec le JSON pré-encodé par `model_dump_json()`, évitant la seconde validation de Pydantic. C'est un pattern courant pour les grosses listes : il vaut mieux encoder une seule fois que faire valider le schéma sur le volume complet.
+
+Le middleware s'ajoute dans `main.py` au plus haut niveau et s'applique à tous les endpoints. Les WebSocket ne sont pas affectées : le middleware ASGI les laisse transparentes.
+
 ## Chargement dynamique du frontend (ticket-355)
 
 Monaco et les composants centraux du panel d'édition (`Editor`, `DiffView`, `StatsView`, `ChatPanel`) ne sont plus chargés au démarrage global de l'application. Chacun utilise `React.lazy()` et `Suspense` pour se charger à la demande — la première ouverture du composant déclenche le chargement de son code source, pendant qu'un état de chargement sobre s'affiche (`zinc`, ADR-026).
@@ -2328,6 +2445,28 @@ projects/{project_id}/memory/
   stack.md          ← versions, commandes, ports
   pipeline-log.md   ← historique des pipelines (auto-généré par l'Orchestrateur)
 ```
+
+### Synchronisation des règles d'interface communes
+
+L'IDE maintient une source unique de règles d'interface (`design/regles/regles-ui.md`) qui s'appliquent à tous les projets, sans réduire leur autonomie visuelle. Chaque projet reçoit une copie (`projects/<projet>/memory/regles-ui.md`) qu'il consulte comme repère, et sa charte locale (`memory/design.md`) peut la préciser.
+
+Le script `scripts/regles_ui_sync.py` automatise cette synchronisation. Il lit la source, en calcule l'empreinte SHA256 (12 premiers caractères), puis pour chaque projet de `projects/` qui a un `memory/design.md` :
+
+1. Écrit `memory/regles-ui.md` : en-tête avec l'empreinte, puis le texte source intégral
+2. Pose ou remplace, juste après le premier titre de `design.md`, un bloc délimité qui renvoie à cette copie
+
+Le bloc délimité (`<!-- regles-ui:debut -->` à `<!-- regles-ui:fin -->`) porte aussi l'empreinte. Un second passage ne modifie rien si tout est à jour ; après une modification de la source, le bloc et la copie portent la nouvelle empreinte et le bloc n'est pas dupliqué.
+
+Usages du script :
+
+```bash
+python scripts/regles_ui_sync.py           # Synchronise tous les projets
+python scripts/regles_ui_sync.py --projet alpha beta  # Projets nommés seul
+python scripts/regles_ui_sync.py --check   # Vérifie sans écrire, sort code 1 si périmé
+python scripts/regles_ui_sync.py --racine /autre/dossier  # Pour les tests
+```
+
+Un projet sans `memory/design.md` est ignoré. Le script n'écrit que des fichiers et ne lance aucune opération git.
 
 ## Ajout d'un nouveau type d'agent
 

@@ -34,6 +34,6 @@ export default function CompteARebours({ expireA }: { expireA: string | null }) 
   // Un `span` en bloc, et non un `p` : la carte de Supervision est un
   // `button` fait de `span`, qui n'accepte pas de contenu de flux.
   return (
-    <span className="mt-1 block text-micro text-amber-600">{libelle}</span>
+    <span className="mt-1 block text-mini text-amber-600">{libelle}</span>
   );
 }

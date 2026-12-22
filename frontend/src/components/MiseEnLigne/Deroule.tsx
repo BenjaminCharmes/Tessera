@@ -19,7 +19,7 @@ interface DerouleProps {
 function resume(etapes: EtapeMiseEnLigne[], enCours: boolean): string {
   if (enCours) return "Mise en ligne en cours. Tu peux fermer cette fenêtre : elle continue.";
   if (etapes.some((e) => e.state === "failed")) {
-    return "Une étape a échoué : les suivantes n'ont pas été lancées. Ce qui est fait reste fait — corrige, puis relance.";
+    return "Une étape a échoué : les suivantes n'ont pas été lancées. Ce qui est fait reste fait. Corrige, puis relance.";
   }
   if (etapes.some((e) => e.state === "manual" || e.state === "needs_human")) {
     return "Des étapes t'attendent. Fais-les, puis relance : seules celles qui manquent sont rejouées.";

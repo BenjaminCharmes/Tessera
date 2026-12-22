@@ -4,9 +4,15 @@ import TimeBars from "./TimeBars";
 import TimeLines from "./TimeLines";
 import Donut from "./Donut";
 import ShareBars from "./ShareBars";
-import { foldSlices, niceMax, OTHER, SERIES } from "./palette";
+import { foldSlices, formatCount, niceMax, OTHER, SERIES } from "./palette";
 
 const fmt = (n: number) => `${n}`;
+
+describe("formatCount", () => {
+  it("writes millions with a French decimal comma", () => {
+    expect(formatCount(10_300_000)).toContain("10,3");
+  });
+});
 
 describe("niceMax", () => {
   it("rounds up to 1, 2 or 5 times a power of ten", () => {

@@ -131,7 +131,7 @@ describe("DetailDuRun — captures du run (ticket-620)", () => {
     repondre(["accueil-390-clair.png"]);
     afficher();
 
-    await userEvent.click(await screen.findByRole("button", { name: "accueil — 390 px · clair" }));
+    await userEvent.click(await screen.findByRole("button", { name: "accueil · 390 px · clair" }));
     const fenetre = screen.getByRole("dialog");
     expect(within(fenetre).getByRole("img", { name: "accueil, 390 px · clair" })).toHaveAttribute(
       "src",

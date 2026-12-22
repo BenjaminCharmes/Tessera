@@ -5,6 +5,7 @@ Pièges observés sur ce projet, une ligne chacun. Le service écrit sous `## Pr
 ## Proposées
 
 ## En vigueur
+- Quand une route FastAPI renvoie une `Response` brute au lieu du modèle Pydantic annoncé, retire `response_model` du décorateur : sinon la validation de la réponse échoue. (source : ticket-1082, 2026-12-03)
 - Quand un verrou protège un état global partagé, intégrer un test de sa présence pour prévenir sa suppression accidentelle. (source : ticket-1023, 2026-11-20)
 - Quand tu écris des données de test pour un module sensible, vérifie qu'elles ne déclenchent pas le contrôle de traces professionnelles. (source : ticket-933, 2026-11-11)
 - Quand tu raccourcis des commentaires pour loger du code, c'est que tu ajoutes trop : extrais un module au lieu d'éroder la doc. (source : ticket-915, 2026-11-11)
@@ -19,3 +20,5 @@ Pièges observés sur ce projet, une ligne chacun. Le service écrit sous `## Pr
 - Quand une revue relève une erreur dans un ADR ou dans `decisions.md`, corrige-la dans le même diff que le code. (source : ticket-894, 2026-11-09)
 - Quand des droits d'accès sont posés sur un dossier avant qu'on le remplisse, repose-les après le remplissage. (source : ticket-895, 2026-11-09)
 - Quand tu ajoutes une méthode à une classe moquée, mets à jour tous les doubles de cette classe. (source : ticket-987, 2026-11-17)
+- Quand un fichier généré automatiquement est signalé obsolète ou stale, le regénérer via sa commande d'export plutôt que de l'éditer directement. (source : ticket-1059, 2026-11-26)
+- Quand un composant change de rôle ARIA, de libellé ou de titre de page, chercher tous les tests qui le ciblent ainsi, e2e compris : ceux hors du diff cassent en CI. (source : ticket-1068, 2026-12-02)

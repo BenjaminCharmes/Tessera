@@ -147,3 +147,13 @@ dans le guide :
   « Te voilà prêt ! ») et la question rhétorique en ouverture.
 - Le gras pour insister : il nomme un bouton ou un écran, rien d'autre. Pas
   d'emoji.
+- L'annonce qui retarde le propos (« Voici ce qu'il faut savoir », « Entrons
+  dans le détail ») et le renvoi vague (« le point à retenir », « ce qui
+  change tout ») : nomme la chose.
+- La phrase qui tire la leçon d'un exemple ou d'un chiffre : s'ils sont bons,
+  ils se passent d'elle.
+
+Avant de rendre une édition, relis-la contre cette liste, elle aussi. Une
+tournure retirée ne revient pas sous une autre forme, et une reformulation ne
+perd ni un nombre, ni un nom, ni une limite que le code porte encore. Un
+passage du guide qui se lit bien reste tel quel.

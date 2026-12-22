@@ -37,7 +37,7 @@ function AgentRow({
         type="button"
         onClick={() => onSelect?.(agent.role)}
         title={agent.prompt_preview || undefined}
-        className={`min-w-0 flex-1 truncate text-left text-mini transition-colors ${
+        className={`min-h-6 min-w-0 flex-1 truncate text-left text-mini transition-colors ${
           selectionne ? "text-zinc-100" : "text-zinc-200 hover:text-zinc-100"
         }`}
       >
@@ -49,7 +49,7 @@ function AgentRow({
           onClick={() => onDelete(agent.role)}
           disabled={deleting}
           title={`Supprimer ${agent.role}`}
-          className="shrink-0 text-zinc-600 hover:text-red-400 transition-colors disabled:opacity-40 text-xs opacity-0 group-hover:opacity-100"
+          className="flex min-h-6 min-w-6 shrink-0 items-center justify-center text-zinc-400 hover:text-red-400 transition-colors disabled:opacity-40 text-xs opacity-0 group-hover:opacity-100"
           aria-label={`Supprimer ${agent.role}`}
         >
           <IconCross size={14} />
@@ -109,7 +109,7 @@ export default function AgentList({
 
   if (loading) {
     return (
-      <div className="p-4 text-zinc-500 text-xs">Chargement des agents…</div>
+      <div className="p-4 text-zinc-400 text-xs">Chargement des agents…</div>
     );
   }
 
@@ -125,10 +125,9 @@ export default function AgentList({
         </RegionTitle>
         <button
           onClick={() => setShowModal(true)}
-          title="Créer un agent"
-          className="text-zinc-500 hover:text-zinc-200 text-xs transition-colors"
+          className="min-h-6 text-zinc-400 hover:text-zinc-200 text-xs transition-colors"
         >
-          + Nouveau
+          Créer un agent
         </button>
       </div>
 
@@ -140,7 +139,7 @@ export default function AgentList({
 
       <div className="flex-1 overflow-y-auto">
         {agents.length === 0 ? (
-          <div className="p-4 text-zinc-500 text-xs">
+          <div className="p-4 text-zinc-400 text-xs">
             Aucun agent configuré.
           </div>
         ) : (
@@ -176,7 +175,7 @@ export default function AgentList({
             </h2>
             <p className="mb-4 text-xs text-zinc-400">
               Son prompt système est effacé du disque. C'est la définition
-              entière de l'agent — tout ce qui détermine son comportement — et
+              entière de l'agent (tout ce qui détermine son comportement) et
               elle ne se récupère pas depuis l'IDE.
             </p>
             <div className="flex justify-end gap-2">

@@ -105,11 +105,17 @@ describe("codeDeSortieLisible", () => {
   it("reads a Windows unsigned exit code as its signed value", () => {
     expect(codeDeSortieLisible(4294967295)).toBe(-1);
     expect(libelleDeLEtat(service({ en_cours: false, code_de_sortie: 4294967295 }))).toBe(
-      "arrêté — code -1",
+      "arrêté · code -1",
     );
   });
 
   it("keeps an ordinary exit code as is", () => {
     expect(codeDeSortieLisible(1)).toBe(1);
+  });
+
+  it("separates the stopped state from its exit code with a middle dot", () => {
+    const libelle = libelleDeLEtat(service({ en_cours: false, code_de_sortie: 3 }));
+    expect(libelle).toBe("arrêté · code 3");
+    expect(libelle).not.toContain("—");
   });
 });

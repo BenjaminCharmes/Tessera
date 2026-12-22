@@ -6,7 +6,7 @@ or stops, depending on what the delivery produced (ADR-051, ADR-060).
 from typing import TYPE_CHECKING
 
 from tessera.services.file.pipeline_file_tour import Tour
-from tessera.services.livraison.attente_dependance import attendre_si_dependant, journal_confiee, sauter_dependants
+from tessera.services.livraison.attente_dependance import attendre_si_dependant, dependants_a_sauter, journal_confiee, sauter_dependants
 from tessera.services.livraison.livraison import Livraison
 from tessera.services.noyau.pipeline_events import EventCallback, PipelineResult
 from tessera.services.pipeline.pipeline_fin_de_file import attendre_merge_et_syncer, realigner_base
@@ -89,10 +89,15 @@ async def _attente_merge_sans_ci(
 ) -> bool:
     """merge_without_ci: wait for every next ticket, dependent or not (ticket-382).
 
-    Returns True when the queue stops.
+    An open PR the watcher does not hold is still in progress when a remaining
+    ticket depends on it: the dependents wait for its merge or its failure,
+    bounded, instead of skipping at once (ticket-1098). Without a dependent,
+    nothing waits for it. Returns True when the queue stops.
     """
+    dependants = await dependants_a_sauter(orch._ticket_svc, tour.ticket_id, tour.restants)
     merge = await attendre_merge_et_syncer(
-        orch, tour.project_id, tour.ticket_id, pr_number, callback
+        orch, tour.project_id, tour.ticket_id, pr_number, callback,
+        suivre_pr_ouverte=bool(dependants),
     )
     return not merge and await _sans_dependants_sautes(orch, tour)
 

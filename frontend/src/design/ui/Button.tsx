@@ -16,7 +16,7 @@ interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "cla
 }
 
 const VARIANTES: Record<VarianteBouton, string> = {
-  plein: "bg-violet-500 text-white hover:bg-violet-400",
+  plein: "bg-violet-600 text-white hover:bg-violet-700",
   borde: "border border-zinc-700 text-zinc-200 hover:border-zinc-500",
   discret: "text-zinc-400 hover:text-zinc-200",
   arret: "border border-red-500/60 text-red-300 hover:border-red-400",

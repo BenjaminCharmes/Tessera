@@ -30,6 +30,14 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Lancer" }).className).toMatch(/violet-\d/);
   });
 
+  it("uses violet-600 for the plein background so the white label reads at 4.5:1", () => {
+    render(<Button variante="plein">Lancer</Button>);
+
+    const classes = screen.getByRole("button", { name: "Lancer" }).className;
+    expect(classes).toContain("bg-violet-600");
+    expect(classes).not.toContain("bg-violet-500");
+  });
+
   it("never carries a solid red background in the arret variant", () => {
     render(<Button variante="arret">Arrêter</Button>);
 
@@ -79,6 +87,15 @@ describe("ViewState", () => {
     await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
 
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("Erreur shows the readable sentence instead of the raw API message", () => {
+    render(<Erreur message="API 500: boom" onRetry={vi.fn()} />);
+
+    expect(
+      screen.getByText("Le backend de Tessera a répondu une erreur (500). Réessaie dans un instant."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/API 500/)).toBeNull();
   });
 
   it("Vide shows its title, sentence and optional action", () => {

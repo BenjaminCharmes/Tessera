@@ -32,7 +32,9 @@ export default function EntreeSecuriteView({
       />
 
       {ouvert && entry.summary && (
-        <div className="p-3 text-xs text-zinc-400">{entry.summary}</div>
+        <div className="p-3 text-xs text-zinc-400">
+          <p className="max-w-[75ch]">{entry.summary}</p>
+        </div>
       )}
     </div>
   );

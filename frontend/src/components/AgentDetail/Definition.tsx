@@ -5,8 +5,7 @@ import MarkdownView from "../Editor/MarkdownView";
 import { api } from "../../lib/api";
 import { useResource } from "../../hooks/useResource";
 import { useAgents } from "../../hooks/useAgents";
-import RegionTitle from "../../design/RegionTitle";
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import type { AgentDetail as AgentDetailData } from "../../types/api";
 import { diffLignes } from "./diff";
 import { phraseDuRole } from "./chiffres";
@@ -84,8 +83,7 @@ export default function Definition({ role }: { role: string }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-zinc-900">
-      <div className={`${BAND} justify-between gap-3 border-b border-zinc-700 px-4`}>
-        <RegionTitle>{role}</RegionTitle>
+      <EnTeteDeVue titre={role}>
         {detail && (
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-0.5" role="tablist" aria-label="Affichage du prompt">
@@ -96,10 +94,10 @@ export default function Definition({ role }: { role: string }) {
                   role="tab"
                   aria-selected={vue === cle}
                   onClick={() => setVue(cle)}
-                  className={`rounded px-1.5 py-0.5 text-micro capitalize transition-colors ${
+                  className={`rounded px-1.5 py-0.5 text-mini capitalize transition-colors ${
                     vue === cle
                       ? "bg-violet-500/15 text-zinc-100"
-                      : "text-zinc-500 hover:text-zinc-300"
+                      : "text-zinc-400 hover:text-zinc-300"
                   }`}
                 >
                   {cle === "edition" ? "Modifier" : cle}
@@ -109,7 +107,7 @@ export default function Definition({ role }: { role: string }) {
             <AgentBadge moment={detail.moment ?? "jamais"} />
           </div>
         )}
-      </div>
+      </EnTeteDeVue>
 
       {erreur && (
         <p className="px-4 py-3 text-xs text-red-400">
@@ -125,7 +123,7 @@ export default function Definition({ role }: { role: string }) {
             </p>
           )}
           <div className="flex items-center gap-1 border-b border-zinc-800 px-4 py-2">
-            <span className="text-micro text-zinc-500">Prompt système</span>
+            <span className="text-mini text-zinc-400">Prompt système</span>
             <InfoTip>
               {"Ce texte est envoyé en tête de chaque appel de cet agent. Il décide de tout ce qu'il fait."}
             </InfoTip>
@@ -136,7 +134,7 @@ export default function Definition({ role }: { role: string }) {
             </div>
           )}
           {vue === "source" && (
-            <pre className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap wrap-break-word px-4 py-3 font-mono text-micro leading-relaxed text-zinc-300">
+            <pre className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap wrap-break-word px-4 py-3 font-mono text-mini leading-relaxed text-zinc-300">
               {detail.system_prompt}
             </pre>
           )}
@@ -148,7 +146,7 @@ export default function Definition({ role }: { role: string }) {
                     value={brouillon}
                     onChange={(e) => setBrouillon(e.target.value)}
                     spellCheck={false}
-                    className="min-h-0 flex-1 resize-none rounded-sm border border-zinc-700 bg-zinc-950 p-3 font-mono text-micro leading-relaxed text-zinc-200 outline-hidden focus:border-zinc-500"
+                    className="min-h-0 flex-1 resize-none rounded-sm border border-zinc-700 bg-zinc-950 p-3 font-mono text-mini leading-relaxed text-zinc-200 outline-hidden focus:border-zinc-500"
                   />
                   <div className="flex items-center gap-2">
                     <button

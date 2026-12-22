@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Project } from "../../types/api";
 import { api } from "../../lib/api";
 import Modale, { TitreDeModale } from "../../design/ui/Modale";
+import Button from "../../design/ui/Button";
 
 interface CreateProjectModalProps {
   onClose: () => void;
@@ -153,14 +154,13 @@ export default function CreateProjectModal({
             </>
           )}
           <div className="flex justify-end mt-4">
-            <button
-              type="button"
+            <Button
+              variante="plein"
               onClick={() => onCreated(createdProject)}
-              className="px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 text-white rounded-sm transition-colors"
               autoFocus
             >
               Continuer
-            </button>
+            </Button>
           </div>
         </div>
       </Modale>
@@ -220,7 +220,7 @@ export default function CreateProjectModal({
               }}
               placeholder="mon-projet"
               maxLength={50}
-              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400"
+              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400"
               disabled={loading}
               autoFocus
             />
@@ -245,7 +245,7 @@ export default function CreateProjectModal({
                 placeholder="Description optionnelle…"
                 maxLength={200}
                 rows={3}
-                className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400 resize-none"
+                className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400 resize-none"
                 disabled={loading}
               />
             </div>
@@ -256,24 +256,15 @@ export default function CreateProjectModal({
             </p>
           )}
           <div className="flex gap-3 justify-end">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={loading}
-              className="px-4 py-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors disabled:opacity-50"
-            >
+            <Button variante="discret" onClick={onClose} disabled={loading}>
               Annuler
-            </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 text-white rounded-sm transition-colors disabled:opacity-50 flex items-center gap-2"
-            >
+            </Button>
+            <Button variante="plein" type="submit" disabled={loading}>
               {loading && (
                 <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
               )}
-              Créer
-            </button>
+              Créer le projet
+            </Button>
           </div>
         </form>
       </div>

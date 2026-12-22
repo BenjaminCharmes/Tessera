@@ -27,7 +27,7 @@ export default function SectionPipeline({
         type="button"
         onClick={() => setOuvert((v) => !v)}
         aria-expanded={ouvert}
-        className="flex w-full items-center gap-1.5 px-3 py-1 text-left text-mini text-zinc-500 hover:text-zinc-300"
+        className="flex w-full items-center gap-1.5 px-3 py-1 text-left text-mini text-zinc-400 hover:text-zinc-300"
       >
         {/* Sans chevron, ce libellé gris ne se lisait pas comme un bouton
             (ticket-205). Même affordance que les listes repliables du chat. */}

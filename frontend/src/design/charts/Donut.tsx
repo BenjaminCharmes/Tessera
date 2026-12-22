@@ -60,7 +60,7 @@ export default function Donut({ slices, format, caption, empty }: DonutProps) {
           <span className="text-sm font-semibold text-zinc-100">
             {format(focus ? focus.value : total)}
           </span>
-          <span className="max-w-20 truncate text-micro text-zinc-500">
+          <span className="max-w-20 truncate text-mini text-zinc-400">
             {focus ? focus.key : caption}
           </span>
         </div>

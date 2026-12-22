@@ -65,7 +65,7 @@ describe("ligneDesRuns", () => {
 
 describe("ligneDuCout", () => {
   it("reads the role's cumulated cost in the breakdown", () => {
-    expect(ligneDuCout(VENTILATION, "codeur")).toEqual({ libelle: "Coût cumulé", valeur: "0,90 $" });
+    expect(ligneDuCout(VENTILATION, "codeur")).toEqual({ libelle: "Coût cumulé", valeur: "0,90\u00a0$" });
   });
 
   it("gives no line without a reading or without a call of that role", () => {

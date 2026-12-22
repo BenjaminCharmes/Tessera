@@ -34,6 +34,7 @@ function etat(rituels: Rituel[], erreur: string | null = null): UseRituelsResult
     erreur,
     fait: vi.fn().mockResolvedValue(undefined),
     reporter: vi.fn().mockResolvedValue(undefined),
+    relire: vi.fn().mockResolvedValue(undefined),
   };
 }
 
@@ -54,6 +55,23 @@ describe("RituelsView", () => {
   it("shows the error of the answer at the top", () => {
     render(<RituelsView rituels={etat([], "rituels.md illisible")} projets={[]} />);
     expect(screen.getByRole("alert")).toHaveTextContent("rituels.md illisible");
+  });
+
+  it("offers a retry that calls relire and hides « Rien en retard. » on error", async () => {
+    const rituels = etat([], "API 500: boom");
+    render(<RituelsView rituels={rituels} projets={[]} />);
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Le backend de Tessera a répondu une erreur (500). Réessaie dans un instant.",
+    );
+    expect(screen.queryByText("Rien en retard.")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+    expect(rituels.relire).toHaveBeenCalledTimes(1);
+  });
+
+  it("says nothing is late when the list is empty without error", () => {
+    render(<RituelsView rituels={etat([])} projets={[]} />);
+    expect(screen.getByText("Rien en retard.")).toBeInTheDocument();
   });
 
   it("calls fait with the ritual id on « Fait »", async () => {

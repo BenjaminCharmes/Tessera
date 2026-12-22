@@ -62,7 +62,7 @@ describe("PanneauReglages", () => {
     const champ = await screen.findByLabelText("Plafond d'un run");
     await userEvent.clear(champ);
     await userEvent.type(champ, "12");
-    await userEvent.click(screen.getAllByRole("button", { name: "Appliquer" })[0]);
+    await userEvent.click(screen.getByRole("button", { name: "Appliquer Plafond d'un run" }));
     await waitFor(() => expect(api.ecrire).toHaveBeenCalledWith("run_max_budget_usd", 12));
   });
 
@@ -93,7 +93,7 @@ describe("PanneauReglages", () => {
   it("shows_the_error_message_for_a_422_and_a_403", async () => {
     render(<PanneauReglages />);
     const champ = await screen.findByLabelText("Plafond d'un run");
-    const appliquer = screen.getAllByRole("button", { name: "Appliquer" })[0];
+    const appliquer = screen.getByRole("button", { name: "Appliquer Plafond d'un run" });
     api.ecrire.mockRejectedValueOnce(new Error('API 422: {"detail":"doit être entre 0.5 et 50"}'));
     await userEvent.clear(champ);
     await userEvent.type(champ, "7");
@@ -109,7 +109,7 @@ describe("PanneauReglages", () => {
     const champ = await screen.findByLabelText("Plafond d'un run");
     await userEvent.clear(champ);
     await userEvent.type(champ, "0");
-    expect(screen.getAllByRole("button", { name: "Appliquer" })[0]).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Appliquer Plafond d'un run" })).toBeDisabled();
     expect(champ).toHaveAttribute("min", "0.5");
     expect(api.ecrire).not.toHaveBeenCalled();
   });

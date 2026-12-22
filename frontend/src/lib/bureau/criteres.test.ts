@@ -147,12 +147,12 @@ describe("libelleDuTableau", () => {
 
 describe("ligneDeLInfobulle", () => {
   it("writes the criterion and its state in full words", () => {
-    expect(ligneDeLInfobulle({ texte: "Un test", etat: "passe" }, 0)).toBe("Un test — validé");
-    expect(ligneDeLInfobulle({ texte: "Un test", etat: "echoue" }, 0)).toBe("Un test — refusé");
-    expect(ligneDeLInfobulle({ texte: "Un test", etat: "attente" }, 0)).toBe("Un test — pas encore jugé");
+    expect(ligneDeLInfobulle({ texte: "Un test", etat: "passe" }, 0)).toBe("Un test · validé");
+    expect(ligneDeLInfobulle({ texte: "Un test", etat: "echoue" }, 0)).toBe("Un test · refusé");
+    expect(ligneDeLInfobulle({ texte: "Un test", etat: "attente" }, 0)).toBe("Un test · pas encore jugé");
   });
 
   it("numbers a criterion whose text is unknown", () => {
-    expect(ligneDeLInfobulle({ texte: "", etat: "attente" }, 2)).toBe("Critère 3 — pas encore jugé");
+    expect(ligneDeLInfobulle({ texte: "", etat: "attente" }, 2)).toBe("Critère 3 · pas encore jugé");
   });
 });

@@ -96,8 +96,8 @@ describe("Dossiers", () => {
 
     const lignes = within(screen.getByRole("tooltip")).getAllByRole("listitem");
     expect(lignes.map((li) => li.textContent)).toEqual([
-      "ticket-003 — Third title",
-      "ticket-002 — Second title",
+      "ticket-003 · Third title",
+      "ticket-002 · Second title",
       "ticket-009",
     ]);
   });

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Chargement, Erreur, Vide } from "../../design/ui/ViewState";
 import Button from "../../design/ui/Button";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { api } from "../../lib/api";
 import { notifierProjetsModifies } from "../../hooks/useProjects";
 import { useEtatPersistant } from "../../hooks/useEtatPersistant";
@@ -186,13 +187,19 @@ export default function ProjetsView({
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
+      <EnTeteDeVue titre="Projets">
+        <Button variante="borde" taille="compact" onClick={() => setModale("import")}>
+          Importer un projet
+        </Button>
+        <Button variante="plein" taille="compact" onClick={() => setModale("creation")}>
+          Créer un projet
+        </Button>
+      </EnTeteDeVue>
       <BarreProjets
         filtres={filtres}
         pastilles={pastilles}
         total={data.length}
         onChange={setFiltres}
-        onImporter={() => setModale("import")}
-        onCreer={() => setModale("creation")}
       />
       <ModalesDeProjet
         ouverte={modale}

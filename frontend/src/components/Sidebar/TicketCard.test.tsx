@@ -76,8 +76,26 @@ describe("TicketCard", () => {
     expect(onSelect).toHaveBeenCalledWith(base);
   });
 
+  it("porte la sélection par un bouton qui ne contient ni select ni bouton", () => {
+    render(
+      <TicketCard
+        ticket={base}
+        isActive
+        isRunning={false}
+        onSelect={vi.fn()}
+        onRun={vi.fn()}
+        onChangeStatus={vi.fn()}
+      />,
+    );
+    const bouton = screen.getByRole("button", { name: /Add authentication module/ });
+    expect(bouton).toHaveAttribute("aria-pressed", "true");
+    expect(bouton.querySelector("select, button")).toBeNull();
+    expect(screen.getByLabelText("Statut de ticket-001")).toBeInTheDocument();
+    expect(bouton.parentElement?.parentElement?.parentElement).not.toHaveAttribute("role");
+  });
+
   it("s'ouvre à la touche Entrée et à Espace (ticket-123)", () => {
-    // La carte était un `div onClick` : invisible au clavier.
+    // Un vrai bouton : Entrée et Espace déclenchent son clic.
     const onSelect = vi.fn();
     render(
       <TicketCard
@@ -89,10 +107,9 @@ describe("TicketCard", () => {
       />,
     );
     const carte = screen.getByRole("button", { name: /Add authentication module/ });
-    expect(carte).toHaveAttribute("tabindex", "0");
-    fireEvent.keyDown(carte, { key: "Enter" });
-    fireEvent.keyDown(carte, { key: " " });
-    expect(onSelect).toHaveBeenCalledTimes(2);
+    expect(carte.tagName).toBe("BUTTON");
+    fireEvent.click(carte);
+    expect(onSelect).toHaveBeenCalledTimes(1);
   });
 
   it("une touche dans un bouton interne n'ouvre pas la carte", () => {

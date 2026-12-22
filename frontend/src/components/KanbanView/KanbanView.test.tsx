@@ -53,6 +53,24 @@ describe("KanbanView — file de tickets (ticket-284)", () => {
     expect(screen.queryByText("Lancer la file")).toBeNull();
   });
 
+  it("expose la zone qui défile comme une région focalisable", () => {
+    render(
+      <KanbanView
+        byStatus={EMPTY_BY_STATUS}
+        activeTicket={null}
+        running={new Set()}
+        onSelectTicket={vi.fn()}
+        onRunPipeline={vi.fn()}
+        onToggleQueue={vi.fn()}
+        onRunQueue={vi.fn()}
+        onClearQueue={vi.fn()}
+        selection={[]}
+      />,
+    );
+    const region = screen.getByRole("region", { name: "Colonnes du tableau" });
+    expect(region).toHaveAttribute("tabindex", "0");
+  });
+
   it("affiche QueueBar quand la sélection contient au moins un ticket", () => {
     render(
       <KanbanView

@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Ticket, TicketPriority, TicketType } from "../../types/api";
 import { api } from "../../lib/api";
 import Modale, { TitreDeModale } from "../../design/ui/Modale";
+import Button from "../../design/ui/Button";
 import { PRIORITE } from "../../lib/libelles";
 
 interface CreateTicketModalProps {
@@ -11,13 +12,13 @@ interface CreateTicketModalProps {
 }
 
 const TYPES: { value: TicketType; label: string }[] = [
-  { value: "feat", label: "Fonction — une nouvelle fonctionnalité" },
-  { value: "fix", label: "Correctif — un bug corrigé" },
-  { value: "chore", label: "Entretien — maintenance, CI" },
-  { value: "docs", label: "Docs — documentation" },
-  { value: "refactor", label: "Refonte — restructurer sans changer le comportement" },
-  { value: "test", label: "Tests — ajouter ou corriger des tests" },
-  { value: "design", label: "Conception — architecture" },
+  { value: "feat", label: "Fonction : une nouvelle fonctionnalité" },
+  { value: "fix", label: "Correctif : un bug corrigé" },
+  { value: "chore", label: "Entretien : maintenance, CI" },
+  { value: "docs", label: "Docs : documentation" },
+  { value: "refactor", label: "Refonte : restructurer sans changer le comportement" },
+  { value: "test", label: "Tests : ajouter ou corriger des tests" },
+  { value: "design", label: "Conception : architecture" },
 ];
 
 const PRIORITIES: { value: TicketPriority; label: string }[] = (
@@ -87,9 +88,9 @@ export default function CreateTicketModal({
                 setTitle(e.target.value);
                 setTitleError(null);
               }}
-              placeholder="Implémenter la fonctionnalité X"
+              placeholder="Par exemple : afficher la date du dernier run"
               maxLength={100}
-              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400"
+              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400"
               disabled={loading}
               autoFocus
             />
@@ -151,7 +152,7 @@ export default function CreateTicketModal({
               className="block text-xs text-zinc-400 mb-1"
             >
               Description{" "}
-              <span className="text-zinc-600">(Markdown, optionnel)</span>
+              <span className="text-zinc-400">(Markdown, optionnel)</span>
             </label>
             <textarea
               id="ticket-description"
@@ -160,7 +161,7 @@ export default function CreateTicketModal({
               placeholder="## Contexte&#10;&#10;## Tâches&#10;&#10;## Critères d'acceptation"
               maxLength={2000}
               rows={5}
-              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400 resize-none font-mono"
+              className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400 resize-none font-mono"
               disabled={loading}
             />
           </div>
@@ -172,24 +173,15 @@ export default function CreateTicketModal({
           )}
 
           <div className="flex gap-3 justify-end">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={loading}
-              className="px-4 py-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors disabled:opacity-50"
-            >
+            <Button variante="discret" onClick={onClose} disabled={loading}>
               Annuler
-            </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 text-white rounded-sm transition-colors disabled:opacity-50 flex items-center gap-2"
-            >
+            </Button>
+            <Button variante="plein" type="submit" disabled={loading}>
               {loading && (
                 <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
               )}
-              Créer
-            </button>
+              Créer le ticket
+            </Button>
           </div>
         </form>
       </div>

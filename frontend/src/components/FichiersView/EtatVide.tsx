@@ -54,7 +54,7 @@ export default function EtatVide({
             value={requete}
             onChange={(e) => setRequete(e.target.value)}
             placeholder={`Rechercher un fichier dans ${project.name}…   Ctrl+P`}
-            className="h-10 w-full rounded-md border border-zinc-700 bg-zinc-900 px-3 text-sm text-zinc-200 placeholder:text-zinc-500"
+            className="h-10 w-full rounded-md border border-zinc-700 bg-zinc-900 px-3 text-sm text-zinc-200 placeholder:text-zinc-400"
           />
         </label>
         {recherche ? (

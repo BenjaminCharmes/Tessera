@@ -32,7 +32,7 @@ export default function Compteur({ ton, children, position = "", ...reste }: Com
   return (
     <span
       {...reste}
-      className={`${position} min-w-4 rounded-full px-1 text-center text-micro font-medium leading-4 ${TONS[ton]}`.trim()}
+      className={`${position} min-w-4 rounded-full px-1 text-center text-mini font-medium leading-4 ${TONS[ton]}`.trim()}
     >
       {children}
     </span>

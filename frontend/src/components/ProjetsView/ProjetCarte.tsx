@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from "react";
 import { IconExternal } from "../../design/icons";
 import { lienDuDepot } from "../../lib/lienDuDepot";
+import { titreEtSousTitre } from "../../lib/titreDuProjet";
 import type { ProjectOverview } from "../../types/api";
 import { dateExacte, ilYa } from "./dates";
 import BoutonMiseEnLigne from "../MiseEnLigne/BoutonMiseEnLigne";
@@ -52,7 +53,7 @@ function Compteurs({ projet }: { projet: ProjectOverview }) {
   return (
     <ul
       data-testid="compteurs"
-      className="flex shrink-0 gap-x-3 whitespace-nowrap text-micro"
+      className="flex shrink-0 gap-x-3 whitespace-nowrap text-mini"
     >
       {lignes.filter((l, i) => i === 0 || l.nombre > 0).map((l) => (
         <li key={l.libelle} className={l.couleur}>
@@ -66,7 +67,7 @@ function Compteurs({ projet }: { projet: ProjectOverview }) {
 function Dates({ projet }: { projet: ProjectOverview }) {
   const activite = ilYa(projet.last_activity);
   return (
-    <p className="flex min-w-0 flex-wrap gap-x-3 text-micro text-zinc-500">
+    <p className="flex min-w-0 flex-wrap gap-x-3 text-mini text-zinc-400">
       <span title={dateExacte(projet.created_at)}>
         Créé {ilYa(projet.created_at)}
       </span>
@@ -89,7 +90,7 @@ function LienDepot({ projet }: { projet: ProjectOverview }) {
       rel="noopener noreferrer"
       aria-label={`Ouvrir le dépôt de ${projet.name}`}
       onClick={(e) => e.stopPropagation()}
-      className="inline-flex max-w-full items-center gap-1 text-micro text-zinc-500 hover:text-zinc-200"
+      className="inline-flex max-w-full items-center gap-1 text-mini text-zinc-400 hover:text-zinc-200"
     >
       <IconExternal size={12} />
       <span className="truncate">{lien.replace(/^https?:\/\//, "")}</span>
@@ -119,6 +120,8 @@ export default function ProjetCarte({
   function surClavier(e: KeyboardEvent<HTMLElement>) {
     if (e.key === "Enter" && e.target === e.currentTarget) onSelect();
   }
+  // Le nom court en titre, ce qu'il fait dessous, comme sur l'écran de choix (ticket-1088).
+  const { titre, sousTitre } = titreEtSousTitre(projet.name);
 
   return (
     <article
@@ -128,7 +131,7 @@ export default function ProjetCarte({
       onClick={onSelect}
       onKeyDown={surClavier}
       data-services={etatServices(projet)}
-      className={`flex cursor-pointer flex-col gap-2 rounded-[10px] border bg-zinc-900 p-3 outline-hidden transition-colors hover:bg-zinc-800/60 focus-visible:border-zinc-500 ${
+      className={`flex cursor-pointer flex-col gap-2 rounded-[10px] border bg-zinc-900 p-3 outline-hidden transition-colors hover:bg-zinc-800/60 focus-visible:border-zinc-500 focus-violet ${
         // L'app qui tourne se voit de loin : bordure bleue (ADR-026 : `blue`
         // pour l'activité). Lançable mais à l'arrêt : bordure plus claire que
         // celle d'un projet sans rien à lancer.
@@ -146,8 +149,11 @@ export default function ProjetCarte({
       <div className="flex items-start gap-3">
         <IconeDuProjet projet={projet} />
         <div className="min-w-0 flex-1">
-          <h3 className="flex items-center gap-2 truncate text-sm font-medium text-zinc-100">
-            {projet.name}
+          <h3
+            title={projet.name}
+            className="flex items-center gap-2 truncate text-sm font-medium text-zinc-100"
+          >
+            {titre}
             {projet.run_actif && (
               <span
                 role="status"
@@ -166,7 +172,10 @@ export default function ProjetCarte({
               />
             )}
           </h3>
-          <p className="truncate text-micro text-zinc-500">
+          {sousTitre && (
+            <p className="truncate text-xs text-zinc-300">{sousTitre}</p>
+          )}
+          <p className="truncate text-mini text-zinc-400">
             {projet.id} · {projet.category?.trim() || "Sans catégorie"}
           </p>
         </div>

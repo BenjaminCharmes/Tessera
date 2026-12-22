@@ -99,7 +99,7 @@ export default function AgentBlock({
           <VerdictBanner content={reviewContent} verdict={reviewVerdict} />
         )}
         {isActive && !tokens && !reviewContent && !useDoneContent && (
-          <div className="text-zinc-600 text-xs italic">Génération…</div>
+          <div className="text-zinc-400 text-xs italic">Génération…</div>
         )}
       </div>
     </div>

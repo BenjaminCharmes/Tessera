@@ -1,6 +1,5 @@
 import { useState } from "react";
-import RegionTitle from "../../design/RegionTitle";
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import ViewSwitcher, { type OptionVue } from "../../design/ui/ViewSwitcher";
 import Comparer from "./Comparer";
 import Fiche from "./Fiche";
@@ -41,10 +40,9 @@ export default function AgentDetail({
 
   return (
     <div className="flex h-full flex-col bg-zinc-900">
-      <div className={`${BAND} justify-between gap-3 border-b border-zinc-700 px-4`}>
-        <RegionTitle>Agents</RegionTitle>
+      <EnTeteDeVue titre="Agents">
         <ViewSwitcher options={VUES} valeur={vue} onChange={setVue} />
-      </div>
+      </EnTeteDeVue>
       {vue === "fiche" ? (
         <Fiche role={role} projectId={projectId} />
       ) : (

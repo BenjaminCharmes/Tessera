@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Literal
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel
 
 from tessera.config import settings
@@ -39,12 +39,12 @@ def _svc(project_id: str) -> TicketService:
 
 
 @router.get("/{project_id}/tickets", response_model=TicketListResponse)
-async def list_tickets(
-    project_id: str, status: str | None = None
-) -> TicketListResponse:
+async def list_tickets(project_id: str, status: str | None = None) -> Response:
     filter_status = _parse_status_filter(status)
     tickets, unreadable = await _svc(project_id).list_tickets_with_unreadable(filter_status)
-    return TicketListResponse(tickets=tickets, unreadable=unreadable)
+    # Déjà encodée : sans la revalidation de `response_model`, gardé pour OpenAPI (ticket-1082).
+    reponse = TicketListResponse(tickets=tickets, unreadable=unreadable)
+    return Response(content=reponse.model_dump_json(), media_type="application/json")
 
 
 def _parse_status_filter(status: str | None) -> TicketStatus | None:

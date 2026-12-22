@@ -1,3 +1,4 @@
+import { formatUsd } from "../format";
 import type { PipelineRun } from "../../types/api";
 import type { VentilationDuProjet } from "../ventilation";
 import type { LigneDeLAgent } from "./agentChoisi";
@@ -32,7 +33,7 @@ export function ligneDuCout(
 ): LigneDeLAgent | null {
   const depense = ventilation?.per_agent.find((d) => d.role === role);
   if (!depense) return null;
-  return { libelle: "Coût cumulé", valeur: `${depense.total_cost_usd.toFixed(2).replace(".", ",")} $` };
+  return { libelle: "Coût cumulé", valeur: formatUsd(depense.total_cost_usd) };
 }
 
 /** Les lignes du bilan, dans l'ordre du panneau ; une lecture absente retire la sienne seule. */

@@ -105,6 +105,16 @@ const centre = () => within(screen.getByRole("main", { name: "centre" }));
 const colonne = () => within(screen.getByRole("complementary", { name: "colonne" }));
 
 describe("HistoriqueView", () => {
+  it("draws its title and view switcher in the shared top bar (ticket-1087)", () => {
+    render(<Cockpit />);
+    const titre = centre().getByText("Historique");
+    const bandeau = titre.closest("header");
+    expect(bandeau).not.toBeNull();
+    const dans = within(bandeau as HTMLElement);
+    expect(dans.getByRole("button", { name: "Détail du run" })).toBeInTheDocument();
+    expect(dans.getByRole("button", { name: "Tous les runs" })).toBeInTheDocument();
+  });
+
   it("shows the clicked run of the column with its ticket and verdict", async () => {
     render(<Cockpit />);
     await userEvent.click(colonne().getByText("ticket-12"));
@@ -178,7 +188,7 @@ describe("HistoriqueView", () => {
     expect(centre().getAllByText("ticket-10")).toHaveLength(1);
   });
 
-  it("shows an interrupted run as such, with a dash for the duration", async () => {
+  it("shows an interrupted run as such, with the missing value for the duration", async () => {
     const interrompu = run("r-int", "ticket-10", {
       approved: false,
       final_status: "blocked",
@@ -188,7 +198,7 @@ describe("HistoriqueView", () => {
     });
     render(<Cockpit runs={[interrompu]} />);
     expect(centre().getByText("Interrompu")).toBeInTheDocument();
-    expect(centre().getByText("Durée").nextElementSibling).toHaveTextContent("—");
+    expect(centre().getByText("Durée").nextElementSibling).toHaveTextContent("n. d.");
     expect(centre().queryByText(/min/)).not.toBeInTheDocument();
 
     await userEvent.click(centre().getByRole("button", { name: "Tous les runs" }));

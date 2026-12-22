@@ -17,6 +17,11 @@ _DECORATION = re.compile(
     re.IGNORECASE,
 )
 
+#: Tiret cadratin ou demi-cadratin entouré d'espaces : le séparateur des titres
+#: « Projet — sous-titre ». La règle UI commune proscrit le cadratin, le nom
+#: affiché prend un point médian (ticket-1080). « Habit-Tracker » ne bouge pas.
+_SEPARATEUR = re.compile(r"\s+[—–]\s+")
+
 #: Débuts de paragraphe qui ne sont pas de la prose : citation (une note aux
 #: agents, « > Fichier local uniquement… »), séparateur, HTML, tableau, code,
 #: liste.
@@ -50,7 +55,7 @@ def parse_name(content: str, fallback: str) -> str:
         if not m:
             continue
         titre = _DECORATION.sub("", m.group(1).strip()).strip()
-        return titre or fallback
+        return _SEPARATEUR.sub(" · ", titre) or fallback
     return fallback
 
 

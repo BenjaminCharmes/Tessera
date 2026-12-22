@@ -7,6 +7,7 @@ import CompteARebours from "../AgentPanel/CompteARebours";
 import { CLASSES_DE_BUDGET, couleurDuBudget, resumeDuCout } from "../../lib/budget";
 import type { StreamState } from "../../hooks/streamState";
 import type { RunActif } from "../../types/api";
+import { VALEUR_ABSENTE } from "../../lib/format";
 
 /**
  * Un run, tel qu'on le lit d'un coup d'œil — ticket-129.
@@ -94,7 +95,7 @@ export default function RunCard({
           <span className="truncate text-sm text-zinc-200">
             {run.project_id}
           </span>
-          <span className="shrink-0 text-micro tabular-nums text-zinc-500">
+          <span className="shrink-0 text-mini tabular-nums text-zinc-400">
             {LIBELLE_DU_MODE[run.mode] ?? run.mode}
             {/* Une file est *un* run, donc une carte : sans l'avancement, rien
                 ne disait qu'il en restait deux derrière (ticket-172). */}
@@ -107,12 +108,12 @@ export default function RunCard({
         <span className="mt-1 flex items-baseline justify-between gap-2">
           <span className="truncate text-xs text-zinc-400">
             {estUnChat || !run.ticket_id ? (
-              estUnChat ? "conversation" : "—"
+              estUnChat ? "conversation" : VALEUR_ABSENTE
             ) : (
               <LienTicket projectId={run.project_id} ticketId={run.ticket_id} />
             )}
           </span>
-          <span className="shrink-0 text-micro tabular-nums text-zinc-500">
+          <span className="shrink-0 text-mini tabular-nums text-zinc-400">
             <Chrono
               depuis={run.demarre_a}
               termineA={clotureDuRun(etat)}
@@ -123,7 +124,7 @@ export default function RunCard({
         {/* Titre du ticket sous le numéro (ticket-286). */}
         {!estUnChat && run.ticket_titre ? (
           <span
-            className="mt-0.5 block truncate text-micro text-zinc-500"
+            className="mt-0.5 block truncate text-mini text-zinc-400"
             title={run.ticket_titre}
           >
             {run.ticket_titre}
@@ -141,13 +142,13 @@ export default function RunCard({
             onClick={(e) => e.stopPropagation()}
             role="presentation"
           >
-            <details className="text-micro">
-              <summary className="cursor-pointer text-zinc-600 hover:text-zinc-400">
+            <details className="text-mini">
+              <summary className="cursor-pointer text-zinc-400 hover:text-zinc-400">
                 la file
               </summary>
               <span className="mt-1 block space-y-0.5">
                 {(run.file_faits ?? []).map((t) => (
-                  <span key={t} className="block truncate text-zinc-600">
+                  <span key={t} className="block truncate text-zinc-400">
                     fait · <LienTicket projectId={run.project_id} ticketId={t} />
                   </span>
                 ))}
@@ -156,11 +157,11 @@ export default function RunCard({
                   {run.ticket_id ? (
                     <LienTicket projectId={run.project_id} ticketId={run.ticket_id} />
                   ) : (
-                    "—"
+                    VALEUR_ABSENTE
                   )}
                 </span>
                 {(run.file_restants ?? []).map((t) => (
-                  <span key={t} className="block truncate text-zinc-500">
+                  <span key={t} className="block truncate text-zinc-400">
                     ensuite · <LienTicket projectId={run.project_id} ticketId={t} />
                   </span>
                 ))}
@@ -218,7 +219,7 @@ export default function RunCard({
             {etat.ciMerge === null ? (
               <StatusPill
                 etat="attention"
-                libelle={`PR #${etat.livraisonPrNumber} — en attente de CI`}
+                libelle={`PR #${etat.livraisonPrNumber} · en attente de CI`}
               />
             ) : etat.ciMerge.merged ? (
               <StatusPill etat="reussi" libelle={`PR #${etat.livraisonPrNumber} mergée`} />
@@ -259,7 +260,7 @@ function Etiquette({
   classe: string;
 }) {
   return (
-    <span className={`rounded-sm px-1.5 py-0.5 text-micro ${classe}`}>
+    <span className={`rounded-sm px-1.5 py-0.5 text-mini ${classe}`}>
       {children}
     </span>
   );

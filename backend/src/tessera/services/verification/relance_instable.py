@@ -46,6 +46,8 @@ class Relance:
     duree_ms: int
     vert: bool
     sortie: str
+    #: Rouge, et rien que des expirations hors du diff (ticket-1103).
+    que_des_expirations: bool = False
 
 
 def _echecs_vitest(lignes: list[str]) -> list[Echec]:
@@ -132,6 +134,18 @@ def _commande(genre: str, fichiers: list[str]) -> list[str]:
     return ["uv", "run", "python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--", *fichiers]
 
 
+def _que_des_expirations(issue: "tuple[int, str] | TestResult", diff: Sequence[str]) -> bool:
+    """True when a retry is green, cut by the timer, or red on timeouts outside the diff only.
+
+    Une sortie illisible, une assertion ou un échec étranger rendent faux : le
+    codeur reprend, comme avant (ticket-1103).
+    """
+    if isinstance(issue, TestResult):
+        return issue.expiree
+    code, sortie = issue
+    return code == 0 or bool(fichiers_a_relancer(sortie, diff))
+
+
 async def relancer_les_instables(
     sortie: str,
     diff: Sequence[str],
@@ -144,7 +158,7 @@ async def relancer_les_instables(
     if not par_genre or any(f.startswith("-") for fs in par_genre.values() for f in fs):
         return None
     debut = time.monotonic()
-    vert = True
+    vert = expirations = True
     sorties: list[str] = []
     tous: list[str] = []
     for genre, fichiers in par_genre.items():
@@ -153,13 +167,11 @@ async def relancer_les_instables(
             return None
         issue = await executer(_commande(genre, fichiers), cwd)
         tous += fichiers
-        if isinstance(issue, TestResult):
-            vert = False
-            sorties.append(issue.output_summary)
-            continue
-        vert = vert and issue[0] == 0
-        sorties.append(issue[1])
-    relance = Relance(tous, int((time.monotonic() - debut) * 1000), vert, "\n".join(sorties))
+        expirations = expirations and _que_des_expirations(issue, diff)
+        vert = vert and not isinstance(issue, TestResult) and issue[0] == 0
+        sorties.append(issue.output_summary if isinstance(issue, TestResult) else issue[1])
+    duree_ms = int((time.monotonic() - debut) * 1000)
+    relance = Relance(tous, duree_ms, vert, "\n".join(sorties), not vert and expirations)
     _logger.warning(
         "tests_instables_relances",
         extra={"fichiers": tous, "duree_ms": relance.duree_ms, "vert": vert},
@@ -174,6 +186,10 @@ def noter_les_relances(result: TestResult, relances: list[Relance]) -> None:
             result.instables_relances += relance.fichiers
             result.instables_relances_ms += relance.duree_ms
         elif not result.passed:
+            if relance.que_des_expirations:
+                # Seule l'étape rouge, la dernière, a une relance rouge (ticket-1103).
+                result.delais_hors_diff = True
+                result.instables_rouges += relance.fichiers
             titre = "--- relance seule des fichiers expirés ---"
             result.failure_details = "\n\n".join([result.failure_details, titre, relance.sortie])
 

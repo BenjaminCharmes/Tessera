@@ -40,10 +40,10 @@ export default function Verdicts({ projectId }: { projectId: string }) {
       aria-label="Derniers verdicts"
       className="shrink-0 border-t border-zinc-800 px-4 py-3"
     >
-      <h3 className="mb-1 text-micro uppercase tracking-wide text-zinc-500">
+      <h3 className="mb-1 text-mini uppercase tracking-wide text-zinc-400">
         Derniers verdicts
       </h3>
-      <p className="mb-2 text-micro text-zinc-500">
+      <p className="mb-2 text-mini text-zinc-400">
         Issue des derniers runs du projet.
       </p>
       {error && (
@@ -52,7 +52,7 @@ export default function Verdicts({ projectId }: { projectId: string }) {
         </p>
       )}
       {!error && runs.length === 0 && (
-        <p className="text-mini text-zinc-500">Aucun run sur ce projet.</p>
+        <p className="text-mini text-zinc-400">Aucun run sur ce projet.</p>
       )}
       <ul className="flex flex-col">
         {runs.map((run) => (
@@ -61,7 +61,7 @@ export default function Verdicts({ projectId }: { projectId: string }) {
             className="grid grid-cols-[7rem_minmax(0,1fr)_auto] gap-3 border-b border-zinc-800 py-1 text-mini last:border-b-0"
           >
             <span className="font-mono text-zinc-200">{run.ticket_id}</span>
-            <span className="text-zinc-500">{formatDate(run.started_at)}</span>
+            <span className="text-zinc-400">{formatDate(run.started_at)}</span>
             <span className={classeDuVerdict(run)}>{libelleDuVerdict(run)}</span>
           </li>
         ))}

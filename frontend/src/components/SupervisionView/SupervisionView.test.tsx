@@ -462,7 +462,7 @@ describe("SupervisionView — état CI par run (ticket-308)", () => {
 
     // run-2 doit montrer "en attente de CI".
     const carteIdeCore2 = screen.getByLabelText("Run ticket-002 sur ide-core");
-    expect(carteIdeCore2.textContent).toContain("PR #11 — en attente de CI");
+    expect(carteIdeCore2.textContent).toContain("PR #11 · en attente de CI");
   });
 });
 

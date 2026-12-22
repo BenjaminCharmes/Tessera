@@ -100,8 +100,8 @@ describe("TableauDesCriteres", () => {
 
     const lignes = within(screen.getByRole("tooltip")).getAllByRole("listitem");
     expect(lignes.map((li) => li.textContent)).toEqual([
-      "Critère 1 du ticket — validé",
-      "Critère 2 du ticket — refusé",
+      "Critère 1 du ticket · validé",
+      "Critère 2 du ticket · refusé",
     ]);
   });
 
@@ -133,7 +133,7 @@ describe("TableauDesCriteres", () => {
     act(() => tableau.focus());
 
     const lignes = within(screen.getByRole("tooltip")).getAllByRole("listitem");
-    expect(lignes[0]?.textContent).toBe("Un — pas encore jugé");
+    expect(lignes[0]?.textContent).toBe("Un · pas encore jugé");
   });
 
   it("stays blank when the ticket file has no acceptance section", async () => {

@@ -35,7 +35,7 @@ export default function EntreeValidateurView({
       {ouvert && (
         <div className="p-3">
           {entry.feedback && (
-            <p className="mb-2 text-xs text-zinc-400">{entry.feedback}</p>
+            <p className="mb-2 max-w-[75ch] text-xs text-zinc-400">{entry.feedback}</p>
           )}
           <ul className="space-y-1.5">
             {entry.criteria.map((c, i) => (

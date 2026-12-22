@@ -97,7 +97,7 @@ export default function Editor({
         ) : (
           <span className="italic">Aucun fichier ouvert</span>
         )}
-        {loading && <span className="ml-auto text-zinc-500">chargement…</span>}
+        {loading && <span className="ml-auto text-zinc-400">chargement…</span>}
         {estMarkdown && !loading && (
           <div className="ml-auto flex items-center gap-0.5" role="tablist" aria-label="Affichage du fichier">
             {[
@@ -110,10 +110,10 @@ export default function Editor({
                 role="tab"
                 aria-selected={vueRendue === cle}
                 onClick={() => setVueRendue(cle)}
-                className={`rounded px-1.5 py-0.5 text-micro transition-colors ${
+                className={`rounded px-1.5 py-0.5 text-mini transition-colors ${
                   vueRendue === cle
                     ? "bg-violet-500/15 text-zinc-100"
-                    : "text-zinc-500 hover:text-zinc-300"
+                    : "text-zinc-400 hover:text-zinc-300"
                 }`}
               >
                 {libelle}

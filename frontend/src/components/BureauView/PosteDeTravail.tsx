@@ -88,7 +88,7 @@ export default function PosteDeTravail({
           />
         </Agrandi>
       </button>
-      <span className="text-micro text-zinc-400">{nomDuPoste(role)}</span>
+      <span className="text-mini text-zinc-400">{nomDuPoste(role)}</span>
     </div>
   );
 }

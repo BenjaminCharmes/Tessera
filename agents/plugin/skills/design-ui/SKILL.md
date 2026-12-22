@@ -143,3 +143,6 @@ Relis chaque écran touché comme un audit : pour chaque élément, nomme la
 donnée qu'il affiche ou l'action qu'il déclenche. Un élément sans réponse est
 décoratif : retire-le. Repasse ensuite la liste du §4, point par point, puis
 celle du §7 pour chaque animation.
+
+Une correction déplace ses voisins. Après chaque correction, relis l'écran
+corrigé en entier, pas seulement l'élément retouché.

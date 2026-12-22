@@ -57,6 +57,52 @@ describe("CreateTicketModal", () => {
     ).toBeInTheDocument();
   });
 
+  it("explains each type after a colon, without an em dash", () => {
+    render(
+      <CreateTicketModal
+        projectId="ide-core"
+        onClose={onClose}
+        onCreated={onCreated}
+      />,
+    );
+
+    expect(
+      screen.getByRole("option", { name: "Fonction : une nouvelle fonctionnalité" }),
+    ).toBeInTheDocument();
+    for (const option of screen.getAllByRole("option")) {
+      expect(option.textContent).not.toContain("—");
+    }
+  });
+
+  it("names its action Créer le ticket and gives the title an example placeholder", () => {
+    render(
+      <CreateTicketModal
+        projectId="ide-core"
+        onClose={onClose}
+        onCreated={onCreated}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "Créer le ticket" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Créer" })).toBeNull();
+    expect(screen.getByLabelText(/titre/i).getAttribute("placeholder")).toMatch(/^Par exemple/);
+  });
+
+  it("draws Créer le ticket as the main action and Annuler as a discreet one (ticket-1092)", () => {
+    render(
+      <CreateTicketModal
+        projectId="ide-core"
+        onClose={onClose}
+        onCreated={onCreated}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "Créer le ticket" })).toHaveClass("bg-violet-600");
+    expect(screen.getByRole("button", { name: "Annuler" })).not.toHaveClass(
+      "bg-violet-600",
+    );
+  });
+
   it("shows validation error when title is empty", async () => {
     render(
       <CreateTicketModal

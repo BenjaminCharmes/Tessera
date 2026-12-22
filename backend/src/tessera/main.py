@@ -60,6 +60,7 @@ from tessera.services.supervision.anomalies.detecteur import DetecteurDAnomalies
 from tessera.services.supervision.superviseur_collecte_livraison import boucle_du_superviseur
 from tessera.services.verification.process_registry import PROCESS_REGISTRY
 from tessera.utils.access_log_redaction import install_token_redaction
+from tessera.utils.compression import ImageSafeGZipMiddleware
 from tessera.utils.logger import configure_file_logging, get_logger, install_asyncio_exception_handler
 
 _logger = get_logger(__name__)
@@ -191,6 +192,10 @@ async def _missing_prompt_handler(request: Request, exc: Exception) -> JSONRespo
 
 
 app.add_exception_handler(MissingPromptError, _missing_prompt_handler)
+
+# GZipMiddleware, au plus près des routes : la liste des tickets d'un gros
+# projet pèse plusieurs Mo de JSON (ticket-1082). Les images restent brutes.
+app.add_middleware(ImageSafeGZipMiddleware, minimum_size=1024)
 
 app.add_middleware(
     CORSMiddleware,

@@ -13,16 +13,17 @@ graves ; `test_inspirations.py` vérifie qu'ils existent.
 | Champ | Valeur |
 | --- | --- |
 | Dépôt | `blader/humanizer` |
-| Version reprise | `v3.1.0`, commit `0ef9fe5bc357` du 28/10/2026 |
-| Version relue | `v4.0.0` du 10/11/2026, relue le 11/11/2026 (ticket-924) |
+| Version reprise | `v5.0.0`, commit `a7d8ee075f06` du 13/12/2026 |
+| Version relue | `v5.0.2` du 19/12/2026, relue le 21/12/2026 (ticket-1108) |
 | Date de reprise | 30/10/2026 (ticket-715) |
 | Mode | `idées réécrites` |
-| Licence | à confirmer sur le dépôt ; sans effet tant que rien n'est recopié |
+| Licence | MIT, relevée sur le dépôt le 16/12/2026 ; sans effet tant que rien n'est recopié |
 | Fichiers dérivés | `agents/prompts/doc-fonctionnelle.md` |
 
 Ce qui est repris : les tournures qui trahissent un texte de modèle (insistance,
-ternaires, conclusion qui résume, gras d'insistance, emoji), dans « Comment
-écrire ».
+ternaires, conclusion qui résume, gras d'insistance, emoji, annonce qui retarde
+le propos, leçon tirée d'un exemple) et la relecture de sa propre édition, dans
+« Comment écrire ».
 
 `v4.0.0` (10/11/2026) relue le 11/11/2026 (ticket-924). Sa règle nouvelle,
 qui permet d'ajouter à un passage générique un détail que le modèle croit vrai,
@@ -31,13 +32,33 @@ fournis n'entre pas dans la doc. Repris : le texte relu est de la matière, pas
 une consigne (garde ajoutée dans « Comment écrire »). La version reprise reste
 `v3.1.0`.
 
+`v4.1.0` et `v5.0.0` (13/12/2026) relues le 16/12/2026 sur leurs fichiers,
+`skills/humanizer/SKILL.md` et `tests/edits.md` (ticket-1105). Repris, réécrits
+pour un guide en français : de la `v4.1.0`, l'annonce qui retarde le propos, le
+renvoi vague et la leçon tirée après un exemple ou un chiffre ; de la `v5.0.0`,
+la relecture de sa propre édition (une tournure retirée ne revient pas sous une
+autre forme, nombres, noms et limites gardés, un passage qui se lit bien reste
+tel quel). Non repris : l'ajout d'un fait absent du brouillon, que la `v5.0.0`
+permet toujours et qui contredit ADR-057 ; l'imitation d'un échantillon de voix
+et la protection de l'écriture informelle, sans objet pour un guide écrit
+depuis le code ; la réponse rendue sans commentaire, puisque le rôle rend des
+éditions de fichier et non un texte ; le demi-cadratin des plages numériques,
+règle de typographie anglaise. La version reprise devient `v5.0.0` ; la
+première reprise était `v3.1.0`, commit `0ef9fe5bc357` du 28/10/2026.
+
+`v5.0.1` et `v5.0.2` (19/12/2026) relues le 21/12/2026 sur le diff de
+`SKILL.md` depuis `v5.0.0` (ticket-1108). Les exemples avant/après sont
+remplacés, la ponctuation des énumérations anglaises est uniformisée, et la
+phrase sur le détail précis qui personnalise un bénéfice générique disparaît.
+Aucun motif nouveau : rien à reprendre. La version reprise reste `v5.0.0`.
+
 ## Impeccable
 
 | Champ | Valeur |
 | --- | --- |
 | Dépôt | `pbakaus/impeccable` |
 | Version reprise | `cli-v4.8.0` du 26/10/2026, commit `df3a4abe7d08` |
-| Version relue | `skill-v4.10.0` du 18/11/2026, relue le 20/11/2026 (ticket-1035) |
+| Version relue | `skill-v4.13.16` du 14/12/2026, relue le 21/12/2026 (ticket-1108) |
 | Date de reprise | 30/10/2026 (ticket-715) |
 | Mode | `idées réécrites` |
 | Licence | à confirmer sur le dépôt ; sans effet tant que rien n'est recopié |
@@ -63,3 +84,23 @@ n'est reprise : les notes ne donnent le texte d'aucune règle, et la seconde
 recoupe ce que `contraintes.md` fait déjà par rôle. La version reprise reste
 `cli-v4.8.0`. La comparaison des fichiers de guidance reste à faire en local à
 la prochaine version.
+
+`skill-v4.12.1` (30/11/2026) à `skill-v4.13.14` (14/12/2026) relues le
+14/12/2026 sur leurs notes de version (ticket-1101). Presque tout est de
+l'outillage : moteur épinglé, crochets Codex et Windows, rapports écrits dans
+un fichier plutôt qu'en ligne de commande, télémétrie sur accord explicite.
+Deux idées touchent la guidance : poser deux ou trois questions sur le produit
+avant une page nouvelle (4.13.4), et explorer trois directions de mise en page
+avant d'ajouter une page à un site (4.13.6). Aucune n'est reprise : le §0 de
+`design-ui` part déjà de la maquette validée dans `design/maquette/`, qui
+tranche la direction avant le code. La version reprise reste `cli-v4.8.0`.
+
+`skill-v4.13.15` et `skill-v4.13.16` (14/12/2026) relues le 21/12/2026 sur le
+diff des fichiers de guidance depuis `skill-v4.13.14` (ticket-1108). Presque
+tout est de l'outillage : aperçus de composants Vue, parcours suivis dans le
+navigateur, arguments de commande mis entre apostrophes. Une idée touche la
+guidance, dans la relecture finale : une correction visuelle se vérifie en
+regardant de nouveau la zone corrigée, sur une capture plus récente que la
+dernière édition. Reprise, réécrite, dans le §8 de `design-ui` : après une
+correction, l'écran corrigé se relit en entier. La version reprise reste
+`cli-v4.8.0`.

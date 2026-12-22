@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
 import { api } from "../../lib/api";
 import { useResource } from "../../hooks/useResource";
-import RegionTitle from "../../design/RegionTitle";
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { decouperDiff } from "./parse";
 import type { TicketDiff } from "../../types/api";
 
@@ -54,14 +53,13 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
 
   return (
     <div className="flex h-full flex-col bg-zinc-900">
-      <div className={`${BAND} justify-between gap-2 border-b border-zinc-700 px-4`}>
-        <RegionTitle>Diff du ticket</RegionTitle>
+      <EnTeteDeVue titre="Diff du ticket">
         {(resultat?.branch || resultat?.commit) && (
-          <span className="truncate font-mono text-mini text-zinc-500">
+          <span className="truncate font-mono text-mini text-zinc-400">
             {resultat.branch ?? `commit ${resultat.commit}`}
           </span>
         )}
-      </div>
+      </EnTeteDeVue>
 
       {erreur && (
         <p className="px-4 py-3 text-xs text-red-400">
@@ -74,8 +72,8 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
           n'a pas tourné, seulement que son travail est dans l'historique
           (ticket-116). */}
       {resultat && !erreur && resultat.branch === null && resultat.commit === null && (
-        <p className="px-4 py-3 text-xs text-zinc-500">
-          Ce ticket n'a jamais été lancé — aucune branche ni commit ne lui
+        <p className="px-4 py-3 text-xs text-zinc-400">
+          Ce ticket n'a jamais été lancé : aucune branche ni commit ne lui
           correspond.
         </p>
       )}
@@ -93,7 +91,7 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
               <button
                 type="button"
                 onClick={() => setChoix({ cle, index: i })}
-                className={`flex items-center gap-1.5 rounded px-2 py-1 font-mono text-micro transition-colors ${
+                className={`flex items-center gap-1.5 rounded px-2 py-1 font-mono text-mini transition-colors ${
                   i === actif
                     ? "bg-violet-500/15 text-zinc-100 ring-1 ring-inset ring-violet-500/40"
                     : "bg-zinc-800 text-zinc-400 hover:text-zinc-200"
@@ -109,7 +107,7 @@ export default function DiffView({ projectId, ticketId }: DiffViewProps) {
       )}
 
       {fichier && (
-        <div className="min-h-0 flex-1 overflow-auto bg-zinc-950 font-mono text-micro leading-relaxed">
+        <div className="min-h-0 flex-1 overflow-auto bg-zinc-950 font-mono text-mini leading-relaxed">
           {fichier.lignes.map((ligne, i) => (
             <div
               key={i}

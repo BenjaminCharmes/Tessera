@@ -3,7 +3,7 @@ import type { LigneDiff } from "./diff";
 /** Le diff de confirmation d'un prompt : lignes retirées, ajoutées, inchangées (ticket-226). */
 export default function PromptDiff({ lignes }: { lignes: LigneDiff[] }) {
   return (
-    <div className="min-h-0 flex-1 overflow-auto rounded-sm border border-zinc-700 bg-zinc-950 font-mono text-micro leading-relaxed">
+    <div className="min-h-0 flex-1 overflow-auto rounded-sm border border-zinc-700 bg-zinc-950 font-mono text-mini leading-relaxed">
       {lignes.map((l, i) => (
         <div
           key={i}

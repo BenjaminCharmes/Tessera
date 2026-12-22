@@ -110,11 +110,11 @@ Où trouver ton jeton :
   - Windows : `~\AppData\Local\Tessera\jeton-de-session`
   - macOS/Linux : `~/.local/state/tessera/jeton-de-session`
 
-Ouvre ce fichier et copie le jeton qu'il contient.
+Ouvre ce fichier et copie le jeton qu'il contient, puis saisis-le dans le champ du bandeau. Clique sur le bouton « Enregistrer le jeton ».
 
-**Sauvegarder pour la prochaine fois** : Après avoir saisi le jeton, le navigateur peut le sauvegarder — à la prochaine ouverture d'onglet, il se remplira automatiquement. Le jeton reste valide jusqu'à la fermeture de l'onglet ; tu n'as rien à faire pour le renouveler sur la même session.
+**Sauvegarder pour la prochaine fois** : Le navigateur peut sauvegarder le jeton — à la prochaine ouverture d'onglet, il se remplira automatiquement. Le jeton reste valide jusqu'à la fermeture de l'onglet ; tu n'as rien à faire pour le renouveler sur la même session.
 
-Le jeton n'est jamais affiché à l'écran et jamais enregistré sur le disque : il vit dans le coffre du navigateur.
+Le jeton n'est jamais affiché à l'écran et jamais enregistré sur le disque : il vit dans le coffre du navigateur. Après l'enregistrement, chaque vue qui affichait une erreur `API 401` se réactualise automatiquement — tu n'as rien d'autre à faire.
 
 ## 2. Ajouter un projet
 
@@ -229,8 +229,9 @@ Un menu te propose plusieurs ordres :
 
 Chaque carte affiche :
 - L'**icône** du projet (ou l'initiale si pas d'icône)
-- Le **nom**, l'**identifiant** et la **catégorie**
-- La **description**, limitée à 3 lignes
+- Le **nom court** du projet en titre — avant le point médian (par exemple « Kadoomi »)
+- Ce qu'il fait, en sous-titre — après le point médian (par exemple « listes d'envies »)
+- L'**identifiant** et la **catégorie**
 - Le **lien du dépôt** : clique dessus pour l'ouvrir dans un nouvel onglet, sans quitter l'IDE
 - Les **dates** : création et dernière activité, en relatif (« il y a 2 j ») avec la date exacte en info-bulle
 - Les **compteurs** : nombre de tickets à faire, en cours, bloqués et faits
@@ -348,6 +349,8 @@ L'onglet que tu consultais avant le changement se maintient : si tu regardais un
 Le fichier ouvert se ferme ; le flux du run affiché réinitialise.
 
 Quand tu ouvres l'onglet **Tickets**, **Fichiers**, **Historique**, **Agents** ou **Chat** sans avoir choisi de projet, Tessera ne te montre pas une vue vide. À la place, l'écran affiche « Sur quel projet travailles-tu ? » et te liste tous tes projets, avec leurs noms et descriptions. Tu en choisis un.
+
+Si la liste n'a pas pu être lue (erreur réseau, par exemple), l'écran affiche le message d'erreur et un bouton « Réessayer » pour relancer la lecture.
 
 ### Démarrer ou arrêter l'app d'une carte de projet
 
@@ -1768,6 +1771,10 @@ Après un run livré en autonomie ou approuvé, Tessera t'envoie une notificatio
 
 Comme toutes les notifications, aucune n'est envoyée si le projet actif est affiché et la fenêtre visible.
 
+### Chat sans accès aux fichiers (compte agent)
+
+Si le chat affiche un bandeau « Sans accès aux fichiers sur ce projet », c'est que le projet est configuré pour tourner sur un compte agent spécialisé. Dans ce mode, le chat ne peut pas lire ni modifier tes fichiers : il répond d'après le contexte seul (CLAUDE.md, tickets ouverts, contraintes). Pour modifier le projet, lance un ticket par le pipeline.
+
 ## 9. Les agents disponibles
 
 | Agent | Rôle |
@@ -2135,12 +2142,13 @@ du projet, avec un timeout de 120 s.
 
 **Panne d'environnement vs. test échoué**
 
-Le testeur peut s'arrêter sur deux raisons différentes :
+Le testeur peut s'arrêter sur trois raisons différentes :
 
 - **Panne d'environnement** : un outil que l'étape appelle (tsc, vitest, next…) n'a pu démarrer. Le message le nomme. C'est généralement `node_modules` cassé — un lien symbolique mort (fréquent après un renommage de dossier), des dépendances manquantes ou mal installées. **Tu ne dois pas corriger le code.** Réinstalle les dépendances (`pnpm install --frozen-lockfile` ou `npm install`) depuis la racine du projet, puis relance le ticket.
+- **Refus du lanceur par Smart App Control** : le lanceur du `.venv` est bloqué par le système de sécurité du poste. Le message affiche clairement « lanceur refusé par Smart App Control » et nomme l'étape. **Tu ne dois pas corriger le code.** C'est une limitation du poste ; le run s'arrête en `blocked` sans relancer le codeur.
 - **Test échoué** : un test a démarré normalement mais a échoué, ce qui signale une erreur dans le code à corriger.
 
-Le message du testeur l'indique clairement : il dit « panne d'environnement » si c'est une absence d'outil, ou affiche le test cassé sinon.
+Le message dans le journal l'indique clairement : il dit « panne d'environnement » si c'est une absence d'outil, « lanceur refusé par Smart App Control » si c'est une limitation du poste, ou affiche le test cassé sinon.
 
 ### La PR s'est ouverte mais le ticket passe en `blocked`
 

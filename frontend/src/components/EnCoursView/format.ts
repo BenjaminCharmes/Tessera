@@ -1,15 +1,16 @@
 import type { AppEnCours } from "../../types/api";
+import { VALEUR_ABSENTE } from "../../lib/format";
 
 /** Mémoire en Mo, une décimale : la somme affichée reste celle des lignes. */
 export function formaterMo(mo: number): string {
   return `${mo.toFixed(1).replace(".", ",")} Mo`;
 }
 
-/** L'heure de démarrage, « HH:MM » à l'heure locale, ou « — » quand elle est inconnue. */
+/** L'heure de démarrage, « HH:MM » à l'heure locale, ou `VALEUR_ABSENTE` quand elle est inconnue. */
 export function formaterHeure(demarreA: string | null): string {
-  if (demarreA === null) return "—";
+  if (demarreA === null) return VALEUR_ABSENTE;
   const debut = Date.parse(demarreA);
-  if (Number.isNaN(debut)) return "—";
+  if (Number.isNaN(debut)) return VALEUR_ABSENTE;
   return new Date(debut).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 }
 

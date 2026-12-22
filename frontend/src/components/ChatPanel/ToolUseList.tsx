@@ -21,7 +21,7 @@ export default function ToolUseList({ toolUses }: ToolUseListProps) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full items-center gap-1.5 px-2 py-1 text-left text-mini text-zinc-500 hover:text-zinc-300"
+        className="flex w-full items-center gap-1.5 px-2 py-1 text-left text-mini text-zinc-400 hover:text-zinc-300"
       >
         {open ? <IconChevronDown size={12} /> : <IconChevronRight size={12} />}
         {toolUses.length} appel{toolUses.length > 1 ? "s" : ""} d'outil
@@ -32,7 +32,7 @@ export default function ToolUseList({ toolUses }: ToolUseListProps) {
           {toolUses.map((use, i) => (
             <li key={i} className="font-mono text-mini text-zinc-400">
               <span className="text-zinc-300">{use.tool}</span>
-              <span className="text-zinc-600">
+              <span className="text-zinc-400">
                 {" "}
                 {JSON.stringify(use.input).slice(0, 120)}
               </span>

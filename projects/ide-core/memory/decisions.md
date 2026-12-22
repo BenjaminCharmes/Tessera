@@ -678,3 +678,41 @@ Une ADR qu'aucune règle de `contraintes.md` ni aucun `CLAUDE.md` ne cite part d
 **Décision** : amende ADR-083. Validateur, doc-technique, doc-fonctionnelle et leçons (`allow_tools=False`) ne passent pas par le compte agent. Dans un projet qui déclare `worktree.compte_agent`, un appel sans compte dont `tools` n'est pas `[]`, ou qui porte skill, plugin ou `signaler`, lève `ProviderIndisponible`.
 **Raison** : `tools=[]` retire tous les outils intégrés : le modèle ne lit ni n'exécute rien, il répond. Seul reste le serveur MCP en mémoire (`ask_user`). Le CLI lit, sous le compte de l'utilisateur, sa session et les `.claude/settings` et `CLAUDE.md` du projet (`setting_sources=["project"]`), fichiers protégés en écriture (ADR-084) ; secrets vidés de l'environnement. Le compte coûterait ~4 s par appel (ADR-091) et la sérialisation d'ADR-087, sans rien fermer de plus.
 **Alternative rejetée** : tous les rôles par le compte — coût payé pour un appel qui n'agit pas.
+
+---
+
+## ADR-094 — Dans un projet à compte agent, le chat parle sans outils et `agents/run` se ferme
+
+**Date** : 2026-11-25
+**Décision** : amende ADR-093. Là où `projet_exige_le_compte` est vrai, le chat part sans outil, skill ni `signaler`, sous le compte de l'utilisateur, sans dossier de travail : il garde son contexte, ne lit ni n'écrit rien, ne commite pas, et l'interface le dit. `POST /agents/run` et `WS /agents/stream` répondent 409 pour tout rôle sauf `github-sync` (ADR-010).
+**Raison** : le chat vise le checkout, où le compte n'a aucun droit (ADR-083) ; un seul message de chat en base.
+**Alternative rejetée** : un worktree `chat-…` par conversation (droit posé et repris par appel, ADR-091 ; livraison sans audit ni relecture) ; refus pur, qui perd la discussion.
+
+---
+
+## ADR-095 — Le codeur se mesure hors du produit, sur des tickets faits
+
+**Date** : 2026-11-26
+**Portée** : architect, codeur
+**Décision** : un banc `scripts/banc_codeur*.py` rejoue 20 tickets faits sur trois bras : couple actuel, Opus 5.5, variante de prompt. Chaque cellule part d'une copie sans historique du commit de base et boucle codeur, reviewer, validateur sur trois tours : ni push, ni PR, ni `RunLock`. Avant sa conclusion il ne touche ni `backend/src`, ni `agents.json`, ni `agents/prompts/` ; adopter est une autre ADR. Règle : un bras l'emporte avec 3 approbations de plus au premier tour, sans tests verts en moins, ou 40 % de coût en moins pour 1 approbation de moins au plus ; l'actuel sous 14 reproductions sur 20 : non concluant. Plafond 100 $.
+**Raison** : sur vingt tickets, un écart sans corpus ni règle figés d'avance est du bruit.
+**Alternative rejetée** : rejouer dans le pipeline — il livrerait.
+
+## ADR-099 — Garder Opus 5.5 pour le codeur d'ide-core, Sonnet 5.5 ailleurs
+
+**Date** : 2026-12-16
+**Portée** : architect, codeur
+**Décision** : l'essai d'ADR-096 est conclu. Le rôle `codeur` d'ide-core reste sur `claude-opus-5-5`, celui des autres projets sur Sonnet 5.5. Un projet qui enchaîne les refus après trois tours se réexamine sur ses chiffres.
+**Raison** : sur ide-core, 22 runs sur Opus : 77 % approuvés au premier tour contre 48 % sur les 78 runs Sonnet d'avant, 1,23 tour par run contre 1,69, pour 3,64 $ par ticket approuvé contre 3,52 $. Les autres projets, restés sur Sonnet, passent de 66 % à 57 % au premier tour : le gain ne vient pas du calendrier.
+**Alternative rejetée** : Opus partout — un ticket y coûte 1,41 $ sur Sonnet et rien ne mesure qu'Opus y réduirait les tours ; 22 runs ne fondent pas une règle générale.
+**Détail** : `tickets/done/ticket-1106-opus-coder-trial-is-concluded.md`.
+
+---
+
+## ADR-098 — Le validateur qui se contredit est interrogé une seconde fois
+
+**Date** : 2026-12-14
+**Portée** : validateur
+**Décision** : un `CHANGES_REQUESTED` qui se contredit vaut **une** seconde question au validateur, avec les critères en cause à rejuger. La seconde réponse est définitive : contradictoire encore, elle refuse (ADR-039). Deux contradictions se lisent (`verdicts/validator_contradiction.py`) : un critère refusé dont la note commence par un mot d'une liste fermée (« satisfait », « conforme », « vérifié », « respecté », « ok ») ; un critère non jugé parmi des jugés. Sans `criteria`, refus sans rejeu. Le journal nomme les critères rejoués.
+**Raison** : le 12/12, un refus démenti par sa note a brûlé un tour. **Le texte ne donne jamais un verdict** (ADR-061) : il déclenche une question, le verdict reste `criteria[].passed`.
+**Alternative rejetée** : approuver d'après la note, ou une liste ouverte — lire le verdict dans le texte ; rejouer en boucle — coût sans borne.

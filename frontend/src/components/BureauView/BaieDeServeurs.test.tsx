@@ -62,7 +62,7 @@ describe("BaieDeServeurs", () => {
     expect(screen.queryByText("api")).toBeNull();
     act(() => baie.focus());
     const lignes = within(screen.getByRole("tooltip")).getAllByRole("listitem");
-    expect(lignes[0]?.textContent).toBe("api — en cours");
+    expect(lignes[0]?.textContent).toBe("api · en cours");
   });
 
   it("names each service and its state in the tooltip only", async () => {
@@ -77,7 +77,7 @@ describe("BaieDeServeurs", () => {
     act(() => baie.focus());
     expect(
       within(screen.getByRole("tooltip")).getByRole("listitem").textContent,
-    ).toBe("front — pas lancé par l'IDE");
+    ).toBe("front · pas lancé par l'IDE");
   });
 
   it("starts the services through the same endpoint as the services panel", async () => {
@@ -135,7 +135,7 @@ describe("BaieDeServeurs", () => {
 
     await userEvent.click(
       screen.getByRole("button", {
-        name: "Services — ouvrir http://localhost:5195/",
+        name: "Services · ouvrir http://localhost:5195/",
       }),
     );
     expect(ouvrir).toHaveBeenCalledWith(

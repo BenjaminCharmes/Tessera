@@ -10,15 +10,15 @@ export default function PanneauReglages() {
   const { liste, chargement, erreur, ecrire, retirer } = useReglages();
   return (
     <div>
-      <p className="border-b border-zinc-800 px-3 py-2 text-micro text-zinc-400">
+      <p className="border-b border-zinc-800 px-3 py-2 text-mini text-zinc-400">
         Réglages globaux · valeur du prochain run
       </p>
       {erreur ? (
-        <p role="alert" className="px-3 py-2 text-micro text-red-400">
+        <p role="alert" className="px-3 py-2 text-mini text-red-400">
           {erreur}
         </p>
       ) : null}
-      {chargement ? <p className="px-3 py-2 text-micro text-zinc-500">Chargement…</p> : null}
+      {chargement ? <p className="px-3 py-2 text-mini text-zinc-400">Chargement…</p> : null}
       <ul aria-label="Réglages">
         {liste.map((r) => (
           <LigneDeReglage

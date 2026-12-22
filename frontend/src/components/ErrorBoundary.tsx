@@ -35,7 +35,7 @@ export default class ErrorBoundary extends Component<Props, State> {
             <p className="text-sm text-zinc-300 font-medium">
               Une erreur inattendue s&apos;est produite
             </p>
-            <p className="text-xs text-zinc-500 font-mono break-all max-w-xs">
+            <p className="text-xs text-zinc-400 font-mono break-all max-w-xs">
               {this.state.error.message}
             </p>
             <button

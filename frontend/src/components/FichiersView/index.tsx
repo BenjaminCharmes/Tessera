@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import RegionTitle from "../../design/RegionTitle";
-import { BAND } from "../../design/layout";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import { Chargement, Vide } from "../../design/ui/ViewState";
 import ViewSwitcher, { type OptionVue } from "../../design/ui/ViewSwitcher";
 import EtatVide from "./EtatVide";
@@ -82,8 +81,7 @@ export default function FichiersView({
 
   return (
     <div className="flex h-full flex-col bg-zinc-900">
-      <div className={`${BAND} justify-between gap-2 border-b border-zinc-700 px-4`}>
-        <RegionTitle>Fichiers</RegionTitle>
+      <EnTeteDeVue titre="Fichiers">
         {openFilePath && mode === "editeur" && (
           <button
             type="button"
@@ -94,7 +92,7 @@ export default function FichiersView({
           </button>
         )}
         <ViewSwitcher options={MODES} valeur={mode} onChange={setMode} />
-      </div>
+      </EnTeteDeVue>
       <Suspense fallback={<Chargement />}>
         {project === null ? (
           <Vide

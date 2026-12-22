@@ -44,7 +44,7 @@ export const TEXTE_DE_L_ETAT: Record<EtatDuService, string> = {
   "en-cours": "text-blue-300",
   echoue: "text-red-300",
   arrete: "text-zinc-400",
-  "jamais-lance": "text-zinc-500",
+  "jamais-lance": "text-zinc-400",
 };
 
 export const PASTILLE_DE_L_ETAT: Record<EtatDuService, string> = {

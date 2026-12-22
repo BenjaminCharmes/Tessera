@@ -45,7 +45,7 @@ export default function CarteRituel({ rituel, projets, interruptions = [], onOpe
             : ""}
         </p>
       ) : null}
-      <p className="mt-2 text-sm text-zinc-300">{rituel.detail}</p>
+      <p className="mt-2 max-w-[75ch] text-sm text-zinc-300">{rituel.detail}</p>
       <div className="mt-3 flex items-center gap-2">
         <code className="rounded bg-zinc-900 px-2 py-1 text-xs text-zinc-200">{rituel.phrase}</code>
         <Button taille="compact" onClick={() => void copier()}>

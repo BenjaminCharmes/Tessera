@@ -38,6 +38,13 @@ describe("ChatPanel", () => {
     expect(screen.getByText(/Sélectionne un projet/)).toBeInTheDocument();
   });
 
+  it("separates the Chat title from the project id with a middle dot", async () => {
+    render(<ChatPanel project={project} conversationId="default" />);
+    const suffixe = screen.getByText("· ide-core");
+    expect(suffixe.parentElement?.textContent).toBe("Chat · ide-core");
+    await waitFor(() => expect(api.chat.history).toHaveBeenCalled());
+  });
+
   it("affiche le coût cumulé de la conversation", async () => {
     vi.spyOn(api.chat, "history").mockResolvedValue({
       project_id: "ide-core",
@@ -50,7 +57,7 @@ describe("ChatPanel", () => {
     render(<ChatPanel project={project} conversationId="default" />);
 
     await waitFor(() =>
-      expect(screen.getByText(/0\.250 \/ 2\.00/)).toBeInTheDocument(),
+      expect(screen.getByText(/0,25 \$ \/ 2,00 \$/)).toBeInTheDocument(),
     );
   });
 

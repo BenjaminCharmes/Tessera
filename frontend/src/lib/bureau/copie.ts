@@ -91,5 +91,5 @@ export function copieVisible(
 /** Ce que dit la pastille de la pièce pendant le trajet. */
 export function libelleDeLaCopie(retour: RetourDeCopie): string {
   const qui = retour.poste === "reviewer" ? "le reviewer" : "le validateur";
-  return `tour ${retour.tour} — ${qui} rend sa copie`;
+  return `tour ${retour.tour} · ${qui} rend sa copie`;
 }

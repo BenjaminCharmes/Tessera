@@ -23,7 +23,7 @@ export default function BoutonReglages() {
         className={`flex w-full items-center justify-center rounded-md px-1 py-2 transition-colors ${
           ouvert
             ? "bg-violet-500/15 text-zinc-100 ring-1 ring-inset ring-violet-500/40"
-            : "text-zinc-500 hover:bg-zinc-800/60 hover:text-zinc-200"
+            : "text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-200"
         }`}
       >
         <IconEngrenage size={20} />
@@ -31,6 +31,7 @@ export default function BoutonReglages() {
       {ouvert ? (
         <div
           role="dialog"
+          tabIndex={-1}
           aria-label="Réglages globaux"
           className="absolute bottom-0 left-full z-30 ml-1 max-h-[80vh] w-96 overflow-y-auto rounded-md border border-zinc-700 bg-zinc-900 shadow-lg"
         >

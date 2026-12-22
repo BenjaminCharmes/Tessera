@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Ticket, TicketDraft } from "../../types/api";
 import { api } from "../../lib/api";
 import Modale, { TitreDeModale } from "../../design/ui/Modale";
+import Button from "../../design/ui/Button";
 
 type ModalState = "idle" | "planning" | "review" | "creating" | "error";
 
@@ -17,7 +18,7 @@ const PRIORITY_BADGE: Record<string, string> = {
   // Moyenne et basse ne sont pas des alertes : elles descendent en neutre,
   // et se distinguent par l'intensite, pas par la teinte.
   medium: "text-zinc-300",
-  low: "text-zinc-500",
+  low: "text-zinc-400",
 };
 
 function buildSelectedDrafts(
@@ -113,8 +114,8 @@ export default function PlanEvolutionModal({
             <TitreDeModale className="mb-1">
               Planifier une évolution
             </TitreDeModale>
-            <p className="text-xs text-zinc-500 mb-4">
-              Décris l'évolution souhaitée — l'agent générera une liste de
+            <p className="text-xs text-zinc-400 mb-4">
+              Décris l'évolution souhaitée : l'agent générera une liste de
               tickets ordonnés.
             </p>
 
@@ -132,7 +133,7 @@ export default function PlanEvolutionModal({
                 placeholder="Je veux ajouter l'authentification OAuth Google…"
                 rows={4}
                 maxLength={2000}
-                className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-hidden focus:border-zinc-400 resize-none"
+                className="w-full bg-zinc-800 border border-zinc-600 rounded-sm px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-400 focus:outline-hidden focus:border-zinc-400 resize-none"
                 disabled={isLoading}
                 autoFocus
               />
@@ -145,25 +146,19 @@ export default function PlanEvolutionModal({
             )}
 
             <div className="flex gap-3 justify-end">
-              <button
-                type="button"
-                onClick={onClose}
-                disabled={isLoading}
-                className="px-4 py-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors disabled:opacity-50"
-              >
+              <Button variante="discret" onClick={onClose} disabled={isLoading}>
                 Annuler
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variante="plein"
                 onClick={handlePlan}
                 disabled={isLoading || !description.trim()}
-                className="px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 text-white rounded-sm transition-colors disabled:opacity-50 flex items-center gap-2"
               >
                 {state === "planning" && (
                   <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
                 )}
                 Planifier
-              </button>
+              </Button>
             </div>
           </>
         )}
@@ -198,11 +193,11 @@ export default function PlanEvolutionModal({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span
-                        className={`text-micro font-mono uppercase ${PRIORITY_BADGE[draft.priority] ?? "text-zinc-400"}`}
+                        className={`text-mini font-mono uppercase ${PRIORITY_BADGE[draft.priority] ?? "text-zinc-400"}`}
                       >
                         [{draft.priority}]
                       </span>
-                      <span className="text-micro text-zinc-500 font-mono">
+                      <span className="text-mini text-zinc-400 font-mono">
                         {draft.type}
                       </span>
                       <span className="text-sm text-zinc-100 font-medium">
@@ -215,7 +210,7 @@ export default function PlanEvolutionModal({
                       </p>
                     )}
                     {draft.depends_on_index.length > 0 && (
-                      <p className="text-micro text-zinc-500 mt-1">
+                      <p className="text-mini text-zinc-400 mt-1">
                         Dépend de :{" "}
                         {draft.depends_on_index
                           .map((dep) => `ticket #${dep + 1}`)
@@ -228,26 +223,24 @@ export default function PlanEvolutionModal({
             </div>
 
             <div className="flex gap-3 justify-between items-center">
-              <button
-                type="button"
+              <Button
+                variante="discret"
                 onClick={() => setState("idle")}
                 disabled={state === "creating"}
-                className="px-3 py-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors disabled:opacity-50"
               >
                 Retour
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variante="plein"
                 onClick={handleCreate}
                 disabled={state === "creating" || selectedCount === 0}
-                className="px-4 py-2 text-sm bg-zinc-700 hover:bg-zinc-600 text-white rounded-sm transition-colors disabled:opacity-50 flex items-center gap-2"
               >
                 {state === "creating" && (
                   <span className="inline-block w-3 h-3 border-2 border-zinc-400 border-t-white rounded-full animate-spin" />
                 )}
                 Créer {selectedCount} ticket{selectedCount !== 1 ? "s" : ""}{" "}
                 sélectionné{selectedCount !== 1 ? "s" : ""}
-              </button>
+              </Button>
             </div>
           </>
         )}

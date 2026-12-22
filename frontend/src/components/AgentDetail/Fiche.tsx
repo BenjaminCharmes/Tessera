@@ -17,7 +17,7 @@ export default function Fiche({
 }) {
   if (!role) {
     return (
-      <p className="px-4 py-3 text-xs text-zinc-500">
+      <p className="px-4 py-3 text-xs text-zinc-400">
         Sélectionne un agent dans la liste pour lire sa définition.
       </p>
     );

@@ -1,5 +1,10 @@
 # Charte — Tessera
 
+<!-- regles-ui:debut -->
+Les règles d'interface communes sont dans `memory/regles-ui.md` (empreinte `e800e9f7ea80`).
+Cette charte les précise sans les contredire.
+<!-- regles-ui:fin -->
+
 Validée par Benjamin le 2026-10-14, d'après l'audit des neuf onglets.
 Maquettes : `design/maquette/Charte.dc.html` (règles, composants) et
 `Cadre.dc.html` (cadre commun) ; les vues par onglet dans `Fichiers`,

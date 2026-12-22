@@ -61,11 +61,11 @@ export default function Confirmation({
         Mettre {nom} en ligne ?
       </h2>
       <dl className="grid grid-cols-[6rem_1fr] items-center gap-y-2.5">
-        <dt className="text-micro text-zinc-400">Domaine</dt>
+        <dt className="text-mini text-zinc-400">Domaine</dt>
         <dd className="font-mono text-corps text-zinc-100">{domaine ?? "non déclaré"}</dd>
         {modeStripe && (
           <>
-            <dt className="text-micro text-zinc-400">Paiements</dt>
+            <dt className="text-mini text-zinc-400">Paiements</dt>
             <dd className="flex items-center gap-2">
               <PastilleStripe mode={modeStripe} />
               <span className="text-xs text-zinc-400">

@@ -33,7 +33,7 @@ export default function ShareBars({ rows, format, empty, scale = "share" }: Shar
     scale === "share"
       ? rows.reduce((sum, r) => sum + r.value, 0)
       : Math.max(0, ...rows.map((r) => r.value));
-  if (rows.length === 0) return <p className="text-xs text-zinc-500">{empty}</p>;
+  if (rows.length === 0) return <p className="text-xs text-zinc-400">{empty}</p>;
   return (
     <ul className="space-y-2.5">
       {rows.map((r) => {

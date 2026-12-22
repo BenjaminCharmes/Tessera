@@ -68,7 +68,7 @@ describe("PanneauAgentChoisi name", () => {
     const canal = { envoyer: vi.fn(), son: { actif: false, regler: vi.fn() } };
     render(<BureauView projets={[{ nom: "ide-core", etat: etatEnCodage() }]} {...canal} />);
     const panneau = screen.getByRole("complementary", { name: "Agent choisi" });
-    expect(within(panneau).getByRole("heading", { name: "Agent choisi" })).toBeInTheDocument();
+    expect(within(panneau).getByRole("heading", { name: "Agent choisi", level: 2 })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: `${nomDeLAgent("ide-core", "codeur")}, codeur, travaille` }));
 

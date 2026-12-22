@@ -1,3 +1,4 @@
+import { formatUsd } from "../../lib/format";
 import type { RecentRun } from "../../types/api";
 import type { LigneDeJournal, SalleTessera } from "../../types/salleTessera";
 import type { LigneDEcran } from "./MoniteurMural";
@@ -68,7 +69,7 @@ export function lignesDesDerniers(runs: readonly RecentRun[]): LigneDEcran[] {
   return runs.map((run) => {
     const { mot, ton } = verdict(run);
     const minutes = run.duration_ms === null ? null : Math.max(1, Math.round(run.duration_ms / 60_000));
-    const cout = `${run.cost_usd.toFixed(2).replace(".", ",")} $`;
+    const cout = formatUsd(run.cost_usd);
     return {
       cle: run.id,
       texte: [run.project_id, run.ticket_id, mot, cout, minutes === null ? null : `${minutes} min`].filter(Boolean).join(" · "),

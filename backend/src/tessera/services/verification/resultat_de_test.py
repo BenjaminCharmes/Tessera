@@ -34,6 +34,11 @@ class TestResult:
     #: donc rien ne dit que le code est en cause. Relancer sans repasser par
     #: le codeur est la bonne réponse (ticket-349).
     expiree: bool = False
+    #: Le lanceur ``python.exe`` d'un ``.venv`` a-t-il été refusé par Smart App
+    #: Control, même après la réparation du venv (ticket-948) ? C'est le poste
+    #: qui est en cause, pas le code : renvoyer le codeur ne corrige rien, le
+    #: run s'arrête en ``blocked`` dès le premier tour (ticket-1083).
+    refus_du_poste: bool = False
     #: Chaque étape lancée et son code de sortie, dans l'ordre : ce que le
     #: validateur lit pour juger « typecheck, lint et build passent »
     #: (ticket-337).
@@ -47,6 +52,13 @@ class TestResult:
     #: Fichiers expirés relancés seuls, puis verts (ticket-971) ; vide sinon.
     instables_relances: list[str] = field(default_factory=list)
     instables_relances_ms: int = 0
+    #: L'étape rouge ne porte que des expirations hors du diff, restées rouges
+    #: à la relance seule, sans échec étranger : la machine est en cause, pas
+    #: le code. Le run s'arrête en ``blocked`` sans rappeler le codeur
+    #: (ticket-1103).
+    delais_hors_diff: bool = False
+    #: Quand ``delais_hors_diff`` : les fichiers relancés, restés rouges.
+    instables_rouges: list[str] = field(default_factory=list)
 
 
 @dataclass

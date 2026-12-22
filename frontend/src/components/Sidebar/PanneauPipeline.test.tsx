@@ -51,6 +51,16 @@ describe("PanneauPipeline", () => {
     expect(screen.getByText(/run suivant/)).toBeInTheDocument();
   });
 
+  it("explains each autonomy level after a colon, without an em dash", async () => {
+    render(<PanneauPipeline projectId="p" runEnCours={false} />);
+    expect(
+      await screen.findByRole("option", { name: "merge : merge si la CI est verte" }),
+    ).toBeInTheDocument();
+    for (const option of screen.getAllByRole("option")) {
+      expect(option.textContent).not.toContain("—");
+    }
+  });
+
   it("n'active pas le testeur sans commande", async () => {
     render(<PanneauPipeline projectId="p" runEnCours={false} />);
     expect(await screen.findByLabelText("Testeur")).toBeDisabled();

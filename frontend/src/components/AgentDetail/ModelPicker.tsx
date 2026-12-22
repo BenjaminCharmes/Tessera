@@ -174,7 +174,7 @@ export default function ModelPicker({ projectId, role }: ModelPickerProps) {
         )}
       </div>
       {message?.cle === cle && (
-        <span className="text-micro text-zinc-500">{message.texte}</span>
+        <span className="text-mini text-zinc-400">{message.texte}</span>
       )}
     </div>
   );

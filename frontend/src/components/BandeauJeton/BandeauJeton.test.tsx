@@ -62,7 +62,7 @@ describe("BandeauJeton", () => {
     await provoquerUn401();
 
     await userEvent.type(screen.getByLabelText("Jeton de session"), "abc");
-    await userEvent.click(screen.getByRole("button", { name: "Valider" }));
+    await userEvent.click(screen.getByRole("button", { name: "Enregistrer le jeton" }));
 
     expect(jetonEnCache()).toBe("abc");
     expect(screen.queryByLabelText("Jeton de session")).toBeNull();

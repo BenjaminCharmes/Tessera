@@ -7,6 +7,8 @@
  *
  * Les classes sont écrites en entier : Tailwind ne génère que ce qu'il lit.
  */
+import { formatDecimal } from "../../lib/format";
+
 export const SERIES = [
   { fill: "fill-data-1", stroke: "stroke-data-1", bg: "bg-data-1" },
   { fill: "fill-data-2", stroke: "stroke-data-2", bg: "bg-data-2" },
@@ -41,7 +43,7 @@ export function niceMax(value: number): number {
 }
 
 export function formatCount(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)} M`;
+  if (n >= 1_000_000) return `${formatDecimal(n / 1_000_000)} M`;
   if (n >= 10_000) return `${Math.round(n / 1000)} k`;
   return n.toLocaleString("fr-FR");
 }

@@ -107,6 +107,18 @@ describe("ProjetCarte services button", () => {
   });
 });
 
+describe("ProjetCarte name", () => {
+  it("shows the short name as title and what it does below", () => {
+    afficher(projet({ name: "Vigie · veille tech hebdomadaire" }));
+
+    const carte = screen.getByRole("article", { name: "Vigie · veille tech hebdomadaire" });
+    const titre = within(carte).getByRole("heading", { level: 3 });
+    expect(titre).toHaveTextContent(/^Vigie$/);
+    expect(titre).toHaveAttribute("title", "Vigie · veille tech hebdomadaire");
+    expect(within(carte).getByText("veille tech hebdomadaire")).toBeInTheDocument();
+  });
+});
+
 describe("ProjetCarte services state", () => {
   it("marks the card of a project whose app is running", () => {
     afficher(projet({ services_declares: true, services_en_cours: true }));

@@ -22,7 +22,7 @@ function ligneDuTicket(etat: StreamState, run?: RunActif): LigneDeLAgent | null 
   const id = etat.ticketId ?? run?.ticket_id ?? null;
   if (!id) return null;
   const titre = etat.ticketTitre ?? run?.ticket_titre ?? null;
-  return { libelle: "Ticket", valeur: titre ? `${id} — ${titre}` : id };
+  return { libelle: "Ticket", valeur: titre ? `${id} · ${titre}` : id };
 }
 
 function ligneDuTour(etat: StreamState): LigneDeLAgent | null {

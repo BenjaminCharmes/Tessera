@@ -91,6 +91,32 @@ describe("jetonEnCache, saisirJeton and oublierJeton", () => {
   });
 });
 
+describe("EVENEMENT_JETON_SAISI", () => {
+  it("is dispatched on window when a token is typed, not when it is blank", () => {
+    const recu = vi.fn();
+    window.addEventListener(auth.EVENEMENT_JETON_SAISI, recu);
+
+    auth.saisirJeton("  ");
+    expect(recu).not.toHaveBeenCalled();
+
+    auth.saisirJeton("x");
+    expect(recu).toHaveBeenCalledTimes(1);
+
+    window.removeEventListener(auth.EVENEMENT_JETON_SAISI, recu);
+  });
+
+  it("ecouterJetonSaisi calls back on each typed token and stops once removed", () => {
+    const rappel = vi.fn();
+    const retirer = auth.ecouterJetonSaisi(rappel);
+
+    auth.saisirJeton("x");
+    retirer();
+    auth.saisirJeton("y");
+
+    expect(rappel).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("authorized and withTokenQuery", () => {
   it("leave the request alone without a token", () => {
     const init: RequestInit = { method: "POST" };

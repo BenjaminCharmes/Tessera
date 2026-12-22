@@ -2,9 +2,11 @@ import { useState } from "react";
 import { api } from "../../lib/api";
 import { useResource } from "../../hooks/useResource";
 import ViewSwitcher, { type OptionVue } from "../../design/ui/ViewSwitcher";
+import { Chargement, Erreur } from "../../design/ui/ViewState";
+import { messageLisible } from "../../lib/messageLisible";
 import type { UseAppsEnCoursResult } from "../../hooks/useAppsEnCours";
 import type { ProjectOverview, RunActif } from "../../types/api";
-import RegionTitle from "../../design/RegionTitle";
+import EnTeteDeVue from "../../design/EnTeteDeVue";
 import EnTeteGroupe from "./EnTeteGroupe";
 import LigneApp from "./LigneApp";
 import ProjetsArretes from "./ProjetsArretes";
@@ -32,7 +34,7 @@ const AUCUN_RUN: readonly RunActif[] = [];
 const lireProjets = () => api.projects.overview();
 
 function Message({ texte }: { texte: string }) {
-  return <p className="p-8 text-center text-sm text-zinc-500">{texte}</p>;
+  return <p className="p-8 text-center text-sm text-zinc-400">{texte}</p>;
 }
 
 /**
@@ -48,12 +50,14 @@ export default function EnCoursView({ appsEnCours, runs = AUCUN_RUN, vueInitiale
   const [vue, setVue] = useState<VueEnCours>(vueInitiale);
 
   if (apps === null) {
-    return erreur ? (
-      <p role="alert" className="p-8 text-center text-sm text-red-300">
-        {erreur}
-      </p>
-    ) : (
-      <Message texte="Chargement…" />
+    // La barre du haut reste : seule la zone de contenu dit l'attente ou l'échec (ticket-1085).
+    return (
+      <div className="flex h-full flex-col overflow-hidden text-zinc-200">
+        <EnTeteDeVue titre="En cours" />
+        <div className="min-h-0 flex-1 overflow-y-auto p-4">
+          {erreur ? <Erreur message={erreur} onRetry={appsEnCours.rafraichir} /> : <Chargement />}
+        </div>
+      </div>
     );
   }
 
@@ -61,59 +65,60 @@ export default function EnCoursView({ appsEnCours, runs = AUCUN_RUN, vueInitiale
   const arretes = projets.filter((p) => p.services_declares && !enMarche.has(p.id));
 
   return (
-    <div className="h-full overflow-y-auto p-4 text-zinc-200">
-      <header className="mb-3 flex items-baseline justify-between">
-        <RegionTitle>En cours</RegionTitle>
-        <span className="flex items-center gap-3 text-sm text-zinc-300">
+    <div className="flex h-full flex-col overflow-hidden text-zinc-200">
+      <EnTeteDeVue titre="En cours">
+        <span className="text-sm text-zinc-300">
           Mémoire totale : {formaterMo(memoireTotale(apps))}
-          <ViewSwitcher label="Vue des apps" options={VUES} valeur={vue} onChange={setVue} />
         </span>
-      </header>
-      {erreur && (
-        <p role="alert" className="mb-3 text-sm text-red-300">
-          {erreur}
-        </p>
-      )}
-      {vue === "salles" && (
-        <SalleTessera nom={projets.find((p) => p.id === "ide-core")?.name ?? "Tessera"} lueA={lueA} />
-      )}
-      {apps.length === 0 ? (
-        <Message texte="Aucune app de projet ne tourne" />
-      ) : vue === "salles" ? (
-        <SallesDesServeurs
-          apps={apps}
-          lueA={lueA}
-          runs={runs}
-          enArret={enArret}
-          onArreterProjet={(id, groupe) => void arreterProjet(id, groupe)}
+        <ViewSwitcher label="Vue des apps" options={VUES} valeur={vue} onChange={setVue} />
+      </EnTeteDeVue>
+      <div className="min-h-0 flex-1 overflow-y-auto p-4">
+        {erreur && (
+          <p role="alert" className="mb-3 text-sm text-red-300">
+            {messageLisible(erreur)}
+          </p>
+        )}
+        {vue === "salles" && (
+          <SalleTessera nom={projets.find((p) => p.id === "ide-core")?.name ?? "Tessera"} lueA={lueA} />
+        )}
+        {apps.length === 0 ? (
+          <Message texte="Aucune app de projet ne tourne" />
+        ) : vue === "salles" ? (
+          <SallesDesServeurs
+            apps={apps}
+            lueA={lueA}
+            runs={runs}
+            enArret={enArret}
+            onArreterProjet={(id, groupe) => void arreterProjet(id, groupe)}
+          />
+        ) : (
+          grouperParProjet(apps).map((groupe) => (
+            <section key={groupe.project_id} className="mb-4">
+              <EnTeteGroupe
+                groupe={groupe}
+                enArret={groupe.apps.every((app) => enArret(app.pid))}
+                onArreterProjet={() => void arreterProjet(groupe.project_id, groupe.apps)}
+              />
+              <ul className="rounded-sm bg-zinc-900 ring-1 ring-zinc-800">
+                {groupe.apps.map((app) => (
+                  <LigneApp
+                    key={app.pid}
+                    app={app}
+                    now={lueA}
+                    enArret={enArret(app.pid)}
+                    onArreter={(pid) => void arreter(pid)}
+                  />
+                ))}
+              </ul>
+            </section>
+          ))
+        )}
+        <ProjetsArretes
+          projets={arretes}
+          enLancement={enLancement}
+          onLancer={(id) => void lancer(id)}
         />
-      ) : (
-        grouperParProjet(apps).map((groupe) => (
-          <section key={groupe.project_id} className="mb-4">
-            <EnTeteGroupe
-              groupe={groupe}
-              enArret={groupe.apps.every((app) => enArret(app.pid))}
-              onArreterProjet={() => void arreterProjet(groupe.project_id, groupe.apps)}
-            />
-            <ul className="rounded-sm bg-zinc-900 ring-1 ring-zinc-800">
-              {groupe.apps.map((app) => (
-                <LigneApp
-                  key={app.pid}
-                  app={app}
-                  now={lueA}
-                  enArret={enArret(app.pid)}
-                  onArreter={(pid) => void arreter(pid)}
-                />
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
-      <ProjetsArretes
-        projets={arretes}
-        enLancement={enLancement}
-        onLancer={(id) => void lancer(id)}
-      />
+      </div>
     </div>
   );
 }

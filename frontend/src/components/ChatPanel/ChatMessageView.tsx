@@ -13,12 +13,12 @@ export default function ChatMessageView({ message }: ChatMessageViewProps) {
       <div
         className={
           isUser
-            ? "max-w-[85%] rounded-sm bg-zinc-700 px-2.5 py-1.5 text-sm text-zinc-100 whitespace-pre-wrap"
-            : "text-sm text-zinc-300 whitespace-pre-wrap"
+            ? "max-w-[min(85%,75ch)] rounded-sm bg-zinc-700 px-2.5 py-1.5 text-sm text-zinc-100 whitespace-pre-wrap"
+            : "max-w-[75ch] text-sm text-zinc-300 whitespace-pre-wrap"
         }
       >
         {!isUser && (
-          <span className="mb-0.5 block text-mini font-medium uppercase tracking-wide text-zinc-500">
+          <span className="mb-0.5 block text-mini font-medium uppercase tracking-wide text-zinc-400">
             Agent
           </span>
         )}

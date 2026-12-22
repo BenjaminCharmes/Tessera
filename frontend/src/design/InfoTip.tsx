@@ -42,7 +42,7 @@ export default function InfoTip({ children }: InfoTipProps) {
         type="button"
         aria-label="Plus d'informations"
         aria-describedby={tooltipId}
-        className="rounded-sm text-zinc-500 hover:text-zinc-300 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-zinc-500"
+        className="rounded-sm text-zinc-400 hover:text-zinc-300 focus:outline-hidden focus-visible:ring-1 focus-visible:ring-zinc-500"
         onMouseEnter={open}
         onMouseLeave={() => setOuvert(false)}
         onFocus={open}
@@ -59,7 +59,7 @@ export default function InfoTip({ children }: InfoTipProps) {
             id={tooltipId}
             role="tooltip"
             style={{ top: pos.top, left: pos.left }}
-            className="fixed z-50 w-56 rounded-sm border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-micro text-zinc-400 shadow-lg"
+            className="fixed z-50 w-56 rounded-sm border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-mini text-zinc-400 shadow-lg"
           >
             {children}
           </span>,

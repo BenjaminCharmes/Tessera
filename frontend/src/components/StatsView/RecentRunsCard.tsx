@@ -56,7 +56,7 @@ export default function RecentRunsCard({ initial, days, projectId, onSelect }: R
         placeholder="Ticket ou projet…"
         value={saisie}
         onChange={(e) => setSaisie(e.target.value)}
-        className="mb-3 w-full max-w-xs rounded-sm border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs text-zinc-200 placeholder:text-zinc-600 focus:border-violet-500 focus:outline-none"
+        className="mb-3 w-full max-w-xs rounded-sm border border-zinc-700 bg-zinc-950 px-2 py-1 text-xs text-zinc-200 placeholder:text-zinc-400 focus:border-violet-500 focus:outline-none"
       />
       {!enCours && (
         <RecentRuns
@@ -70,7 +70,7 @@ export default function RecentRunsCard({ initial, days, projectId, onSelect }: R
         <button
           type="button"
           onClick={() => setLimite((l) => l + PAS)}
-          className="mt-2 text-xs text-zinc-400 hover:text-zinc-200"
+          className="mt-2 min-h-6 text-xs text-zinc-400 hover:text-zinc-200"
         >
           Afficher plus
         </button>

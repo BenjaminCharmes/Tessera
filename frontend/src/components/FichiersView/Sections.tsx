@@ -2,7 +2,7 @@ import { cheminAbsolu, cheminRelatif } from "../../lib/indexFichiers";
 import { Vide } from "../../design/ui/ViewState";
 import type { FichierDiff } from "../DiffView/parse";
 
-const TITRE = "mb-2 text-mini uppercase tracking-wider text-zinc-500";
+const TITRE = "mb-2 text-mini uppercase tracking-wider text-zinc-400";
 const LIGNE =
   "flex w-full items-center justify-between gap-3 text-left font-mono text-xs transition-colors";
 
@@ -53,7 +53,7 @@ export function SectionTouches({
   return (
     <section aria-label="Touchés par le dernier run">
       <h2 className={TITRE}>
-        Touchés par le dernier run{ticketId ? ` — ${ticketId}` : ""}
+        Touchés par le dernier run{ticketId ? ` · ${ticketId}` : ""}
       </h2>
       {ticketId === null && (
         <Vide titre="Aucun ticket terminé pour l'instant." phrase="Les fichiers touchés apparaîtront après un premier run." />

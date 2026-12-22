@@ -98,7 +98,7 @@ export default function BoutonMiseEnLigne({
           className={
             compact
               ? `${BULLE} text-red-400`
-              : "line-clamp-2 max-w-56 text-right text-micro text-red-400"
+              : "line-clamp-2 max-w-56 text-right text-mini text-red-400"
           }
         >
           {erreur}
