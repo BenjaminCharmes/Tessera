@@ -5164,3 +5164,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-22 20:24:58 UTC — [ticket-1111] validateur: fichiers cités joints : backend/src/tessera/services/livraison/livraison.py (tronqué) ; non joints (budget épuisé) : backend/src/tessera/services/pipeline/livreur_run.py, backend/tests/test_livraison.py
 - 2026-12-22 20:24:58 UTC — [ticket-1111] validateur: APPROVED — Les cinq critères sont satisfaits. `LivraisonInterrompue` reçoit et garde `pushe (130015ms)
 - 2026-12-22 20:24:59 UTC — [ticket-1111] APPROVED après 1 tour(s)
+- 2026-12-22 20:26:26 UTC — [ticket-1111] documentation: 0 fichier(s) (58515ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-22 20:26:26 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-22 20:26:26 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
