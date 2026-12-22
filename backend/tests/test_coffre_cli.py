@@ -170,6 +170,32 @@ def test_set_reads_the_value_from_stdin_only(double: CoffreDouble, tmp_path: Pat
     assert _lancer(fichier, "set", "LLM_PROVIDER", entree="x") != 0
 
 
+def test_set_refuses_a_one_character_value_and_keeps_the_vault(
+    double: CoffreDouble, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Une seule lettre absente du message de refus, pour que le test ait un sens.
+    double.entrees["STATIC_TOKEN"] = FAUX_STATIC
+    fichier = _dotenv(tmp_path, "")
+
+    assert _lancer(fichier, "set", "STATIC_TOKEN", entree="Q\r\n") == 2
+
+    assert double.entrees == {"STATIC_TOKEN": FAUX_STATIC}
+    assert double.appels == 0
+    sortie = capsys.readouterr()
+    assert "Q" not in sortie.out + sortie.err
+    assert "1 caractère" in sortie.err
+    assert "rien n'est écrit" in sortie.err
+
+
+def test_set_stores_a_value_of_the_minimum_length(double: CoffreDouble, tmp_path: Path) -> None:
+    valeur = "x" * coffre_cli.LONGUEUR_MINIMALE
+    fichier = _dotenv(tmp_path, "")
+
+    assert coffre_cli.LONGUEUR_MINIMALE == 8
+    assert _lancer(fichier, "set", "STATIC_TOKEN", entree=valeur + "\n") == 0
+    assert double.entrees == {"STATIC_TOKEN": valeur}
+
+
 def test_lister_reports_where_each_name_lives(
     double: CoffreDouble, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

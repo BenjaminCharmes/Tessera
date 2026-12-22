@@ -2066,7 +2066,7 @@ en boucle. Ne les augmente qu'en connaissance de cause.
 
 ### Secrets et coffre du système
 
-Neuf secrets vivent maintenant dans le coffre de ta machine (Gestionnaire d'identification Windows, Trousseau macOS, Secret Service Linux) : ANTHROPIC_API_KEY, GITHUB_TOKEN, VERCEL_TOKEN, NEON_API_KEY, RESEND_API_KEY, STRIPE_API_KEY, CLOUDFLARE_API_TOKEN, STATIC_TOKEN et FORBIDDEN_TERMS.
+Neuf secrets vivent maintenant dans le coffre de ta machine (Gestionnaire d'identification Windows, Trousseau macOS, Secret Service Linux) : ANTHROPIC_API_KEY, GITHUB_TOKEN, VERCEL_TOKEN, NEON_API_KEY, RESEND_API_KEY, STRIPE_API_KEY, CLOUDFLARE_API_TOKEN, STATIC_TOKEN et FORBIDDEN_TERMS. Quand tu ranges un secret, il doit faire au moins huit caractères, sinon le système refuse.
 
 Par défaut (`SECRETS_SOURCE=auto`), Tessera lit le coffre d'abord, puis `.env` en repli avec un avertissement. Si le coffre ne répond pas mais qu'une ligne de `.env` dit qu'un secret y est rangé (ligne `# NOM : dans le coffre`), Tessera refuse de démarrer : un secret migré ne doit jamais rester vide en silence.
 

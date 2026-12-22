@@ -5167,3 +5167,17 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-22 20:26:26 UTC — [ticket-1111] documentation: 0 fichier(s) (58515ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-22 20:26:26 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
 - 2026-12-22 20:26:26 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-22 20:27:31 UTC — [ide-core] ticket-1111 PR #1370 confiée au CIWatcher
+- 2026-12-22 20:27:42 UTC — [ticket-1112] branche ticket-1112-the-vault-refuses-to-store-a-secret-shorter-than
+- 2026-12-22 20:27:46 UTC — [ticket-1112] tour 1 — codeur démarré
+- 2026-12-22 20:29:20 UTC — [ticket-1112] tour 1 — codeur terminé (93405ms)
+- 2026-12-22 20:30:58 UTC — [ticket-1112] testeur: dur�es : ruff 0 s, mypy 24 s, pytest 28 s, mypy-linux 23 s ; impact depuis base : 9 fichier(s) de test
+- 2026-12-22 20:31:06 UTC — [ticket-1112] securite: PASS — J'ai audité le diff seul, sans rien lire d'autre dans le dépôt : aucun appel ne  (6952ms)
+- 2026-12-22 20:31:07 UTC — [ticket-1112] tour 1 — reviewer démarré
+- 2026-12-22 20:31:18 UTC — [ticket-1112] tour 1 — reviewer terminé (11375ms)
+- 2026-12-22 20:31:28 UTC — [ticket-1112] validateur: fichiers cités joints : backend/src/tessera/coffre_cli.py, backend/tests/test_coffre_cli.py (tronqué)
+- 2026-12-22 20:31:28 UTC — [ticket-1112] validateur: APPROVED — Le diff implémente correctement le refus des valeurs trop courtes. La constante  (20890ms)
+- 2026-12-22 20:31:29 UTC — [ticket-1112] APPROVED après 1 tour(s)
+- 2026-12-22 20:34:00 UTC — [ticket-1112] documentation: 1 fichier(s) (117750ms) — doc-technique : aucune édition proposée
+- 2026-12-22 20:34:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-22 20:34:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)

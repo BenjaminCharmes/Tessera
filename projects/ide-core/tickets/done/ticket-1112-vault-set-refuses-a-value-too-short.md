@@ -1,14 +1,14 @@
 ---
-id: ticket-1112
-title: "The vault refuses to store a secret shorter than eight characters"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-22
 depends_on: []
 estimated_days: 1
-created: 2026-12-22
+id: ticket-1112
+pr_number: 1371
+priority: medium
+status: done
+title: The vault refuses to store a secret shorter than eight characters
+type: fix
 ---
 
 # ticket-1112 — The vault refuses to store a secret shorter than eight characters
