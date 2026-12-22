@@ -4,7 +4,7 @@ created: 2026-12-22
 depends_on: []
 estimated_days: 1
 id: ticket-1111
-pr_number: null
+pr_number: 1370
 priority: high
 status: done
 title: A delivery interrupted after the PR opening still records the pushed head
