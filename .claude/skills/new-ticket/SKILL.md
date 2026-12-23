@@ -135,6 +135,22 @@ le 19/10, le ticket-032 de Kadoomi a posé ADR-013 à juste titre, et le
 validateur l'a refusé. Écrire « une ADR au prochain numéro libre de
 `memory/decisions.md` décrit … ».
 
+## Une solution prescrite a été essayée
+
+Une fiche qui dicte une technique de mise en page (classes CSS, grille,
+plancher de taille, flottant) n'est pas une intuition : la solution a été
+**appliquée dans un worktree et mesurée à l'écran** avant d'être écrite, puis
+annulée. Sinon la fiche décrit le résultat attendu et les mesures à tenir, et
+laisse la technique au codeur.
+
+Le pipeline applique une fiche à la lettre et l'approuve sur ses critères : il
+ne voit pas l'écran. Le 23/12, deux fiches à solution non essayée ont livré
+des correctifs faux, approuvés en un tour (curio 182 : une réponse courte
+cassée à un mot par ligne ; vigie 159 : `aspect-ratio` avec `min-height` sur
+une largeur automatique, un plancher de largeur qui fait déborder la carte).
+Le même jour, quatre fiches écrites après essai et mesure sont passées en un
+tour et conformes à l'écran (devinoo 236 à 239).
+
 ## Portée
 
 Un ticket = **un changement cohérent**. Si les critères d'acceptation couvrent
