@@ -28,6 +28,10 @@ _LIGNE_SECRET = re.compile(r"^\s*(?:export\s+)?([A-Z0-9_]+)\s*=")
 _LIGNE_SOURCE = re.compile(r"^\s*(?:export\s+)?SECRETS_SOURCE\s*=", re.MULTILINE)
 _MARQUE = "# {nom} : dans le coffre (tessera.ps1 secrets)"
 
+# En dessous, la valeur reçue n'est pas un secret : un collage qui n'est pas
+# passé dans l'invite masquée, qui écraserait le jeton valide (ticket-1112).
+LONGUEUR_MINIMALE = 8
+
 _ROTATION = (
     "Ces valeurs ont existé en clair sur le disque : si celui-ci est sauvegardé ou "
     "synchronisé, régénère les jetons concernés. Le coffre ne rattrape pas ce passé."
@@ -133,6 +137,13 @@ def definir(nom: str, entree: TextIO) -> int:
     valeur = entree.read().rstrip("\r\n")
     if not valeur:
         print("secrets : valeur vide, rien n'est écrit", file=sys.stderr)
+        return 2
+    if len(valeur) < LONGUEUR_MINIMALE:
+        print(
+            f"secrets : valeur de {len(valeur)} caractère(s), trop courte pour un secret "
+            f"(minimum {LONGUEUR_MINIMALE}) : rien n'est écrit",
+            file=sys.stderr,
+        )
         return 2
     coffre = _ouvrir()
     if coffre is None:
