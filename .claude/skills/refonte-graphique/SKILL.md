@@ -72,6 +72,9 @@ Suivre le skill `new-ticket`, et en plus :
   gardent. Ensuite un ticket par écran ou par composant partagé.
 - Ce qui ne se juge qu'au rendu (hauteur, débordement, pleine largeur) sort
   des critères et va dans une section « Vérification après la file ».
+- Une fiche de correction née du contrôle à l'écran ne prescrit qu'une
+  solution essayée et mesurée (skill `new-ticket`) ; une retouche isolée se
+  corrige à la main, mesures avant et après aux mêmes tailles.
 - Des fiches qui écrivent dans les mêmes fichiers s'enchaînent par
   `depends_on`, même sans dépendance de code.
 - Chaque fiche renvoie à la page de maquette qui fait foi et recopie les
@@ -96,6 +99,11 @@ Suivre le skill `new-ticket`, et en plus :
   Ouvrir chaque capture finale, après la dernière correction.
 - Les polices du système changent d'une machine à l'autre : le caractère
   d'une direction ne doit pas en dépendre au-delà des planches.
+- `aspect-ratio` avec `min-height` sur un élément à largeur automatique
+  crée un plancher de largeur : l'élément déborde de son cadre dès que
+  celui-ci est plus étroit. Lui donner une largeur explicite.
+- Un élément flex rétrécissable se réduit à son mot le plus long ; un bouton
+  est un bloc insécable, un flottant posé hors de lui le repousse en entier.
 - `localhost` peut répondre par un autre serveur qui écoute en IPv6 sur le
   même port.
 
