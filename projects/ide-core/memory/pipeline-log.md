@@ -5348,3 +5348,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 18:12:47 UTC — [ticket-1129] validateur: fichiers cités joints : backend/src/tessera/services/verdicts/validator_cited_files.py, backend/tests/test_validator_cited_locks.py, frontend/package-lock.json (diff), backend/uv.lock (diff), backend/tests/ (dossier, 575 fichiers, tronqué)
 - 2026-12-24 18:12:47 UTC — [ticket-1129] validateur: APPROVED — Les cinq critères d'acceptation sont tous satisfaits. Le diff porte la montée de (49859ms)
 - 2026-12-24 18:12:48 UTC — [ticket-1129] APPROVED après 1 tour(s)
+- 2026-12-24 18:16:21 UTC — [ticket-1129] documentation: 0 fichier(s) (170390ms) — doc-technique : réponse illisible — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : réponse illisible
+- 2026-12-24 18:16:21 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 18:16:21 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
