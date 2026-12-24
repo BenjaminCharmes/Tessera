@@ -432,3 +432,24 @@ def test_vault_runs_from_tessera_root_not_the_pushed_repo() -> None:
 
     hook.load_forbidden_terms(racine, lancer)
     assert vus["cwd"] == racine
+
+
+def test_hook_judges_an_added_file_path_without_writing_it() -> None:
+    patterns = [re.compile(r"societe inventee", re.IGNORECASE)]
+    lignes = ["+++ b/docs/societe-inventee-notes.md", "+bonjour"]
+    violations = HOOK.verifier(commits=[], lignes_ajoutees=lignes, patterns=patterns)
+    assert [v.source for v in violations] == ["file:#1"]
+
+
+def test_hook_judges_a_pure_rename() -> None:
+    patterns = [re.compile(r"societe inventee", re.IGNORECASE)]
+    lignes = ["rename to notes/societe_inventee.md"]
+    violations = HOOK.verifier(commits=[], lignes_ajoutees=lignes, patterns=patterns)
+    assert [v.source for v in violations] == ["file:#1"]
+
+
+def test_hook_still_names_a_clean_path_whose_content_carries_a_term() -> None:
+    patterns = [re.compile(r"societe inventee", re.IGNORECASE)]
+    lignes = ["+++ b/docs/notes.md", "+chez Societe Inventee"]
+    violations = HOOK.verifier(commits=[], lignes_ajoutees=lignes, patterns=patterns)
+    assert [v.source for v in violations] == ["file:docs/notes.md"]
