@@ -93,14 +93,20 @@ class PipelineRun:
     diff_vide: bool = False
     # Vrai quand l'agent a changé un artefact hors tenue du pipeline (ticket-960).
     artefacts_produits: bool = False
+    # Vrai quand le diff git n'a pu être lu : un artefact changé ne suffit
+    # plus, le code que personne n'a lu ne s'approuve pas (ticket-1119).
+    diff_illisible: bool = False
 
     @property
     def rien_produit(self) -> bool:
         """True when the round changed neither code nor artifacts (ticket-960).
 
         Un run `design` n'écrit que `tickets/` ou `memory/`, que le diff git
-        exclut : son travail est dans `artifact_diff`.
+        exclut : son travail est dans `artifact_diff`. Un diff illisible ne
+        compte jamais comme produit (ticket-1119).
         """
+        if self.diff_illisible:
+            return True
         return self.diff_vide and not self.artefacts_produits
 
     @property
@@ -123,6 +129,7 @@ class PipelineRun:
         self.refus_du_tour = ""
         self.diff_vide = False
         self.artefacts_produits = False
+        self.diff_illisible = False
 
 
 async def emit(run: PipelineRun, event_type: EventType, **data: Any) -> None:

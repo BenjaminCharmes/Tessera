@@ -259,7 +259,9 @@ async def _capture_diff(orch: "Orchestrator", run: PipelineRun, prose: str) -> s
     """
     if orch._git_workspace is None:
         return prose
-    diff = await lire_le_diff(orch._git_workspace)
+    lu = await lire_le_diff(orch._git_workspace)
+    run.diff_illisible = lu is None
+    diff = lu or ""
     run.diff_vide = not diff.strip()
     if run.diff_vide:
         _logger.info("diff_empty_fallback_to_prose", extra={"ticket_id": run.ticket_id})
