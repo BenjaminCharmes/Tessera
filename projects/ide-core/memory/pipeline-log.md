@@ -5181,3 +5181,20 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-22 20:34:00 UTC — [ticket-1112] documentation: 1 fichier(s) (117750ms) — doc-technique : aucune édition proposée
 - 2026-12-22 20:34:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
 - 2026-12-22 20:34:00 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139054 caractères)
+- 2026-12-22 20:33:44 UTC — [ide-core] ticket-1111 PR #1370 mergée (CI verte)
+- 2026-12-22 20:35:37 UTC — [ide-core] ticket-1112 PR #1371 confiée au CIWatcher
+- 2026-12-22 20:40:24 UTC — [ide-core] ticket-1112 PR #1371 mergée (CI verte)
+- 2026-12-24 11:08:32 UTC — [ticket-1117] branche ticket-1117-the-pipeline-s-forbidden-terms-gate-judges-file
+- 2026-12-24 11:08:37 UTC — [ticket-1117] tour 1 — codeur démarré
+- 2026-12-24 11:12:43 UTC — [ticket-1117] tour 1 — codeur terminé (244657ms)
+- 2026-12-24 11:14:21 UTC — [ticket-1117] testeur: en attente d'un créneau de test
+- 2026-12-24 11:17:35 UTC — [ticket-1117] testeur: dur�es : ruff 0 s, mypy 41 s, mypy-linux 57 s, pytest 133 s ; impact depuis base : 26 fichier(s) de test
+- 2026-12-24 11:18:04 UTC — [ticket-1117] securite: PASS — The diff extends the forbidden-term check to file paths, pure renames included,  (26937ms)
+- 2026-12-24 11:18:16 UTC — [ticket-1117] tour 1 — reviewer démarré
+- 2026-12-24 11:18:58 UTC — [ticket-1117] tour 1 — reviewer terminé (42000ms)
+- 2026-12-24 11:19:07 UTC — [ticket-1117] validateur: fichiers cités joints : backend/src/tessera/services/gardes/termes_interdits.py, backend/src/tessera/services/github/github_workflow.py (tronqué) ; non joints (budget épuisé) : backend/tests/test_termes_interdits.py
+- 2026-12-24 11:19:07 UTC — [ticket-1117] validateur: APPROVED — Le diff implémente complètement le contrôle des chemins interdits : `_verifier_d (51734ms)
+- 2026-12-24 11:19:08 UTC — [ticket-1117] APPROVED après 1 tour(s)
+- 2026-12-24 11:20:25 UTC — [ticket-1117] documentation: 0 fichier(s) (47187ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 11:20:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-24 11:20:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)

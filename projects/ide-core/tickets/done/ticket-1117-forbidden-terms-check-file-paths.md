@@ -4,9 +4,9 @@ created: 2026-12-24
 depends_on: []
 estimated_days: 1
 id: ticket-1117
-pr_number: null
+pr_number: 1375
 priority: high
-status: todo
+status: done
 title: The pipeline's forbidden-terms gate judges file paths, without writing them
 type: fix
 ---

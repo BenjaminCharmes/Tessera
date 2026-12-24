@@ -23,7 +23,7 @@ import httpx
 from tessera.config import settings
 from tessera.services.gardes.politique_run import PolitiqueRun
 from tessera.services.gardes.secrets_diff import refus_secrets
-from tessera.services.gardes.termes_interdits import CommitInfo, TermesInterditsChecker, TermesInterditsService
+from tessera.services.gardes.termes_interdits import CommitInfo, TermesInterditsChecker, TermesInterditsService, lignes_a_juger
 from tessera.services.github.github_service import MergeabiliteTimeoutError, PRNonFusionnableError, PrOuverte
 from tessera.services.github.sync_map import SyncMapService
 from tessera.services.projets.autonomie import NiveauAutonomie, lire_niveau, niveau_peut_merger
@@ -259,7 +259,7 @@ class GitHubWorkflowService:
             return
         assert self._git is not None  # vérifié avant cet appel
         diff = await self._git.diff_de_branche(self._base_branch, branch)
-        lignes_ajoutees = [ln for ln in diff.splitlines() if ln.startswith("+")]
+        lignes_ajoutees = lignes_a_juger(diff)
         commits = await self._git.commits_depuis_base(self._base_branch, branch)
         violations = self._termes.verifier(lignes_ajoutees=lignes_ajoutees, commits=commits)
         if violations:
