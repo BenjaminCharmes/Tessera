@@ -5305,3 +5305,16 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 15:57:36 UTC — [ticket-1118] documentation: 1 fichier(s) (165905ms) — doc-technique : aucune édition proposée
 - 2026-12-24 15:57:36 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
 - 2026-12-24 15:57:36 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
+- 2026-12-24 16:01:29 UTC — [ide-core] ticket-1118 PR #1382 confiée au CIWatcher
+- 2026-12-24 16:06:02 UTC — [ide-core] ticket-1118 PR #1382 mergée (CI verte)
+- 2026-12-24 16:10:11 UTC — [ticket-1121] branche ticket-1121-startup-worktree-recovery-leaves-folders-outside
+- 2026-12-24 16:10:16 UTC — [ticket-1121] tour 1 — codeur démarré
+- 2026-12-24 16:14:27 UTC — [ticket-1121] tour 1 — codeur terminé (249672ms)
+- 2026-12-24 16:15:48 UTC — [ticket-1121] testeur: en attente d'un créneau de test
+- 2026-12-24 16:27:45 UTC — [ticket-1121] testeur: dur�es : ruff 1 s, mypy 35 s, mypy-linux 45 s, pytest 254 s ; impact depuis base : 100 fichier(s) de test
+- 2026-12-24 16:27:54 UTC — [ticket-1121] securite: PASS — Le diff ne fait que restreindre le nettoyage des worktrees orphelins au démarrag (7437ms)
+- 2026-12-24 16:27:55 UTC — [ticket-1121] tour 1 — reviewer démarré
+- 2026-12-24 16:28:29 UTC — [ticket-1121] tour 1 — reviewer terminé (33422ms)
+- 2026-12-24 16:28:38 UTC — [ticket-1121] validateur: fichiers cités joints : backend/src/tessera/services/pipeline/reprise_worktrees.py, backend/tests/test_reprise_worktrees.py
+- 2026-12-24 16:28:38 UTC — [ticket-1121] validateur: APPROVED — Le code met en place les deux filtres requis : vérification du dossier parent (p (41515ms)
+- 2026-12-24 16:28:40 UTC — [ticket-1121] APPROVED après 1 tour(s)
