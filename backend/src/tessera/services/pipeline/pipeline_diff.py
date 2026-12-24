@@ -6,8 +6,8 @@ from tessera.utils.logger import get_logger
 _logger = get_logger(__name__)
 
 
-async def lire_le_diff(workspace: GitWorkspaceService) -> str:
-    """The diff since the branch base; empty when unreadable (fails closed).
+async def lire_le_diff(workspace: GitWorkspaceService) -> str | None:
+    """The diff since the branch base; None when unreadable (ticket-1119).
 
     Un lien non déclaré n'est pas un diff illisible comme les autres : l'erreur
     remonte, le run s'arrête et nomme le lien (`pipeline_lien_refuse`).
@@ -18,4 +18,4 @@ async def lire_le_diff(workspace: GitWorkspaceService) -> str:
         raise
     except GitWorkspaceError as exc:
         _logger.warning("diff_failed", extra={"error": str(exc)})
-        return ""  # échoue fermé : un diff inconnu vaut un diff vide
+        return None  # échoue fermé : le tour ne s'approuvera pas (ticket-1119)

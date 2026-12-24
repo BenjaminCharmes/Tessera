@@ -4,10 +4,11 @@ created: 2026-12-24
 depends_on: []
 estimated_days: 1
 id: ticket-1119
-pr_number: null
+pr_number: 1377
 priority: high
-status: todo
-title: A round whose diff could not be read is never approved, even with an artifact change
+status: done
+title: A round whose diff could not be read is never approved, even with an artifact
+  change
 type: fix
 ---
 

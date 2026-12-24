@@ -87,3 +87,16 @@ async def test_without_git_workspace_a_double_approval_stays_approved(
     )
 
     assert await _run(orchestrator) is True
+
+
+async def test_unreadable_diff_with_an_artifact_change_is_not_approved(
+    tmp_path: Path,
+) -> None:
+    orchestrator = _make_orchestrator(
+        tmp_path,
+        runner=_ArtifactWritingRunner(tmp_path),
+        git_workspace=_FailingDiffGit(),
+        project_path=tmp_path,
+    )
+
+    assert await _run(orchestrator) is False
