@@ -187,12 +187,14 @@ async def run_validation(
     t0 = time.monotonic()
     # Refus du garde-fou et réponses du dialogue, seulement s'il y en a.
     extra = validator_extras(run.refus_du_tour, run.dialogue)
+    if run.diff_verrous:
+        # Lignes des verrous, seulement s'il y en a, comme les extras (ticket-1126).
+        extra["lock_diff"] = run.diff_verrous
     try:
         validation = await orch._validator.validate(
             criteria=_extract_criteria(run.ticket.body),
             code_produced=run.reviewed_code + run.artifact_diff,
             test_result=run.test_result,
-            lock_diff=run.diff_verrous,
             project_root=orch._project_path,
             ticket_type=run.ticket.type,
             **extra,
