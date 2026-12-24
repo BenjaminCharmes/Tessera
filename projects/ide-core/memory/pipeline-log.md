@@ -5305,3 +5305,18 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 15:57:36 UTC — [ticket-1118] documentation: 1 fichier(s) (165905ms) — doc-technique : aucune édition proposée
 - 2026-12-24 15:57:36 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
 - 2026-12-24 15:57:36 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
+- 2026-12-24 16:33:52 UTC — [ide-core] ticket-1121 PR #1384 non surveillée (livraison arrêtée)
+- 2026-12-24 16:34:08 UTC — [ticket-1122] branche ticket-1122-make-install-hooks-installs-the-pre-push-hook-fr
+- 2026-12-24 16:34:15 UTC — [ticket-1122] tour 1 — codeur démarré
+- 2026-12-24 16:35:25 UTC — [ticket-1122] tour 1 — codeur terminé (69734ms)
+- 2026-12-24 16:36:34 UTC — [ticket-1122] testeur: en attente d'un créneau de test
+- 2026-12-24 16:47:50 UTC — [ticket-1122] testeur: dur�es : ruff 1 s, mypy 24 s, pytest 29 s, mypy-linux 21 s ; impact depuis base : 6 fichier(s) de test
+- 2026-12-24 16:47:59 UTC — [ticket-1122] securite: PASS — Le diff remplace dans `make install-hooks` le chemin écrit en dur `.git/hooks` p (8125ms)
+- 2026-12-24 16:48:00 UTC — [ticket-1122] tour 1 — reviewer démarré
+- 2026-12-24 16:48:12 UTC — [ticket-1122] validateur: fichiers cités joints : scripts/hooks/pre-push, .git/hooks/pre-push
+- 2026-12-24 16:48:12 UTC — [ticket-1122] validateur: APPROVED — Le diff modifie la cible `install-hooks` pour utiliser `git rev-parse --git-path (12109ms)
+- 2026-12-24 16:48:14 UTC — [ticket-1122] tour 1 — reviewer terminé (14218ms)
+- 2026-12-24 16:48:17 UTC — [ticket-1122] APPROVED après 1 tour(s)
+- 2026-12-24 16:49:45 UTC — [ticket-1122] documentation: 0 fichier(s) (49687ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 16:49:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 16:49:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)

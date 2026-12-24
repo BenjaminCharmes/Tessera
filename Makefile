@@ -114,10 +114,14 @@ lint:
 openapi:
 	cd backend && uv run python -m tessera.openapi_export
 
+# Dans un worktree, `.git` est un fichier : le dossier des hooks se demande à
+# git, qui rend celui du dépôt principal (partagé) ou `core.hooksPath` (ticket-1122).
 install-hooks:
-	cp scripts/hooks/pre-push .git/hooks/pre-push
-	chmod +x .git/hooks/pre-push
-	@echo "→ Hook pre-push installé dans .git/hooks/"
+	@hooks="$$(git rev-parse --git-path hooks)" && \
+	mkdir -p "$$hooks" && \
+	cp scripts/hooks/pre-push "$$hooks/pre-push" && \
+	chmod +x "$$hooks/pre-push" && \
+	echo "→ Hook pre-push installé dans $$hooks/"
 
 clean:
 	find . -type d -name "__pycache__" -not -path "*/.venv/*" -exec rm -rf {} + 2>/dev/null || true
