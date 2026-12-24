@@ -5317,3 +5317,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 16:48:12 UTC — [ticket-1122] validateur: APPROVED — Le diff modifie la cible `install-hooks` pour utiliser `git rev-parse --git-path (12109ms)
 - 2026-12-24 16:48:14 UTC — [ticket-1122] tour 1 — reviewer terminé (14218ms)
 - 2026-12-24 16:48:17 UTC — [ticket-1122] APPROVED après 1 tour(s)
+- 2026-12-24 16:49:45 UTC — [ticket-1122] documentation: 0 fichier(s) (49687ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 16:49:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 16:49:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
