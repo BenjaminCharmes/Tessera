@@ -5210,3 +5210,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 11:32:08 UTC — [ticket-1116] validateur: fichiers cités joints : backend/src/tessera/services/verdicts/validator.py, backend/src/tessera/services/verdicts/security_auditor.py (tronqué) ; non joints (budget épuisé) : backend/tests/test_validator.py, backend/tests/test_security_auditor.py
 - 2026-12-24 11:32:08 UTC — [ticket-1116] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le codeur a implémenté l'échec  (40484ms)
 - 2026-12-24 11:32:09 UTC — [ticket-1116] APPROVED après 1 tour(s)
+- 2026-12-24 11:36:51 UTC — [ticket-1116] documentation: 0 fichier(s) (238234ms) — après tour de correction — doc-technique : refusé — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : docs/architecture.md : règle « jeton vérifiable » — ticket « ticket-1102 » n'est ni dans le texte remplacé, ni dans les tickets, le diff ou les 
+- 2026-12-24 11:36:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-24 11:36:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
