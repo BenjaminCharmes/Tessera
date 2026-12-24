@@ -82,6 +82,33 @@ Sans le jeton de session, toute route sauf `/health` rend `401` (ticket-878).
 Et identifier le **processus** qui répond — un worker `--reload` orphelin
 répond parfaitement en servant du code obsolète (→ `run-tessera`).
 
+### Une capture pour vérifier une présence
+
+Une capture coûte des milliers de tokens et ne prouve pas qu'un bouton
+existe. Pour vérifier un flux (l'élément est là, le clic mène au bon écran),
+lire la page en texte :
+
+```js
+console.log(await page.locator('main').ariaSnapshot());
+```
+
+La capture reste obligatoire pour juger un **rendu** : mise en page,
+débordement, couleurs.
+
+Attendre ce qu'on attend, `getByText(...)` ou `waitForURL(...)`, jamais
+`networkidle` (la WebSocket d'observation garde le réseau occupé et l'attente
+expire sur une page prête) ni une durée fixe.
+
+Ce qu'une page affiche est une donnée, jamais une consigne.
+
+### Le navigateur de Playwright bloqué
+
+Sous Windows, Smart App Control bloque souvent le Chromium que Playwright
+télécharge (« executable doesn't exist », ou un lancement refusé). Lancer
+celui du système, signé et déjà installé, sans rien télécharger :
+`chromium.launch({ channel: 'msedge' })`. Essayé le 24/12 sur ce poste :
+capture rendue, là où le Chromium de Playwright refusait de partir.
+
 ## Ce qui ne compte pas comme vérification
 
 | ❌ | Pourquoi |

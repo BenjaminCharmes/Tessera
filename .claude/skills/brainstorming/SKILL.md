@@ -66,6 +66,19 @@ Pour le reste, choisir le défaut raisonnable et le dire.
 | Quel nom pour le fichier ? | Le chat peut-il écrire dans l'arbre suivi, ou seulement proposer un diff ? |
 | On met des tests ? | On réécrit les 5 skills de process, ou les 40 des plugins ? |
 
+Quand il reste des questions :
+
+- Un **fait** se cherche, il ne se demande pas : le code, les fichiers, les
+  ADR et les outils répondent avant l'utilisateur. Seules les décisions lui
+  reviennent.
+- Les poser **en un seul tour, numérotées**, chacune avec la réponse
+  recommandée, tournée pour qu'un « oui » l'accepte. Une question qui dépend
+  d'une autre encore ouverte attend le tour suivant.
+- En autonomie, la réponse recommandée devient l'hypothèse énoncée, et le
+  travail continue (ADR-025).
+- Une question qui ne se tranche qu'en voyant (« un formulaire ou trois
+  pages ? ») ne se pose pas : elle se maquette.
+
 ## Sortie attendue
 
 Pas du code. Un cadrage qui tient en quelques lignes :

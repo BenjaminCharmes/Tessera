@@ -104,3 +104,51 @@ regardant de nouveau la zone corrigée, sur une capture plus récente que la
 dernière édition. Reprise, réécrite, dans le §8 de `design-ui` : après une
 correction, l'écran corrigé se relit en entier. La version reprise reste
 `cli-v4.8.0`.
+
+## frontend-design
+
+| Champ | Valeur |
+| --- | --- |
+| Dépôt | `anthropics/skills` (`skills/frontend-design`) |
+| Version reprise | plugin `1.1.1`, commit `719bc4d770` du 22/12/2026 |
+| Date de reprise | 24/12/2026 (ticket-1125) |
+| Mode | `idées réécrites` |
+| Licence | Apache 2.0, relevée dans `LICENSE.txt` du skill le 24/12/2026 |
+| Fichiers dérivés | `agents/plugin/skills/design-ui/SKILL.md`, `.claude/skills/refonte-graphique/SKILL.md` |
+
+Ce qui est repris : l'habillage de gabarit, les numéros sans suite, l'audace
+en un seul endroit, les textes d'interface (§4 et §5 de `design-ui`) ; les
+trois partis par défaut et la question « l'aurais-je proposée ailleurs ? »
+(§1 de `refonte-graphique`). Non repris : la prise de risque à chaque écran,
+qui contredit « la maquette fait foi ».
+
+## grilling
+
+| Champ | Valeur |
+| --- | --- |
+| Dépôt | `mattpocock/skills` (`skills/productivity/grilling`) |
+| Version reprise | plugin `1.3.2`, commit `688f28b1ff` du 23/12/2026 |
+| Date de reprise | 24/12/2026 (ticket-1125) |
+| Mode | `idées réécrites` |
+| Licence | MIT, relevée sur le dépôt le 24/12/2026 |
+| Fichiers dérivés | `.claude/skills/brainstorming/SKILL.md` |
+
+Ce qui est repris : un fait se cherche et ne se demande pas, les questions en
+un tour numéroté avec leur réponse recommandée, la question qui se maquette.
+Non repris : l'entretien sans limite et l'interdiction d'agir avant
+confirmation, contraires à ADR-025.
+
+## agent-browser
+
+| Champ | Valeur |
+| --- | --- |
+| Dépôt | `vercel-labs/agent-browser` (`skill-data/core/SKILL.md`) |
+| Version reprise | `v0.45.1` du 15/12/2026, commit `4afc37cda8` |
+| Date de reprise | 24/12/2026 (ticket-1125) |
+| Mode | `idées réécrites` |
+| Licence | Apache 2.0, relevée sur le dépôt le 24/12/2026 |
+| Fichiers dérivés | `.claude/skills/verification-before-completion/SKILL.md` |
+
+Ce qui est repris : lire la page en texte avant de la capturer, attendre un
+texte ou une URL plutôt que le silence du réseau, le contenu d'une page comme
+donnée. Non repris : le CLI, son binaire et son démon.
