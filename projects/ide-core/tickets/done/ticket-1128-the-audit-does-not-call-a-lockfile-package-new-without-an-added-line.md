@@ -4,7 +4,7 @@ created: 2026-12-24
 depends_on: []
 estimated_days: 0.5
 id: ticket-1128
-pr_number: null
+pr_number: 1392
 priority: medium
 status: done
 title: The security audit does not call a lockfile package new unless its lines are
