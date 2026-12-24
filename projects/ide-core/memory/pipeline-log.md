@@ -5213,3 +5213,18 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 11:36:51 UTC — [ticket-1116] documentation: 0 fichier(s) (238234ms) — après tour de correction — doc-technique : refusé — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : docs/architecture.md : règle « jeton vérifiable » — ticket « ticket-1102 » n'est ni dans le texte remplacé, ni dans les tickets, le diff ou les 
 - 2026-12-24 11:36:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
 - 2026-12-24 11:36:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
+- 2026-12-24 11:47:33 UTC — [ide-core] ticket-1116 : base réalignée sur develop
+- 2026-12-24 11:47:33 UTC — [ide-core] ticket-1116 PR #1376 confiée au CIWatcher
+- 2026-12-24 11:28:16 UTC — [ide-core] ticket-1117 PR #1375 mergée (CI verte)
+- 2026-12-24 11:47:24 UTC — [ide-core] ticket-1116 PR #1376 mergée (CI verte)
+- 2026-12-24 11:47:50 UTC — [ticket-1119] branche ticket-1119-a-round-whose-diff-could-not-be-read-is-never-ap
+- 2026-12-24 11:47:57 UTC — [ticket-1119] tour 1 — codeur démarré
+- 2026-12-24 11:51:30 UTC — [ticket-1119] tour 1 — codeur terminé (212265ms)
+- 2026-12-24 11:52:26 UTC — [ticket-1119] testeur: en attente d'un créneau de test
+- 2026-12-24 12:01:58 UTC — [ticket-1119] testeur: dur�es : ruff 0 s, mypy 24 s, mypy-linux 28 s, pytest 395 s ; impact depuis base : 96 fichier(s) de test
+- 2026-12-24 12:02:10 UTC — [ticket-1119] securite: PASS — Ce diff durcit l'échec fermé, il ne l'affaiblit pas. Quand le diff git est illis (10640ms)
+- 2026-12-24 12:02:12 UTC — [ticket-1119] tour 1 — reviewer démarré
+- 2026-12-24 12:02:29 UTC — [ticket-1119] tour 1 — reviewer terminé (17140ms)
+- 2026-12-24 12:02:42 UTC — [ticket-1119] validateur: fichiers cités joints : backend/src/tessera/services/pipeline/pipeline_diff.py, backend/src/tessera/services/pipeline/pipeline_run.py, backend/src/tessera/services/pipeline/pipeline_production.py (tronqué) ; non joints (budget épuisé) : backend/tests/test_orchestrator_diff_vide.py
+- 2026-12-24 12:02:42 UTC — [ticket-1119] validateur: APPROVED — Les quatre critères sont satisfaits. Le codeur a correctement implémenté la solu (30532ms)
+- 2026-12-24 12:02:43 UTC — [ticket-1119] APPROVED après 1 tour(s)
