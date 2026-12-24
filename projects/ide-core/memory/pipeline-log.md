@@ -5198,3 +5198,18 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 11:20:25 UTC — [ticket-1117] documentation: 0 fichier(s) (47187ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-24 11:20:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
 - 2026-12-24 11:20:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
+- 2026-12-24 11:21:51 UTC — [ide-core] ticket-1117 PR #1375 confiée au CIWatcher
+- 2026-12-24 11:22:05 UTC — [ticket-1116] branche ticket-1116-off-schema-values-in-the-validator-and-security
+- 2026-12-24 11:22:10 UTC — [ticket-1116] tour 1 — codeur démarré
+- 2026-12-24 11:25:17 UTC — [ticket-1116] tour 1 — codeur terminé (185359ms)
+- 2026-12-24 11:26:14 UTC — [ticket-1116] testeur: en attente d'un créneau de test
+- 2026-12-24 11:31:10 UTC — [ticket-1116] testeur: dur�es : ruff 0 s, mypy 33 s, mypy-linux 44 s, pytest 236 s ; impact depuis base : 76 fichier(s) de test
+- 2026-12-24 11:31:23 UTC — [ticket-1116] securite: PASS — PASS : le diff rend les deux lecteurs de verdict plus stricts et n'affaiblit rie (12406ms)
+- 2026-12-24 11:31:28 UTC — [ticket-1116] tour 1 — reviewer démarré
+- 2026-12-24 11:31:49 UTC — [ticket-1116] tour 1 — reviewer terminé (20969ms)
+- 2026-12-24 11:32:08 UTC — [ticket-1116] validateur: fichiers cités joints : backend/src/tessera/services/verdicts/validator.py, backend/src/tessera/services/verdicts/security_auditor.py (tronqué) ; non joints (budget épuisé) : backend/tests/test_validator.py, backend/tests/test_security_auditor.py
+- 2026-12-24 11:32:08 UTC — [ticket-1116] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le codeur a implémenté l'échec  (40484ms)
+- 2026-12-24 11:32:09 UTC — [ticket-1116] APPROVED après 1 tour(s)
+- 2026-12-24 11:36:51 UTC — [ticket-1116] documentation: 0 fichier(s) (238234ms) — après tour de correction — doc-technique : refusé — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : docs/architecture.md : règle « jeton vérifiable » — ticket « ticket-1102 » n'est ni dans le texte remplacé, ni dans les tickets, le diff ou les 
+- 2026-12-24 11:36:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-24 11:36:51 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)

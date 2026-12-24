@@ -489,6 +489,71 @@ class TestStructuredOutput:
         assert [c.passed for c in result.criteria] == [True, False]
         assert result.verdict == "CHANGES_REQUESTED"
 
+    async def test_string_passed_is_off_schema_and_fails(
+        self, service: ValidatorService, provider: FakeProvider
+    ) -> None:
+        provider.set_structured({"criteria": [{"index": 1, "passed": "false"}], "feedback": ""})
+
+        result = await service.validate(criteria=["A"], code_produced="code", test_result=None)
+
+        assert result.verdict == "CHANGES_REQUESTED"
+        assert result.criteria[0].passed is False
+        assert "hors schéma" in result.criteria[0].note
+
+    @pytest.mark.parametrize("raw_passed", ["true", 1, None])
+    async def test_non_boolean_passed_never_approves(
+        self, service: ValidatorService, provider: FakeProvider, raw_passed: object
+    ) -> None:
+        provider.set_structured({"criteria": [{"index": 1, "passed": raw_passed}], "feedback": ""})
+
+        result = await service.validate(criteria=["A"], code_produced="code", test_result=None)
+
+        assert result.verdict == "CHANGES_REQUESTED"
+        assert "hors schéma" in result.criteria[0].note
+
+    async def test_duplicate_index_with_different_passed_fails(
+        self, service: ValidatorService, provider: FakeProvider
+    ) -> None:
+        provider.set_structured(
+            {
+                "criteria": [{"index": 1, "passed": False}, {"index": 1, "passed": True}],
+                "feedback": "",
+            }
+        )
+
+        result = await service.validate(criteria=["A"], code_produced="code", test_result=None)
+
+        assert result.verdict == "CHANGES_REQUESTED"
+        assert result.criteria[0].passed is False
+
+    async def test_duplicate_index_true_then_false_fails(
+        self, service: ValidatorService, provider: FakeProvider
+    ) -> None:
+        provider.set_structured(
+            {
+                "criteria": [{"index": 1, "passed": True}, {"index": 1, "passed": False}],
+                "feedback": "",
+            }
+        )
+
+        result = await service.validate(criteria=["A"], code_produced="code", test_result=None)
+
+        assert result.verdict == "CHANGES_REQUESTED"
+
+    async def test_duplicate_index_that_agrees_stays_approved(
+        self, service: ValidatorService, provider: FakeProvider
+    ) -> None:
+        provider.set_structured(
+            {
+                "criteria": [{"index": 1, "passed": True}, {"index": 1, "passed": True}],
+                "feedback": "",
+            }
+        )
+
+        result = await service.validate(criteria=["A"], code_produced="code", test_result=None)
+
+        assert result.verdict == "APPROVED"
+
     def test_schema_requires_index_and_passed_per_criterion(self) -> None:
         item = VALIDATOR_SCHEMA["properties"]["criteria"]["items"]
         assert set(VALIDATOR_SCHEMA["required"]) == {"criteria", "feedback"}

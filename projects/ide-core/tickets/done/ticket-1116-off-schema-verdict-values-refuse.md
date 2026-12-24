@@ -1,13 +1,15 @@
 ---
 agent: codeur
 created: 2026-12-24
-depends_on: ["ticket-1115"]
+depends_on:
+- ticket-1115
 estimated_days: 1
 id: ticket-1116
-pr_number: null
+pr_number: 1376
 priority: high
-status: todo
-title: Off-schema values in the validator and security audit answers refuse instead of passing
+status: done
+title: Off-schema values in the validator and security audit answers refuse instead
+  of passing
 type: fix
 ---
 
