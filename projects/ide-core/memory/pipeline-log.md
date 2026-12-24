@@ -5351,3 +5351,14 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 18:16:21 UTC — [ticket-1129] documentation: 0 fichier(s) (170390ms) — doc-technique : réponse illisible — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : réponse illisible
 - 2026-12-24 18:16:21 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
 - 2026-12-24 18:16:21 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 18:17:59 UTC — [ide-core] ticket-1129 PR #1390 confiée au CIWatcher
+- 2026-12-24 18:18:10 UTC — [ticket-1128] branche ticket-1128-the-security-audit-does-not-call-a-lockfile-pack
+- 2026-12-24 18:18:16 UTC — [ticket-1128] tour 1 — codeur démarré
+- 2026-12-24 18:20:01 UTC — [ticket-1128] tour 1 — codeur terminé (103250ms)
+- 2026-12-24 18:23:24 UTC — [ticket-1128] testeur: dur�es : ruff 1 s, pytest 63 s, mypy 62 s, mypy-linux 32 s ; impact depuis base : 6 fichier(s) de test
+- 2026-12-24 18:23:45 UTC — [ticket-1128] securite: PASS — Le diff ajoute au prompt sécurité un paragraphe sur les verrous de dépendances,  (19500ms)
+- 2026-12-24 18:23:46 UTC — [ticket-1128] tour 1 — reviewer démarré
+- 2026-12-24 18:24:08 UTC — [ticket-1128] tour 1 — reviewer terminé (21187ms)
+- 2026-12-24 18:24:11 UTC — [ticket-1128] validateur: fichiers cités joints : agents/prompts/securite.md, backend/tests/ (dossier, 576 fichiers, tronqué)
+- 2026-12-24 18:24:11 UTC — [ticket-1128] validateur: APPROVED — Les trois critères d'acceptation sont satisfaits. Le prompt de sécurité reçoit l (23828ms)
+- 2026-12-24 18:24:16 UTC — [ticket-1128] APPROVED après 1 tour(s)
