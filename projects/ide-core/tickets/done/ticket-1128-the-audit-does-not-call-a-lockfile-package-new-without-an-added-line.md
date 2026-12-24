@@ -1,14 +1,15 @@
 ---
-id: ticket-1128
-title: "The security audit does not call a lockfile package new unless its lines are added"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-24
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-24
+id: ticket-1128
+pr_number: 1392
+priority: medium
+status: done
+title: The security audit does not call a lockfile package new unless its lines are
+  added
+type: fix
 ---
 
 # ticket-1128 — L'audit ne dit pas « nouveau » un paquet de verrou sans ligne ajoutée
