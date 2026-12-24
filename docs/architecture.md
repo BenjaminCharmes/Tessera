@@ -960,6 +960,14 @@ Cela réduit les faux positifs : un nouveau flux HTTP vers une fonction qui refu
 
 En cas d'erreur du provider ou réponse illisible, le run s'arrête sur BLOCK. C'est une règle de sécurité (ADR-039) : un doute = arrêt.
 
+#### Limitation du diff aux fichiers entiers
+
+Avant le ticket-1115, l'audit de sécurité et le validateur recevaient un diff coupé à 120 000 caractères sans indication des fichiers manquants. L'auditeur rendait alors `PASS` sans savoir qu'il n'avait vu qu'une partie du code.
+
+Le service `diff_borne.py` expose `borner_le_diff(diff, 120_000)`, appelé par l'audit et le validateur. Il garde les sections entières du diff (`diff --git …`) qu'on peut y ranger, puis termine par une ligne `[diff tronqué : N fichiers non montrés : a.py, b.py, …]` nommant chaque fichier omis. Texte sans en-têtes (prose du codeur seule), il est coupé au budget avec `[texte tronqué : … caractères]`.
+
+L'auditeur est prié de lire tous les fichiers nommés dans la ligne `[diff tronqué …]` avec ses outils (Read, Glob, Grep) avant un `PASS`.
+
 #### Budget et repli sur le diff seul
 
 Depuis le ticket-495, l'audit de sécurité dispose d'un budget propre, `LLM_MAX_TURNS_SECURITE` (défaut 30 tours), distinct du plafond global. Le prompt annonce ce budget au modèle : « Tu disposes d'au plus N lectures. Lis d'abord ce qui peut changer un BLOCK en PASS ; garde le dernier tour pour ton verdict. »
