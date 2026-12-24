@@ -5243,3 +5243,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 12:17:16 UTC — [ticket-1115] validateur: fichiers cités joints : backend/src/tessera/services/verdicts/diff_borne.py, diff_sections.py, backend/src/tessera/services/verdicts/security_auditor.py, backend/src/tessera/services/verdicts/validator.py (tronqué) ; non joints (budget épuisé) : backend/tests/test_security_auditor.py, fin.py, agents/prompts/securite.md
 - 2026-12-24 12:17:16 UTC — [ticket-1115] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le module `diff_borne.py` expos (45563ms)
 - 2026-12-24 12:17:17 UTC — [ticket-1115] APPROVED après 1 tour(s)
+- 2026-12-24 12:20:18 UTC — [ticket-1115] documentation: 1 fichier(s) (146717ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 12:20:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-24 12:20:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
