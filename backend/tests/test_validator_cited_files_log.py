@@ -4,9 +4,11 @@ import json
 from pathlib import Path
 
 import httpx
+import pytest
 import respx
 
 from tessera.services.providers.ollama import OllamaProvider, _reset_cooldowns
+from tessera.services.verdicts import validator_cited_files
 from tessera.services.verdicts.validator import ValidatorService
 from tessera.services.verdicts.validator_cited_files import CITED_FILES_MAX_CHARS, CitedFilesReport, build_cited_files_section, format_cited_files_log
 
@@ -87,12 +89,29 @@ async def test_log_line_flags_a_file_too_long_for_the_limit(tmp_path: Path) -> N
     assert "big.test.ts (tronqué)" in format_cited_files_log(report)
 
 
-async def test_file_cited_after_the_budget_is_reported_not_dropped(
+async def test_file_cited_after_large_files_is_joined_whole(
     tmp_path: Path,
 ) -> None:
-    (tmp_path / "big.test.ts").write_text(
-        "x" * (CITED_FILES_MAX_CHARS + 100), encoding="utf-8"
+    big_refs = [f"big{i}.py" for i in range(4)]
+    for ref in big_refs:
+        (tmp_path / ref).write_text("x" * 20_000, encoding="utf-8")
+    (tmp_path / "late.test.ts").write_text("LATE_CONTENT", encoding="utf-8")
+
+    section, report = build_cited_files_section(
+        [*big_refs, "late.test.ts"], tmp_path
     )
+
+    assert "### late.test.ts\n```\nLATE_CONTENT\n```" in section
+    assert "late.test.ts" not in report.omitted
+    assert "late.test.ts" not in report.truncated
+
+
+async def test_file_cited_after_the_budget_is_reported_not_dropped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Un budget minuscule : l'en-tête de la première entrée dépasse déjà sa part.
+    monkeypatch.setattr(validator_cited_files, "CITED_FILES_MAX_CHARS", 10)
+    (tmp_path / "big.test.ts").write_text("x" * 100, encoding="utf-8")
     (tmp_path / "late.test.ts").write_text("late", encoding="utf-8")
 
     section, report = build_cited_files_section(

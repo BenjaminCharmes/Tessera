@@ -4,8 +4,9 @@ from pathlib import Path
 
 import pytest
 
+from tessera.services.verdicts import validator_cited_files
 from tessera.services.verdicts.validator_cited_dirs import FOLDER_MAX_ENTRIES, list_folder_files, looks_like_folder, render_folder_entry, resolve_folder
-from tessera.services.verdicts.validator_cited_files import CITED_FILES_MAX_CHARS, build_cited_files_section, extract_file_refs, format_cited_files_log
+from tessera.services.verdicts.validator_cited_files import build_cited_files_section, extract_file_refs, format_cited_files_log
 
 
 def _maquette(root: Path, count: int = 3) -> None:
@@ -65,15 +66,17 @@ def test_the_list_is_bounded_in_number_of_entries(tmp_path: Path) -> None:
     assert report.truncated == ["many/"]
 
 
-def test_the_list_counts_in_the_cited_files_budget(tmp_path: Path) -> None:
+def test_the_list_counts_in_the_cited_files_budget(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Budget de 3 000 : le dossier reçoit environ 980 caractères, sa liste
+    # de 100 noms (environ 2 200) est coupée, et le fichier suivant passe.
+    monkeypatch.setattr(validator_cited_files, "CITED_FILES_MAX_CHARS", 3_000)
     folder = tmp_path / "lourd"
     folder.mkdir()
     for i in range(FOLDER_MAX_ENTRIES):
         (folder / f"fichier-{i:03d}.txt").write_text("", encoding="utf-8")
-    # Un fichier long laisse 100 caractères au dossier : sa liste est coupée.
-    (tmp_path / "big.test.ts").write_text(
-        "x" * (CITED_FILES_MAX_CHARS - 150), encoding="utf-8"
-    )
+    (tmp_path / "big.test.ts").write_text("x" * 5_000, encoding="utf-8")
     (tmp_path / "late.test.ts").write_text("late", encoding="utf-8")
 
     section, report = build_cited_files_section(
@@ -81,8 +84,9 @@ def test_the_list_counts_in_the_cited_files_budget(tmp_path: Path) -> None:
     )
 
     assert "lourd/fichier-099.txt" not in section
-    assert report.truncated == ["lourd/"]
-    assert report.omitted == ["late.test.ts"]
+    assert report.truncated == ["big.test.ts", "lourd/"]
+    assert report.omitted == []
+    assert "late.test.ts" in report.joined
 
 
 def test_render_cuts_the_names_at_the_remaining_budget() -> None:

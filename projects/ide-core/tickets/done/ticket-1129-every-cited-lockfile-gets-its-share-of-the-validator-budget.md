@@ -1,14 +1,14 @@
 ---
-id: ticket-1129
-title: "Every cited file reaches the validator, even after large ones"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
+created: 2026-12-24
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-24
+id: ticket-1129
+pr_number: 1390
+priority: high
+status: done
+title: Every cited file reaches the validator, even after large ones
+type: fix
 ---
 
 # ticket-1129 — Chaque fichier cité atteint le validateur, même après de gros fichiers
