@@ -5263,3 +5263,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 12:37:01 UTC — [ticket-1120] validateur: APPROVED — Les deux portes (`SecurityAuditorService` et `ValidatorService`) chargent mainte (18687ms)
 - 2026-12-24 12:37:01 UTC — [ticket-1120] tour 1 — reviewer terminé (18984ms)
 - 2026-12-24 12:37:02 UTC — [ticket-1120] APPROVED après 1 tour(s)
+- 2026-12-24 12:38:22 UTC — [ticket-1120] documentation: 0 fichier(s) (51702ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 12:38:22 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-24 12:38:22 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
