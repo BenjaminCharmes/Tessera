@@ -5246,3 +5246,20 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 12:20:18 UTC — [ticket-1115] documentation: 1 fichier(s) (146717ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-24 12:20:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
 - 2026-12-24 12:20:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
+- 2026-12-24 12:27:02 UTC — [ide-core] ticket-1115 PR #1378 confiée au CIWatcher
+- 2026-12-24 12:11:41 UTC — [ide-core] ticket-1119 PR #1377 mergée (CI verte)
+- 2026-12-24 12:27:25 UTC — [ticket-1120] branche ticket-1120-the-security-audit-and-the-validator-refuse-when
+- 2026-12-24 12:27:36 UTC — [ticket-1120] tour 1 — codeur démarré
+- 2026-12-24 12:30:20 UTC — [ide-core] ticket-1118 retiré de la file
+- 2026-12-24 12:30:20 UTC — [ide-core] ticket-1121 retiré de la file
+- 2026-12-24 12:30:20 UTC — [ide-core] ticket-1122 retiré de la file
+- 2026-12-24 12:30:20 UTC — [ide-core] ticket-1123 retiré de la file
+- 2026-12-24 12:31:25 UTC — [ticket-1120] tour 1 — codeur terminé (228405ms)
+- 2026-12-24 12:32:26 UTC — [ticket-1120] testeur: en attente d'un créneau de test
+- 2026-12-24 12:36:21 UTC — [ticket-1120] testeur: dur�es : ruff 0 s, mypy 27 s, mypy-linux 29 s, pytest 214 s ; impact depuis base : 76 fichier(s) de test
+- 2026-12-24 12:36:41 UTC — [ticket-1120] securite: PASS — Le diff renforce la sécurité. Avant, un prompt absent était remplacé par une con (18859ms)
+- 2026-12-24 12:36:42 UTC — [ticket-1120] tour 1 — reviewer démarré
+- 2026-12-24 12:37:01 UTC — [ticket-1120] validateur: fichiers cités joints : backend/src/tessera/services/verdicts/security_auditor.py, backend/src/tessera/services/verdicts/validator.py (tronqué) ; non joints (budget épuisé) : prompt_loader.py, backend/tests/test_security_auditor.py, securite.md, backend/tests/test_validator.py, validateur.md
+- 2026-12-24 12:37:01 UTC — [ticket-1120] validateur: APPROVED — Les deux portes (`SecurityAuditorService` et `ValidatorService`) chargent mainte (18687ms)
+- 2026-12-24 12:37:01 UTC — [ticket-1120] tour 1 — reviewer terminé (18984ms)
+- 2026-12-24 12:37:02 UTC — [ticket-1120] APPROVED après 1 tour(s)
