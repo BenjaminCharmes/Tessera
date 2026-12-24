@@ -5365,3 +5365,17 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 18:28:47 UTC — [ticket-1128] documentation: 1 fichier(s) (223969ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-24 18:28:47 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
 - 2026-12-24 18:28:47 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 18:22:46 UTC — [ide-core] ticket-1129 PR #1390 mergée (CI verte)
+- 2026-12-24 18:31:24 UTC — [ide-core] ticket-1128 PR #1392 confiée au CIWatcher
+- 2026-12-24 18:38:07 UTC — [ide-core] ticket-1128 PR #1392 mergée (CI verte)
+- 2026-12-24 19:37:35 UTC — [ticket-1130] branche ticket-1130-a-timed-out-test-that-imports-a-file-of-the-diff
+- 2026-12-24 19:37:52 UTC — [ticket-1130] tour 1 — codeur démarré
+- 2026-12-24 19:42:46 UTC — [ticket-1130] tour 1 — codeur terminé (291811ms)
+- 2026-12-24 19:49:32 UTC — [ticket-1130] testeur: en attente d'un créneau de test
+- 2026-12-24 19:58:54 UTC — [ticket-1130] testeur: dur�es : ruff 1 s, mypy 36 s, mypy-linux 42 s, pytest 251 s ; impact depuis base : 35 fichier(s) de test
+- 2026-12-24 19:59:08 UTC — [ticket-1130] securite: PASS — Je n'ai trouvé aucune faille CRITICAL ou HIGH : verdict PASS. Le diff ajoute seu (12829ms)
+- 2026-12-24 19:59:28 UTC — [ticket-1130] tour 1 — reviewer démarré
+- 2026-12-24 19:59:57 UTC — [ticket-1130] tour 1 — reviewer terminé (29577ms)
+- 2026-12-24 20:00:03 UTC — [ticket-1130] validateur: fichiers cités joints : backend/src/tessera/services/verification/relance_instable.py, backend/tests/ (dossier, 577 fichiers, tronqué) ; absents : src/components/a.test.tsx, ./a, src/components/a.tsx, ../lib/b, src/lib/b.ts, tests/test_x.py
+- 2026-12-24 20:00:03 UTC — [ticket-1130] validateur: APPROVED — Le diff ajoute le suivi des imports relatifs dans `touche_le_diff` et crée `suiv (48718ms)
+- 2026-12-24 20:00:04 UTC — [ticket-1130] APPROVED après 1 tour(s)
