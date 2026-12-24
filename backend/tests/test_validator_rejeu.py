@@ -9,6 +9,8 @@ from tessera.services.verdicts.validator import CriterionResult, ValidationResul
 from tests.test_pipeline_stages import _Orch, _run
 from tests.test_providers_base import FakeProvider
 
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
+
 _CRITERIA = ["La route renvoie 200", "Un test couvre la route"]
 
 
@@ -37,7 +39,7 @@ def _answer(*entries: tuple[int, bool, str]) -> dict[str, Any]:
 
 
 async def _validate(provider: FakeProvider) -> ValidationResult:
-    service = ValidatorService(provider, Path("agents/prompts"))
+    service = ValidatorService(provider, _PROMPTS)
     return await service.validate(criteria=_CRITERIA, code_produced="diff", test_result=None)
 
 

@@ -16,7 +16,7 @@ _VERDICT = {
     "criteria": [{"index": 1, "criterion": "c", "passed": True, "note": ""}],
     "feedback": "ok",
 }
-_PROMPTS = Path("agents/prompts")
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
 
 
 async def _poser_et_repondre(canal: DialogueChannel, question: str, reponse: str) -> str:

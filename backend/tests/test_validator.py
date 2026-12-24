@@ -11,6 +11,8 @@ from tessera.services.verdicts.validator_schema import VALIDATOR_SCHEMA
 from tessera.services.verification.test_runner import EtapeTest, TestResult
 from tests.test_providers_base import FakeProvider
 
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
+
 
 @pytest.fixture
 def provider() -> FakeProvider:
@@ -19,7 +21,7 @@ def provider() -> FakeProvider:
 
 @pytest.fixture
 def service(provider: FakeProvider) -> ValidatorService:
-    return ValidatorService(provider, Path("agents/prompts"))
+    return ValidatorService(provider, _PROMPTS)
 
 
 def _set_response(provider: FakeProvider, data: dict) -> None:
@@ -295,7 +297,7 @@ class TestNoCriteriaCodeTickets:
             async def complete(self, **kwargs):  # type: ignore[override]
                 raise Exception("Network error")
 
-        service_with_failure = ValidatorService(_FailingProvider(), Path("agents/prompts"))
+        service_with_failure = ValidatorService(_FailingProvider(), _PROMPTS)
 
         result = await service_with_failure.validate(
             criteria=["something"],
@@ -724,7 +726,7 @@ class TestCitedFiles:
         test_file.write_text("describe('BillingTab', () => { it('shows empty state', () => {}) })")
 
         _set_response(provider, self._approved_response())
-        svc = ValidatorService(provider, Path("agents/prompts"))
+        svc = ValidatorService(provider, _PROMPTS)
 
         await svc.validate(
             criteria=["Un test le vérifie dans `BillingTab.test.tsx:44`"],
@@ -743,7 +745,7 @@ class TestCitedFiles:
         # Un fichier cité mais absent du dépôt doit être signalé comme absent,
         # sans lever d'exception.
         _set_response(provider, self._approved_response())
-        svc = ValidatorService(provider, Path("agents/prompts"))
+        svc = ValidatorService(provider, _PROMPTS)
 
         await svc.validate(
             criteria=["Le test est dans `AbsentFile.test.tsx`"],
@@ -765,7 +767,7 @@ class TestCitedFiles:
         (tmp_path / "BigFile.test.tsx").write_text(oversized)
 
         _set_response(provider, self._approved_response())
-        svc = ValidatorService(provider, Path("agents/prompts"))
+        svc = ValidatorService(provider, _PROMPTS)
 
         await svc.validate(
             criteria=["check `BigFile.test.tsx`"],
@@ -816,3 +818,22 @@ def test_un_fichier_du_projet_reste_trouve(tmp_path: Path) -> None:
 
     assert _find_file_in_project("src/BillingTab.test.tsx", projet) == cible
     assert _find_file_in_project("BillingTab.test.tsx", projet) == cible
+
+
+async def test_a_prompts_dir_without_validateur_md_raises_before_calling_the_provider(
+    provider: FakeProvider, tmp_path: Path
+) -> None:
+    # ticket-1120 : sans ses consignes, le validateur ne valide pas au jugé,
+    # il refuse — et le pipeline fait refuser le tour.
+    from tessera.services.noyau.prompt_loader import MissingPromptError
+
+    prompts = tmp_path / "prompts"
+    prompts.mkdir()
+    service = ValidatorService(provider, prompts)
+
+    with pytest.raises(MissingPromptError):
+        await service.validate(
+            criteria=["La route renvoie 200"], code_produced="+x = 1", test_result=None
+        )
+
+    assert provider.calls == []

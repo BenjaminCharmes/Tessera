@@ -16,6 +16,8 @@ from tessera.services.projets.ticket_service import _ticket_from_post
 from tessera.services.verdicts.validator import ValidatorService
 from tests.test_providers_base import FakeProvider
 
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
+
 _PREUVE = "Lancer le job sur la machine et constater la fin des processus."
 _CORPS = (
     "## Objectif\n\nUn objectif.\n\n"
@@ -47,7 +49,7 @@ def test_preuve_reelle_defaults_to_false() -> None:
 
 
 def test_validator_brief_does_not_contain_the_proof_section() -> None:
-    service = ValidatorService(FakeProvider(), Path("agents/prompts"))
+    service = ValidatorService(FakeProvider(), _PROMPTS)
     message, _ = service._build_user_message(_extract_criteria(_CORPS), "diff", None)
     assert "Un test passe." in message
     assert _PREUVE not in message
