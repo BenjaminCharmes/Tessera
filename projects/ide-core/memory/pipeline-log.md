@@ -5320,3 +5320,18 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 16:49:45 UTC — [ticket-1122] documentation: 0 fichier(s) (49687ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-24 16:49:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
 - 2026-12-24 16:49:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 16:50:44 UTC — [ide-core] ticket-1122 PR #1385 confiée au CIWatcher
+- 2026-12-24 16:50:55 UTC — [ticket-1123] branche ticket-1123-lift-cross-spawn-and-minimatch-out-of-their-advi
+- 2026-12-24 16:51:07 UTC — [ticket-1123] tour 1 — codeur démarré
+- 2026-12-24 16:52:28 UTC — [ticket-1123] tour 1 — codeur terminé (77545ms)
+- 2026-12-24 16:54:05 UTC — [ticket-1123] testeur: en attente d'un créneau de test
+- 2026-12-24 17:09:49 UTC — [ticket-1123] testeur: dur�es : tsc 27 s, eslint 44 s, vitest 157 s
+- 2026-12-24 17:10:09 UTC — [ticket-1123] securite: PASS — PASS, sans faille trouvée, mais je n'ai pas eu le diff : je ne peux pas dire que (18077ms)
+- 2026-12-24 17:10:14 UTC — [ticket-1123] tour 1 — reviewer démarré
+- 2026-12-24 17:10:40 UTC — [ticket-1123] tour 1 — reviewer terminé (25781ms)
+- 2026-12-24 17:10:45 UTC — [ticket-1123] validateur: fichiers cités joints : frontend/package-lock.json (diff), frontend/package.json ; absents : node_modules/cross-spawn, node_modules/minimatch
+- 2026-12-24 17:10:45 UTC — [ticket-1123] validateur: APPROVED — Les trois critères d'acceptation sont satisfaits. Le diff met à jour `cross-spaw (31015ms)
+- 2026-12-24 17:10:46 UTC — [ticket-1123] APPROVED après 1 tour(s)
+- 2026-12-24 17:11:45 UTC — [ticket-1123] documentation: 0 fichier(s) (29045ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 17:11:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 17:11:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)

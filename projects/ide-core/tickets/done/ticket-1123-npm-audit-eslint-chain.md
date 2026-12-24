@@ -4,9 +4,9 @@ created: 2026-12-24
 depends_on: []
 estimated_days: 1
 id: ticket-1123
-pr_number: null
+pr_number: 1388
 priority: low
-status: todo
+status: done
 title: Lift cross-spawn and minimatch out of their advisories in the frontend lockfile
 type: chore
 ---
