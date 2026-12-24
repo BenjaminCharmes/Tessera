@@ -97,6 +97,7 @@ def test_est_lien_suivi_requires_the_exact_path_as_a_symlink() -> None:
 
 
 async def test_reprise_refuses_to_commit_a_tree_with_an_undeclared_link(checkout: Path) -> None:
+    (checkout.parent / "demo").mkdir()  # sinon laissé pour projet inconnu, pas pour le lien
     wt = await creer(checkout, checkout, "demo", "ticket-1", BRANCHE, "develop")
     lier(_cible_exterieure(checkout), wt.racine / "lien")
     (wt.racine / "travail.txt").write_text("a sauver", encoding="utf-8")
