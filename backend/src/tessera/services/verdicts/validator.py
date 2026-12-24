@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
 from tessera.services.noyau.modeles_par_defaut import MODELE_JUGEMENT
+from tessera.services.noyau.prompt_loader import load_system_prompt
 from tessera.services.providers.base import LLMProvider
 from tessera.services.usage.quota_exhaustion import is_quota_exhausted
 from tessera.services.verdicts.diff_borne import borner_le_diff
@@ -128,10 +129,9 @@ class ValidatorService:
         return self._parse_structured(result.structured, result.content, criteria)
 
     def _load_system_prompt(self) -> str:
-        prompt_path = self._prompts_dir / _PROMPT_FILE
-        if prompt_path.exists():
-            return prompt_path.read_text(encoding="utf-8")
-        return "Validate acceptance criteria and respond with JSON."
+        # Sans ses consignes, la porte jugerait au hasard : MissingPromptError
+        # remonte, et l'appelant échoue fermé (ticket-1120).
+        return load_system_prompt(self._prompts_dir, _PROMPT_FILE)
 
     def _build_user_message(
         self,

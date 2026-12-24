@@ -1,12 +1,13 @@
 ---
 agent: codeur
 created: 2026-12-24
-depends_on: ["ticket-1116"]
+depends_on:
+- ticket-1116
 estimated_days: 1
 id: ticket-1120
-pr_number: null
+pr_number: 1379
 priority: medium
-status: todo
+status: done
 title: The security audit and the validator refuse when their system prompt is missing
 type: fix
 ---

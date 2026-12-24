@@ -19,6 +19,8 @@ from tessera.services.verdicts.validator import ValidatorService
 from tests.test_orchestrator import _FakeGit, _make_agent_result, _make_ticket, _noop
 from tests.test_providers_base import FakeProvider
 
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
+
 _CONFTEST = (
     "diff --git a/backend/tests/conftest.py b/backend/tests/conftest.py\n"
     "--- a/backend/tests/conftest.py\n+++ b/backend/tests/conftest.py\n"
@@ -148,7 +150,7 @@ async def _tours_du_reviewer(
         runner=runner, ticket_service=service, project_context="ctx",  # type: ignore[arg-type]
         agent_configs=[], pipeline_log_path=log,
         validator=ValidatorService(
-            FakeProvider(content=json.dumps(_VERDICT)), Path("agents/prompts")
+            FakeProvider(content=json.dumps(_VERDICT)), _PROMPTS
         ),
         git_workspace=_FakeGit(diff),  # type: ignore[arg-type]
     )

@@ -104,9 +104,11 @@ async def test_securite_et_validateur_dans_agent_calls(tmp_path: Path) -> None:
     run_id = await create_run(db_path, "proj", "ticket-001")
     activer_enregistrement(run_id, "ticket-001")
 
-    # Les services disposent de prompts de secours — pas besoin de fichiers.
+    # Sans prompt, les deux portes refusent (ticket-1120) : un prompt minimal suffit.
     prompts = tmp_path / "prompts"
     prompts.mkdir()
+    (prompts / "securite.md").write_text("Tu audites.", encoding="utf-8")
+    (prompts / "validateur.md").write_text("Tu valides.", encoding="utf-8")
 
     # Audit sécurité — le provider enveloppé persiste l'appel
     audit_provider = ProviderEnregistrant(

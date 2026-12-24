@@ -10,6 +10,8 @@ from tessera.services.providers.ollama import OllamaProvider, _reset_cooldowns
 from tessera.services.verdicts.validator import ValidatorService
 from tessera.services.verdicts.validator_cited_files import CITED_FILES_MAX_CHARS, CitedFilesReport, build_cited_files_section, format_cited_files_log
 
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
+
 _BASE = "http://ollama.test:11434"
 _MODEL = "qwen3-coder:30b"
 _APPROVED = json.dumps(
@@ -46,7 +48,7 @@ async def test_ollama_receives_the_cited_file_untouched_by_the_diff(
         return_value=httpx.Response(200, json=_ollama_answer())
     )
     service = ValidatorService(
-        OllamaProvider(base_url=_BASE), Path("agents/prompts"), model=_MODEL
+        OllamaProvider(base_url=_BASE), _PROMPTS, model=_MODEL
     )
 
     await service.validate(
@@ -112,7 +114,7 @@ async def test_validation_result_carries_the_report(tmp_path: Path) -> None:
     provider = FakeProvider()
     provider.set_content(_APPROVED)
     (tmp_path / "a.test.ts").write_text("a", encoding="utf-8")
-    service = ValidatorService(provider, Path("agents/prompts"))
+    service = ValidatorService(provider, _PROMPTS)
 
     result = await service.validate(
         criteria=["`a.test.ts` exists"],

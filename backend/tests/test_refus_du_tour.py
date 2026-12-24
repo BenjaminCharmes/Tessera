@@ -12,6 +12,8 @@ from tessera.services.verdicts.validator import ValidatorService
 from tests.test_orchestrator import _FakeGit, _make_agent_result, _make_ticket, _noop
 from tests.test_providers_base import FakeProvider
 
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
+
 _VERDICT = {
     "criteria": [{"index": 1, "criterion": "c", "passed": True, "note": ""}],
     "feedback": "ok",
@@ -84,7 +86,7 @@ async def test_un_refus_du_tour_arrive_au_reviewer_et_au_validateur(tmp_path: Pa
     orch = Orchestrator(
         runner=runner, ticket_service=service, project_context="ctx",  # type: ignore[arg-type]
         agent_configs=[], pipeline_log_path=tmp_path / "memory" / "pipeline-log.md",
-        validator=ValidatorService(provider, Path("agents/prompts")),
+        validator=ValidatorService(provider, _PROMPTS),
         git_workspace=_FakeGit(), journal_refus=journal,  # type: ignore[arg-type]
     )
 
@@ -99,7 +101,7 @@ async def test_un_refus_du_tour_arrive_au_reviewer_et_au_validateur(tmp_path: Pa
 
 async def test_sans_refus_le_message_du_validateur_est_inchange() -> None:
     provider = FakeProvider(content=json.dumps(_VERDICT))
-    service = ValidatorService(provider, Path("agents/prompts"))
+    service = ValidatorService(provider, _PROMPTS)
 
     await service.validate(criteria=["c"], code_produced="diff", test_result=None)
 
