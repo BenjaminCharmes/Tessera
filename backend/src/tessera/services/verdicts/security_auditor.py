@@ -194,7 +194,7 @@ class SecurityAuditorService:
         for entry in parsed.get("issues", []):
             if not isinstance(entry, dict):
                 continue
-            severity = _SEVERITIES.get(str(entry.get("severity", "INFO")), "INFO")
+            severity = _read_severity(entry.get("severity"))
             # Echec fermé (ADR-039) : seul un booléen False explicite marque la
             # faille comme préexistante. Absent, null, 0, "" ou "false" (chaîne)
             # valent True — bool() ferait passer null, 0 et "" pour False.
@@ -224,6 +224,16 @@ class SecurityAuditorService:
             result.reason = f"Faille {worst} relevée malgré un verdict PASS."
             result.summary = f"{result.reason} {result.summary}".strip()
         return result
+
+
+def _read_severity(raw: object) -> Severity:
+    """Read a severity after ``strip().upper()``; an off-schema one counts as HIGH."""
+    # Echec fermé (ADR-039, ticket-1116) : seul `agent_sdk` valide la sortie
+    # contre le schéma. Absente, d'un autre type ou inconnue, la sévérité
+    # bloque, comme `introduced` absent.
+    if isinstance(raw, str):
+        return _SEVERITIES.get(raw.strip().upper(), "HIGH")
+    return "HIGH"
 
 
 def _budget_note(max_turns: int) -> str:

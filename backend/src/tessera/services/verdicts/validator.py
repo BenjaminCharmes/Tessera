@@ -1,4 +1,3 @@
-import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
@@ -7,8 +6,9 @@ from tessera.services.noyau.modeles_par_defaut import MODELE_JUGEMENT
 from tessera.services.providers.base import LLMProvider
 from tessera.services.usage.quota_exhaustion import is_quota_exhausted
 from tessera.services.verdicts.validator_cited_files import CitedFilesReport, build_cited_files_section, extract_file_refs, format_cited_files_log
-from tessera.services.verdicts.validator_contradiction import NOTE_NON_JUGE, build_rejudge_suffix, find_contradictions
+from tessera.services.verdicts.validator_contradiction import build_rejudge_suffix, find_contradictions
 from tessera.services.verdicts.validator_decisions import Exchanges, build_decisions_section
+from tessera.services.verdicts.validator_entries import CriterionResult, build_criterion_lookups, reconcile_criteria
 from tessera.services.verdicts.validator_schema import VALIDATOR_SCHEMA
 from tessera.utils.logger import get_logger
 
@@ -29,20 +29,6 @@ Verdict = Literal["APPROVED", "CHANGES_REQUESTED"]
 # Ticket types that must have acceptance criteria to be approved (ticket-360).
 # A code ticket without criteria cannot be validated — nothing was verified.
 _CODE_TICKET_TYPES: frozenset[str] = frozenset({"feat", "fix", "refactor"})
-
-_CHECKBOX_PREFIX = re.compile(r"^\s*-?\s*\[[ xX]?\]\s*")
-# Matches backtick, ASCII quotes, guillemets and typographic curly quotes.
-# \uXXXX escapes keep this file 100 % ASCII on disk (avoids cp1252/UTF-8 mix).
-_QUOTES_AND_TICKS = re.compile("[\x60\"'«»“”‘’]")
-_PUNCTUATION_TAIL = re.compile(r"[.,;:!?]+$")
-_MULTI_SPACE = re.compile(r"\s+")
-
-
-@dataclass
-class CriterionResult:
-    criterion: str
-    passed: bool
-    note: str = ""
 
 
 @dataclass
@@ -209,8 +195,8 @@ class ValidatorService:
             )
 
         raw_entries = [c for c in parsed.get("criteria", []) if isinstance(c, dict)]
-        index_map, tolerant_map = _build_criterion_lookups(raw_entries, len(sent_criteria))
-        criteria = _reconcile_criteria(sent_criteria, index_map, tolerant_map)
+        index_map, tolerant_map = build_criterion_lookups(raw_entries, len(sent_criteria))
+        criteria = reconcile_criteria(sent_criteria, index_map, tolerant_map)
 
         # Verdict is recomputed from reconciled criteria; the LLM "verdict"
         # field is informational only and no longer drives anything.
@@ -226,47 +212,6 @@ class ValidatorService:
         )
 
 
-def _build_criterion_lookups(
-    raw_entries: list[dict[str, Any]],
-    n_criteria: int,
-) -> tuple[dict[int, CriterionResult], dict[str, CriterionResult]]:
-    """Build index-based and tolerant-text-based lookup maps from LLM response entries."""
-    index_map: dict[int, CriterionResult] = {}
-    tolerant_map: dict[str, CriterionResult] = {}
-    for entry in raw_entries:
-        cr = CriterionResult(
-            criterion=str(entry.get("criterion", "")),
-            passed=bool(entry.get("passed", False)),
-            note=str(entry.get("note", "")),
-        )
-        raw_idx = entry.get("index")
-        if isinstance(raw_idx, int) and 1 <= raw_idx <= n_criteria:
-            index_map[raw_idx] = cr
-        norm = _tolerant_normalize(cr.criterion)
-        if norm:
-            tolerant_map[norm] = cr
-    return index_map, tolerant_map
-
-
-def _reconcile_criteria(
-    sent_criteria: list[str],
-    index_map: dict[int, CriterionResult],
-    tolerant_map: dict[str, CriterionResult],
-) -> list[CriterionResult]:
-    """Match each sent criterion to an LLM response entry, by index then by text."""
-    criteria: list[CriterionResult] = []
-    for i, sent in enumerate(sent_criteria, start=1):
-        matched: CriterionResult | None = index_map.get(i)
-        if matched is None:
-            matched = tolerant_map.get(_tolerant_normalize(sent))
-        if matched is not None:
-            # Texte envoyé : la sortie structurée n'exige que `index` (ticket-662).
-            criteria.append(CriterionResult(sent, matched.passed, matched.note))
-        else:
-            criteria.append(CriterionResult(sent, False, NOTE_NON_JUGE))
-    return criteria
-
-
 def _build_feedback(base_feedback: str, criteria: list[CriterionResult]) -> str:
     """Prepend a warning to the feedback if any criterion was not judged."""
     unjudged = sum(1 for c in criteria if "non jugé" in c.note)
@@ -277,15 +222,6 @@ def _build_feedback(base_feedback: str, criteria: list[CriterionResult]) -> str:
         " de la réponse du validateur. "
     )
     return prefix + base_feedback
-
-
-def _tolerant_normalize(text: str) -> str:
-    """Normalize tolerantly: strip checkboxes, backticks, quotes, trailing punctuation."""
-    text = _CHECKBOX_PREFIX.sub("", text.strip())
-    text = _QUOTES_AND_TICKS.sub("", text)
-    text = _PUNCTUATION_TAIL.sub("", text.strip())
-    text = _MULTI_SPACE.sub(" ", text)
-    return text.lower().strip()
 
 
 __all__ = [

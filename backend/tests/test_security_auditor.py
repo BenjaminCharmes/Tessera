@@ -476,6 +476,54 @@ class TestStructuredOutput:
         assert result.verdict == "BLOCK"
         assert severity in result.reason
 
+    @pytest.mark.parametrize("severity", ["high", " High ", "grave", "", 3, None])
+    async def test_lowercase_or_off_schema_severity_blocks_a_pass(
+        self,
+        service: SecurityAuditorService,
+        provider: FakeProvider,
+        tmp_path: Path,
+        severity: object,
+    ) -> None:
+        provider.set_structured(
+            {
+                "verdict": "PASS",
+                "summary": "ok",
+                "issues": [{"severity": severity, "description": "d", "introduced": True}],
+            }
+        )
+
+        result = await service.audit("code", tmp_path)
+
+        assert result.verdict == "BLOCK"
+        assert result.issues[0].severity == "HIGH"
+
+    async def test_missing_severity_blocks_a_pass(
+        self, service: SecurityAuditorService, provider: FakeProvider, tmp_path: Path
+    ) -> None:
+        provider.set_structured(
+            {"verdict": "PASS", "summary": "ok", "issues": [{"description": "d", "introduced": True}]}
+        )
+
+        result = await service.audit("code", tmp_path)
+
+        assert result.verdict == "BLOCK"
+
+    async def test_lowercase_medium_is_read_as_medium(
+        self, service: SecurityAuditorService, provider: FakeProvider, tmp_path: Path
+    ) -> None:
+        provider.set_structured(
+            {
+                "verdict": "PASS",
+                "summary": "ok",
+                "issues": [{"severity": " medium", "description": "d", "introduced": True}],
+            }
+        )
+
+        result = await service.audit("code", tmp_path)
+
+        assert result.verdict == "PASS"
+        assert result.issues[0].severity == "MEDIUM"
+
     def test_severity_enum_matches_the_service_severities(self) -> None:
         enum = SECURITY_SCHEMA["properties"]["issues"]["items"]["properties"]["severity"]["enum"]
         assert set(enum) == set(_SEVERITIES)
