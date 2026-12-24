@@ -5302,3 +5302,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 15:53:43 UTC — [ticket-1118] tour 1 — reviewer terminé (17359ms)
 - 2026-12-24 15:53:43 UTC — [ticket-1118] APPROVED après 1 tour(s)
 - 2026-12-24 15:54:23 UTC — [ticket-1118] leçons: rien à retenir
+- 2026-12-24 15:57:36 UTC — [ticket-1118] documentation: 1 fichier(s) (165905ms) — doc-technique : aucune édition proposée
+- 2026-12-24 15:57:36 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 15:57:36 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
