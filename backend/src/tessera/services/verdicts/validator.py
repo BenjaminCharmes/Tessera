@@ -64,6 +64,7 @@ class ValidatorService:
         ticket_type: str | None = None,
         refus: str = "",
         exchanges: Exchanges = (),
+        lock_diff: str = "",
     ) -> ValidationResult:
         if not criteria:
             # Un ticket de code sans critère ne peut pas être validé : rien
@@ -91,7 +92,8 @@ class ValidatorService:
 
         system_prompt = self._load_system_prompt()
         user_message, cited_files = self._build_user_message(
-            criteria, code_produced, test_result, project_root, refus, exchanges
+            criteria, code_produced, test_result, project_root, refus, exchanges,
+            lock_diff,
         )
 
         parsed = await self._ask(system_prompt, user_message, criteria)
@@ -141,6 +143,7 @@ class ValidatorService:
         project_root: Path | None = None,
         refus: str = "",
         exchanges: Exchanges = (),
+        lock_diff: str = "",
     ) -> tuple[str, CitedFilesReport]:
         # Number the criteria so the LLM can return an `index`.
         criteria_block = "\n".join(
@@ -167,8 +170,10 @@ class ValidatorService:
         cited_block, report = "", CitedFilesReport()
         if project_root is not None:
             refs = extract_file_refs(criteria)
+            # Le diff relu résume les verrous : leurs lignes viennent de
+            # `lock_diff` (ticket-1126).
             cited_block, report = build_cited_files_section(
-                refs, project_root, code_produced
+                refs, project_root, lock_diff + "\n" + code_produced
             )
         message = (
             f"## Critères d'acceptation\n{criteria_block}\n\n"

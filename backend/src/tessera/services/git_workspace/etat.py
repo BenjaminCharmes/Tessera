@@ -4,7 +4,7 @@ from tessera.services.git_workspace.chemins import _EMPTY_TREE_SHA, _is_orchestr
 from tessera.services.git_workspace.erreurs import GitCommandError
 from tessera.services.git_workspace.historique import GitHistory
 from tessera.services.git_workspace.ignores import GitIgnores
-from tessera.services.git_workspace.lockfiles import _resumer_lockfiles
+from tessera.services.git_workspace.lockfiles import _resumer_lockfiles, sections_des_verrous
 from tessera.utils.logger import get_logger
 
 _logger = get_logger("tessera.services.git_workspace")
@@ -33,9 +33,21 @@ class GitState(GitIgnores, GitHistory):
         ``uv.lock`` or ``package-lock.json`` does not crowd out the actual
         code changes before the diff is truncated (ticket-272).
         """
+        return _resumer_lockfiles(await self._diff_brut_depuis_base())
+
+    async def diff_des_verrous(self) -> str:
+        """Return the raw lockfile sections of the diff since the fork point.
+
+        `diff_depuis_base` summarizes them; the validator reads them when a
+        criterion cites a lockfile (ticket-1126).
+        """
+        return sections_des_verrous(await self._diff_brut_depuis_base())
+
+    async def _diff_brut_depuis_base(self) -> str:
+        """The diff since the fork point, lockfiles untouched."""
         base = self._fork_point
         if base is None:
-            return _resumer_lockfiles(await self.current_diff())
+            return await self.current_diff()
 
         await self._refuser_les_liens()
         non_suivis = await self._untracked_files()
@@ -46,7 +58,7 @@ class GitState(GitIgnores, GitHistory):
         )
         fiches = self._fiches_parmi(non_suivis)
         try:
-            return _resumer_lockfiles(
+            return (
                 await self._run("diff", base, "--", *pathspec)
                 + await self._diff_fiches(base, fiches)
             )
