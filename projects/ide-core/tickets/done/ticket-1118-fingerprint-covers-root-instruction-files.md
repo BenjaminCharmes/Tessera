@@ -4,10 +4,11 @@ created: 2026-12-24
 depends_on: []
 estimated_days: 1
 id: ticket-1118
-pr_number: null
+pr_number: 1382
 priority: high
-status: todo
-title: The protected-file fingerprint covers the instruction files at the root of an ancestor repository
+status: done
+title: The protected-file fingerprint covers the instruction files at the root of
+  an ancestor repository
 type: fix
 ---
 

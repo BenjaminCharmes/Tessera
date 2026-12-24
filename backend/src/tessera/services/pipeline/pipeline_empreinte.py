@@ -59,6 +59,10 @@ def _fichiers_sous(dossier: Path) -> list[Path]:
 
 def _candidats_du_projet(projet: Path, racine: Path) -> list[Path]:
     trouves: list[Path] = [projet / nom for nom in _FICHIERS_DU_PROJET]
+    if projet.resolve() != racine.resolve():
+        # Sous `git_root: ancestor`, la constitution du dépôt est aussi à portée
+        # de l'agent ; `motif_de_protection` décide de la hacher (ticket-1118).
+        trouves += [racine / nom for nom in _FICHIERS_DU_PROJET]
     trouves += [racine / nom for nom in _FICHIERS_DU_DEPOT]
     for base in {projet, racine}:
         trouves += sorted((base / ".claude").glob("settings*.json"))
