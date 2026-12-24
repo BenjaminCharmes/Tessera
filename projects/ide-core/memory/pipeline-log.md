@@ -5228,3 +5228,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 12:02:42 UTC — [ticket-1119] validateur: fichiers cités joints : backend/src/tessera/services/pipeline/pipeline_diff.py, backend/src/tessera/services/pipeline/pipeline_run.py, backend/src/tessera/services/pipeline/pipeline_production.py (tronqué) ; non joints (budget épuisé) : backend/tests/test_orchestrator_diff_vide.py
 - 2026-12-24 12:02:42 UTC — [ticket-1119] validateur: APPROVED — Les quatre critères sont satisfaits. Le codeur a correctement implémenté la solu (30532ms)
 - 2026-12-24 12:02:43 UTC — [ticket-1119] APPROVED après 1 tour(s)
+- 2026-12-24 12:05:43 UTC — [ticket-1119] documentation: 0 fichier(s) (151718ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 12:05:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-24 12:05:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
