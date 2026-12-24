@@ -1049,6 +1049,12 @@ Quand la sortie structurée du validateur se contredit, l'IDE lui repose la ques
 
 La détection vit dans un module séparé (`services/verdicts/validator_contradiction.py`), fonction pure. Le texte ne donne jamais un verdict : la contradiction ne déclenche qu'une seconde question au provider, suivi du même chemin de lecture. La deuxième réponse est définitive — contradictoire à son tour, elle refuse sans troisième appel (ADR-098, ADR-061). Une ligne du journal du run indique les critères rejugés.
 
+#### Sections brutes des verrous (ticket-1126)
+
+Le diff résumé (`diff_depuis_base`) remplace chaque verrou par une ligne de synthèse (`<chemin>: lockfile modified, N lines added, M deleted`, ticket-272). Mais le validateur doit pouvoir vérifier les versions réelles d'une dépendance qu'un critère cite — par exemple, « le diff de `frontend/package-lock.json` porte `ws` au-delà de 8.22.2 ».
+
+Le pipeline extrait donc les sections brutes des verrous dans une chaîne distincte (`run.diff_verrous`), jointe au validateur avant le diff résumé. Quand le validateur juge un critère citant un verrou, il lit les lignes réelles du fichier, non le résumé. Cette extraction est tentée après chaque tour du codeur (`_capture_diff`), mais une lecture ratée ne bloque rien : le validateur juge alors sur le résumé, comme avant.
+
 ### Feedback du reviewer au codeur (ticket-474, ADR-009)
 
 Après chaque passe du reviewer, le retour au codeur comprend le verdict et une raison détaillée.
