@@ -632,3 +632,28 @@ async def test_a_whole_branch_diff_reaches_the_auditor_intact(
     await service.audit(diff, tmp_path)
 
     assert "SENTINELLE_FIN_DU_DIFF" in provider.calls[0]["user"]
+
+
+def _section(chemin: str, corps: str) -> str:
+    return (
+        f"diff --git a/{chemin} b/{chemin}\n--- a/{chemin}\n+++ b/{chemin}\n"
+        f"@@ -0,0 +1 @@\n{corps}"
+    )
+
+
+async def test_a_diff_beyond_the_budget_names_the_files_left_out(
+    service: SecurityAuditorService, provider: FakeProvider, tmp_path: Path
+) -> None:
+    # ticket-1115 : coupé en silence, `fin.py` passait sans audit ni mention.
+    _set_response(provider, {"issues": [], "verdict": "PASS", "summary": "ok"})
+    gros = _section("gros.py", "+x = 1\n" * 17_000)
+    diff = gros + _section("fin.py", "+os.system(input())\n" + "+y = 2\n" * 200)
+    assert len(diff) > 120_000
+
+    await service.audit(diff, tmp_path)
+
+    message = provider.calls[0]["user"]
+    lignes = [ligne for ligne in message.splitlines() if ligne.startswith("[diff tronqué")]
+    assert len(lignes) == 1
+    assert "fin.py" in lignes[0]
+    assert "os.system(input())" not in message

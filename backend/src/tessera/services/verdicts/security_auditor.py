@@ -5,6 +5,7 @@ from typing import Any, Literal
 from tessera.services.noyau.modeles_par_defaut import MODELE_JUGEMENT
 from tessera.services.providers.base import LLMProvider
 from tessera.services.usage.quota_exhaustion import is_quota_exhausted
+from tessera.services.verdicts.diff_borne import borner_le_diff
 from tessera.services.verdicts.security_contexte import AuditContext
 from tessera.services.verdicts.security_schema import SECURITY_SCHEMA
 from tessera.utils.logger import get_logger
@@ -97,7 +98,7 @@ class SecurityAuditorService:
         # Le contexte du ticket (ticket-731) précède le diff : la troncature
         # du diff ne l'emporte jamais.
         avant = contexte.render() if contexte else ""
-        user_message = f"{avant}## Code à auditer\n{code_diff[:_CODE_MAX_CHARS]}"
+        user_message = f"{avant}## Code à auditer\n{borner_le_diff(code_diff, _CODE_MAX_CHARS)}"
         system_prompt = base_prompt
         if self._max_turns is not None:
             system_prompt = f"{base_prompt}\n\n{_budget_note(self._max_turns)}"

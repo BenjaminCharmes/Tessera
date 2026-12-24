@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any, Literal
 from tessera.services.noyau.modeles_par_defaut import MODELE_JUGEMENT
 from tessera.services.providers.base import LLMProvider
 from tessera.services.usage.quota_exhaustion import is_quota_exhausted
+from tessera.services.verdicts.diff_borne import borner_le_diff
 from tessera.services.verdicts.validator_cited_files import CitedFilesReport, build_cited_files_section, extract_file_refs, format_cited_files_log
 from tessera.services.verdicts.validator_contradiction import build_rejudge_suffix, find_contradictions
 from tessera.services.verdicts.validator_decisions import Exchanges, build_decisions_section
@@ -172,7 +173,7 @@ class ValidatorService:
         message = (
             f"## Critères d'acceptation\n{criteria_block}\n\n"
             + build_decisions_section(exchanges)
-            + f"## Code produit\n{code_produced[:_CODE_MAX_CHARS]}"
+            + f"## Code produit\n{borner_le_diff(code_produced, _CODE_MAX_CHARS)}"
             # Hors de la coupe : un refus tronqué avec le code ne dirait rien.
             + refus
             + test_block
