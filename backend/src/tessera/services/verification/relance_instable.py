@@ -13,6 +13,7 @@ from pathlib import Path
 
 from tessera.services.verification.echecs_etrangers import contient_un_echec_etranger
 from tessera.services.verification.resultat_de_test import TestResult
+from tessera.services.verification.suivi_des_imports import fichiers_importes
 from tessera.utils.logger import get_logger
 
 _logger = get_logger(__name__)
@@ -87,19 +88,39 @@ def _meme_dossier(du_diff: str, fichier: str) -> bool:
     return d1 == f1 or d1.endswith("/" + f1)
 
 
-def touche_le_diff(fichier: str, diff: Sequence[str]) -> bool:
-    """True when the run changed the test file or the code it tests beside it."""
-    _, racine = _dossier_et_nom(fichier)
+def _dans_le_diff(fichier: str, diff: Sequence[str]) -> bool:
+    return any(
+        c == fichier or c.endswith("/" + fichier) for c in (d.replace("\\", "/") for d in diff)
+    )
+
+
+def touche_le_diff(fichier: str, diff: Sequence[str], racine: Path | None = None) -> bool:
+    """True when the run changed the test file, the code beside it, or what it imports.
+
+    Avec ``racine``, les imports relatifs du test sont suivis sur trois niveaux
+    (ticket-1130) : un test qui exerce du code modifié n'est pas hors du diff.
+    """
+    _, nom = _dossier_et_nom(fichier)
     for chemin in diff:
         chemin = chemin.replace("\\", "/")
         if chemin == fichier or chemin.endswith("/" + fichier):
             return True
-        if _meme_dossier(chemin, fichier) and _dossier_et_nom(chemin)[1] == racine:
+        if _meme_dossier(chemin, fichier) and _dossier_et_nom(chemin)[1] == nom:
             return True
-    return False
+    if racine is None or not diff:
+        return False
+    return any(_dans_le_diff(f, diff) for f in fichiers_importes(fichier, racine))
 
 
-def fichiers_a_relancer(sortie: str, diff: Sequence[str]) -> dict[str, list[str]]:
+def _touche(fichier: str, diff: Sequence[str], racines: Sequence[Path]) -> bool:
+    if not racines:
+        return touche_le_diff(fichier, diff)
+    return any(touche_le_diff(fichier, diff, r) for r in racines)
+
+
+def fichiers_a_relancer(
+    sortie: str, diff: Sequence[str], racines: Sequence[Path] = ()
+) -> dict[str, list[str]]:
     """Files to run again by kind; empty unless every failure is a timeout outside the diff."""
     echecs = lire_les_echecs(sortie)
     if not echecs:
@@ -108,7 +129,7 @@ def fichiers_a_relancer(sortie: str, diff: Sequence[str]) -> dict[str, list[str]
     pytest_ids = sum(1 for e in echecs if e.genre == "pytest")
     if contient_un_echec_etranger(sortie, vitest, pytest_ids):
         return {}
-    if any(not e.expiration or touche_le_diff(e.fichier, diff) for e in echecs):
+    if any(not e.expiration or _touche(e.fichier, diff, racines) for e in echecs):
         return {}
     par_genre: dict[str, list[str]] = {}
     for echec in echecs:
@@ -134,7 +155,9 @@ def _commande(genre: str, fichiers: list[str]) -> list[str]:
     return ["uv", "run", "python", "-m", "pytest", "-q", "-p", "no:cacheprovider", "--", *fichiers]
 
 
-def _que_des_expirations(issue: "tuple[int, str] | TestResult", diff: Sequence[str]) -> bool:
+def _que_des_expirations(
+    issue: "tuple[int, str] | TestResult", diff: Sequence[str], racines: Sequence[Path]
+) -> bool:
     """True when a retry is green, cut by the timer, or red on timeouts outside the diff only.
 
     Une sortie illisible, une assertion ou un échec étranger rendent faux : le
@@ -143,7 +166,7 @@ def _que_des_expirations(issue: "tuple[int, str] | TestResult", diff: Sequence[s
     if isinstance(issue, TestResult):
         return issue.expiree
     code, sortie = issue
-    return code == 0 or bool(fichiers_a_relancer(sortie, diff))
+    return code == 0 or bool(fichiers_a_relancer(sortie, diff, racines))
 
 
 async def relancer_les_instables(
@@ -154,7 +177,8 @@ async def relancer_les_instables(
     executer: Executeur,
 ) -> Relance | None:
     """Run the timed-out files again once; None when the failure is not eligible."""
-    par_genre = fichiers_a_relancer(sortie, diff)
+    racines = [dossier, dossier.parent, racine]
+    par_genre = fichiers_a_relancer(sortie, diff, racines)
     if not par_genre or any(f.startswith("-") for fs in par_genre.values() for f in fs):
         return None
     debut = time.monotonic()
@@ -162,12 +186,12 @@ async def relancer_les_instables(
     sorties: list[str] = []
     tous: list[str] = []
     for genre, fichiers in par_genre.items():
-        cwd = _racine_des_fichiers(fichiers, [dossier, dossier.parent, racine])
+        cwd = _racine_des_fichiers(fichiers, racines)
         if cwd is None:
             return None
         issue = await executer(_commande(genre, fichiers), cwd)
         tous += fichiers
-        expirations = expirations and _que_des_expirations(issue, diff)
+        expirations = expirations and _que_des_expirations(issue, diff, racines)
         vert = vert and not isinstance(issue, TestResult) and issue[0] == 0
         sorties.append(issue.output_summary if isinstance(issue, TestResult) else issue[1])
     duree_ms = int((time.monotonic() - debut) * 1000)

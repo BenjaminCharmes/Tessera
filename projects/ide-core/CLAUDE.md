@@ -7,7 +7,7 @@ Les tickets ici décrivent les features à construire pour rendre l'IDE opérati
 
 ## Ce qu'il faut savoir avant d'ouvrir un ticket
 
-Les phases 1 à 10 sont livrées — quatre-vingt-dix tickets. Le détail est dans
+Les phases 1 à 10 sont livrées, et plus de mille tickets depuis. Le détail est dans
 `tickets/done/`, un fichier par ticket, et il n'a pas sa place ici : ce fichier
 est `@`-importé dans **chaque** session, et une liste de travail terminé s'y
 paye à chaque fois sans rien apprendre à personne.
@@ -80,12 +80,12 @@ il n'en reste qu'une.
 
 ```bash
 # Depuis la racine Tessera/
-make dev              # Lance FastAPI sur http://localhost:8000
+make dev              # Lance FastAPI sur http://localhost:8100
 make dev-frontend     # Lance Vite sur http://localhost:5173
 make tauri-dev        # Lance l'app desktop (nécessite make dev dans un autre terminal)
 make test             # Lance les tests Python
 make lint             # Type-check mypy
-make install-hooks    # Hook pre-push termes interdits (ADR-050) — chaque clone/worktree
+make install-hooks    # Hook pre-push termes interdits (ADR-050) — une fois par clone, les worktrees le partagent
 ```
 
 ---

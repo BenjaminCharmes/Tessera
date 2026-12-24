@@ -5321,3 +5321,81 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 16:32:31 UTC — [ticket-1121] documentation: 1 fichier(s) (167437ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-24 16:32:31 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
 - 2026-12-24 16:32:31 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 16:33:52 UTC — [ide-core] ticket-1121 PR #1384 non surveillée (livraison arrêtée)
+- 2026-12-24 16:34:08 UTC — [ticket-1122] branche ticket-1122-make-install-hooks-installs-the-pre-push-hook-fr
+- 2026-12-24 16:34:15 UTC — [ticket-1122] tour 1 — codeur démarré
+- 2026-12-24 16:35:25 UTC — [ticket-1122] tour 1 — codeur terminé (69734ms)
+- 2026-12-24 16:36:34 UTC — [ticket-1122] testeur: en attente d'un créneau de test
+- 2026-12-24 16:47:50 UTC — [ticket-1122] testeur: dur�es : ruff 1 s, mypy 24 s, pytest 29 s, mypy-linux 21 s ; impact depuis base : 6 fichier(s) de test
+- 2026-12-24 16:47:59 UTC — [ticket-1122] securite: PASS — Le diff remplace dans `make install-hooks` le chemin écrit en dur `.git/hooks` p (8125ms)
+- 2026-12-24 16:48:00 UTC — [ticket-1122] tour 1 — reviewer démarré
+- 2026-12-24 16:48:12 UTC — [ticket-1122] validateur: fichiers cités joints : scripts/hooks/pre-push, .git/hooks/pre-push
+- 2026-12-24 16:48:12 UTC — [ticket-1122] validateur: APPROVED — Le diff modifie la cible `install-hooks` pour utiliser `git rev-parse --git-path (12109ms)
+- 2026-12-24 16:48:14 UTC — [ticket-1122] tour 1 — reviewer terminé (14218ms)
+- 2026-12-24 16:48:17 UTC — [ticket-1122] APPROVED après 1 tour(s)
+- 2026-12-24 16:49:45 UTC — [ticket-1122] documentation: 0 fichier(s) (49687ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 16:49:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 16:49:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 16:50:44 UTC — [ide-core] ticket-1122 PR #1385 confiée au CIWatcher
+- 2026-12-24 16:50:55 UTC — [ticket-1123] branche ticket-1123-lift-cross-spawn-and-minimatch-out-of-their-advi
+- 2026-12-24 16:51:07 UTC — [ticket-1123] tour 1 — codeur démarré
+- 2026-12-24 16:52:28 UTC — [ticket-1123] tour 1 — codeur terminé (77545ms)
+- 2026-12-24 16:54:05 UTC — [ticket-1123] testeur: en attente d'un créneau de test
+- 2026-12-24 17:09:49 UTC — [ticket-1123] testeur: dur�es : tsc 27 s, eslint 44 s, vitest 157 s
+- 2026-12-24 17:10:09 UTC — [ticket-1123] securite: PASS — PASS, sans faille trouvée, mais je n'ai pas eu le diff : je ne peux pas dire que (18077ms)
+- 2026-12-24 17:10:14 UTC — [ticket-1123] tour 1 — reviewer démarré
+- 2026-12-24 17:10:40 UTC — [ticket-1123] tour 1 — reviewer terminé (25781ms)
+- 2026-12-24 17:10:45 UTC — [ticket-1123] validateur: fichiers cités joints : frontend/package-lock.json (diff), frontend/package.json ; absents : node_modules/cross-spawn, node_modules/minimatch
+- 2026-12-24 17:10:45 UTC — [ticket-1123] validateur: APPROVED — Les trois critères d'acceptation sont satisfaits. Le diff met à jour `cross-spaw (31015ms)
+- 2026-12-24 17:10:46 UTC — [ticket-1123] APPROVED après 1 tour(s)
+- 2026-12-24 17:11:45 UTC — [ticket-1123] documentation: 0 fichier(s) (29045ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 17:11:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 17:11:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 16:57:04 UTC — [ide-core] ticket-1122 PR #1385 mergée (CI verte)
+- 2026-12-24 17:29:24 UTC — [ide-core] ticket-1123 PR #1388 confiée au CIWatcher
+- 2026-12-24 17:34:14 UTC — [ide-core] ticket-1123 PR #1388 mergée (CI verte)
+- 2026-12-24 18:04:35 UTC — [ticket-1129] branche ticket-1129-every-cited-file-reaches-the-validator-even-afte
+- 2026-12-24 18:04:40 UTC — [ticket-1129] tour 1 — codeur démarré
+- 2026-12-24 18:08:10 UTC — [ticket-1129] tour 1 — codeur terminé (209327ms)
+- 2026-12-24 18:11:45 UTC — [ticket-1129] testeur: dur�es : ruff 1 s, mypy 39 s, mypy-linux 33 s, pytest 107 s ; impact depuis base : 36 fichier(s) de test
+- 2026-12-24 18:11:56 UTC — [ticket-1129] securite: PASS — Verdict PASS. Le diff ne change que la façon de répartir une enveloppe de caract (9812ms)
+- 2026-12-24 18:11:57 UTC — [ticket-1129] tour 1 — reviewer démarré
+- 2026-12-24 18:12:15 UTC — [ticket-1129] tour 1 — reviewer terminé (17811ms)
+- 2026-12-24 18:12:47 UTC — [ticket-1129] validateur: fichiers cités joints : backend/src/tessera/services/verdicts/validator_cited_files.py, backend/tests/test_validator_cited_locks.py, frontend/package-lock.json (diff), backend/uv.lock (diff), backend/tests/ (dossier, 575 fichiers, tronqué)
+- 2026-12-24 18:12:47 UTC — [ticket-1129] validateur: APPROVED — Les cinq critères d'acceptation sont tous satisfaits. Le diff porte la montée de (49859ms)
+- 2026-12-24 18:12:48 UTC — [ticket-1129] APPROVED après 1 tour(s)
+- 2026-12-24 18:16:21 UTC — [ticket-1129] documentation: 0 fichier(s) (170390ms) — doc-technique : réponse illisible — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : réponse illisible
+- 2026-12-24 18:16:21 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 18:16:21 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 18:17:59 UTC — [ide-core] ticket-1129 PR #1390 confiée au CIWatcher
+- 2026-12-24 18:18:10 UTC — [ticket-1128] branche ticket-1128-the-security-audit-does-not-call-a-lockfile-pack
+- 2026-12-24 18:18:16 UTC — [ticket-1128] tour 1 — codeur démarré
+- 2026-12-24 18:20:01 UTC — [ticket-1128] tour 1 — codeur terminé (103250ms)
+- 2026-12-24 18:23:24 UTC — [ticket-1128] testeur: dur�es : ruff 1 s, pytest 63 s, mypy 62 s, mypy-linux 32 s ; impact depuis base : 6 fichier(s) de test
+- 2026-12-24 18:23:45 UTC — [ticket-1128] securite: PASS — Le diff ajoute au prompt sécurité un paragraphe sur les verrous de dépendances,  (19500ms)
+- 2026-12-24 18:23:46 UTC — [ticket-1128] tour 1 — reviewer démarré
+- 2026-12-24 18:24:08 UTC — [ticket-1128] tour 1 — reviewer terminé (21187ms)
+- 2026-12-24 18:24:11 UTC — [ticket-1128] validateur: fichiers cités joints : agents/prompts/securite.md, backend/tests/ (dossier, 576 fichiers, tronqué)
+- 2026-12-24 18:24:11 UTC — [ticket-1128] validateur: APPROVED — Les trois critères d'acceptation sont satisfaits. Le prompt de sécurité reçoit l (23828ms)
+- 2026-12-24 18:24:16 UTC — [ticket-1128] APPROVED après 1 tour(s)
+- 2026-12-24 18:28:47 UTC — [ticket-1128] documentation: 1 fichier(s) (223969ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 18:28:47 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 18:28:47 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 18:22:46 UTC — [ide-core] ticket-1129 PR #1390 mergée (CI verte)
+- 2026-12-24 18:31:24 UTC — [ide-core] ticket-1128 PR #1392 confiée au CIWatcher
+- 2026-12-24 18:38:07 UTC — [ide-core] ticket-1128 PR #1392 mergée (CI verte)
+- 2026-12-24 19:37:35 UTC — [ticket-1130] branche ticket-1130-a-timed-out-test-that-imports-a-file-of-the-diff
+- 2026-12-24 19:37:52 UTC — [ticket-1130] tour 1 — codeur démarré
+- 2026-12-24 19:42:46 UTC — [ticket-1130] tour 1 — codeur terminé (291811ms)
+- 2026-12-24 19:49:32 UTC — [ticket-1130] testeur: en attente d'un créneau de test
+- 2026-12-24 19:58:54 UTC — [ticket-1130] testeur: dur�es : ruff 1 s, mypy 36 s, mypy-linux 42 s, pytest 251 s ; impact depuis base : 35 fichier(s) de test
+- 2026-12-24 19:59:08 UTC — [ticket-1130] securite: PASS — Je n'ai trouvé aucune faille CRITICAL ou HIGH : verdict PASS. Le diff ajoute seu (12829ms)
+- 2026-12-24 19:59:28 UTC — [ticket-1130] tour 1 — reviewer démarré
+- 2026-12-24 19:59:57 UTC — [ticket-1130] tour 1 — reviewer terminé (29577ms)
+- 2026-12-24 20:00:03 UTC — [ticket-1130] validateur: fichiers cités joints : backend/src/tessera/services/verification/relance_instable.py, backend/tests/ (dossier, 577 fichiers, tronqué) ; absents : src/components/a.test.tsx, ./a, src/components/a.tsx, ../lib/b, src/lib/b.ts, tests/test_x.py
+- 2026-12-24 20:00:03 UTC — [ticket-1130] validateur: APPROVED — Le diff ajoute le suivi des imports relatifs dans `touche_le_diff` et crée `suiv (48718ms)
+- 2026-12-24 20:00:04 UTC — [ticket-1130] APPROVED après 1 tour(s)
+- 2026-12-24 20:04:11 UTC — [ticket-1130] documentation: 0 fichier(s) (203280ms) — après tour de correction — doc-technique : refusé — doc-fonctionnelle : réponse illisible — refusé : doc-technique : docs/architecture.md : règle « preuve » — la ligne « return any(touche_le_diff(f, diff) for f in fichiers_importes(fichier, racine)) » de l'extr — refusé : doc-fonctionnelle : réponse illisible
+- 2026-12-24 20:04:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (200252 caractères)
+- 2026-12-24 20:04:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 20:04:11 UTC — documentation abandonnée pour ticket-1129 après 2 refus

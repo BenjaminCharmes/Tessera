@@ -956,6 +956,12 @@ Avant de bloquer un run sur une faille qui passerait par du code absent du diff 
 
 Cela réduit les faux positifs : un nouveau flux HTTP vers une fonction qui refuse déjà les IP privées n'est pas une faille (ticket-485).
 
+#### Verrous de dépendances
+
+Les fichiers de verrous (`uv.lock`, `package-lock.json`, `pnpm-lock.yaml`, `poetry.lock`, `Cargo.lock`) enregistrent précisément les versions des dépendances. Une montée de version déplace les lignes voisines, et des paquets déjà présents dans la base apparaissent dans le contexte du diff sans être nouveaux.
+
+Un paquet d'un verrou n'est nouveau que si ses lignes `name` et `version` sont des lignes ajoutées (`+`). Un nom de paquet que l'audit ne connaît pas n'est pas, à lui seul, une attaque de la chaîne d'approvisionnement : sans ligne ajoutée, il vaut `"introduced": false`. La règle générale « en cas de doute, `"introduced": true` » ne s'applique pas à ce cas (ticket-1128).
+
 #### Verdict fermé
 
 En cas d'erreur du provider ou réponse illisible, le run s'arrête sur BLOCK. C'est une règle de sécurité (ADR-039) : un doute = arrêt.
@@ -1007,6 +1013,8 @@ Le module `outil_introuvable.py` reconnaît dans la sortie d'une étape les erre
 Un `Cannot find module` sur un fichier du projet lui-même (hors `node_modules`) reste un test en échec : le code en est responsable.
 
 Une étape reconnue comme panne d'environnement produit un `TestResult` avec `demarree=False` et un message : « panne d'environnement, outil `<x>` introuvable, réinstaller les dépendances du projet ». Ce n'est pas un test rouge : le codeur n'y peut rien, et le lancement du run s'arrête sans approuver le ticket.
+
+Pour les outils Python (`pytest`, `mypy`, `ruff`, `xdist`), le script `verifier.py` reconnaît le motif `No module named pytest` dans la sortie d'erreur (ticket-1127). Quand il le détecte, il préfixe l'extrait d'erreur avec « Outil introuvable : pytest n'est pas installé dans l'environnement. Ce n'est pas un échec de tests, aucune correction du code ne le lèvera : l'environnement est à resynchroniser (`uv sync --extra dev`). » Cela clarifie au codeur que le problème est l'environnement, non son diff.
 
 ### Validation et fichiers cités (ticket-316)
 

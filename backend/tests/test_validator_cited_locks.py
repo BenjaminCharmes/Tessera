@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from tessera.services.verdicts.validator_cited_files import build_cited_files_section, format_cited_files_log
+from tessera.services.verdicts.validator_cited_files import CITED_FILES_MAX_CHARS, build_cited_files_section, format_cited_files_log
+from tessera.services.verdicts.validator_cited_locks import extract_file_diff
 
 _DIFF = (
     "diff --git a/frontend/package-lock.json b/frontend/package-lock.json\n"
@@ -44,6 +45,50 @@ def test_non_lockfile_is_joined_as_before(tmp_path: Path) -> None:
     section, report = build_cited_files_section(["package.json"], tmp_path, _DIFF)
     assert '"name": "demo"' in section
     assert report.diffs == []
+
+
+def _big_lock_diff() -> str:
+    """An npm lockfile diff longer than the whole budget, then a uv one."""
+    npm_lines = "".join(
+        f'+      "version": "1.0.{i}"\n'
+        for i in range(CITED_FILES_MAX_CHARS // 20)
+    )
+    return (
+        "diff --git a/frontend/package-lock.json b/frontend/package-lock.json\n"
+        + npm_lines
+        + "diff --git a/backend/uv.lock b/backend/uv.lock\n"
+        + '-version = "2026.10.5"\n'
+        + '+version = "2026.11.20"\n'
+    )
+
+
+def test_lockfile_after_an_oversized_lockfile_diff_is_joined(
+    tmp_path: Path,
+) -> None:
+    diff = _big_lock_diff()
+    assert len(extract_file_diff(diff, "frontend/package-lock.json")) > (
+        CITED_FILES_MAX_CHARS
+    )
+
+    section, report = build_cited_files_section(
+        ["frontend/package-lock.json", "backend/uv.lock"], tmp_path, diff
+    )
+
+    assert '+version = "2026.11.20"' in section
+    assert "backend/uv.lock" not in report.omitted
+    assert report.truncated == ["frontend/package-lock.json"]
+
+
+def test_lockfile_cited_alone_keeps_the_whole_budget(tmp_path: Path) -> None:
+    diff = _big_lock_diff()
+
+    section, report = build_cited_files_section(
+        ["frontend/package-lock.json"], tmp_path, diff
+    )
+
+    kept = section.split("```diff\n", 1)[1].split("\n[...", 1)[0]
+    assert len(kept) == CITED_FILES_MAX_CHARS
+    assert report.truncated == ["frontend/package-lock.json"]
 
 
 def test_log_marks_lockfile_as_diff(tmp_path: Path) -> None:

@@ -154,6 +154,23 @@ def _extract_errors(output: str) -> str:
     return "\n".join([f"… ({omitted} ligne(s) omise(s))", *lines[-_MAX_LINES:]])
 
 
+_OUTIL_ABSENT = re.compile(r"No module named '?(pytest|mypy|ruff|xdist)'?")
+
+
+def _signaler_outil_absent(excerpt: str) -> str:
+    """Prefix the excerpt when the tool did not even start: no code change can fix that."""
+    trouve = _OUTIL_ABSENT.search(excerpt)
+    if trouve is None:
+        return excerpt
+    # Ticket-1127 : un environnement sans l'extra `dev` faisait échouer pytest
+    # en 0 s, et le codeur cherchait trois tours un défaut dans son diff.
+    return (
+        f"Outil introuvable : {trouve.group(1)} n'est pas installé dans l'environnement. "
+        "Ce n'est pas un échec de tests, aucune correction du code ne le lèvera : "
+        "l'environnement est à resynchroniser (`uv sync --extra dev`).\n" + excerpt
+    )
+
+
 @dataclass
 class _StepFailure:
     step_name: str
@@ -182,7 +199,8 @@ def _run_chain(steps: list[Step], durees: dict[str, float] | None = None) -> lis
             durees[step.name] = time.monotonic() - debut
         if result.returncode != 0:
             combined = result.stdout + result.stderr
-            return [_StepFailure(step.name, result.returncode, _extract_errors(combined))]
+            extrait = _signaler_outil_absent(_extract_errors(combined))
+            return [_StepFailure(step.name, result.returncode, extrait)]
     return []
 
 
