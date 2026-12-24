@@ -5318,3 +5318,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 16:28:38 UTC — [ticket-1121] validateur: fichiers cités joints : backend/src/tessera/services/pipeline/reprise_worktrees.py, backend/tests/test_reprise_worktrees.py
 - 2026-12-24 16:28:38 UTC — [ticket-1121] validateur: APPROVED — Le code met en place les deux filtres requis : vérification du dossier parent (p (41515ms)
 - 2026-12-24 16:28:40 UTC — [ticket-1121] APPROVED après 1 tour(s)
+- 2026-12-24 16:32:31 UTC — [ticket-1121] documentation: 1 fichier(s) (167437ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 16:32:31 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 16:32:31 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
