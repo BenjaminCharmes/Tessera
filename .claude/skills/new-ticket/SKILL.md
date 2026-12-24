@@ -135,6 +135,13 @@ le 19/10, le ticket-032 de Kadoomi a posé ADR-013 à juste titre, et le
 validateur l'a refusé. Écrire « une ADR au prochain numéro libre de
 `memory/decisions.md` décrit … ».
 
+**Une mesure à l'écran n'est jamais un critère.** Aucun agent du pipeline
+n'ouvre de navigateur : « mesuré à 390 px, rien ne déborde » ne se juge pas
+sur un diff, et le validateur le refuse trois tours (finances 108, le 24/12,
+approuvé par le reviewer). Les critères disent ce que le diff montre (classe,
+fichier, test) ; les mesures vont dans une section
+`## Vérification après la file`, que la session fait elle-même après le merge.
+
 ## Une solution prescrite a été essayée
 
 Une fiche qui dicte une technique de mise en page (classes CSS, grille,
@@ -162,6 +169,12 @@ recherche, édition ou lancement de test en consomme une. Un ticket qui touche
 backend **et** frontend avec plus de six critères se découpe — le ticket-213
 (quatre changements, neuf critères, deux couches) a épuisé ses trente actions
 avant d'avoir fini.
+
+L'audit sécurité et le validateur ne lisent que 120 000 caractères de diff,
+verrous de dépendances exclus ; au-delà, ils voient des fichiers entiers et le
+nom de ceux qu'ils n'ont pas reçus (ticket-1115), et jugent sans eux. Un
+ticket dont le diff attendu approche cette taille (fichiers générés, données,
+grosse migration) se découpe avant la file.
 
 ## Ce qu'aucun agent ne peut écrire
 

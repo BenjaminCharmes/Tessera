@@ -25,6 +25,13 @@ que la refonte corrige, pas un défaut d'ergonomie.
 - Trois directions A, B, C **nettement distinctes**, une idée forte chacune :
   typographie de caractère, couleur, profondeur, illustration ou univers
   d'objets, états vides, mouvement. Pas trois nuances du même parti.
+- Aucune des trois n'est un parti que l'on proposerait à n'importe quelle
+  appli. Trois le sont en ce moment : fond crème, serif contrastée et accent
+  terre cuite ; fond presque noir et un seul accent vif ; page « journal » à
+  filets fins et angles droits. Une direction n'en reprend un que si le sujet
+  l'appelle, et le dit dans ses deux phrases d'intention. Avant de dessiner,
+  se demander pour chaque planche : l'aurais-je proposée telle quelle à un
+  autre projet ? Si oui, la refaire.
 - Chacune montre : l'écran d'accueil sur ordinateur (1536, toute la largeur),
   un écran dense, l'accueil au téléphone (390). Pour une supervision, un état
   dégradé aussi.

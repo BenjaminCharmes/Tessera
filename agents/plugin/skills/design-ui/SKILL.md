@@ -87,6 +87,15 @@ tous interdits sauf décision explicite de la charte :
   nombre affiché vient des données.
 - **Une animation d'apparition sur chaque bloc** : une animation accompagne un
   changement d'état, jamais le simple affichage.
+- **L'habillage de gabarit** : une étiquette en capitales espacées au-dessus
+  de chaque titre, des métadonnées jointes par des points médians
+  (« A · B · C »), une police à chasse fixe pour les petites étiquettes, une
+  flèche « → » ajoutée aux liens et aux boutons, un seul mot du titre en
+  italique ou en couleur.
+- **Des numéros 01 / 02 / 03** sur un contenu qui n'est pas une suite : un
+  numéro annonce un ordre. Sans étapes ni chronologie, pas de numéro.
+- **L'audace partout** : un seul élément par écran porte le caractère ; ce qui
+  l'entoure reste sobre.
 
 ## 5. Hiérarchie
 
@@ -97,6 +106,11 @@ tous interdits sauf décision explicite de la charte :
   lisible avec une sortie possible).
 - Contraste minimum AA : 4,5:1 pour le texte courant, 3:1 pour les grandes
   tailles et les composants.
+- Un bouton dit ce qu'il fait (« Enregistrer les modifications », pas
+  « Valider ») et l'action garde son nom jusqu'au bout : « Publier » donne
+  « Publié ». Une erreur dit ce qui s'est passé et comment en sortir, sans
+  s'excuser. Nommer les choses comme l'utilisateur les connaît, pas comme le
+  code les appelle.
 
 ## 6. Densité
 
