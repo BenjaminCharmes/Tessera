@@ -732,6 +732,14 @@ Le validateur vérifie l'existence du dossier, pas son contenu. Pour un critère
 
 **Pas de numéro d'ADR ni de ticket figé dans un critère.** « ADR-012 est écrit » se refuse dès qu'un autre ticket de la file a pris ce numéro avant. Écris plutôt « une ADR au prochain numéro libre de `memory/decisions.md` décrit … ».
 
+#### Une mesure à l'écran n'est jamais un critère
+
+Aucun agent du pipeline n'ouvre un navigateur. Un critère comme « mesuré à 390 px sur téléphone, rien ne déborde » ne se juge pas sur un diff — le validateur le refuse. Les critères disent ce que le diff montre : classe CSS, test, fichier créé, valeur. Ce qui se mesure à l'écran (mise en page, débordement, couleur, hauteur, largeur) va dans une section `## Vérification après la file`, que tu vérifies toi-même après le merge.
+
+#### Découpe du ticket sur taille du diff
+
+L'audit sécurité et le validateur ne lisent que les 120 000 premiers caractères d'un diff. Au-delà, ils voient les noms des fichiers mais jugent sans leur contenu. Un ticket dont le diff approche ou dépasse cette taille — migrations de données, fichiers générés, grosse refonte — doit être découpé en plusieurs tickets avant de le lancer.
+
 ### Fichiers qu'un agent ne peut pas modifier
 
 Certains fichiers définissent le projet lui-même et restent hors d'atteinte des agents : `CLAUDE.md`, `CLAUDE.local.md`, `agents.json`, `.claude/`, `.github/workflows/`, `.git/`.
