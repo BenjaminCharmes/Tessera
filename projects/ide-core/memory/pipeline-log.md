@@ -5286,3 +5286,4 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 14:43:56 UTC — [ticket-1118] testeur: dur�es : ruff 0 s, pytest 0 s ; impact depuis base : 55 fichier(s) de test
 - 2026-12-24 14:43:58 UTC — [ticket-1118] tests rouges au tour 3
 - 2026-12-24 14:43:58 UTC — [ticket-1118] BLOCKED après 3 tour(s) sans approbation
+- 2026-12-24 14:45:55 UTC — [ide-core] file interrompue : ticket-1118 non approuvé
