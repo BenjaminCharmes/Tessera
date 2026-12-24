@@ -1,14 +1,14 @@
 ---
-id: ticket-1130
-title: "A timed-out test that imports a file of the diff is not outside the diff"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
+created: 2026-12-24
 depends_on: []
 estimated_days: 1
-created: 2026-12-24
+id: ticket-1130
+pr_number: 1394
+priority: high
+status: done
+title: A timed-out test that imports a file of the diff is not outside the diff
+type: fix
 ---
 
 # ticket-1130 — Un test expiré qui importe un fichier du diff n'est pas hors du diff
