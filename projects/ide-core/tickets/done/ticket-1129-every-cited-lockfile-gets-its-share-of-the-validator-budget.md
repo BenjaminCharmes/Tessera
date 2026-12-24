@@ -4,7 +4,7 @@ created: 2026-12-24
 depends_on: []
 estimated_days: 0.5
 id: ticket-1129
-pr_number: null
+pr_number: 1390
 priority: high
 status: done
 title: Every cited file reaches the validator, even after large ones
