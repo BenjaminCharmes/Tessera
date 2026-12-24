@@ -4,9 +4,9 @@ created: 2026-12-24
 depends_on: []
 estimated_days: 1
 id: ticket-1115
-pr_number: null
+pr_number: 1378
 priority: high
-status: todo
+status: done
 title: The security audit and the validator name the files a long diff leaves out
 type: fix
 ---

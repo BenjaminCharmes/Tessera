@@ -5231,3 +5231,18 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 12:05:43 UTC — [ticket-1119] documentation: 0 fichier(s) (151718ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-24 12:05:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
 - 2026-12-24 12:05:43 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
+- 2026-12-24 12:06:48 UTC — [ide-core] ticket-1119 PR #1377 confiée au CIWatcher
+- 2026-12-24 12:06:59 UTC — [ticket-1115] branche ticket-1115-the-security-audit-and-the-validator-name-the-fi
+- 2026-12-24 12:07:04 UTC — [ticket-1115] tour 1 — codeur démarré
+- 2026-12-24 12:10:27 UTC — [ticket-1115] tour 1 — codeur terminé (201984ms)
+- 2026-12-24 12:11:24 UTC — [ticket-1115] testeur: en attente d'un créneau de test
+- 2026-12-24 12:16:06 UTC — [ticket-1115] testeur: dur�es : ruff 0 s, mypy 26 s, mypy-linux 47 s, pytest 239 s ; impact depuis base : 77 fichier(s) de test
+- 2026-12-24 12:16:27 UTC — [ticket-1115] securite: PASS — Verdict PASS : le diff remplace une coupe silencieuse du diff par des fichiers g (17812ms)
+- 2026-12-24 12:16:31 UTC — [ticket-1115] tour 1 — reviewer démarré
+- 2026-12-24 12:16:54 UTC — [ticket-1115] tour 1 — reviewer terminé (23125ms)
+- 2026-12-24 12:17:16 UTC — [ticket-1115] validateur: fichiers cités joints : backend/src/tessera/services/verdicts/diff_borne.py, diff_sections.py, backend/src/tessera/services/verdicts/security_auditor.py, backend/src/tessera/services/verdicts/validator.py (tronqué) ; non joints (budget épuisé) : backend/tests/test_security_auditor.py, fin.py, agents/prompts/securite.md
+- 2026-12-24 12:17:16 UTC — [ticket-1115] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le module `diff_borne.py` expos (45563ms)
+- 2026-12-24 12:17:17 UTC — [ticket-1115] APPROVED après 1 tour(s)
+- 2026-12-24 12:20:18 UTC — [ticket-1115] documentation: 1 fichier(s) (146717ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 12:20:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-24 12:20:18 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
