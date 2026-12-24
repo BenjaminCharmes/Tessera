@@ -5266,3 +5266,23 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 12:38:22 UTC — [ticket-1120] documentation: 0 fichier(s) (51702ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-24 12:38:22 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
 - 2026-12-24 12:38:22 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
+- 2026-12-24 12:33:25 UTC — [ide-core] ticket-1115 PR #1378 mergée (CI verte)
+- 2026-12-24 12:42:41 UTC — [ide-core] ticket-1120 PR #1379 non surveillée (livraison arrêtée)
+- 2026-12-24 14:04:24 UTC — [ticket-1118] branche ticket-1118-the-protected-file-fingerprint-covers-the-instru
+- 2026-12-24 14:04:30 UTC — [ticket-1118] tour 1 — codeur démarré
+- 2026-12-24 14:05:09 UTC — [ticket-1118] tour 1 — codeur terminé (38030ms)
+- 2026-12-24 14:06:12 UTC — [ticket-1118] testeur: en attente d'un créneau de test
+- 2026-12-24 14:19:33 UTC — [ticket-1118] testeur: dur�es : pytest 0 s, ruff 0 s ; impact depuis base : 55 fichier(s) de test
+- 2026-12-24 14:19:34 UTC — [ticket-1118] tests rouges au tour 1
+- 2026-12-24 14:19:34 UTC — [ticket-1118] tour 2 — codeur démarré
+- 2026-12-24 14:20:10 UTC — [ticket-1118] tour 2 — codeur terminé (35500ms)
+- 2026-12-24 14:21:08 UTC — [ticket-1118] testeur: en attente d'un créneau de test
+- 2026-12-24 14:26:57 UTC — [ticket-1118] testeur: dur�es : pytest 0 s, ruff 0 s ; impact depuis base : 55 fichier(s) de test
+- 2026-12-24 14:26:58 UTC — [ticket-1118] tests rouges au tour 2
+- 2026-12-24 14:26:59 UTC — [ticket-1118] tour 3 — codeur démarré
+- 2026-12-24 14:32:27 UTC — [ticket-1118] tour 3 — codeur terminé (327061ms)
+- 2026-12-24 14:35:28 UTC — [ticket-1118] testeur: en attente d'un créneau de test
+- 2026-12-24 14:40:42 UTC — [ide-core] ticket-1123 retiré de la file
+- 2026-12-24 14:43:56 UTC — [ticket-1118] testeur: dur�es : ruff 0 s, pytest 0 s ; impact depuis base : 55 fichier(s) de test
+- 2026-12-24 14:43:58 UTC — [ticket-1118] tests rouges au tour 3
+- 2026-12-24 14:43:58 UTC — [ticket-1118] BLOCKED après 3 tour(s) sans approbation
