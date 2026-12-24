@@ -5,7 +5,7 @@ depends_on:
 - ticket-1115
 estimated_days: 1
 id: ticket-1116
-pr_number: null
+pr_number: 1376
 priority: high
 status: done
 title: Off-schema values in the validator and security audit answers refuse instead
