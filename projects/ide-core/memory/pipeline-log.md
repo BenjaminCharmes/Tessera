@@ -5335,3 +5335,16 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 17:11:45 UTC — [ticket-1123] documentation: 0 fichier(s) (29045ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
 - 2026-12-24 17:11:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
 - 2026-12-24 17:11:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 16:57:04 UTC — [ide-core] ticket-1122 PR #1385 mergée (CI verte)
+- 2026-12-24 17:29:24 UTC — [ide-core] ticket-1123 PR #1388 confiée au CIWatcher
+- 2026-12-24 17:34:14 UTC — [ide-core] ticket-1123 PR #1388 mergée (CI verte)
+- 2026-12-24 18:04:35 UTC — [ticket-1129] branche ticket-1129-every-cited-file-reaches-the-validator-even-afte
+- 2026-12-24 18:04:40 UTC — [ticket-1129] tour 1 — codeur démarré
+- 2026-12-24 18:08:10 UTC — [ticket-1129] tour 1 — codeur terminé (209327ms)
+- 2026-12-24 18:11:45 UTC — [ticket-1129] testeur: dur�es : ruff 1 s, mypy 39 s, mypy-linux 33 s, pytest 107 s ; impact depuis base : 36 fichier(s) de test
+- 2026-12-24 18:11:56 UTC — [ticket-1129] securite: PASS — Verdict PASS. Le diff ne change que la façon de répartir une enveloppe de caract (9812ms)
+- 2026-12-24 18:11:57 UTC — [ticket-1129] tour 1 — reviewer démarré
+- 2026-12-24 18:12:15 UTC — [ticket-1129] tour 1 — reviewer terminé (17811ms)
+- 2026-12-24 18:12:47 UTC — [ticket-1129] validateur: fichiers cités joints : backend/src/tessera/services/verdicts/validator_cited_files.py, backend/tests/test_validator_cited_locks.py, frontend/package-lock.json (diff), backend/uv.lock (diff), backend/tests/ (dossier, 575 fichiers, tronqué)
+- 2026-12-24 18:12:47 UTC — [ticket-1129] validateur: APPROVED — Les cinq critères d'acceptation sont tous satisfaits. Le diff porte la montée de (49859ms)
+- 2026-12-24 18:12:48 UTC — [ticket-1129] APPROVED après 1 tour(s)
