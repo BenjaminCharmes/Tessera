@@ -5195,3 +5195,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 11:19:07 UTC — [ticket-1117] validateur: fichiers cités joints : backend/src/tessera/services/gardes/termes_interdits.py, backend/src/tessera/services/github/github_workflow.py (tronqué) ; non joints (budget épuisé) : backend/tests/test_termes_interdits.py
 - 2026-12-24 11:19:07 UTC — [ticket-1117] validateur: APPROVED — Le diff implémente complètement le contrôle des chemins interdits : `_verifier_d (51734ms)
 - 2026-12-24 11:19:08 UTC — [ticket-1117] APPROVED après 1 tour(s)
+- 2026-12-24 11:20:25 UTC — [ticket-1117] documentation: 0 fichier(s) (47187ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 11:20:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (198214 caractères)
+- 2026-12-24 11:20:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (139146 caractères)
