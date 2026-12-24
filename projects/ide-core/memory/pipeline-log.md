@@ -5379,3 +5379,7 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 20:00:03 UTC — [ticket-1130] validateur: fichiers cités joints : backend/src/tessera/services/verification/relance_instable.py, backend/tests/ (dossier, 577 fichiers, tronqué) ; absents : src/components/a.test.tsx, ./a, src/components/a.tsx, ../lib/b, src/lib/b.ts, tests/test_x.py
 - 2026-12-24 20:00:03 UTC — [ticket-1130] validateur: APPROVED — Le diff ajoute le suivi des imports relatifs dans `touche_le_diff` et crée `suiv (48718ms)
 - 2026-12-24 20:00:04 UTC — [ticket-1130] APPROVED après 1 tour(s)
+- 2026-12-24 20:04:11 UTC — [ticket-1130] documentation: 0 fichier(s) (203280ms) — après tour de correction — doc-technique : refusé — doc-fonctionnelle : réponse illisible — refusé : doc-technique : docs/architecture.md : règle « preuve » — la ligne « return any(touche_le_diff(f, diff) for f in fichiers_importes(fichier, racine)) » de l'extr — refusé : doc-fonctionnelle : réponse illisible
+- 2026-12-24 20:04:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (200252 caractères)
+- 2026-12-24 20:04:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-24 20:04:11 UTC — documentation abandonnée pour ticket-1129 après 2 refus
