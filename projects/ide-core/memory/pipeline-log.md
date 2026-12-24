@@ -5332,3 +5332,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 17:10:45 UTC — [ticket-1123] validateur: fichiers cités joints : frontend/package-lock.json (diff), frontend/package.json ; absents : node_modules/cross-spawn, node_modules/minimatch
 - 2026-12-24 17:10:45 UTC — [ticket-1123] validateur: APPROVED — Les trois critères d'acceptation sont satisfaits. Le diff met à jour `cross-spaw (31015ms)
 - 2026-12-24 17:10:46 UTC — [ticket-1123] APPROVED après 1 tour(s)
+- 2026-12-24 17:11:45 UTC — [ticket-1123] documentation: 0 fichier(s) (29045ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-24 17:11:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (199032 caractères)
+- 2026-12-24 17:11:45 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
