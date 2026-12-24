@@ -192,6 +192,7 @@ async def run_validation(
             criteria=_extract_criteria(run.ticket.body),
             code_produced=run.reviewed_code + run.artifact_diff,
             test_result=run.test_result,
+            lock_diff=run.diff_verrous,
             project_root=orch._project_path,
             ticket_type=run.ticket.type,
             **extra,

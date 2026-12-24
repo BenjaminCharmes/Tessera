@@ -22,6 +22,7 @@ APPELEES_PAR_L_ORCHESTRATEUR = [
     "current_diff",
     "diff_de_branche",
     "diff_depuis_base",
+    "diff_des_verrous",
     "dirty_files",
     "est_ancetre",
     "est_modifie",

@@ -96,6 +96,8 @@ class PipelineRun:
     # Vrai quand le diff git n'a pu être lu : un artefact changé ne suffit
     # plus, le code que personne n'a lu ne s'approuve pas (ticket-1119).
     diff_illisible: bool = False
+    #: Sections brutes des verrous du diff relu, pour le validateur (ticket-1126).
+    diff_verrous: str = ""
 
     @property
     def rien_produit(self) -> bool:
@@ -130,6 +132,7 @@ class PipelineRun:
         self.diff_vide = False
         self.artefacts_produits = False
         self.diff_illisible = False
+        self.diff_verrous = ""
 
 
 async def emit(run: PipelineRun, event_type: EventType, **data: Any) -> None:
