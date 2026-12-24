@@ -5287,3 +5287,18 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-24 14:43:58 UTC — [ticket-1118] tests rouges au tour 3
 - 2026-12-24 14:43:58 UTC — [ticket-1118] BLOCKED après 3 tour(s) sans approbation
 - 2026-12-24 14:45:55 UTC — [ide-core] file interrompue : ticket-1118 non approuvé
+- 2026-12-24 15:38:06 UTC — [ticket-1118] branche ticket-1118-the-protected-file-fingerprint-covers-the-instru
+- 2026-12-24 15:38:19 UTC — [ticket-1118] branche reprise (3 commit(s)) — refus précédent : revue, codeur en premier
+- 2026-12-24 15:38:19 UTC — [ticket-1118] tour 1 — codeur démarré
+- 2026-12-24 15:41:50 UTC — [ticket-1118] tour 1 — codeur terminé (210077ms)
+- 2026-12-24 15:42:59 UTC — [ide-core] ticket-1121 retiré de la file
+- 2026-12-24 15:42:59 UTC — [ide-core] ticket-1122 retiré de la file
+- 2026-12-24 15:42:59 UTC — [ticket-1118] testeur: en attente d'un créneau de test
+- 2026-12-24 15:53:12 UTC — [ticket-1118] testeur: dur�es : ruff 0 s, mypy 26 s, mypy-linux 29 s, pytest 243 s ; impact depuis base : 55 fichier(s) de test
+- 2026-12-24 15:53:24 UTC — [ticket-1118] securite: PASS — Sous `git_root: ancestor`, le diff ajoute à l'empreinte les fichiers de projet d (11390ms)
+- 2026-12-24 15:53:25 UTC — [ticket-1118] tour 1 — reviewer démarré
+- 2026-12-24 15:53:43 UTC — [ticket-1118] validateur: fichiers cités joints : backend/src/tessera/services/pipeline/pipeline_empreinte.py, backend/tests/test_empreinte_protegee.py, CLAUDE.md
+- 2026-12-24 15:53:43 UTC — [ticket-1118] validateur: APPROVED — Les trois critères sont satisfaits. Le diff ajoute bien la logique `if projet.re (17202ms)
+- 2026-12-24 15:53:43 UTC — [ticket-1118] tour 1 — reviewer terminé (17359ms)
+- 2026-12-24 15:53:43 UTC — [ticket-1118] APPROVED après 1 tour(s)
+- 2026-12-24 15:54:23 UTC — [ticket-1118] leçons: rien à retenir
