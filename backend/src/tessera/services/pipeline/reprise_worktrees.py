@@ -7,8 +7,9 @@ committed. At startup the `RunRegistry` is empty: no such folder has a live run.
 
 For each one: unlink first (a recursive delete must never reach the inside of a
 link), commit what is dirty as unapproved work, then remove it. A commit that fails
-leaves the folder where it is. A folder no known repository registers is logged and
-left. A registration whose folder is gone is pruned. Nothing here stops the startup.
+leaves the folder where it is. A folder no known repository registers, whose parent
+is not a project folder of the workspace, or whose branch is not the ticket's, is
+logged and left (ticket-1121). A registration whose folder is gone is pruned. Nothing here stops the startup.
 """
 import os
 import re
@@ -87,12 +88,22 @@ def _laisser(racine: Path, raison: str, erreur: str = "") -> None:
     _logger.warning("reprise_worktree_laisse", extra=extra)
 
 
+def _branche_du_ticket(branche: str, ticket_id: str) -> bool:
+    """True when `branche` is the ticket's own: `ticket_id` or `ticket_id-…`."""
+    return branche == ticket_id or branche.startswith(f"{ticket_id}-")
+
+
 async def _commiter_le_travail(racine: Path, ticket_id: str) -> bool:
-    """Commit what the worktree holds as unapproved work; False when it cannot be saved."""
+    """Commit what the worktree holds as unapproved work; False when it must stay."""
+    branche = (await run_git(racine, "branch", "--show-current")).strip()
+    # Une branche qui n'est pas celle du ticket n'est pas un run : ni commit ni
+    # suppression, propre ou non (ticket-1121). Une tête détachée garde son cas.
+    if branche and not _branche_du_ticket(branche, ticket_id):
+        _laisser(racine, "branche_etrangere")
+        return False
     etat = await run_git(racine, "status", "--porcelain", "--untracked-files=normal")
     if not etat.strip():
         return True
-    branche = (await run_git(racine, "branch", "--show-current")).strip()
     if not branche:
         _laisser(racine, "tete_detachee")
         return False
@@ -140,12 +151,22 @@ def _candidats(worktrees_dir: Path) -> list[tuple[Path, str]]:
     return trouves
 
 
+def _projets_connus(workspace_dir: Path) -> set[str]:
+    """Folder names under `workspace_dir`: a run worktree's parent bears one of them."""
+    if not workspace_dir.is_dir():
+        return set()
+    return {os.path.normcase(p.name) for p in workspace_dir.iterdir() if p.is_dir()}
+
+
 async def _reprendre_tous(workspace_dir: Path, worktrees_dirs: list[Path]) -> None:
     registre = await _enregistrements(workspace_dir)
+    projets = _projets_connus(workspace_dir)
     candidats = [c for dossier in worktrees_dirs for c in _candidats(dossier)]
     for racine, ticket_id in candidats:
         depot = registre.get(_cle(racine))
-        if depot is None or not _TICKET_ID_RE.fullmatch(ticket_id):
+        # `manuel/` des sessions humaines vit sous le même dossier : pas un projet (ticket-1121).
+        projet_connu = os.path.normcase(racine.parent.name) in projets
+        if depot is None or not projet_connu or not _TICKET_ID_RE.fullmatch(ticket_id):
             _laisser(racine, "inconnu_des_depots")
         else:
             await _reprendre_un(racine, ticket_id, depot)

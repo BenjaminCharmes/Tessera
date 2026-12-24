@@ -4,11 +4,12 @@ created: 2026-12-24
 depends_on: []
 estimated_days: 1
 id: ticket-1121
-pr_number: null
+pr_number: 1384
 preuve_reelle: true
 priority: medium
-status: todo
-title: Startup worktree recovery leaves folders outside a known project and branches that are not the ticket's
+status: done
+title: Startup worktree recovery leaves folders outside a known project and branches
+  that are not the ticket's
 type: fix
 ---
 
