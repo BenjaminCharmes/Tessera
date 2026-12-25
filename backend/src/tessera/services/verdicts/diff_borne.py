@@ -24,6 +24,20 @@ def _couper_la_prose(texte: str, budget: int) -> str:
     return texte[:budget] + fin + _COUPE_PROSE.format(total=len(texte), budget=budget)
 
 
+def fichiers_non_montres(diff: str, budget: int) -> list[str]:
+    """Return the files `borner_le_diff` would leave out for `budget`; empty if none would be."""
+    # Même découpe que `borner_le_diff` : un juge sans outil sait ainsi, au
+    # fichier près, ce qu'il n'a pas lu (ticket-1132).
+    if len(diff) <= budget:
+        return []
+    debut = _debut_des_sections(diff)
+    if debut < 0:
+        return []
+    preambule = diff[:debut][:budget]
+    _, non_montres = borner(decouper(diff[debut:]), budget - len(preambule))
+    return non_montres
+
+
 def borner_le_diff(diff: str, budget: int) -> str:
     """Return the diff whole within `budget`, else whole file sections and a marker naming the rest."""
     if len(diff) <= budget:

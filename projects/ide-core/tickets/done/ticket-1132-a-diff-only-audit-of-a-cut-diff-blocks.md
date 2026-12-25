@@ -1,14 +1,14 @@
 ---
-id: ticket-1132
-title: "A security audit redone without tools on a cut diff blocks"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-25
 depends_on: []
 estimated_days: 1
-created: 2026-12-25
+id: ticket-1132
+pr_number: 1396
+priority: medium
+status: done
+title: A security audit redone without tools on a cut diff blocks
+type: fix
 ---
 
 # ticket-1132 — Un audit refait sans outils sur un diff coupé bloque

@@ -1,6 +1,6 @@
 """Tests for borner_le_diff (ticket-1115)."""
 
-from tessera.services.verdicts.diff_borne import borner_le_diff
+from tessera.services.verdicts.diff_borne import borner_le_diff, fichiers_non_montres
 
 
 def _section(chemin: str, lignes: int) -> str:
@@ -55,3 +55,20 @@ def test_prose_without_header_is_cut_and_says_so() -> None:
 
 def test_prose_within_budget_is_unchanged() -> None:
     assert borner_le_diff("court", 120_000) == "court"
+
+
+def test_files_left_out_is_empty_when_the_diff_fits() -> None:
+    diff = _section("a.py", 3) + _section("b.py", 3)
+
+    assert fichiers_non_montres(diff, len(diff)) == []
+
+
+def test_files_left_out_names_the_cut_files() -> None:
+    premiere, seconde, troisieme = _section("a.py", 5), _section("b.py", 50), _section("c.py", 60)
+    diff = premiere + seconde + troisieme
+
+    assert fichiers_non_montres(diff, len(premiere) + 10) == ["b.py", "c.py"]
+
+
+def test_files_left_out_is_empty_for_prose_without_sections() -> None:
+    assert fichiers_non_montres("texte libre\n" * 100, 10) == []

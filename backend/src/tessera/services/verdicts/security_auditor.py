@@ -6,7 +6,7 @@ from tessera.services.noyau.modeles_par_defaut import MODELE_JUGEMENT
 from tessera.services.noyau.prompt_loader import load_system_prompt
 from tessera.services.providers.base import LLMProvider
 from tessera.services.usage.quota_exhaustion import is_quota_exhausted
-from tessera.services.verdicts.diff_borne import borner_le_diff
+from tessera.services.verdicts.diff_borne import borner_le_diff, fichiers_non_montres
 from tessera.services.verdicts.security_contexte import AuditContext
 from tessera.services.verdicts.security_schema import SECURITY_SCHEMA
 from tessera.utils.logger import get_logger
@@ -117,8 +117,9 @@ class SecurityAuditorService:
                 raise
             if self._diff_only_provider is None or not _is_turn_limit(exc):
                 return _blocked(f"Audit sécurité indisponible : {exc}")
+            non_lus = len(fichiers_non_montres(code_diff, _CODE_MAX_CHARS))
             return await self._audit_diff_only(
-                self._diff_only_provider, base_prompt, user_message, project_path, exc
+                self._diff_only_provider, base_prompt, user_message, project_path, exc, non_lus
             )
 
     async def _audit_diff_only(
@@ -128,8 +129,9 @@ class SecurityAuditorService:
         user_message: str,
         project_path: Path,
         cause: Exception,
+        non_lus: int = 0,
     ) -> SecurityAuditResult:
-        """Second and last try: no tool, the diff alone, as before ticket-485."""
+        """Second and last try: no tool, the diff alone; blocks when `non_lus` files went unseen."""
         fallback_reason = f"Limite de tours atteinte ({cause}) ; audit refait sur le diff seul."
         try:
             result = await self._ask(provider, system_prompt, user_message, project_path)
@@ -138,6 +140,16 @@ class SecurityAuditorService:
             if is_quota_exhausted(exc, None):
                 raise
             result = _blocked(f"Audit sécurité indisponible : {exc}")
+        if non_lus and not result.reason:
+            # Sans outil, ce second appel n'a pas pu lire les fichiers coupés :
+            # un audit qui n'a pas eu lieu n'a rien approuvé (ADR-100, ADR-039).
+            # Un blocage déjà motivé (faille HIGH, panne) garde sa raison.
+            result.verdict = "BLOCK"
+            result.reason = (
+                "Audit refait sans outils sur un diff tronqué : "
+                f"{non_lus} fichier(s) non lu(s)."
+            )
+            result.summary = f"{result.reason} {result.summary}".strip()
         result.fallback_reason = fallback_reason
         return result
 
