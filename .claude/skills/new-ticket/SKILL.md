@@ -123,6 +123,15 @@ changé, jamais le fichier (ticket-1030). Écrire donc ce que le diff doit
 montrer (« le diff de `package-lock.json` porte `paquet` en version X »), pas
 un état du fichier entier (« le verrou ne contient plus Y »).
 
+**Un fichier de configuration des tests se nomme par son chemin complet.**
+`conftest.py`, `[tool.pytest*]`, `vite.config.*`, `tsconfig*.json` et leurs
+pareils : un diff qui les touche sans que le ticket donne leur chemin depuis
+la racine du dépôt est refusé à la revue (ADR-072). Le 25/12, la fiche 173 de
+Vigie écrivait `tests/conftest.py` au lieu de `backend/tests/conftest.py` :
+le reviewer a fait retirer la modification qui était l'objet du ticket, et le
+validateur l'a refusé au troisième tour. Même règle pour tout chemin cité
+dans un dépôt dont le code vit sous `backend/` ou `frontend/`.
+
 **Pas de critère négatif sur tout le code.** « Rien n'appelle encore X » ou
 « aucun chemin n'atteint Y » ne se prouve pas sur un diff : le validateur le
 juge invérifiable et refuse, trois tours de suite (tickets 522 et 525, le
