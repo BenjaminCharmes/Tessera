@@ -713,6 +713,17 @@ Une ADR qu'aucune règle de `contraintes.md` ni aucun `CLAUDE.md` ne cite part d
 
 **Date** : 2026-12-14
 **Portée** : validateur
-**Décision** : un `CHANGES_REQUESTED` qui se contredit vaut **une** seconde question au validateur, avec les critères en cause à rejuger. La seconde réponse est définitive : contradictoire encore, elle refuse (ADR-039). Deux contradictions se lisent (`verdicts/validator_contradiction.py`) : un critère refusé dont la note commence par un mot d'une liste fermée (« satisfait », « conforme », « vérifié », « respecté », « ok ») ; un critère non jugé parmi des jugés. Sans `criteria`, refus sans rejeu. Le journal nomme les critères rejoués.
+**Décision** : un `CHANGES_REQUESTED` qui se contredit vaut **une** seconde question au validateur, avec les critères en cause à rejuger. La seconde est définitive : contradictoire encore, elle refuse (ADR-039). Deux contradictions se lisent (`verdicts/validator_contradiction.py`) : un critère refusé dont la note commence par un mot d'une liste fermée (« satisfait », « conforme », « vérifié », « respecté », « ok ») ; un critère non jugé parmi des jugés. Sans `criteria`, refus sans rejeu. Le journal nomme les critères rejoués.
 **Raison** : le 12/12, un refus démenti par sa note a brûlé un tour. **Le texte ne donne jamais un verdict** (ADR-061) : il déclenche une question, le verdict reste `criteria[].passed`.
 **Alternative rejetée** : approuver d'après la note, ou une liste ouverte — lire le verdict dans le texte ; rejouer en boucle — coût sans borne.
+
+---
+
+## ADR-100 — Un audit refait sans outils sur un diff coupé bloque
+
+**Date** : 2026-12-25
+**Portée** : securite
+**Décision** : quand l'audit outillé épuise ses tours et que le second appel, sans outils, reçoit un diff coupé par `borner_le_diff`, le verdict est `BLOCK` quel que soit celui du modèle. Le `reason` dit combien de fichiers n'ont pas été lus (`fichiers_non_montres`) ; `issues` et `fallback_reason` restent. Un audit outillé sur un diff long, ou un second appel sur un diff entier, ne changent pas.
+**Raison** : le ticket 1115 borne le diff à 120 000 caractères ; un juge outillé lit les fichiers non montrés, le second appel non. Son `PASS` approuverait du code non lu : l'échec fermé d'ADR-039. Cas rare : douze bascules de fin octobre au 24/12.
+**Alternative rejetée** : relever le plafond ou retenter avec plus de tours — coût sans borne.
+**Détail** : `tickets/done/ticket-1132-a-diff-only-audit-of-a-cut-diff-blocks.md`.
