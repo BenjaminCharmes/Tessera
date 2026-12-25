@@ -5418,3 +5418,7 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-25 00:10:12 UTC — [ticket-1132] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. La fonction `fichiers_non_montr (50343ms)
 - 2026-12-25 00:10:12 UTC — [ticket-1132] APPROVED après 2 tour(s)
 - 2026-12-25 00:11:57 UTC — [ticket-1132] leçons: refusée — preuve absente du retour du run
+- 2026-12-25 00:16:01 UTC — [ticket-1132] documentation: 0 fichier(s) (212515ms) — après tour de correction — doc-technique : refusé — doc-fonctionnelle : aucune édition proposée — refusé : doc-technique : docs/architecture.md : section « #### Validation par schéma JSON » correspond à 2 titres après normalisation — titre ambigu.
+- 2026-12-25 00:16:01 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (201068 caractères)
+- 2026-12-25 00:16:01 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-25 00:16:01 UTC — documentation abandonnée pour ticket-1130 après 2 refus
