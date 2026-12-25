@@ -4,7 +4,7 @@ created: 2026-12-25
 depends_on: []
 estimated_days: 1
 id: ticket-1132
-pr_number: null
+pr_number: 1396
 priority: medium
 status: done
 title: A security audit redone without tools on a cut diff blocks
