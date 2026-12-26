@@ -4,7 +4,7 @@ created: 2026-12-26
 depends_on: []
 estimated_days: 2
 id: ticket-1134
-pr_number: null
+pr_number: 1402
 priority: high
 status: done
 title: Design an after-queue check that runs by itself at the end of a queue
