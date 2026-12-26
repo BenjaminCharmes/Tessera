@@ -11,7 +11,7 @@ from tessera.config import settings
 from tessera.models.agent import AgentResult, AgentRole
 from tessera.models.ticket import TicketStatus, TicketType
 from tessera.services.noyau.pipeline_events import EventType, OrchestratorEvent, PipelineResult
-from tessera.services.pipeline.pipeline_diff import lire_le_diff
+from tessera.services.pipeline.pipeline_diff import lire_le_diff, lire_les_verrous
 from tessera.services.pipeline.pipeline_empreinte import arret_fichier_protege, empreinte, noms_changes
 from tessera.services.pipeline.pipeline_run import PipelineRun, set_status
 from tessera.services.pipeline.signaler_du_run import signaler_for
@@ -259,8 +259,11 @@ async def _capture_diff(orch: "Orchestrator", run: PipelineRun, prose: str) -> s
     """
     if orch._git_workspace is None:
         return prose
-    diff = await lire_le_diff(orch._git_workspace)
+    lu = await lire_le_diff(orch._git_workspace)
+    run.diff_illisible = lu is None
+    diff = lu or ""
     run.diff_vide = not diff.strip()
+    run.diff_verrous = await lire_les_verrous(orch._git_workspace) if lu else ""
     if run.diff_vide:
         _logger.info("diff_empty_fallback_to_prose", extra={"ticket_id": run.ticket_id})
         return prose

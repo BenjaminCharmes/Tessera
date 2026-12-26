@@ -3,8 +3,10 @@ from pathlib import Path
 from typing import Any, Literal
 
 from tessera.services.noyau.modeles_par_defaut import MODELE_JUGEMENT
+from tessera.services.noyau.prompt_loader import load_system_prompt
 from tessera.services.providers.base import LLMProvider
 from tessera.services.usage.quota_exhaustion import is_quota_exhausted
+from tessera.services.verdicts.diff_borne import borner_le_diff, fichiers_non_montres
 from tessera.services.verdicts.security_contexte import AuditContext
 from tessera.services.verdicts.security_schema import SECURITY_SCHEMA
 from tessera.utils.logger import get_logger
@@ -97,7 +99,7 @@ class SecurityAuditorService:
         # Le contexte du ticket (ticket-731) précède le diff : la troncature
         # du diff ne l'emporte jamais.
         avant = contexte.render() if contexte else ""
-        user_message = f"{avant}## Code à auditer\n{code_diff[:_CODE_MAX_CHARS]}"
+        user_message = f"{avant}## Code à auditer\n{borner_le_diff(code_diff, _CODE_MAX_CHARS)}"
         system_prompt = base_prompt
         if self._max_turns is not None:
             system_prompt = f"{base_prompt}\n\n{_budget_note(self._max_turns)}"
@@ -115,8 +117,9 @@ class SecurityAuditorService:
                 raise
             if self._diff_only_provider is None or not _is_turn_limit(exc):
                 return _blocked(f"Audit sécurité indisponible : {exc}")
+            non_lus = len(fichiers_non_montres(code_diff, _CODE_MAX_CHARS))
             return await self._audit_diff_only(
-                self._diff_only_provider, base_prompt, user_message, project_path, exc
+                self._diff_only_provider, base_prompt, user_message, project_path, exc, non_lus
             )
 
     async def _audit_diff_only(
@@ -126,8 +129,9 @@ class SecurityAuditorService:
         user_message: str,
         project_path: Path,
         cause: Exception,
+        non_lus: int = 0,
     ) -> SecurityAuditResult:
-        """Second and last try: no tool, the diff alone, as before ticket-485."""
+        """Second and last try: no tool, the diff alone; blocks when `non_lus` files went unseen."""
         fallback_reason = f"Limite de tours atteinte ({cause}) ; audit refait sur le diff seul."
         try:
             result = await self._ask(provider, system_prompt, user_message, project_path)
@@ -136,6 +140,16 @@ class SecurityAuditorService:
             if is_quota_exhausted(exc, None):
                 raise
             result = _blocked(f"Audit sécurité indisponible : {exc}")
+        if non_lus and not result.reason:
+            # Sans outil, ce second appel n'a pas pu lire les fichiers coupés :
+            # un audit qui n'a pas eu lieu n'a rien approuvé (ADR-100, ADR-039).
+            # Un blocage déjà motivé (faille HIGH, panne) garde sa raison.
+            result.verdict = "BLOCK"
+            result.reason = (
+                "Audit refait sans outils sur un diff tronqué : "
+                f"{non_lus} fichier(s) non lu(s)."
+            )
+            result.summary = f"{result.reason} {result.summary}".strip()
         result.fallback_reason = fallback_reason
         return result
 
@@ -167,10 +181,9 @@ class SecurityAuditorService:
         )
 
     def _load_system_prompt(self) -> str:
-        prompt_path = self._prompts_dir / _PROMPT_FILE
-        if prompt_path.exists():
-            return prompt_path.read_text(encoding="utf-8")
-        return "Audit code for security vulnerabilities. Respond with JSON."
+        # Sans ses consignes, la porte jugerait au hasard : MissingPromptError
+        # remonte, et l'appelant échoue fermé (ticket-1120).
+        return load_system_prompt(self._prompts_dir, _PROMPT_FILE)
 
     def _parse_structured(
         self, parsed: dict[str, Any] | None, raw: str, attempt: int = 1
@@ -194,7 +207,7 @@ class SecurityAuditorService:
         for entry in parsed.get("issues", []):
             if not isinstance(entry, dict):
                 continue
-            severity = _SEVERITIES.get(str(entry.get("severity", "INFO")), "INFO")
+            severity = _read_severity(entry.get("severity"))
             # Echec fermé (ADR-039) : seul un booléen False explicite marque la
             # faille comme préexistante. Absent, null, 0, "" ou "false" (chaîne)
             # valent True — bool() ferait passer null, 0 et "" pour False.
@@ -224,6 +237,16 @@ class SecurityAuditorService:
             result.reason = f"Faille {worst} relevée malgré un verdict PASS."
             result.summary = f"{result.reason} {result.summary}".strip()
         return result
+
+
+def _read_severity(raw: object) -> Severity:
+    """Read a severity after ``strip().upper()``; an off-schema one counts as HIGH."""
+    # Echec fermé (ADR-039, ticket-1116) : seul `agent_sdk` valide la sortie
+    # contre le schéma. Absente, d'un autre type ou inconnue, la sévérité
+    # bloque, comme `introduced` absent.
+    if isinstance(raw, str):
+        return _SEVERITIES.get(raw.strip().upper(), "HIGH")
+    return "HIGH"
 
 
 def _budget_note(max_turns: int) -> str:

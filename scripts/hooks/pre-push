@@ -102,6 +102,14 @@ def _contient_terme(texte: str, patterns: list[re.Pattern[str]]) -> bool:
     return any(p.search(normalise) for p in patterns)
 
 
+def _chemin_d_en_tete(ligne: str) -> str | None:
+    """Return the path named by a ``+++ b/<path>`` or ``rename to <path>`` line."""
+    for prefixe in ("+++ b/", "rename to "):
+        if ligne.startswith(prefixe):
+            return ligne[len(prefixe):].strip()
+    return None
+
+
 def verifier(
     *,
     commits: list[CommitInfo],
@@ -112,7 +120,9 @@ def verifier(
 
     Returns a list of Violation. An empty list means no violations found.
     ``lignes_ajoutees`` must contain all lines starting with ``+`` from the
-    unified diff, including ``+++ b/<path>`` headers used to identify files.
+    unified diff, including ``+++ b/<path>`` headers, and the ``rename to``
+    lines of a rename. Paths are judged like content; a path that carries a
+    term is reported by its rank, never written (ticket-1117).
     One violation per file and per commit at most.
     """
     if not patterns:
@@ -120,14 +130,21 @@ def verifier(
 
     violations: list[Violation] = []
 
+    rangs: dict[str, int] = {}
     chemin_courant: str | None = None
     fichiers_signales: set[str | None] = set()
 
     for ligne in lignes_ajoutees:
-        if ligne.startswith("+++"):
-            chemin_courant = (
-                ligne[6:].strip() if ligne.startswith("+++ b/") else None
-            )
+        chemin = _chemin_d_en_tete(ligne)
+        if chemin is not None or ligne.startswith("+++"):
+            chemin_courant = chemin or None
+            if chemin_courant is None or chemin_courant in fichiers_signales:
+                continue
+            rang = rangs.setdefault(chemin_courant, len(rangs) + 1)
+            if _contient_terme(chemin_courant, patterns):
+                fichiers_signales.add(chemin_courant)
+                # Le chemin porte le terme : la source ne doit pas le recopier.
+                violations.append(Violation(source=f"file:#{rang}"))
             continue
         if chemin_courant in fichiers_signales:
             continue
@@ -198,7 +215,11 @@ def _get_diff_lines(local_sha: str, remote_sha: str) -> list[str]:
     else:
         cmd = ["git", "diff", f"{remote_sha}..{local_sha}"]
 
-    return [line for line in _git(cmd).splitlines() if line.startswith("+")]
+    # Un renommage pur n'a aucune ligne `+` : son `rename to` porte le chemin.
+    return [
+        line for line in _git(cmd).splitlines()
+        if line.startswith(("+", "rename to "))
+    ]
 
 
 def main() -> int:

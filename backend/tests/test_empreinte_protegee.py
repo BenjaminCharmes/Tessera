@@ -130,6 +130,33 @@ async def test_every_enumerated_path_is_protected_and_without_a_project_it_is_em
     assert "README.md" not in noms
 
 
+def _projet_ancetre(depot: Path) -> Path:
+    projet = depot / "projects" / "p"
+    projet.mkdir(parents=True)
+    (projet / "agents.json").write_text('{"git_root": "ancestor"}', encoding="utf-8")
+    return projet
+
+
+async def test_empreinte_covers_the_root_claude_md_under_an_ancestor_root(depot: Path) -> None:
+    projet = _projet_ancetre(depot)
+
+    noms = await empreinte(_Orch(projet))  # type: ignore[arg-type]
+
+    assert "CLAUDE.md" in noms
+    assert noms["CLAUDE.md"] is not None
+
+
+async def test_empreinte_sees_the_root_claude_md_rewritten_under_an_ancestor_root(
+    depot: Path,
+) -> None:
+    projet = _projet_ancetre(depot)
+    avant = await empreinte(_Orch(projet))  # type: ignore[arg-type]
+
+    (depot / "CLAUDE.md").write_text("# Autre constitution\n", encoding="utf-8")
+
+    assert noms_changes(avant, await empreinte(_Orch(projet))) == ["CLAUDE.md"]  # type: ignore[arg-type]
+
+
 def test_names_changed_never_carry_a_content() -> None:
     avant: Empreinte = {"a": "1", "b": None, "c": "3"}
     apres: Empreinte = {"a": "2", "b": None, "d": "4"}

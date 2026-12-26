@@ -123,6 +123,15 @@ changé, jamais le fichier (ticket-1030). Écrire donc ce que le diff doit
 montrer (« le diff de `package-lock.json` porte `paquet` en version X »), pas
 un état du fichier entier (« le verrou ne contient plus Y »).
 
+**Un fichier de configuration des tests se nomme par son chemin complet.**
+`conftest.py`, `[tool.pytest*]`, `vite.config.*`, `tsconfig*.json` et leurs
+pareils : un diff qui les touche sans que le ticket donne leur chemin depuis
+la racine du dépôt est refusé à la revue (ADR-072). Le 25/12, la fiche 173 de
+Vigie écrivait `tests/conftest.py` au lieu de `backend/tests/conftest.py` :
+le reviewer a fait retirer la modification qui était l'objet du ticket, et le
+validateur l'a refusé au troisième tour. Même règle pour tout chemin cité
+dans un dépôt dont le code vit sous `backend/` ou `frontend/`.
+
 **Pas de critère négatif sur tout le code.** « Rien n'appelle encore X » ou
 « aucun chemin n'atteint Y » ne se prouve pas sur un diff : le validateur le
 juge invérifiable et refuse, trois tours de suite (tickets 522 et 525, le
@@ -135,6 +144,29 @@ le 19/10, le ticket-032 de Kadoomi a posé ADR-013 à juste titre, et le
 validateur l'a refusé. Écrire « une ADR au prochain numéro libre de
 `memory/decisions.md` décrit … ».
 
+**Une mesure à l'écran n'est jamais un critère.** Aucun agent du pipeline
+n'ouvre de navigateur : « mesuré à 390 px, rien ne déborde » ne se juge pas
+sur un diff, et le validateur le refuse trois tours (finances 108, le 24/12,
+approuvé par le reviewer). Les critères disent ce que le diff montre (classe,
+fichier, test) ; les mesures vont dans une section
+`## Vérification après la file`, que la session fait elle-même après le merge.
+
+## Une solution prescrite a été essayée
+
+Une fiche qui dicte une technique de mise en page (classes CSS, grille,
+plancher de taille, flottant) n'est pas une intuition : la solution a été
+**appliquée dans un worktree et mesurée à l'écran** avant d'être écrite, puis
+annulée. Sinon la fiche décrit le résultat attendu et les mesures à tenir, et
+laisse la technique au codeur.
+
+Le pipeline applique une fiche à la lettre et l'approuve sur ses critères : il
+ne voit pas l'écran. Le 23/12, deux fiches à solution non essayée ont livré
+des correctifs faux, approuvés en un tour (curio 182 : une réponse courte
+cassée à un mot par ligne ; vigie 159 : `aspect-ratio` avec `min-height` sur
+une largeur automatique, un plancher de largeur qui fait déborder la carte).
+Le même jour, quatre fiches écrites après essai et mesure sont passées en un
+tour et conformes à l'écran (devinoo 236 à 239).
+
 ## Portée
 
 Un ticket = **un changement cohérent**. Si les critères d'acceptation couvrent
@@ -146,6 +178,12 @@ recherche, édition ou lancement de test en consomme une. Un ticket qui touche
 backend **et** frontend avec plus de six critères se découpe — le ticket-213
 (quatre changements, neuf critères, deux couches) a épuisé ses trente actions
 avant d'avoir fini.
+
+L'audit sécurité et le validateur ne lisent que 120 000 caractères de diff,
+verrous de dépendances exclus ; au-delà, ils voient des fichiers entiers et le
+nom de ceux qu'ils n'ont pas reçus (ticket-1115), et jugent sans eux. Un
+ticket dont le diff attendu approche cette taille (fichiers générés, données,
+grosse migration) se découpe avant la file.
 
 ## Ce qu'aucun agent ne peut écrire
 

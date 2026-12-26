@@ -16,8 +16,9 @@ from tessera.services.verdicts.validator_cited_locks import is_lockfile, render_
 from tessera.services.verdicts.validator_file_extensions import looks_like_file
 
 # Max size of the cited-files section -- all entries combined.
-# Beyond this the current file is truncated (ticket-316).
-CITED_FILES_MAX_CHARS = 20_000
+# Chaque référence en reçoit une part (ticket-1129) ; au-delà, elle est
+# tronquée (ticket-316). Le diff relu en porte jusqu'à 120 000.
+CITED_FILES_MAX_CHARS = 60_000
 # Directories to skip during recursive search for a cited file.
 _EXCLUDED_DIRS = {".venv", "node_modules", ".git", "__pycache__", "dist", "build"}
 
@@ -190,47 +191,48 @@ def _lockfile_entry(
     return entry
 
 
+def _entry_for(
+    ref: str, project_root: Path, diff: str, share: int, report: CitedFilesReport
+) -> str:
+    """One reference as a section entry, its content cut at ``share``."""
+    if is_lockfile(ref):
+        return _lockfile_entry(ref, diff, share, report)
+    folder = _find_folder_in_project(ref, project_root)
+    if folder is not None:
+        return _folder_entry(ref, folder, share, report)
+    # Un `/` final désigne un dossier : jamais cherché comme un fichier.
+    found = None if ref.endswith("/") else _find_file_in_project(ref, project_root)
+    if found is None:
+        report.absent.append(ref)
+        return f"### {ref}\n*(absent du dépôt)*"
+    return _read_entry(ref, found, share, report)
+
+
 def build_cited_files_section(
     refs: list[str], project_root: Path, diff: str = ""
 ) -> tuple[str, CitedFilesReport]:
     """Build the cited-files section and the report of what it holds.
 
-    Each referenced file is read and added up to ``CITED_FILES_MAX_CHARS``
-    total. A file that does not fit is truncated with a mention; a file that
-    does not exist is noted as absent; a reference met after the budget is
-    spent is listed as not joined rather than dropped silently. Returns an
-    empty section when there are no refs.
+    The ``CITED_FILES_MAX_CHARS`` budget is shared out: each reference gets
+    at most the remaining budget divided by the references still to serve,
+    so a large file cannot starve the next ones; a shorter entry leaves its
+    unused part to them (ticket-1129). A file longer than its share is
+    truncated with a mention; a file that does not exist is noted as absent;
+    a reference met once the budget is spent is listed as not joined rather
+    than dropped silently. Returns an empty section when there are no refs.
     """
     report = CitedFilesReport()
     if not refs:
         return "", report
     entries: list[str] = []
     budget = CITED_FILES_MAX_CHARS
-    for ref in refs:
-        if budget <= 0:
+    for index, ref in enumerate(refs):
+        share = budget // (len(refs) - index)
+        if share <= 0:
             report.omitted.append(ref)
             entries.append(f"### {ref}\n*(non joint : budget épuisé)*")
             continue
-        if is_lockfile(ref):
-            entry = _lockfile_entry(ref, diff, budget, report)
-            budget -= len(entry)
-            entries.append(entry)
-            continue
-        folder = _find_folder_in_project(ref, project_root)
-        if folder is not None:
-            entry = _folder_entry(ref, folder, budget, report)
-            budget -= len(entry)
-            entries.append(entry)
-            continue
-        # Un `/` final désigne un dossier : jamais cherché comme un fichier.
-        found = (
-            None if ref.endswith("/") else _find_file_in_project(ref, project_root)
-        )
-        if found is None:
-            report.absent.append(ref)
-            entry = f"### {ref}\n*(absent du dépôt)*"
-        else:
-            entry = _read_entry(ref, found, budget, report)
+        entry = _entry_for(ref, project_root, diff, share, report)
         budget -= len(entry)
         entries.append(entry)
     header = (

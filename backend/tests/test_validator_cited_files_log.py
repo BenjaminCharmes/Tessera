@@ -4,11 +4,15 @@ import json
 from pathlib import Path
 
 import httpx
+import pytest
 import respx
 
 from tessera.services.providers.ollama import OllamaProvider, _reset_cooldowns
+from tessera.services.verdicts import validator_cited_files
 from tessera.services.verdicts.validator import ValidatorService
 from tessera.services.verdicts.validator_cited_files import CITED_FILES_MAX_CHARS, CitedFilesReport, build_cited_files_section, format_cited_files_log
+
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
 
 _BASE = "http://ollama.test:11434"
 _MODEL = "qwen3-coder:30b"
@@ -46,7 +50,7 @@ async def test_ollama_receives_the_cited_file_untouched_by_the_diff(
         return_value=httpx.Response(200, json=_ollama_answer())
     )
     service = ValidatorService(
-        OllamaProvider(base_url=_BASE), Path("agents/prompts"), model=_MODEL
+        OllamaProvider(base_url=_BASE), _PROMPTS, model=_MODEL
     )
 
     await service.validate(
@@ -85,12 +89,29 @@ async def test_log_line_flags_a_file_too_long_for_the_limit(tmp_path: Path) -> N
     assert "big.test.ts (tronqué)" in format_cited_files_log(report)
 
 
-async def test_file_cited_after_the_budget_is_reported_not_dropped(
+async def test_file_cited_after_large_files_is_joined_whole(
     tmp_path: Path,
 ) -> None:
-    (tmp_path / "big.test.ts").write_text(
-        "x" * (CITED_FILES_MAX_CHARS + 100), encoding="utf-8"
+    big_refs = [f"big{i}.py" for i in range(4)]
+    for ref in big_refs:
+        (tmp_path / ref).write_text("x" * 20_000, encoding="utf-8")
+    (tmp_path / "late.test.ts").write_text("LATE_CONTENT", encoding="utf-8")
+
+    section, report = build_cited_files_section(
+        [*big_refs, "late.test.ts"], tmp_path
     )
+
+    assert "### late.test.ts\n```\nLATE_CONTENT\n```" in section
+    assert "late.test.ts" not in report.omitted
+    assert "late.test.ts" not in report.truncated
+
+
+async def test_file_cited_after_the_budget_is_reported_not_dropped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Un budget minuscule : l'en-tête de la première entrée dépasse déjà sa part.
+    monkeypatch.setattr(validator_cited_files, "CITED_FILES_MAX_CHARS", 10)
+    (tmp_path / "big.test.ts").write_text("x" * 100, encoding="utf-8")
     (tmp_path / "late.test.ts").write_text("late", encoding="utf-8")
 
     section, report = build_cited_files_section(
@@ -112,7 +133,7 @@ async def test_validation_result_carries_the_report(tmp_path: Path) -> None:
     provider = FakeProvider()
     provider.set_content(_APPROVED)
     (tmp_path / "a.test.ts").write_text("a", encoding="utf-8")
-    service = ValidatorService(provider, Path("agents/prompts"))
+    service = ValidatorService(provider, _PROMPTS)
 
     result = await service.validate(
         criteria=["`a.test.ts` exists"],

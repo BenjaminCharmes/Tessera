@@ -102,6 +102,7 @@ async def test_orphan_cleanup_walks_the_agent_folder_too(
 ) -> None:
     monkeypatch.setattr(settings, "agent_user", "tessera-agent")
     monkeypatch.setattr(dossier_agent, "_icacls_reel", _icacls_muet)
+    (checkout.parent / "demo").mkdir()  # le dossier du projet, que la reprise exige
     wt = await creer(checkout, checkout, "demo", "ticket-1", BRANCHE, "develop", compte_agent=True)
     (wt.racine / "suivi.txt").write_text("modifie", encoding="utf-8")
     await reprendre_worktrees_orphelins(

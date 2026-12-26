@@ -25,6 +25,13 @@ que la refonte corrige, pas un défaut d'ergonomie.
 - Trois directions A, B, C **nettement distinctes**, une idée forte chacune :
   typographie de caractère, couleur, profondeur, illustration ou univers
   d'objets, états vides, mouvement. Pas trois nuances du même parti.
+- Aucune des trois n'est un parti que l'on proposerait à n'importe quelle
+  appli. Trois le sont en ce moment : fond crème, serif contrastée et accent
+  terre cuite ; fond presque noir et un seul accent vif ; page « journal » à
+  filets fins et angles droits. Une direction n'en reprend un que si le sujet
+  l'appelle, et le dit dans ses deux phrases d'intention. Avant de dessiner,
+  se demander pour chaque planche : l'aurais-je proposée telle quelle à un
+  autre projet ? Si oui, la refaire.
 - Chacune montre : l'écran d'accueil sur ordinateur (1536, toute la largeur),
   un écran dense, l'accueil au téléphone (390). Pour une supervision, un état
   dégradé aussi.
@@ -72,6 +79,9 @@ Suivre le skill `new-ticket`, et en plus :
   gardent. Ensuite un ticket par écran ou par composant partagé.
 - Ce qui ne se juge qu'au rendu (hauteur, débordement, pleine largeur) sort
   des critères et va dans une section « Vérification après la file ».
+- Une fiche de correction née du contrôle à l'écran ne prescrit qu'une
+  solution essayée et mesurée (skill `new-ticket`) ; une retouche isolée se
+  corrige à la main, mesures avant et après aux mêmes tailles.
 - Des fiches qui écrivent dans les mêmes fichiers s'enchaînent par
   `depends_on`, même sans dépendance de code.
 - Chaque fiche renvoie à la page de maquette qui fait foi et recopie les
@@ -96,6 +106,11 @@ Suivre le skill `new-ticket`, et en plus :
   Ouvrir chaque capture finale, après la dernière correction.
 - Les polices du système changent d'une machine à l'autre : le caractère
   d'une direction ne doit pas en dépendre au-delà des planches.
+- `aspect-ratio` avec `min-height` sur un élément à largeur automatique
+  crée un plancher de largeur : l'élément déborde de son cadre dès que
+  celui-ci est plus étroit. Lui donner une largeur explicite.
+- Un élément flex rétrécissable se réduit à son mot le plus long ; un bouton
+  est un bloc insécable, un flottant posé hors de lui le repousse en entier.
 - `localhost` peut répondre par un autre serveur qui écoute en IPv6 sur le
   même port.
 

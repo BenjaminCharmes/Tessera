@@ -86,3 +86,19 @@ def _resumer_lockfiles(diff: str) -> str:
         )
 
     return "".join(output)
+
+
+def sections_des_verrous(diff: str) -> str:
+    """Return only the raw lockfile sections of a unified diff, header included.
+
+    The reviewed diff summarizes each lockfile in one line (ticket-272); the
+    validator still needs the real lines of a lockfile a criterion cites
+    (ticket-1126). Empty when the diff touches no lockfile.
+    """
+    sections = re.split(r"(?m)^(?=diff --git )", diff)
+    gardees: list[str] = []
+    for section in sections:
+        entete = _DIFF_GIT_RE.match(section.split("\n", 1)[0])
+        if entete and _is_lockfile(entete.group(1)):
+            gardees.append(section)
+    return "".join(gardees)

@@ -56,6 +56,9 @@ class GitWorkspaceDouble:
     async def diff_depuis_base(self) -> str:
         return ""
 
+    async def diff_des_verrous(self) -> str:
+        return ""
+
     async def dirty_files(self) -> list[str]:
         return []
 

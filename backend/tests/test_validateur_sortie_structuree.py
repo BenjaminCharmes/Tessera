@@ -11,6 +11,8 @@ from tessera.services.providers.ollama import OllamaProvider, _reset_cooldowns
 from tessera.services.verdicts.validator import ValidatorService
 from tessera.services.verdicts.validator_schema import VALIDATOR_SCHEMA
 
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
+
 _BASE = "http://ollama.test:11434"
 
 
@@ -30,7 +32,7 @@ def _mock_ollama(contenu: str, **plus: Any) -> respx.Route:
 
 
 def _service() -> ValidatorService:
-    return ValidatorService(OllamaProvider(_BASE), Path("prompts-absents"), model="q")
+    return ValidatorService(OllamaProvider(_BASE), _PROMPTS, model="q")
 
 
 @respx.mock

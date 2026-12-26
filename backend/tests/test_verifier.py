@@ -435,3 +435,22 @@ def test_main_runs_nothing_when_no_code_changed() -> None:
          patch("verifier.run_parallel") as run:
         assert main() == 0
     run.assert_not_called()
+
+
+def test_a_missing_python_tool_is_reported_as_an_environment_fault() -> None:
+    """'No module named pytest' is not a red test: the excerpt says so first (ticket-1127)."""
+    steps = _make_steps("pytest")
+    sortie = "C:\\venv\\python.exe: No module named pytest\n"
+    with patch(_PATCH, return_value=_result(1, stderr=sortie)):
+        echecs = _run_chain(steps)
+    assert echecs[0].excerpt.startswith("Outil introuvable")
+    assert "uv sync --extra dev" in echecs[0].excerpt
+    assert "No module named pytest" in echecs[0].excerpt
+
+
+def test_a_red_test_keeps_its_plain_excerpt() -> None:
+    """An ordinary failure is not labelled as a missing tool."""
+    steps = _make_steps("pytest")
+    with patch(_PATCH, return_value=_result(1, stdout="1 failed, 3 passed")):
+        echecs = _run_chain(steps)
+    assert not echecs[0].excerpt.startswith("Outil introuvable")

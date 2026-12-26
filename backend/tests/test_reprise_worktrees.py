@@ -19,11 +19,16 @@ from tests.depot_worktree import BRANCHE, construire, git, lier
 
 @pytest.fixture
 def checkout(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    return construire(tmp_path, monkeypatch)
+    repo = construire(tmp_path, monkeypatch)
+    # Comme en production : le dossier du projet `demo` que ses worktrees déclarent.
+    (repo.parent / "demo").mkdir()
+    return repo
 
 
-async def _worktree(repo: Path, ticket: str = "ticket-1", branche: str = BRANCHE) -> RunWorktree:
-    return await creer(repo, repo, "demo", ticket, branche, "develop")
+async def _worktree(
+    repo: Path, ticket: str = "ticket-1", branche: str = BRANCHE, projet: str = "demo"
+) -> RunWorktree:
+    return await creer(repo, repo, projet, ticket, branche, "develop")
 
 
 async def _reprendre(repo: Path) -> None:
@@ -137,6 +142,36 @@ async def test_a_folder_no_repository_registers_is_left_and_logged(
 
     assert (inconnu / "a.txt").read_text(encoding="utf-8") == "a"
     assert any(getattr(r, "raison", "") == "inconnu_des_depots" for r in caplog.records)
+
+
+async def test_a_manual_worktree_outside_any_project_is_left_untouched(
+    checkout: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    wt = await _worktree(checkout, "ticket-42", "travail-humain", projet="manuel")
+    (wt.racine / "humain.txt").write_text("a garder", encoding="utf-8")
+    avant = git(checkout, "rev-parse", "travail-humain")
+
+    with caplog.at_level(logging.WARNING, logger="tessera.services.pipeline.reprise_worktrees"):
+        await _reprendre(checkout)
+
+    assert (wt.racine / "humain.txt").read_text(encoding="utf-8") == "a garder"
+    assert git(checkout, "rev-parse", "travail-humain") == avant
+    assert any(getattr(r, "raison", "") == "inconnu_des_depots" for r in caplog.records)
+
+
+async def test_a_worktree_on_a_foreign_branch_is_left_without_a_commit(
+    checkout: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    wt = await _worktree(checkout, "ticket-42", "autre-chose")
+    (wt.racine / "travail.txt").write_text("a garder", encoding="utf-8")
+    avant = git(checkout, "rev-parse", "autre-chose")
+
+    with caplog.at_level(logging.WARNING, logger="tessera.services.pipeline.reprise_worktrees"):
+        await _reprendre(checkout)
+
+    assert (wt.racine / "travail.txt").read_text(encoding="utf-8") == "a garder"
+    assert git(checkout, "rev-parse", "autre-chose") == avant
+    assert any(getattr(r, "raison", "") == "branche_etrangere" for r in caplog.records)
 
 
 async def test_a_missing_worktrees_folder_is_not_an_error(checkout: Path) -> None:

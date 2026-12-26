@@ -956,9 +956,23 @@ Avant de bloquer un run sur une faille qui passerait par du code absent du diff 
 
 Cela réduit les faux positifs : un nouveau flux HTTP vers une fonction qui refuse déjà les IP privées n'est pas une faille (ticket-485).
 
+#### Verrous de dépendances
+
+Les fichiers de verrous (`uv.lock`, `package-lock.json`, `pnpm-lock.yaml`, `poetry.lock`, `Cargo.lock`) enregistrent précisément les versions des dépendances. Une montée de version déplace les lignes voisines, et des paquets déjà présents dans la base apparaissent dans le contexte du diff sans être nouveaux.
+
+Un paquet d'un verrou n'est nouveau que si ses lignes `name` et `version` sont des lignes ajoutées (`+`). Un nom de paquet que l'audit ne connaît pas n'est pas, à lui seul, une attaque de la chaîne d'approvisionnement : sans ligne ajoutée, il vaut `"introduced": false`. La règle générale « en cas de doute, `"introduced": true` » ne s'applique pas à ce cas (ticket-1128).
+
 #### Verdict fermé
 
 En cas d'erreur du provider ou réponse illisible, le run s'arrête sur BLOCK. C'est une règle de sécurité (ADR-039) : un doute = arrêt.
+
+#### Limitation du diff aux fichiers entiers
+
+Avant le ticket-1115, l'audit de sécurité et le validateur recevaient un diff coupé à 120 000 caractères sans indication des fichiers manquants. L'auditeur rendait alors `PASS` sans savoir qu'il n'avait vu qu'une partie du code.
+
+Le service `diff_borne.py` expose `borner_le_diff(diff, 120_000)`, appelé par l'audit et le validateur. Il garde les sections entières du diff (`diff --git …`) qu'on peut y ranger, puis termine par une ligne `[diff tronqué : N fichiers non montrés : a.py, b.py, …]` nommant chaque fichier omis. Texte sans en-têtes (prose du codeur seule), il est coupé au budget avec `[texte tronqué : … caractères]`.
+
+L'auditeur est prié de lire tous les fichiers nommés dans la ligne `[diff tronqué …]` avec ses outils (Read, Glob, Grep) avant un `PASS`.
 
 #### Budget et repli sur le diff seul
 
@@ -1000,6 +1014,8 @@ Un `Cannot find module` sur un fichier du projet lui-même (hors `node_modules`)
 
 Une étape reconnue comme panne d'environnement produit un `TestResult` avec `demarree=False` et un message : « panne d'environnement, outil `<x>` introuvable, réinstaller les dépendances du projet ». Ce n'est pas un test rouge : le codeur n'y peut rien, et le lancement du run s'arrête sans approuver le ticket.
 
+Pour les outils Python (`pytest`, `mypy`, `ruff`, `xdist`), le script `verifier.py` reconnaît le motif `No module named pytest` dans la sortie d'erreur (ticket-1127). Quand il le détecte, il préfixe l'extrait d'erreur avec « Outil introuvable : pytest n'est pas installé dans l'environnement. Ce n'est pas un échec de tests, aucune correction du code ne le lèvera : l'environnement est à resynchroniser (`uv sync --extra dev`). » Cela clarifie au codeur que le problème est l'environnement, non son diff.
+
 ### Validation et fichiers cités (ticket-316)
 
 Le validateur vérifie chaque critère d'acceptation du ticket. Un critère peut être 
@@ -1040,6 +1056,12 @@ Quand la sortie structurée du validateur se contredit, l'IDE lui repose la ques
 - un critère `passed: false` dont la note commence par un mot d'accord fermé (`satisfait`, `conforme`, `vérifié`, `respecté`, `ok`).
 
 La détection vit dans un module séparé (`services/verdicts/validator_contradiction.py`), fonction pure. Le texte ne donne jamais un verdict : la contradiction ne déclenche qu'une seconde question au provider, suivi du même chemin de lecture. La deuxième réponse est définitive — contradictoire à son tour, elle refuse sans troisième appel (ADR-098, ADR-061). Une ligne du journal du run indique les critères rejugés.
+
+#### Sections brutes des verrous (ticket-1126)
+
+Le diff résumé (`diff_depuis_base`) remplace chaque verrou par une ligne de synthèse (`<chemin>: lockfile modified, N lines added, M deleted`, ticket-272). Mais le validateur doit pouvoir vérifier les versions réelles d'une dépendance qu'un critère cite — par exemple, « le diff de `frontend/package-lock.json` porte `ws` au-delà de 8.22.2 ».
+
+Le pipeline extrait donc les sections brutes des verrous dans une chaîne distincte (`run.diff_verrous`), jointe au validateur avant le diff résumé. Quand le validateur juge un critère citant un verrou, il lit les lignes réelles du fichier, non le résumé. Cette extraction est tentée après chaque tour du codeur (`_capture_diff`), mais une lecture ratée ne bloque rien : le validateur juge alors sur le résumé, comme avant.
 
 ### Feedback du reviewer au codeur (ticket-474, ADR-009)
 

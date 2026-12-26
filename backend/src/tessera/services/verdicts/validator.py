@@ -1,14 +1,16 @@
-import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
 from tessera.services.noyau.modeles_par_defaut import MODELE_JUGEMENT
+from tessera.services.noyau.prompt_loader import load_system_prompt
 from tessera.services.providers.base import LLMProvider
 from tessera.services.usage.quota_exhaustion import is_quota_exhausted
+from tessera.services.verdicts.diff_borne import borner_le_diff
 from tessera.services.verdicts.validator_cited_files import CitedFilesReport, build_cited_files_section, extract_file_refs, format_cited_files_log
-from tessera.services.verdicts.validator_contradiction import NOTE_NON_JUGE, build_rejudge_suffix, find_contradictions
+from tessera.services.verdicts.validator_contradiction import build_rejudge_suffix, find_contradictions
 from tessera.services.verdicts.validator_decisions import Exchanges, build_decisions_section
+from tessera.services.verdicts.validator_entries import CriterionResult, build_criterion_lookups, reconcile_criteria
 from tessera.services.verdicts.validator_schema import VALIDATOR_SCHEMA
 from tessera.utils.logger import get_logger
 
@@ -29,20 +31,6 @@ Verdict = Literal["APPROVED", "CHANGES_REQUESTED"]
 # Ticket types that must have acceptance criteria to be approved (ticket-360).
 # A code ticket without criteria cannot be validated — nothing was verified.
 _CODE_TICKET_TYPES: frozenset[str] = frozenset({"feat", "fix", "refactor"})
-
-_CHECKBOX_PREFIX = re.compile(r"^\s*-?\s*\[[ xX]?\]\s*")
-# Matches backtick, ASCII quotes, guillemets and typographic curly quotes.
-# \uXXXX escapes keep this file 100 % ASCII on disk (avoids cp1252/UTF-8 mix).
-_QUOTES_AND_TICKS = re.compile("[\x60\"'«»“”‘’]")
-_PUNCTUATION_TAIL = re.compile(r"[.,;:!?]+$")
-_MULTI_SPACE = re.compile(r"\s+")
-
-
-@dataclass
-class CriterionResult:
-    criterion: str
-    passed: bool
-    note: str = ""
 
 
 @dataclass
@@ -76,6 +64,7 @@ class ValidatorService:
         ticket_type: str | None = None,
         refus: str = "",
         exchanges: Exchanges = (),
+        lock_diff: str = "",
     ) -> ValidationResult:
         if not criteria:
             # Un ticket de code sans critère ne peut pas être validé : rien
@@ -103,7 +92,8 @@ class ValidatorService:
 
         system_prompt = self._load_system_prompt()
         user_message, cited_files = self._build_user_message(
-            criteria, code_produced, test_result, project_root, refus, exchanges
+            criteria, code_produced, test_result, project_root, refus, exchanges,
+            lock_diff,
         )
 
         parsed = await self._ask(system_prompt, user_message, criteria)
@@ -141,10 +131,9 @@ class ValidatorService:
         return self._parse_structured(result.structured, result.content, criteria)
 
     def _load_system_prompt(self) -> str:
-        prompt_path = self._prompts_dir / _PROMPT_FILE
-        if prompt_path.exists():
-            return prompt_path.read_text(encoding="utf-8")
-        return "Validate acceptance criteria and respond with JSON."
+        # Sans ses consignes, la porte jugerait au hasard : MissingPromptError
+        # remonte, et l'appelant échoue fermé (ticket-1120).
+        return load_system_prompt(self._prompts_dir, _PROMPT_FILE)
 
     def _build_user_message(
         self,
@@ -154,6 +143,7 @@ class ValidatorService:
         project_root: Path | None = None,
         refus: str = "",
         exchanges: Exchanges = (),
+        lock_diff: str = "",
     ) -> tuple[str, CitedFilesReport]:
         # Number the criteria so the LLM can return an `index`.
         criteria_block = "\n".join(
@@ -180,13 +170,15 @@ class ValidatorService:
         cited_block, report = "", CitedFilesReport()
         if project_root is not None:
             refs = extract_file_refs(criteria)
+            # Le diff relu résume les verrous : leurs lignes viennent de
+            # `lock_diff` (ticket-1126).
             cited_block, report = build_cited_files_section(
-                refs, project_root, code_produced
+                refs, project_root, lock_diff + "\n" + code_produced
             )
         message = (
             f"## Critères d'acceptation\n{criteria_block}\n\n"
             + build_decisions_section(exchanges)
-            + f"## Code produit\n{code_produced[:_CODE_MAX_CHARS]}"
+            + f"## Code produit\n{borner_le_diff(code_produced, _CODE_MAX_CHARS)}"
             # Hors de la coupe : un refus tronqué avec le code ne dirait rien.
             + refus
             + test_block
@@ -209,8 +201,8 @@ class ValidatorService:
             )
 
         raw_entries = [c for c in parsed.get("criteria", []) if isinstance(c, dict)]
-        index_map, tolerant_map = _build_criterion_lookups(raw_entries, len(sent_criteria))
-        criteria = _reconcile_criteria(sent_criteria, index_map, tolerant_map)
+        index_map, tolerant_map = build_criterion_lookups(raw_entries, len(sent_criteria))
+        criteria = reconcile_criteria(sent_criteria, index_map, tolerant_map)
 
         # Verdict is recomputed from reconciled criteria; the LLM "verdict"
         # field is informational only and no longer drives anything.
@@ -226,47 +218,6 @@ class ValidatorService:
         )
 
 
-def _build_criterion_lookups(
-    raw_entries: list[dict[str, Any]],
-    n_criteria: int,
-) -> tuple[dict[int, CriterionResult], dict[str, CriterionResult]]:
-    """Build index-based and tolerant-text-based lookup maps from LLM response entries."""
-    index_map: dict[int, CriterionResult] = {}
-    tolerant_map: dict[str, CriterionResult] = {}
-    for entry in raw_entries:
-        cr = CriterionResult(
-            criterion=str(entry.get("criterion", "")),
-            passed=bool(entry.get("passed", False)),
-            note=str(entry.get("note", "")),
-        )
-        raw_idx = entry.get("index")
-        if isinstance(raw_idx, int) and 1 <= raw_idx <= n_criteria:
-            index_map[raw_idx] = cr
-        norm = _tolerant_normalize(cr.criterion)
-        if norm:
-            tolerant_map[norm] = cr
-    return index_map, tolerant_map
-
-
-def _reconcile_criteria(
-    sent_criteria: list[str],
-    index_map: dict[int, CriterionResult],
-    tolerant_map: dict[str, CriterionResult],
-) -> list[CriterionResult]:
-    """Match each sent criterion to an LLM response entry, by index then by text."""
-    criteria: list[CriterionResult] = []
-    for i, sent in enumerate(sent_criteria, start=1):
-        matched: CriterionResult | None = index_map.get(i)
-        if matched is None:
-            matched = tolerant_map.get(_tolerant_normalize(sent))
-        if matched is not None:
-            # Texte envoyé : la sortie structurée n'exige que `index` (ticket-662).
-            criteria.append(CriterionResult(sent, matched.passed, matched.note))
-        else:
-            criteria.append(CriterionResult(sent, False, NOTE_NON_JUGE))
-    return criteria
-
-
 def _build_feedback(base_feedback: str, criteria: list[CriterionResult]) -> str:
     """Prepend a warning to the feedback if any criterion was not judged."""
     unjudged = sum(1 for c in criteria if "non jugé" in c.note)
@@ -277,15 +228,6 @@ def _build_feedback(base_feedback: str, criteria: list[CriterionResult]) -> str:
         " de la réponse du validateur. "
     )
     return prefix + base_feedback
-
-
-def _tolerant_normalize(text: str) -> str:
-    """Normalize tolerantly: strip checkboxes, backticks, quotes, trailing punctuation."""
-    text = _CHECKBOX_PREFIX.sub("", text.strip())
-    text = _QUOTES_AND_TICKS.sub("", text)
-    text = _PUNCTUATION_TAIL.sub("", text.strip())
-    text = _MULTI_SPACE.sub(" ", text)
-    return text.lower().strip()
 
 
 __all__ = [

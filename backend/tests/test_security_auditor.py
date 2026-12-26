@@ -9,6 +9,8 @@ from tessera.services.verdicts.security_auditor import _SEVERITIES, SecurityAudi
 from tessera.services.verdicts.security_schema import SECURITY_SCHEMA
 from tests.test_providers_base import FakeProvider
 
+_PROMPTS = Path(__file__).resolve().parents[2] / "agents" / "prompts"
+
 
 @pytest.fixture
 def provider() -> FakeProvider:
@@ -17,7 +19,7 @@ def provider() -> FakeProvider:
 
 @pytest.fixture
 def service(provider: FakeProvider) -> SecurityAuditorService:
-    return SecurityAuditorService(provider, Path("agents/prompts"))
+    return SecurityAuditorService(provider, _PROMPTS)
 
 
 def _set_response(provider: FakeProvider, data: dict) -> None:
@@ -140,7 +142,7 @@ class TestSecurityAuditorService:
             async def complete(self, **kwargs):  # type: ignore[override]
                 raise Exception("Network error")
 
-        service_with_failure = SecurityAuditorService(_FailingProvider(), Path("agents/prompts"))
+        service_with_failure = SecurityAuditorService(_FailingProvider(), _PROMPTS)
 
         result = await service_with_failure.audit("code", tmp_path)
 
@@ -476,6 +478,54 @@ class TestStructuredOutput:
         assert result.verdict == "BLOCK"
         assert severity in result.reason
 
+    @pytest.mark.parametrize("severity", ["high", " High ", "grave", "", 3, None])
+    async def test_lowercase_or_off_schema_severity_blocks_a_pass(
+        self,
+        service: SecurityAuditorService,
+        provider: FakeProvider,
+        tmp_path: Path,
+        severity: object,
+    ) -> None:
+        provider.set_structured(
+            {
+                "verdict": "PASS",
+                "summary": "ok",
+                "issues": [{"severity": severity, "description": "d", "introduced": True}],
+            }
+        )
+
+        result = await service.audit("code", tmp_path)
+
+        assert result.verdict == "BLOCK"
+        assert result.issues[0].severity == "HIGH"
+
+    async def test_missing_severity_blocks_a_pass(
+        self, service: SecurityAuditorService, provider: FakeProvider, tmp_path: Path
+    ) -> None:
+        provider.set_structured(
+            {"verdict": "PASS", "summary": "ok", "issues": [{"description": "d", "introduced": True}]}
+        )
+
+        result = await service.audit("code", tmp_path)
+
+        assert result.verdict == "BLOCK"
+
+    async def test_lowercase_medium_is_read_as_medium(
+        self, service: SecurityAuditorService, provider: FakeProvider, tmp_path: Path
+    ) -> None:
+        provider.set_structured(
+            {
+                "verdict": "PASS",
+                "summary": "ok",
+                "issues": [{"severity": " medium", "description": "d", "introduced": True}],
+            }
+        )
+
+        result = await service.audit("code", tmp_path)
+
+        assert result.verdict == "PASS"
+        assert result.issues[0].severity == "MEDIUM"
+
     def test_severity_enum_matches_the_service_severities(self) -> None:
         enum = SECURITY_SCHEMA["properties"]["issues"]["items"]["properties"]["severity"]["enum"]
         assert set(enum) == set(_SEVERITIES)
@@ -523,7 +573,7 @@ class TestUnreadableAnswerRetried:
 
     async def test_unreadable_then_pass_gives_pass_in_two_calls(self, tmp_path: Path) -> None:
         provider = _SequencedProvider(["not json at all", _PASS_JSON])
-        service = SecurityAuditorService(provider, Path("agents/prompts"))
+        service = SecurityAuditorService(provider, _PROMPTS)
 
         result = await service.audit("code", tmp_path)
 
@@ -533,7 +583,7 @@ class TestUnreadableAnswerRetried:
 
     async def test_second_attempt_carries_the_reminder(self, tmp_path: Path) -> None:
         provider = _SequencedProvider(["nope", _PASS_JSON])
-        service = SecurityAuditorService(provider, Path("agents/prompts"))
+        service = SecurityAuditorService(provider, _PROMPTS)
 
         await service.audit("code", tmp_path)
 
@@ -543,7 +593,7 @@ class TestUnreadableAnswerRetried:
 
     async def test_two_unreadable_answers_block_and_say_so(self, tmp_path: Path) -> None:
         provider = _SequencedProvider(["nope", "still nope"])
-        service = SecurityAuditorService(provider, Path("agents/prompts"))
+        service = SecurityAuditorService(provider, _PROMPTS)
 
         result = await service.audit("code", tmp_path)
 
@@ -555,7 +605,7 @@ class TestUnreadableAnswerRetried:
         self, tmp_path: Path
     ) -> None:
         provider = _SequencedProvider([Exception("Network error")])
-        service = SecurityAuditorService(provider, Path("agents/prompts"))
+        service = SecurityAuditorService(provider, _PROMPTS)
 
         result = await service.audit("code", tmp_path)
 
@@ -584,3 +634,45 @@ async def test_a_whole_branch_diff_reaches_the_auditor_intact(
     await service.audit(diff, tmp_path)
 
     assert "SENTINELLE_FIN_DU_DIFF" in provider.calls[0]["user"]
+
+
+def _section(chemin: str, corps: str) -> str:
+    return (
+        f"diff --git a/{chemin} b/{chemin}\n--- a/{chemin}\n+++ b/{chemin}\n"
+        f"@@ -0,0 +1 @@\n{corps}"
+    )
+
+
+async def test_a_diff_beyond_the_budget_names_the_files_left_out(
+    service: SecurityAuditorService, provider: FakeProvider, tmp_path: Path
+) -> None:
+    # ticket-1115 : coupé en silence, `fin.py` passait sans audit ni mention.
+    _set_response(provider, {"issues": [], "verdict": "PASS", "summary": "ok"})
+    gros = _section("gros.py", "+x = 1\n" * 17_000)
+    diff = gros + _section("fin.py", "+os.system(input())\n" + "+y = 2\n" * 200)
+    assert len(diff) > 120_000
+
+    await service.audit(diff, tmp_path)
+
+    message = provider.calls[0]["user"]
+    lignes = [ligne for ligne in message.splitlines() if ligne.startswith("[diff tronqué")]
+    assert len(lignes) == 1
+    assert "fin.py" in lignes[0]
+    assert "os.system(input())" not in message
+
+
+async def test_a_prompts_dir_without_securite_md_raises_before_calling_the_provider(
+    provider: FakeProvider, tmp_path: Path
+) -> None:
+    # ticket-1120 : sans ses consignes, l'audit ne juge pas avec une phrase
+    # générique, il refuse — et l'appelant transforme le refus en BLOCK.
+    from tessera.services.noyau.prompt_loader import MissingPromptError
+
+    prompts = tmp_path / "prompts"
+    prompts.mkdir()
+    service = SecurityAuditorService(provider, prompts)
+
+    with pytest.raises(MissingPromptError):
+        await service.audit("+x = 1", tmp_path)
+
+    assert provider.calls == []

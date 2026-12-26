@@ -498,3 +498,95 @@ def test_a_github_token_in_a_diff_line_is_a_violation(
     assert service.actif
     assert len(violations) == 1
     assert "ghp_FactIce" not in str(violations[0])
+
+
+# ---------------------------------------------------------------------------
+# Chemins de fichiers jugés — ticket-1117
+# ---------------------------------------------------------------------------
+
+
+def test_a_new_file_with_a_forbidden_path_and_neutral_content_is_a_violation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    svc = _service("societe inventee", monkeypatch)
+    violations = svc.verifier(
+        lignes_ajoutees=_diff_lines("docs/societe-inventee-notes.md", "bonjour"),
+        commits=[],
+    )
+    assert violations == [ViolationTerme(source="file:#1")]
+
+
+def test_a_pure_rename_to_a_forbidden_path_is_a_violation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    svc = _service("societe inventee", monkeypatch)
+    violations = svc.verifier(
+        lignes_ajoutees=["rename to docs/societe_inventee.md"],
+        commits=[],
+    )
+    assert len(violations) == 1
+
+
+def test_a_violation_source_never_copies_a_forbidden_path(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    svc = _service("societe inventee", monkeypatch)
+    violations = svc.verifier(
+        lignes_ajoutees=[
+            "+++ b/src/neutre.py",
+            "+x = 1",
+            "rename to src/societe-inventee/a.py",
+            "+++ b/src/societe-inventee/a.py",
+            "+societe inventee",
+        ],
+        commits=[],
+    )
+    assert [v.source for v in violations] == ["file:#2"]
+    assert all("inventee" not in v.source for v in violations)
+
+
+def test_lines_to_judge_keep_added_lines_and_rename_targets() -> None:
+    from tessera.services.gardes.termes_interdits import lignes_a_juger
+
+    diff = "rename from a.md\nrename to b.md\n+++ b/b.md\n+x\n-y\n context\n"
+    assert lignes_a_juger(diff) == ["rename to b.md", "+++ b/b.md", "+x"]
+
+
+def test_a_neutral_path_keeps_its_name_in_the_source(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    svc = _service("acme", monkeypatch)
+    violations = svc.verifier(
+        lignes_ajoutees=["rename to src/neutre.py", "+++ b/src/neutre.py", "+acme"],
+        commits=[],
+    )
+    assert [v.source for v in violations] == ["file:src/neutre.py"]
+
+
+async def test_a_pure_rename_in_the_branch_diff_blocks_the_push(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("FORBIDDEN_TERMS", "societe inventee")
+    git = _FakeGit(
+        diff=(
+            "similarity index 100%\n"
+            "rename from docs/notes.md\n"
+            "rename to docs/societe-inventee.md\n"
+        ),
+    )
+    svc = GitHubWorkflowService(
+        git_workspace=git,
+        github=_FakeGitHub(),
+        base_branch="develop",
+        politique=PolitiqueRun(confidentialite=None),
+        termes=TermesInterditsService(),
+    )
+
+    with pytest.raises(WorkflowError) as exc:
+        await svc.open_pull_request(
+            branch="b", ticket_id="t", ticket_title="T", ticket_body="", autonome=False
+        )
+
+    assert "inventee" not in str(exc.value)
+    assert "file:#1" in str(exc.value)
+    assert git.pushed == []

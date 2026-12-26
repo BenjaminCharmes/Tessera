@@ -34,7 +34,8 @@ class ViolationTerme:
     """Localisation d'un terme interdit.
 
     `source` identifie l'endroit où le terme a été trouvé — jamais le terme
-    lui-même. Formes attendues : ``"commit:<sha7>"``, ``"file:<chemin>"``.
+    lui-même. Formes attendues : ``"commit:<sha7>"``, ``"file:<chemin>"``, et
+    ``"file:#<rang>"`` quand le chemin porte lui-même le terme (ticket-1117).
     """
 
     source: str
@@ -69,6 +70,26 @@ def _normaliser(texte: str) -> str:
     # Mn = Mark, Nonspacing — combining diacritics added by NFKD
     sans_accents = "".join(c for c in nfkd if unicodedata.category(c) != "Mn")
     return re.sub(r"[-_.]", " ", sans_accents)
+
+
+def lignes_a_juger(diff: str) -> list[str]:
+    """Return the lines of a unified diff that ``verifier`` must judge.
+
+    Added lines and ``+++ b/`` headers, plus ``rename to`` lines.
+    """
+    # Un renommage pur n'a aucune ligne `+` : son `rename to` porte le chemin.
+    return [ln for ln in diff.splitlines() if ln.startswith(("+", "rename to "))]
+
+
+def _chemin_d_en_tete(ligne: str) -> str | None:
+    """Return the path named by a ``+++ b/<path>`` or ``rename to <path>`` line.
+
+    ``None`` for any other line, ``+++ /dev/null`` included.
+    """
+    for prefixe in ("+++ b/", "rename to "):
+        if ligne.startswith(prefixe):
+            return ligne[len(prefixe):].strip()
+    return None
 
 
 class TermesInterditsService:
@@ -126,41 +147,50 @@ class TermesInterditsService:
         """Rend les violations trouvées. Liste vide signifie « rien à signaler ».
 
         ``lignes_ajoutees`` doit contenir toutes les lignes commençant par
-        ``+`` dans le diff unifié, y compris les en-têtes ``+++ b/<chemin>``
-        (utilisés pour identifier le fichier en cause). Les lignes ``+++`` ne
-        sont pas inspectées pour les termes.
+        ``+`` dans le diff unifié, y compris les en-têtes ``+++ b/<chemin>``,
+        et les lignes ``rename to <chemin>`` d'un renommage. Le chemin de ces
+        en-têtes est jugé comme le contenu (ticket-1117).
 
         Une seule violation par fichier et par commit : l'objectif est de
         bloquer, pas d'inventorier.
         """
         if not self._patterns:
             return []
+        violations = self._verifier_diff(lignes_ajoutees)
+        violations += self._verifier_commits(commits)
+        return violations
 
+    def _verifier_diff(self, lignes: list[str]) -> list[ViolationTerme]:
+        """Judge file paths and added lines, one violation per file."""
         violations: list[ViolationTerme] = []
-
-        # --- Lignes ajoutées du diff ---
+        rangs: dict[str, int] = {}
         chemin_courant: str | None = None
         fichiers_signales: set[str | None] = set()
 
-        for ligne in lignes_ajoutees:
-            if ligne.startswith("+++"):
-                # En-tête de fichier : +++ b/<chemin> (ajouté) ou +++ /dev/null
-                chemin_courant = (
-                    ligne[6:].strip() if ligne.startswith("+++ b/") else None
-                )
+        for ligne in lignes:
+            chemin = _chemin_d_en_tete(ligne)
+            if chemin is not None or ligne.startswith("+++"):
+                chemin_courant = chemin or None
+                if chemin_courant is None or chemin_courant in fichiers_signales:
+                    continue
+                rang = rangs.setdefault(chemin_courant, len(rangs) + 1)
+                if self._contient_terme(chemin_courant):
+                    fichiers_signales.add(chemin_courant)
+                    # Le chemin porte le terme : la source ne doit pas le recopier.
+                    violations.append(ViolationTerme(source=f"file:#{rang}"))
                 continue
             # Ligne de contenu — ne pas inspecter si le fichier est déjà signalé
             if chemin_courant in fichiers_signales:
                 continue
-            contenu = ligne[1:] if ligne else ""
-            if self._contient_terme(contenu):
+            if self._contient_terme(ligne[1:] if ligne else ""):
                 fichiers_signales.add(chemin_courant)
-                source = (
-                    f"file:{chemin_courant}" if chemin_courant else "file:unknown"
-                )
+                source = f"file:{chemin_courant}" if chemin_courant else "file:unknown"
                 violations.append(ViolationTerme(source=source))
+        return violations
 
-        # --- Messages et auteurs des commits ---
+    def _verifier_commits(self, commits: list[CommitInfo]) -> list[ViolationTerme]:
+        """Judge commit messages and authors, one violation per commit."""
+        violations: list[ViolationTerme] = []
         commits_signales: set[str] = set()
         for commit in commits:
             if commit.sha7 in commits_signales:

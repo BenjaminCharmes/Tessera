@@ -11,6 +11,7 @@ s'écrit ici, avec son ADR ; un humain l'accepte en la déplaçant dans sa
 section. (ADR-055)
 
 - **Le banc du codeur rejoue dans une copie sans historique, hors `IDE_WORKTREES_DIR`, sans push, PR ni `RunLock`, et ne touche ni `backend/src`, ni `agents.json`, ni `agents/prompts/` avant sa conclusion.** Corpus, bras et règle sont figés avant le premier appel mesuré. (ADR-095)
+- **Un audit sécurité refait sans outils sur un diff coupé rend `BLOCK`**, quel que soit le verdict du modèle, en nommant le nombre de fichiers non lus. (ADR-100, ADR-039)
 
 ## Git et périmètre d'écriture
 
