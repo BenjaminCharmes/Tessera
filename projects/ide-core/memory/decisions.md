@@ -727,3 +727,15 @@ Une ADR qu'aucune règle de `contraintes.md` ni aucun `CLAUDE.md` ne cite part d
 **Raison** : le ticket 1115 borne le diff à 120 000 caractères ; un juge outillé lit les fichiers non montrés, le second appel non. Son `PASS` approuverait du code non lu : l'échec fermé d'ADR-039. Cas rare : douze bascules de fin octobre au 24/12.
 **Alternative rejetée** : relever le plafond ou retenter avec plus de tours — coût sans borne.
 **Détail** : `tickets/done/ticket-1132-a-diff-only-audit-of-a-cut-diff-blocks.md`.
+
+---
+
+## ADR-101 — Une file s'achève par un contrôle sur l'app servie, qui observe d'abord
+
+**Date** : 2026-12-26
+**Portée** : architect, codeur
+**Décision** : après la dernière livraison d'une file, un run `controle` (sous `RunLock`) sert l'app depuis `origin/develop` sur données inventées, lance les suites déclarées, puis le rôle `controleur` juge chaque ticket à l'écran. Verdict `OK`, `A_RELIRE`, `BLOQUANT` ou `NON_JUGE`, par schéma ; il écrit des fiches, jamais de correctif. En `mode: observe` (défaut) rien ne s'arrête ; en `bloque`, file suivante et release attendent une levée humaine motivée.
+**Raison** : le contrôle manuel du 21 au 26/12 a trouvé des défauts approuvés par reviewer et validateur ; ADR-062 joint sans juger.
+**Mesure** : 9 défauts réels, corpus figé d'avance ; `bloque` exige 7 retrouvés, aucun faux bloquant sur 6 files saines, médiane ≤ 8 $.
+**Alternative rejetée** : un contrôle par ticket — coût multiplié, et les défauts naissent entre tickets.
+**Détail** : `docs/superpowers/specs/2026-12-26-controle-apres-file-design.md`.

@@ -974,6 +974,8 @@ Le service `diff_borne.py` expose `borner_le_diff(diff, 120_000)`, appelé par l
 
 L'auditeur est prié de lire tous les fichiers nommés dans la ligne `[diff tronqué …]` avec ses outils (Read, Glob, Grep) avant un `PASS`.
 
+Depuis le ticket-1132, une garantie renforcée s'applique. Si le premier appel avec outils épuise son budget et retombe sur un appel sans outils, ce second appel juge sur le diff seul. S'il rend `PASS` mais que le diff dépasse le budget (fichiers coupés), le verdict bascule à `BLOCK` : un audit sans outil sur un diff incomplet n'a rien approuvé. Le motif indique le nombre de fichiers non lus.
+
 #### Budget et repli sur le diff seul
 
 Depuis le ticket-495, l'audit de sécurité dispose d'un budget propre, `LLM_MAX_TURNS_SECURITE` (défaut 30 tours), distinct du plafond global. Le prompt annonce ce budget au modèle : « Tu disposes d'au plus N lectures. Lis d'abord ce qui peut changer un BLOCK en PASS ; garde le dernier tour pour ton verdict. »

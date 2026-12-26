@@ -5422,3 +5422,20 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-25 00:16:01 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (201068 caractères)
 - 2026-12-25 00:16:01 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
 - 2026-12-25 00:16:01 UTC — documentation abandonnée pour ticket-1130 après 2 refus
+- 2026-12-25 00:17:23 UTC — [ide-core] ticket-1132 PR #1396 confiée au CIWatcher
+- 2026-12-25 00:23:57 UTC — [ide-core] ticket-1132 PR #1396 mergée (CI verte)
+- 2026-12-26 19:21:22 UTC — [ticket-1134] branche ticket-1134-design-an-after-queue-check-that-runs-by-itself
+- 2026-12-26 19:21:28 UTC — [ticket-1134] tour 1 — codeur démarré
+- 2026-12-26 19:24:30 UTC — [ticket-1134] tour 1 — architect terminé (182109ms)
+- 2026-12-26 19:26:07 UTC — [ticket-1134] testeur: en attente d'un créneau de test
+- 2026-12-26 19:36:46 UTC — [ticket-1134] testeur: OK (exit 0)
+- 2026-12-26 19:36:59 UTC — [ticket-1134] securite: PASS — Le diff ne contient que de la documentation : un spec de conception, une ADR, de (11547ms)
+- 2026-12-26 19:37:03 UTC — [ticket-1134] tour 1 — reviewer démarré
+- 2026-12-26 19:37:30 UTC — [ticket-1134] tour 1 — reviewer terminé (27312ms)
+- 2026-12-26 19:37:50 UTC — [ticket-1134] validateur: fichiers cités joints : docs/superpowers/specs/ (dossier, 14 fichiers), projects/ide-core/memory/decisions.md (tronqué), projects/ide-core/memory/contraintes.md (tronqué), projects/ide-core/tickets/todo/ (dossier, 6 fichiers), backend/ (dossier, 8 fichiers), frontend/ (dossier, 17 fichiers), agents/prompts/ (dossier, 17 fichiers)
+- 2026-12-26 19:37:50 UTC — [ticket-1134] validateur: APPROVED — La spécification ADR-101 répond complètement aux six questions (Quand, Sous quel (47202ms)
+- 2026-12-26 19:37:52 UTC — [ticket-1134] APPROVED après 1 tour(s)
+- 2026-12-26 19:42:33 UTC — [ticket-1134] documentation: 1 fichier(s) (245844ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-26 19:42:33 UTC — [ticket-1134] documentation: pas de diff retrouvable, non documenté
+- 2026-12-26 19:42:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (201068 caractères)
+- 2026-12-26 19:42:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)

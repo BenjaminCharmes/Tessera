@@ -1,14 +1,14 @@
 ---
-id: ticket-1134
-title: "Design an after-queue check that runs by itself at the end of a queue"
-type: design
-status: todo
-pr_number: null
-priority: high
 agent: architect
+created: 2026-12-26
 depends_on: []
 estimated_days: 2
-created: 2026-12-26
+id: ticket-1134
+pr_number: 1402
+priority: high
+status: done
+title: Design an after-queue check that runs by itself at the end of a queue
+type: design
 ---
 
 # ticket-1134 — Un contrôle après file qui tourne seul en fin de file
