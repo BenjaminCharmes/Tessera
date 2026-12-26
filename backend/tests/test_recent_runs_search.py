@@ -1,6 +1,6 @@
 """More recent runs, and a search over them — ticket-335."""
 import asyncio
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import aiosqlite
@@ -68,7 +68,7 @@ def test_endpoint_passes_limit_and_search_and_bounds_the_limit(
     asyncio.run(init_db(path))
     # La route lit la vraie date du jour : un run daté en dur sort de la
     # fenêtre de 90 jours avec le temps (le 26/12/2026 pour le 27/09).
-    hier = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat(timespec="seconds")
+    hier = (datetime.now(UTC) - timedelta(days=1)).isoformat(timespec="seconds")
     asyncio.run(_run(path, "r1", "alpha", "ticket-001", 1, started_at=hier))
     monkeypatch.setattr(settings, "ide_db_path", path)
 
