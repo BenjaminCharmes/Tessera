@@ -5435,3 +5435,7 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-26 19:37:50 UTC — [ticket-1134] validateur: fichiers cités joints : docs/superpowers/specs/ (dossier, 14 fichiers), projects/ide-core/memory/decisions.md (tronqué), projects/ide-core/memory/contraintes.md (tronqué), projects/ide-core/tickets/todo/ (dossier, 6 fichiers), backend/ (dossier, 8 fichiers), frontend/ (dossier, 17 fichiers), agents/prompts/ (dossier, 17 fichiers)
 - 2026-12-26 19:37:50 UTC — [ticket-1134] validateur: APPROVED — La spécification ADR-101 répond complètement aux six questions (Quand, Sous quel (47202ms)
 - 2026-12-26 19:37:52 UTC — [ticket-1134] APPROVED après 1 tour(s)
+- 2026-12-26 19:42:33 UTC — [ticket-1134] documentation: 1 fichier(s) (245844ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-26 19:42:33 UTC — [ticket-1134] documentation: pas de diff retrouvable, non documenté
+- 2026-12-26 19:42:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (201068 caractères)
+- 2026-12-26 19:42:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
