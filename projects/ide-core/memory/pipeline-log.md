@@ -5493,3 +5493,14 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 20:57:11 UTC — [ticket-1141] documentation: 2 fichier(s) (250890ms)
 - 2026-12-27 20:57:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (203333 caractères)
 - 2026-12-27 20:57:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (142270 caractères)
+- 2026-12-27 19:25:22 UTC — [ide-core] ticket-1137 PR #1407 confiée au CIWatcher
+- 2026-12-27 19:31:28 UTC — [ide-core] ticket-1137 PR #1407 mergée (CI verte)
+- 2026-12-27 19:32:23 UTC — [ticket-1138] branche ticket-1138-the-controller-judges-each-ticket-of-a-queue-on
+- 2026-12-27 19:32:27 UTC — [ticket-1138] tour 1 — codeur démarré
+- 2026-12-27 19:44:44 UTC — [ticket-1138] tour 1 — codeur terminé (736094ms)
+- 2026-12-27 19:54:02 UTC — [ticket-1138] testeur: dur�es : ruff 0 s, tsc 23 s, mypy 26 s, mypy-linux 26 s, eslint 36 s, vitest 138 s, pytest 493 s ; impact depuis base : 179 fichier(s) de test — fichiers en échec : src/longueur-des-fichiers.test.ts
+- 2026-12-27 19:54:02 UTC — [ticket-1138] tests rouges au tour 1
+- 2026-12-27 19:54:02 UTC — [ticket-1138] tour 2 — codeur démarré
+- 2026-12-27 19:55:43 UTC — [ticket-1138] tour 2 — codeur terminé (100390ms)
+- 2026-12-27 20:05:13 UTC — [ticket-1138] testeur: dur�es : ruff 0 s, mypy 9 s, mypy-linux 8 s, tsc 24 s, eslint 33 s, vitest 137 s, pytest 499 s ; impact depuis base : 179 fichier(s) de test
+- 2026-12-27 20:06:32 UTC — [ticket-1138] securite: BLOCK — Verdict BLOCK : le nouvel agent `controleur` (Bash + Write, sous le compte de l' (77780ms)
