@@ -27,7 +27,8 @@ def _chemins_ajoutes(sortie: str) -> list[str]:
         etat, chemin = entree[:2], entree[3:]
         if "R" in etat or "C" in etat:
             i += 1  # le chemin d'origine suit, il n'est pas ajouté
-        if etat == "??" or "A" in etat or "R" in etat or "C" in etat:
+        # `!!` : fichier ignoré, listé seulement quand `--ignored` est demandé.
+        if etat in ("??", "!!") or "A" in etat or "R" in etat or "C" in etat:
             ajoutes.append(chemin)
     return ajoutes
 
@@ -40,10 +41,16 @@ def _condenser(chemin: Path) -> str | None:
 
 
 async def ajouts_proteges(
-    projet: Path, racine: Path, script: Path | None
+    projet: Path, racine: Path, script: Path | None, *, ignores: bool = False
 ) -> dict[str, str | None]:
-    """Name → hash of each added file that is protected; empty outside a repository."""
-    res = await git(racine, "status", "--porcelain", "-z", "--untracked-files=all")
+    """Name → hash of each added file that is protected; empty outside a repository.
+
+    With `ignores`, files git ignores by a matching pattern count as added too.
+    """
+    # `matching` liste un dossier ignoré sans le déplier : un `node_modules`
+    # installé par les suites ne coûte qu'une ligne.
+    options = ("--ignored=matching",) if ignores else ()
+    res = await git(racine, "status", "--porcelain", "-z", "--untracked-files=all", *options)
     if res.code != 0:
         return {}
     trouves: dict[str, str | None] = {}

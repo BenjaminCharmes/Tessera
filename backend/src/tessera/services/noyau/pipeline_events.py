@@ -117,6 +117,9 @@ class EventType(str, Enum):
     #: Sans run : `run_id` reste vide, `project_id` dit le projet. Une transition,
     #: jamais jetable.
     SUPERVISEUR_ACTION = "superviseur_action"
+    #: Le contrôle après file a rendu son verdict (ticket-1138, ADR-101) :
+    #: `verdict`, `rapport` (chemin dans le projet), `statut`, `raison`.
+    CONTROLE_TERMINE = "controle_termine"
 
 
 class OrchestratorEvent(BaseModel):

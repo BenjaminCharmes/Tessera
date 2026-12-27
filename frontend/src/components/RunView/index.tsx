@@ -4,6 +4,7 @@ import PipelineSummary from "../AgentPanel/PipelineSummary";
 import { resumeDuCout } from "../../lib/budget";
 import FilDuRun from "../FilDuRun";
 import PastilleSante from "./PastilleSante";
+import PastilleControle from "./PastilleControle";
 import { enEtapeSilencieuse } from "../../lib/santeAgent";
 import type { UseRunActifResult } from "../../hooks/streamState";
 
@@ -19,9 +20,11 @@ interface RunViewProps {
   stream: UseRunActifResult;
   /** Le projet du run, pour que le numéro du ticket ouvre son détail (ticket-460). */
   projectId?: string | null;
+  /** Ouvre un fichier du projet : le rapport du contrôle après file (ticket-1138). */
+  onOpenFile?: (chemin: string) => void;
 }
 
-export default function RunView({ stream, projectId }: RunViewProps) {
+export default function RunView({ stream, projectId, onOpenFile }: RunViewProps) {
   const { entries, currentRound, lastResult, queue } = stream;
 
   return (
@@ -47,6 +50,7 @@ export default function RunView({ stream, projectId }: RunViewProps) {
           {stream.currentAgent && (
             <span className="text-blue-300">{stream.currentAgent.toUpperCase()}</span>
           )}
+          {stream.controle && <PastilleControle controle={stream.controle} onOpenFile={onOpenFile} />}
           {stream.status === "running" && !stream.runClosed && (
             <PastilleSante
               dernierEvenementA={stream.dernierEvenementA}

@@ -129,9 +129,15 @@ class Banc:
     executeur: Executeur | None = None
     demarreur: Demarreur | None = None
     sonde: Callable[[str], Awaitable[bool]] | None = None
+    #: Ce qui tourne pendant que l'app est servie, avec son URL : le `controleur`
+    #: (ticket-1138), qui reçoit aussi les suites. None : l'app répond, puis s'arrête.
+    pendant: Callable[[str, tuple[ResultatSuite, ...]], Awaitable[None]] | None = None
 
 
-async def _app_repond(config: ControleApresFile, banc: Banc, extra: dict[str, str], env: dict[str, str]) -> None:
+async def _app_repond(
+    config: ControleApresFile, banc: Banc, extra: dict[str, str], env: dict[str, str],
+    suites: tuple[ResultatSuite, ...] = (),
+) -> None:
     port = port_libre()
     demarreur = banc.demarreur or demarreur_isole(config.compte_agent, extra, env)
     app = await demarreur(commande_du_run(config.demarrage, port), banc.cwd)
@@ -141,6 +147,8 @@ async def _app_repond(config: ControleApresFile, banc: Banc, extra: dict[str, st
             await attendre_que_l_app_reponde(app, url, config.demarrage.delai_s)
         else:
             await attendre_que_l_app_reponde(app, url, config.demarrage.delai_s, banc.sonde)
+        if banc.pendant is not None:
+            await banc.pendant(url, suites)
     finally:
         await app.arreter()
 
@@ -159,7 +167,7 @@ async def _derouler(config: ControleApresFile, banc: Banc, delai_s: float) -> Is
     suites = tuple([await _suite(executeur, s.nom, s.commande, banc.cwd, env, delai_s) for s in config.suites])
     defauts = tuple(f"suite `{s.nom}` rouge (code {s.code})" for s in suites if not s.ok)
     try:
-        await _app_repond(config, banc, extra, env)
+        await _app_repond(config, banc, extra, env, suites)
     except DemarrageEchoue as exc:
         return IssueMecanique(non_juge=f"app non démarrée : {exc}", suites=suites, defauts=defauts)
     return IssueMecanique(suites=suites, defauts=defauts)

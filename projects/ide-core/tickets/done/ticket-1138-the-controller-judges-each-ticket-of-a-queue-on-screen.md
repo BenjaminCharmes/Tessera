@@ -1,11 +1,13 @@
 ---
-id: ticket-1138
-title: "The controller judges each ticket of a queue on screen and writes a report"
-type: feat
-status: todo
-priority: high
 agent: codeur
-depends_on: [ticket-1137]
+depends_on:
+- ticket-1137
+id: ticket-1138
+pr_number: 1411
+priority: high
+status: done
+title: The controller judges each ticket of a queue on screen and writes a report
+type: feat
 ---
 
 # ticket-1138 — Le `controleur` juge chaque ticket à l'écran et écrit son rapport

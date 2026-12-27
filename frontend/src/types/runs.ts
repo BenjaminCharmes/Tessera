@@ -43,6 +43,7 @@ export type EventType =
   | "visual_check"
   | "run_anomaly"
   | "superviseur_action"
+  | "controle_termine"
   | "error";
 
 /** État du quota d'abonnement, diffusé par l'événement `quota_updated`. */

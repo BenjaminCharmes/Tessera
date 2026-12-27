@@ -7,6 +7,7 @@
 import type { OrchestratorEvent, PipelineResult, QuotaState, TicketStatus } from "../types/api";
 import { removeEtapeEnCours } from "./streamEtapes";
 import type { StreamState } from "./streamState";
+import { lireControleTermine } from "../lib/controle";
 
 function appliquerFinDePipeline(s: StreamState, ev: OrchestratorEvent): Partial<StreamState> {
   const brut = ev.data["branch"];
@@ -65,6 +66,8 @@ export function appliquerRun(
       return appliquerLivraison(s, ev);
     case "ci_merge_done":
       return appliquerMergeCi(ev);
+    case "controle_termine":
+      return { controle: lireControleTermine(d) };
     case "run_closed":
       // Le run est terminé : livraison et documentation sont finies. Le bouton
       // « Fermer » n'apparaît qu'ici (ticket-267) ; l'étape se remet à null pour

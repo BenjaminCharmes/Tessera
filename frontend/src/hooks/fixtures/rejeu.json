@@ -1240,6 +1240,7 @@
    }
   ],
   "runClosed": true,
+  "controle": null,
   "livraisonPrNumber": 42,
   "ciMerge": {
    "merged": true,
@@ -1815,6 +1816,7 @@
    }
   ],
   "runClosed": false,
+  "controle": null,
   "livraisonPrNumber": null,
   "ciMerge": null,
   "answerAck": null,

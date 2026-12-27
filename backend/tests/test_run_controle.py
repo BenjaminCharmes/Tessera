@@ -7,10 +7,14 @@ from pathlib import Path
 import pytest
 
 from tessera.models.ticket import TicketStatus
+from tessera.services.agents.controleur import DemandeControle
 from tessera.services.livraison.livraison_resultat import Livraison
+from tessera.services.noyau.event_hub import EventHub
 from tessera.services.noyau.pipeline_events import PipelineResult
+from tessera.services.pipeline.juge_controle import Juge
 from tessera.services.pipeline.run_controle import TYPE_CONTROLE, apres_la_file, attendre_les_pr, lancer_controle, tickets_livres
 from tessera.services.pipeline.run_registry import RunAlreadyInProgress, RunRegistry
+from tessera.services.verdicts.verdict_controle import VerdictControle
 from tessera.services.verification.controle_apres_file import ControleApresFile
 from tessera.services.verification.controle_mecanique import Banc, IssueMecanique
 
@@ -126,3 +130,38 @@ async def test_waits_for_the_queue_to_release_the_project() -> None:
     assert not await attendre_les_pr(None, "p", ("t1",), attente_max_s=0.05, pause_s=0.01, registry=registre)
     registre.fermer(run.run_id)
     assert await attendre_les_pr(None, "p", ("t1",), attente_max_s=0, pause_s=0, registry=registre)
+
+
+def _juge_qui_ecrit(relatif: str, verdict: str = "OK") -> Juge:
+    async def juge(demande: DemandeControle, budget: float, duree_s: float) -> VerdictControle:
+        cible = demande.cwd / relatif
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        cible.write_text("fiche", encoding="utf-8")
+        return VerdictControle(verdict=verdict)
+
+    return juge
+
+
+async def _mecanique_qui_juge(config: ControleApresFile, banc: Banc) -> IssueMecanique:
+    assert banc.pendant is not None
+    await banc.pendant("http://127.0.0.1:1", ())
+    return IssueMecanique()
+
+
+@pytest.mark.parametrize("relatif, statut, verdict", [
+    ("tickets/todo/ticket-9-fix.md", "termine", "OK"),
+    ("backend/app.py", "blocked", "NON_JUGE"),
+])
+async def test_the_controller_writes_only_its_perimeter_and_the_end_is_published(
+    projet: Path, relatif: str, statut: str, verdict: str,
+) -> None:
+    hub = EventHub()
+    abonnement = hub.subscribe()
+    await lancer_controle(
+        "p", projet, "f1", registry=RunRegistry(), mecanique=_mecanique_qui_juge,
+        tickets=["ticket-1"], juge=_juge_qui_ecrit(relatif), hub=hub,
+    )
+    fin = await abonnement.recevoir()
+    assert fin.data["statut"] == statut and fin.data["verdict"] == verdict
+    assert (projet / fin.data["rapport"]).is_file()
+    assert (projet / relatif).exists() == (statut == "termine")
