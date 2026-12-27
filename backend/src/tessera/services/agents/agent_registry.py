@@ -67,6 +67,7 @@ class AgentRegistryService:
             "architect",
             "chat",
             "codeur",
+            "controleur",
             "doc-fonctionnelle",
             "doc-technique",
             "lecons",
@@ -87,6 +88,7 @@ class AgentRegistryService:
         {
             "architect",
             "codeur",
+            "controleur",
             "plan",
             "reviewer",
             "securite",
