@@ -199,6 +199,12 @@ function Invoke-AgentDoctor {
     try { $sortieOutils = & $pyVenv -m tessera.agent_doctor_cli 2>&1; $codeOutils = $LASTEXITCODE } finally { Pop-Location }
     $sortieOutils | ForEach-Object { Write-Host "  $_" }
     Test-Etape 'node, uv, python et le cache npm sous le compte agent' ($codeOutils -eq 0) '.\scripts\tessera.ps1 agent setup'
+    # Playwright pilote un navigateur sous le compte, sur sa station (ticket-1136) :
+    # Edge, sinon le Chromium pose dans la chaine d'outils ; jamais la session de l'utilisateur.
+    Push-Location (Join-Path $Root 'backend')
+    try { $sortieNav = & $pyVenv -m tessera.agent_doctor_navigateur 2>&1; $codeNav = $LASTEXITCODE } finally { Pop-Location }
+    $sortieNav | ForEach-Object { Write-Host "  $_" }
+    Test-Etape 'navigateur pilote par Playwright sous le compte agent' ($codeNav -eq 0) '.\scripts\tessera.ps1 agent setup'
     $profil = $env:USERPROFILE
     $droitsProfil = @(Get-Acl -LiteralPath $profil -ErrorAction SilentlyContinue | ForEach-Object { $_.Access } | Where-Object { "$($_.IdentityReference)" -like "*\$compte" })
     Test-Etape "aucun droit de $compte sur le profil de l'utilisateur" ($droitsProfil.Count -eq 0) "icacls '$profil' /remove $compte"
