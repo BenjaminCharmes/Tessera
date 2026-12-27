@@ -5531,3 +5531,21 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 21:59:09 UTC — [ticket-1138] documentation: 0 fichier(s) (433842ms) — après tour de correction — doc-technique : refusé — refusé : doc-technique : README.md : règle « preuve » — la ligne « Reproduis deux fois, depuis un état propre, tout défaut avant de le déclarer » de l'extrait « Reprodui — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : règle « preuve » — la ligne « Tu regardes **à l'écran** ce que les suites ne voient pas : chaque ticket de la fi
 - 2026-12-27 21:59:09 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (203333 caractères)
 - 2026-12-27 21:59:09 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (142270 caractères)
+- 2026-12-27 21:20:19 UTC — [ide-core] ticket-1141 PR #1410 mergée (CI verte)
+- 2026-12-27 22:09:46 UTC — [ide-core] ticket-1138 PR #1411 confiée au CIWatcher
+- 2026-12-27 22:14:06 UTC — [ticket-1138] livraison: arrêt — PR #1411 non mergée : CI failing : la PR #1411 reste ouverte.
+- 2026-12-27 22:20:36 UTC — [ticket-1139] branche ticket-1139-a-blocking-check-stops-the-next-queue-and-the-re
+- 2026-12-27 22:20:41 UTC — [ticket-1139] tour 1 — codeur démarré
+- 2026-12-27 22:31:26 UTC — [ticket-1139] tour 1 — codeur terminé (644391ms)
+- 2026-12-27 22:38:16 UTC — [ticket-1139] testeur: 2 failed, 2285 passed, 3 skipped, 128 warnings in 339.13s (0:05:39) — fichiers en échec : tests/test_aucune_trace_professionnelle.py, tests/test_contrat_des_routes.py
+- 2026-12-27 22:38:17 UTC — [ticket-1139] tests rouges au tour 1
+- 2026-12-27 22:38:17 UTC — [ticket-1139] tour 2 — codeur démarré
+- 2026-12-27 22:39:32 UTC — [ticket-1139] tour 2 — codeur terminé (73936ms)
+- 2026-12-27 22:55:35 UTC — [ticket-1139] testeur: dur�es : ruff 0 s, mypy 8 s, mypy-linux 8 s, tsc 25 s, eslint 41 s, vitest 153 s, pytest 895 s ; impact depuis base : suite compl�te
+- 2026-12-27 22:56:02 UTC — [ticket-1139] securite: PASS — PASS : aucune faille CRITICAL ou HIGH introduite. Les identifiants `project_id`  (25702ms)
+- 2026-12-27 22:56:03 UTC — [ticket-1139] tour 2 — reviewer démarré
+- 2026-12-27 22:56:47 UTC — [ticket-1139] tour 2 — reviewer terminé (43531ms)
+- 2026-12-27 22:57:05 UTC — [ticket-1139] validateur: fichiers cités joints : controle_apres_file.py, memory/pipeline-log.md (tronqué)
+- 2026-12-27 22:57:05 UTC — [ticket-1139] validateur: APPROVED — Ticket-1139 is fully implemented and tested. All 6 criteria are satisfied: `mode (61186ms)
+- 2026-12-27 22:57:05 UTC — [ticket-1139] APPROVED après 2 tour(s)
+- 2026-12-27 22:59:07 UTC — [ticket-1139] leçons: refusée — preuve absente du retour du run
