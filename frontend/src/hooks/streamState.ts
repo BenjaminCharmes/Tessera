@@ -13,6 +13,7 @@ import type {
   QuotaState,
   RunActif,
 } from "../types/api";
+import type { ControleTermine } from "../lib/controle";
 import { boundEvents } from "./boundEvents";
 import { appliquerAgent, appliquerToken } from "./streamAgents";
 import { appliquerAnomalie } from "./streamAnomalies";
@@ -94,6 +95,7 @@ export interface StreamState {
    * approuvé mais la livraison tourne encore (ticket-267).
    */
   runClosed: boolean;
+  controle: ControleTermine | null;
   /**
    * Numéro de PR ouverte lors de la livraison (phase 1), disponible dès
    * `livraison_done`. Null si aucune PR n'a été ouverte (ticket-308).
@@ -168,6 +170,7 @@ export const INITIAL: StreamState = {
   outils: 0,
   entries: [],
   runClosed: false,
+  controle: null,
   livraisonPrNumber: null,
   ciMerge: null,
   answerAck: null,

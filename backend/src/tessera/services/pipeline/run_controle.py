@@ -7,8 +7,9 @@ Il contrôle un SHA, pas une branche : `origin/develop` résolu à l'ouverture,
 dans un worktree détaché sous `IDE_WORKTREES_DIR/<projet>/controle-<file>`. Rien
 n'y est lié — ni `.env`, ni base : `populate` n'y passe pas.
 
-Aucun modèle n'est appelé ici : seule la moitié mécanique tourne (ticket-1138
-ajoutera le `controleur`). Rien n'arrête ni file ni release.
+Pendant que l'app est servie, le `controleur` juge chaque ticket livré
+(ticket-1138, `juge_controle.py`) ; le rapport s'écrit sous `memory/controles/`
+et `controle_termine` part sur la WS. Rien n'arrête ni file ni release.
 """
 import asyncio
 import shutil
@@ -20,8 +21,12 @@ from typing import Protocol
 
 from tessera.config import settings
 from tessera.services.git_workspace import GitCommandError
+from tessera.services.noyau.event_hub import EVENT_HUB, EventHub
 from tessera.services.noyau.pipeline_events import PipelineResult
+from tessera.services.pipeline.juge_controle import Juge, Seance, juge_du_projet, pendant_du_juge, verdict_final
+from tessera.services.pipeline.rapport_controle import STATUT_BLOQUE, STATUT_TERMINE, ecrire_rapport, perimetre_du_diff, publier_fin, recopier
 from tessera.services.pipeline.run_registry import RUN_REGISTRY, RunRegistry
+from tessera.services.verdicts.verdict_controle import VerdictControle, non_juge
 from tessera.services.verification.controle_apres_file import ControleApresFile, lire_controle_apres_file
 from tessera.services.verification.controle_mecanique import Banc, IssueMecanique, executer_le_mecanique
 from tessera.services.worktrees.dossier_agent import dossier_des_worktrees
@@ -94,9 +99,23 @@ async def _dossier_dans_l_arbre(project_path: Path, racine: Path) -> Path:
     return racine / project_path.resolve().relative_to(toplevel.resolve())
 
 
+async def _cloturer(
+    project_path: Path, ouv: Ouverture, cwd: Path, file_id: str, verdict: VerdictControle,
+) -> tuple[VerdictControle, str, str]:
+    """Check the write perimeter (ADR-084), keep the controller's files, write the report."""
+    perimetre = await perimetre_du_diff(ouv.racine, cwd)
+    statut = STATUT_BLOQUE if perimetre.refuses else STATUT_TERMINE
+    if perimetre.refuses:
+        verdict = non_juge(f"écriture hors périmètre : {', '.join(perimetre.refuses)}", verdict.suites)
+    else:
+        recopier(perimetre.admis, cwd, project_path)
+    return verdict, ecrire_rapport(project_path, file_id, ouv.sha, verdict, statut), statut
+
+
 async def lancer_controle(
     project_id: str, project_path: Path, file_id: str, *,
     registry: RunRegistry = RUN_REGISTRY, mecanique: Mecanique = executer_le_mecanique,
+    tickets: Sequence[str] = (), juge: Juge | None = None, hub: EventHub = EVENT_HUB,
 ) -> IssueMecanique | None:
     """Run the check under the project lock ; None when nothing is declared.
 
@@ -105,13 +124,25 @@ async def lancer_controle(
     config = lire_controle_apres_file(project_path)
     if config is None:
         return None
-    async with registry.acquire(project_id, id_du_controle(file_id), mode=TYPE_CONTROLE):
+    async with registry.acquire(project_id, id_du_controle(file_id), mode=TYPE_CONTROLE) as run:
         async with worktree_de_controle(project_path, project_id, file_id, config.compte_agent) as ouv:
             cwd = await _dossier_dans_l_arbre(project_path, ouv.racine)
-            issue = await mecanique(config, Banc(cwd=cwd, scratch=ouv.scratch))
+            def sur_cout(cout: float) -> None:
+                # Le coût estimé se lit pendant le run, sur la carte du registre.
+                registry.mettre_a_jour(run.run_id, cout_usd=cout)
+
+            juge = juge or juge_du_projet(project_path, cwd, config.compte_agent, sur_cout)
+            seance = Seance()
+            pendant = pendant_du_juge(juge, config, tickets, cwd, ouv.scratch, seance)
+            issue = await mecanique(config, Banc(cwd=cwd, scratch=ouv.scratch, pendant=pendant))
+            verdict, rapport, statut = await _cloturer(project_path, ouv, cwd, file_id, verdict_final(issue, seance))
+        await publier_fin(
+            hub, run_id=run.run_id, project_id=project_id, controle_id=id_du_controle(file_id),
+            verdict=verdict, rapport=rapport, statut=statut,
+        )
     _logger.info("controle_apres_file", extra={
-        "projet": project_id, "sha": ouv.sha, "verdict": issue.verdict,
-        "raison": issue.non_juge, "defauts": list(issue.defauts),
+        "projet": project_id, "sha": ouv.sha, "verdict": verdict.verdict, "statut": statut,
+        "raison": verdict.raison, "defauts": list(issue.defauts),
     })
     return issue
 
@@ -160,7 +191,7 @@ async def apres_la_file(
         if not await attendre_les_pr(surveillance, project_id, livres, registry=registry):
             _logger.warning("controle_apres_file_pr_en_attente", extra={"projet": project_id})
             return None
-        return await lancer_controle(project_id, chemin, file_id, registry=registry)
+        return await lancer_controle(project_id, chemin, file_id, registry=registry, tickets=livres)
     except Exception as exc:  # noqa: BLE001 — la file est finie, rien à interrompre
         _logger.warning("controle_apres_file_echoue", extra={"projet": project_id, "erreur": str(exc)})
         return None
