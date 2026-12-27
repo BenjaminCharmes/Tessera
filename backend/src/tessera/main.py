@@ -33,6 +33,7 @@ from tessera.routers import (
     usage,
 )
 from tessera.routers import captures as captures_router
+from tessera.routers import controles as controles_router
 from tessera.routers import provisioning as provisioning_router
 from tessera.routers import reglages as reglages_router
 from tessera.routers import rituels as rituels_router
@@ -231,6 +232,7 @@ app.include_router(fs.router, prefix="/api/v1")
 app.include_router(usage.router, prefix="/api/v1")
 app.include_router(runs.router, prefix="/api/v1")
 app.include_router(reglages_router.router, prefix="/api/v1")
+app.include_router(controles_router.router, prefix="/api/v1")
 app.include_router(rituels_router.router, prefix="/api/v1")
 app.include_router(signalements.router, prefix="/api/v1")
 app.include_router(salle_tessera.router, prefix="/api/v1")

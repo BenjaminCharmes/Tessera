@@ -14,6 +14,7 @@ from pathlib import Path
 from tessera.services.noyau.event_hub import EventHub
 from tessera.services.noyau.pipeline_events import EventType, OrchestratorEvent
 from tessera.services.verdicts.verdict_controle import VerdictControle
+from tessera.services.verification.etat_controle import DefautEtat, EtatControle, ecrire_etat, maintenant
 from tessera.services.worktrees.temporary_worktree import run_git
 
 #: Les seuls chemins, relatifs au projet, où le `controleur` écrit.
@@ -47,6 +48,11 @@ def _chemins_changes(sortie: str) -> list[str]:
     return chemins
 
 
+def _etat_force(relatif: str) -> bool:
+    """A state file the gates read (ticket-1139): Tessera writes it, never the controller."""
+    return relatif.startswith(f"{DOSSIER_RAPPORTS}/") and relatif.lower().endswith((".json", ".jsonl"))
+
+
 def classer(chemins: list[str], prefixe_projet: str) -> Perimetre:
     """Split repo-relative paths into those the controller may write and the rest."""
     admis: list[str] = []
@@ -54,7 +60,7 @@ def classer(chemins: list[str], prefixe_projet: str) -> Perimetre:
     for chemin in chemins:
         relatif = chemin[len(prefixe_projet):] if chemin.startswith(prefixe_projet) else None
         sur = relatif is not None and ".." not in Path(relatif).parts
-        if sur and relatif is not None and relatif.startswith(CHEMINS_ADMIS):
+        if sur and relatif is not None and relatif.startswith(CHEMINS_ADMIS) and not _etat_force(relatif):
             admis.append(relatif)
         else:
             refuses.append(chemin)
@@ -108,6 +114,11 @@ def ecrire_rapport(project_path: Path, file_id: str, sha: str, verdict: VerdictC
         texte.append(f"- Cause : {verdict.raison}")
     texte += ["", "## Détail", "", *(_lignes(verdict) or ["- (rien)"]), ""]
     chemin.write_text("\n".join(texte), encoding="utf-8")
+    # Les portes lisent cet état, jamais le texte ci-dessus (ticket-1139).
+    ecrire_etat(project_path, EtatControle(
+        id=f"{file_id}-{sha[:7]}", sha=sha, verdict=verdict.verdict, date=maintenant(), rapport=relatif,
+        defauts=tuple(DefautEtat(id=d.id, gravite=d.gravite) for d in verdict.defauts),
+    ))
     return relatif
 
 

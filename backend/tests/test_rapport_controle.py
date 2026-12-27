@@ -74,3 +74,25 @@ async def test_without_declared_role_nothing_is_judged(tmp_path: Path) -> None:
     await pendant_du_juge(None, config, ["ticket-1"], tmp_path, tmp_path, seance)("http://127.0.0.1:1", ())
     assert seance.verdict is not None and seance.verdict.verdict == "NON_JUGE"
     assert "controleur" in seance.verdict.raison
+
+
+def test_the_report_comes_with_the_state_the_gates_read(tmp_path: Path) -> None:
+    from tessera.services.verdicts.verdict_controle import DefautControle
+    from tessera.services.verification.etat_controle import dernier_etat
+
+    defaut = DefautControle(
+        id="d1", ticket_origine=None, gravite="bloquant", ecran="/", largeur_px=None, reproduit=True, preuve="p",
+    )
+    rapport = ecrire_rapport(tmp_path, "f1", "abcdef123456", VerdictControle(verdict="BLOQUANT", defauts=(defaut,)), "termine")
+    etat = dernier_etat(tmp_path)
+    assert etat is not None
+    assert (etat.id, etat.sha, etat.verdict, etat.rapport) == ("f1-abcdef1", "abcdef123456", "BLOQUANT", rapport)
+    assert [(d.id, d.gravite) for d in etat.defauts] == [("d1", "bloquant")] and etat.levee is None
+
+
+def test_the_controller_cannot_forge_a_gate_state() -> None:
+    perimetre = classer([
+        "memory/controles/f1-abcdef1.json", "memory/controles/faux-positifs.JSONL", "memory/controles/f1.md",
+    ], "")
+    assert perimetre.admis == ("memory/controles/f1.md",)
+    assert len(perimetre.refuses) == 2

@@ -99,4 +99,5 @@ export const HORS_PERIMETRE: string[] = [
   "GET /api/v1/reglages", // `Reglage` est typé à la main dans `apiReglages.ts` (ticket-810)
   "PUT /api/v1/reglages/{nom}",
   "DELETE /api/v1/reglages/{nom}",
+  "POST /api/v1/controles/{controle_id}/lever", // aucun appel du front encore : la levée n'a pas d'écran (ticket-1139)
 ];

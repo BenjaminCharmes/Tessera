@@ -139,6 +139,22 @@ def _is_settings_write(scope: Scope) -> bool:
     return path == _REGLAGES_PREFIX or path.startswith(_REGLAGES_PREFIX + "/")
 
 
+#: Préfixe des contrôles après file : une levée y exige un `Origin` déclaré (ticket-1139).
+_CONTROLES_PREFIX = "/api/v1/controles/"
+
+
+def _is_check_override(scope: Scope) -> bool:
+    """Any write under the after-queue checks: the human override (ADR-101, ADR-075)."""
+    if scope["type"] != "http" or str(scope["method"]) in ("GET", "HEAD", "OPTIONS"):
+        return False
+    return str(scope["path"]).lower().startswith(_CONTROLES_PREFIX)
+
+
+def _requires_declared_origin(scope: Scope) -> bool:
+    """Writes a script must not issue: only the interface, with its `Origin`."""
+    return _is_settings_write(scope) or _is_check_override(scope)
+
+
 def _is_trusted_origin_and_host(scope: Scope) -> bool:
     """False for a `Host` outside the allowed names or a foreign `Origin`.
 
@@ -153,8 +169,8 @@ def _is_trusted_origin_and_host(scope: Scope) -> bool:
     if _host_without_port(_header(scope, b"host")) not in _allowed_host_names():
         return False
     origin = _header(scope, b"origin")
-    if _is_settings_write(scope):
-        # Un navigateur en envoie toujours un sur un PUT, curl non : ici l'absence
+    if _requires_declared_origin(scope):
+        # Un navigateur en envoie toujours un sur un PUT ou un POST, curl non : ici l'absence
         # refuse, et seule une origine déclarée passe, pas tout port loopback.
         return bool(origin) and _is_declared_origin(origin)
     if not origin:

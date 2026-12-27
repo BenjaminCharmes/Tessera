@@ -17,7 +17,7 @@ from tessera.services.noyau.event_hub import EVENT_HUB
 from tessera.services.pipeline.assemblage_run import build_orchestrator
 from tessera.services.pipeline.controle_base import refus_avant_ouverture, refuser_absents_de_la_base
 from tessera.services.pipeline.controle_checkout import realigner_avant_construction, refus_checkout_etranger
-from tessera.services.pipeline.controle_dependances import dependance_non_terminee
+from tessera.services.pipeline.controle_dependances import dependance_non_terminee, refus_de_la_file
 from tessera.services.pipeline.controles_depart import refus_des_manques
 from tessera.services.pipeline.file_vivante import FileFermee, FileVivante, lecteur_sur_la_base, trier_ajouts
 from tessera.services.pipeline.orchestrator import Orchestrator
@@ -185,10 +185,10 @@ async def run_pipeline(request: RunRequest) -> RunStarted:
     manques = refus_des_manques(project_path, settings.github_token, request.project_id, request.force)
     if refus := manques or refus_checkout_etranger(project_path):
         raise HTTPException(status_code=422, detail=refus)
-    # Un ticket seul attend ses dépendances, `force` passe (ticket-958).
-    attente = request.mode == "single" and initial_ticket_id and await dependance_non_terminee(
+    # Un ticket seul attend ses dépendances (`force` passe, 958) ; une file, un contrôle BLOQUANT (1139).
+    attente = await dependance_non_terminee(
         project_path, request.project_id, ticket_svc, initial_ticket_id, request.force
-    )
+    ) if request.mode == "single" and initial_ticket_id else refus_de_la_file(project_path, request.mode)
     if attente:
         raise HTTPException(status_code=409, detail=attente)
     # Une file dont un ticket manque s'arrêterait au milieu : refus sans verrou (ticket-849).

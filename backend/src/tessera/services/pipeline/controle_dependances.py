@@ -4,6 +4,10 @@ La file refuse un ticket dont une dépendance n'est ni dans la file ni `done`
 (`file_vivante`). Le mode `single` n'avait aucun contrôle : un ticket partait
 sur une base qui n'avait pas encore le travail dont il dépend. Même lecture que
 la file : l'arbre du projet, puis `origin/<base>` en repli.
+
+Une file, elle, attend qu'aucun contrôle après file `BLOQUANT` ne la retienne
+(`mode: bloque`, ticket-1139) ; `force` ne passe pas cette porte : seule une
+levée humaine la rouvre.
 """
 from pathlib import Path
 
@@ -12,6 +16,7 @@ from tessera.services.gardes.politique_run import PolitiqueRun
 from tessera.services.git_workspace import GitWorkspaceService
 from tessera.services.pipeline.file_vivante import _lire, lecteur_sur_la_base
 from tessera.services.projets.ticket_service import TicketService
+from tessera.services.verification.porte_controle import porte_de_la_file
 from tessera.utils.logger import get_logger
 
 _logger = get_logger(__name__)
@@ -46,3 +51,11 @@ async def dependance_non_terminee(
                 return None
             return message
     return None
+
+
+def refus_de_la_file(project_path: Path, mode: str) -> str | None:
+    """The refusal of a queue or autonomous run a blocking check holds back, None when free."""
+    if mode not in ("queue", "autonomous"):
+        return None
+    porte = porte_de_la_file(project_path)
+    return None if porte is None else f"{porte.motif} — rapport : {porte.rapport}"

@@ -9,7 +9,8 @@ n'y est lié — ni `.env`, ni base : `populate` n'y passe pas.
 
 Pendant que l'app est servie, le `controleur` juge chaque ticket livré
 (ticket-1138, `juge_controle.py`) ; le rapport s'écrit sous `memory/controles/`
-et `controle_termine` part sur la WS. Rien n'arrête ni file ni release.
+et `controle_termine` part sur la WS. En `mode: observe`, rien n'arrête ni file
+ni release ; en `bloque`, `porte_controle.py` lit le dernier état (ticket-1139).
 """
 import asyncio
 import shutil

@@ -70,9 +70,14 @@ def test_without_declaration_or_manifest_is_none(tmp_path: Path) -> None:
     assert lire_controle_apres_file(tmp_path) is None
 
 
-@pytest.mark.parametrize("mode", ["bloque", "joindre", None, True])
-def test_only_observe_mode_is_accepted(tmp_path: Path, mode: object) -> None:
+@pytest.mark.parametrize("mode", ["joindre", "BLOQUE", None, True])
+def test_unknown_modes_are_refused(tmp_path: Path, mode: object) -> None:
     assert lire_controle_apres_file(_projet(tmp_path, _avec(mode=mode))) is None
+
+
+def test_blocking_mode_is_accepted_since_its_gates_exist(tmp_path: Path) -> None:
+    config = lire_controle_apres_file(_projet(tmp_path, _avec(mode="bloque")))
+    assert config is not None and config.mode == "bloque"
 
 
 @pytest.mark.parametrize("champs", [

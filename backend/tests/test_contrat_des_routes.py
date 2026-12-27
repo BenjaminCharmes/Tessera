@@ -66,6 +66,7 @@ COUPLES: list[tuple[str, str]] = [
     ("POST", "/api/v1/agents/create-project"),
     ("POST", "/api/v1/agents/registry"),
     ("POST", "/api/v1/agents/run"),
+    ("POST", "/api/v1/controles/{controle_id}/lever"),
     ("POST", "/api/v1/orchestrator/run"),
     ("POST", "/api/v1/orchestrator/runs/{run_id}/append"),
     ("POST", "/api/v1/orchestrator/runs/{run_id}/remove"),
