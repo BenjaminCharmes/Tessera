@@ -5490,3 +5490,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 20:52:07 UTC — [ticket-1141] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff ajoute `restaurer_chemi (36952ms)
 - 2026-12-27 20:52:08 UTC — [ticket-1141] APPROVED après 2 tour(s)
 - 2026-12-27 20:52:31 UTC — [ticket-1141] leçons: une leçon proposée
+- 2026-12-27 20:57:11 UTC — [ticket-1141] documentation: 2 fichier(s) (250890ms)
+- 2026-12-27 20:57:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (203333 caractères)
+- 2026-12-27 20:57:11 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (142270 caractères)
