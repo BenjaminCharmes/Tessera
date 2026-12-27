@@ -14,6 +14,8 @@ $PyVenv  = Join-Path $Racine 'backend\.venv\Scripts\python.exe'
 $Partage = 'C:\ProgramData\Tessera'
 $Remise  = Join-Path $Partage 'remise-mot-de-passe.txt'
 $Outils  = Join-Path $Partage 'toolchain'
+# Meme version que @playwright/test du frontend (frontend/package.json).
+$VersionPlaywright = '1.65.1'
 
 $id = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
 if ($id.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -109,6 +111,23 @@ function Copy-Toolchain {
     Write-Host "-> Python dans $Outils\python"
 }
 
+# Playwright et son Chromium dans la chaine d'outils (ticket-1136) : ecrits par
+# l'utilisateur, lus et executes par le compte via l'heritage (OI)(CI)RX du dossier.
+# Edge reste le premier essai d'agent doctor ; le Chromium est le second.
+function Install-Playwright {
+    $pw = Join-Path $Outils 'playwright'
+    New-Item -ItemType Directory -Force -Path $pw | Out-Null
+    $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = '1'
+    & "$Outils\node\npm.cmd" install --prefix $pw --no-audit --no-fund "playwright@$VersionPlaywright"
+    if ($LASTEXITCODE -ne 0) { throw "npm install playwright a echoue ($LASTEXITCODE)" }
+    Remove-Item Env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD
+    $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $Outils 'ms-playwright'
+    & "$Outils\node\node.exe" "$pw\node_modules\playwright\cli.js" install chromium
+    if ($LASTEXITCODE -ne 0) { throw "playwright install chromium a echoue ($LASTEXITCODE)" }
+    Remove-Item Env:PLAYWRIGHT_BROWSERS_PATH
+    Write-Host "-> Playwright $VersionPlaywright et Chromium dans $Outils"
+}
+
 function Set-AgentToken {
     Write-Host 'Lance `claude setup-token` sous ton compte, puis copie le jeton sk-ant-oat... affiche.'
     Write-Host '(copier une autre commande avant ecraserait le jeton)'
@@ -128,5 +147,6 @@ Set-AgentPassword
 Copy-AgentCli
 Remove-ProfileRights
 Copy-Toolchain
+Install-Playwright
 Set-AgentToken
 Write-Host '-> Installation terminee. Verifie : .\scripts\tessera.ps1 agent doctor'

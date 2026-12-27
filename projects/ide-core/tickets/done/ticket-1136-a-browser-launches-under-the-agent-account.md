@@ -1,12 +1,13 @@
 ---
-id: ticket-1136
-title: "A browser driven by Playwright launches under the agent account"
-type: chore
-status: todo
-priority: high
 agent: codeur
 depends_on: []
+id: ticket-1136
+pr_number: 1405
 preuve_reelle: true
+priority: high
+status: done
+title: A browser driven by Playwright launches under the agent account
+type: chore
 ---
 
 # ticket-1136 — Un navigateur piloté se lance sous le compte agent
@@ -38,6 +39,10 @@ du compte : `C:\ProgramData\Tessera\toolchain\` seulement (ADR-086). Aucun repli
 `agent doctor` ne laisse ni processus du compte, ni tâche planifiée, ni fichier hors de
 son profil jetable (ADR-087, ADR-091). Si aucune des deux voies ne tient, le constater
 et écrire le résultat dans le ticket : le contrôle ne tournera pas (spec § 2).
+
+## Résultat de la preuve réelle (27/12)
+
+Premier essai : les deux navigateurs refusés (`NAVIGATEUR_COMPTE_REFUSE`), la ligne de commande `node -e <script>` faisait 1101 caractères et un lancement sous le compte en refuse plus de 1024. Le script est désormais écrit dans la chaîne d'outils (`playwright/tessera-capture.js`) et lancé par `node <fichier>`. Second essai : `navigateur : ok (chromium de Playwright ; msedge NAVIGATEUR_LANCEMENT_REFUSE)`, capture de 6 075 octets montrant la page de test, aucun processus du compte restant. Edge ne se lance pas sous le compte : le contrôle passera par le Chromium.
 
 ## Ce que ça ne fait pas
 
