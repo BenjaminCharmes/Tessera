@@ -5505,3 +5505,26 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 20:05:13 UTC — [ticket-1138] testeur: dur�es : ruff 0 s, mypy 9 s, mypy-linux 8 s, tsc 24 s, eslint 33 s, vitest 137 s, pytest 499 s ; impact depuis base : 179 fichier(s) de test
 - 2026-12-27 20:06:32 UTC — [ticket-1138] securite: BLOCK — Verdict BLOCK : le nouvel agent `controleur` (Bash + Write, sous le compte de l' (77780ms)
 - 2026-12-27 20:07:03 UTC — [ide-core] file interrompue : ticket-1138 non approuvé
+- 2026-12-27 21:15:18 UTC — [ide-core] ticket-1141 PR #1410 confiée au CIWatcher
+- 2026-12-27 21:18:45 UTC — [ticket-1138] branche ticket-1138-the-controller-judges-each-ticket-of-a-queue-on
+- 2026-12-27 21:18:46 UTC — [ticket-1138] fiche relue après l'avance de la base (763f2b0daa91552f121c4c903e3e982640ffb37c → 00582d25a91f1e723925c8fde82ca48a2debdde9)
+- 2026-12-27 21:18:50 UTC — [ticket-1138] branche reprise (3 commit(s)) — refus précédent : securite, codeur en premier
+- 2026-12-27 21:18:50 UTC — [ticket-1138] tour 1 — codeur démarré
+- 2026-12-27 21:24:54 UTC — [ticket-1138] tour 1 — codeur terminé (363015ms)
+- 2026-12-27 21:36:19 UTC — [ticket-1138] testeur: dur�es : ruff 1 s, mypy 31 s, tsc 40 s, mypy-linux 30 s, eslint 55 s, vitest 204 s, pytest 614 s ; impact depuis base : 180 fichier(s) de test
+- 2026-12-27 21:36:48 UTC — [ticket-1138] securite: PASS — Verdict PASS : aucune faille CRITICAL ni HIGH introduite. L'appel du controleur  (27984ms)
+- 2026-12-27 21:36:49 UTC — [ticket-1138] tour 1 — reviewer démarré
+- 2026-12-27 21:37:30 UTC — [ticket-1138] tour 1 — reviewer terminé (40967ms)
+- 2026-12-27 21:37:48 UTC — [ticket-1138] validateur: fichiers cités joints : agents/prompts/controleur.md, tickets/todo/ (dossier, 4 fichiers), services/pipeline/pipeline_empreinte.py, .git/ (dossier, 10 fichiers) ; absents : memory/controles/
+- 2026-12-27 21:37:48 UTC — [ticket-1138] validateur: APPROVED — Le ticket-1138 livre le rôle `controleur` complet, gardé par l'empreinte des fic (58452ms)
+- 2026-12-27 21:37:48 UTC — [ticket-1138] CHANGES_REQUESTED tour 1: Reviewer : 1. Le budget ne borne pas l'appel quand l'examen est coupé par le délai. `_appel` rend `None` sur `TimeoutError` sans rien ajouter à `depense_usd` : le coût de l'appel annulé est perdu. Ens
+- 2026-12-27 21:37:48 UTC — [ticket-1138] tour 2 — codeur démarré
+- 2026-12-27 21:39:50 UTC — [ticket-1138] tour 2 — codeur terminé (120484ms)
+- 2026-12-27 21:49:20 UTC — [ticket-1138] testeur: dur�es : ruff 0 s, mypy 23 s, tsc 25 s, mypy-linux 21 s, eslint 36 s, vitest 136 s, pytest 500 s ; impact depuis base : 180 fichier(s) de test
+- 2026-12-27 21:49:46 UTC — [ticket-1138] securite: PASS — Le diff ajoute un agent `controleur` qui échoue fermé. Son périmètre d'écriture  (24733ms)
+- 2026-12-27 21:49:47 UTC — [ticket-1138] tour 2 — reviewer démarré
+- 2026-12-27 21:50:03 UTC — [ticket-1138] tour 2 — reviewer terminé (16125ms)
+- 2026-12-27 21:51:06 UTC — [ticket-1138] validateur: fichiers cités joints : agents/prompts/controleur.md, tickets/todo/ (dossier, 4 fichiers), services/pipeline/pipeline_empreinte.py, .git/ (dossier, 10 fichiers) ; absents : memory/controles/
+- 2026-12-27 21:51:06 UTC — [ticket-1138] validateur: APPROVED — Le ticket-1138 livre le rôle `controleur` complet et verrouillé : system prompt, (79436ms)
+- 2026-12-27 21:51:07 UTC — [ticket-1138] APPROVED après 2 tour(s)
+- 2026-12-27 21:51:27 UTC — [ticket-1138] leçons: une leçon proposée
