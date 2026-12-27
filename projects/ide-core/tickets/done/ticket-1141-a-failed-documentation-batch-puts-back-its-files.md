@@ -1,14 +1,14 @@
 ---
-id: ticket-1141
-title: "A documentation batch that fails puts back the files it had already written"
-type: fix
-status: todo
-pr_number: null
-priority: high
 agent: codeur
+created: 2026-12-27
 depends_on: []
 estimated_days: 1
-created: 2026-12-27
+id: ticket-1141
+pr_number: 1410
+priority: high
+status: done
+title: A documentation batch that fails puts back the files it had already written
+type: fix
 ---
 
 # ticket-1141 — Un lot de documentation en échec remet les fichiers qu'il avait écrits

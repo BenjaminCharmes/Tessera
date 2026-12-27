@@ -5,6 +5,7 @@ from pathlib import Path
 from tessera.services.git_workspace.chemins import _BOOKKEEPING_COMMIT_MESSAGE, _ORCHESTRATOR_ARTIFACT_PATHS
 from tessera.services.git_workspace.erreurs import GitCommandError
 from tessera.services.git_workspace.etat import GitState
+from tessera.services.git_workspace.remise import chemins_modifies_depuis_racine
 from tessera.utils.logger import get_logger
 
 _logger = get_logger("tessera.services.git_workspace")
@@ -132,6 +133,30 @@ class GitCommits(GitState):
         if retenus:
             await self._refuser_les_liens()
             await self._run("add", "-A", "--", *retenus)
+
+    async def fichiers_suivis_modifies(self) -> list[str]:
+        """Tracked files modified outside Tessera's bookkeeping, root-relative.
+
+        Same narrowing as `dirty_files`, but every path stays relative to the
+        repository root, as `restaurer_chemins` expects (ticket-1141).
+        """
+        sortie = await self._run("status", "--porcelain", "-z", "--untracked-files=no")
+        prefixe = (await self._run("rev-parse", "--show-prefix")).strip()
+        return chemins_modifies_depuis_racine(sortie, prefixe)
+
+    async def restaurer_chemins(self, chemins: list[str]) -> None:
+        """Put exactly `chemins` (repository-root-relative) back to their HEAD state.
+
+        Index and working tree both, and nothing else: a failed documentation
+        batch hands back what it wrote (ticket-1141). `:(top,literal)` names
+        each path from the root, whatever the project's folder under
+        `git_root: ancestor`. An empty list runs no command.
+        """
+        if chemins:
+            await self._run(
+                "restore", "--source=HEAD", "--staged", "--worktree", "--",
+                *(f":(top,literal){c}" for c in chemins),
+            )
 
     async def _list_tracked_ticket_basenames(self) -> frozenset[str]:
         """Return the basenames of tracked files under ``tickets/`` at call time.

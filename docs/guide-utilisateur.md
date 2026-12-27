@@ -1397,6 +1397,11 @@ Tu peux lancer le ticket suivant sans nettoyer après toi. Le travail du run pr�
 
 Cela s'applique **même si le run n'a pas ouvert de PR** — que le run soit refusé à l'audit, interrompu, ou n'ait pas généré de changements. Le journal du pipeline est toujours commité sur la branche de base, et tu te retrouves sur cette branche, pas sur celle du ticket. La branche du ticket, elle, garde son dernier commit ; si tu dois relancer le ticket, tu auras à faire un `git checkout ticket-…` pour y revenir.
 
+
+### Si la documentation en lot échoue
+
+La documentation est mise à jour par lot de fin de file, après chaque ticket approuvé. Elle peut échouer — durée maximale dépassée, service indisponible, etc. Quand elle échoue, l'IDE remet à leur état de `HEAD` les fichiers du lot qu'il avait modifiés. L'arbre revient propre et la livraison continue. Les fichiers que tu avais modifiés avant le lot restent inchangés. Le journal du pipeline affiche le nombre de fichiers remis quand la documentation échoue.
+
 ### Si une PR ne peut pas se fusionner
 
 Une PR approuvée peut rester en attente de calcul de sa fusionnabilité chez

@@ -1303,6 +1303,14 @@ La fonction accepte une base explicite (commit ou branche) pour le diff. Ticket-
 
 La documentation réécrit la clé `description` d'`agents.json` pour enregistrer la description du produit. Deux protections garantissent l'arbre propre (ADR-018) : (1) une modification préexistante de l'interface pendant le run ne doit pas partir avec le commit de doc ; (2) `commit_all()` exclut normalement ce fichier de politique du run (ticket-296), donc la description stagée nommément pour la reprendre. Le mécanisme lit l'état de `agents.json` avant le lot et décide après coup si la description s'ajoute au commit ou se refuse.
 
+### Restauration des fichiers en cas d'échec du lot (ticket-1141)
+
+Si le lot de documentation lève une exception — dépassement de durée maximale, indisponibilité du fournisseur ou autre erreur — il peut avoir modifié des fichiers avant l'exception. Avant la livraison qui suivrait, `git rebase` refuserait l'arbre sale avec `« You have unstaged changes »`.
+
+L'orchestrateur relève d'abord tous les fichiers suivis déjà modifiés avant le lot, puis relance le lot. Si le lot échoue, `restaurer_chemins` remet à leur état de `HEAD` uniquement les fichiers que le lot a modifiés. Les fichiers déjà modifiés avant le lot ne sont jamais remis : ils peuvent porter une modification de l'utilisateur.
+
+L'événement `documentation_failed` porte le nombre de fichiers remis (`fichiers_remis`), servant à diagnostiquer le blocage. Si la restauration elle-même échoue, l'erreur est journalisée (`documentation_remise_echouee`) sans lever : l'arbre reste sale et la livraison s'arrête sans qu'un commit soit perdu.
+
 ## Livraison (ADR-029, ADR-030, ADR-051)
 
 Après approbation du pipeline, la livraison s'enchaîne automatiquement — rebase 

@@ -5,14 +5,21 @@ autonome — jamais après un run simple — et restait sur le disque sans commi
 le run suivant refusait l'arbre sale. Et pour le projet bootstrap, elle
 cherchait `README.md` sous `projects/ide-core/`.
 """
+import subprocess
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
+import pytest
+
 from tessera.models.agent import AgentResult, AgentRole
 from tessera.models.ticket import TicketStatus
 from tessera.services.documentation.documentation import DocumentationService, ResultatDocumentation
-from tessera.services.noyau.pipeline_events import EventType, OrchestratorEvent
+from tessera.services.git_workspace import GitWorkspaceService
+from tessera.services.git_workspace.remise import chemins_modifies_depuis_racine
+from tessera.services.noyau.pipeline_events import EventType, OrchestratorEvent, PipelineResult
+from tessera.services.pipeline.pipeline_documentation import documenter_le_run
 from tests.matiere_factice import matiere_factice
 from tests.test_orchestrator import _FakeGit, _make_agent_result, _make_orchestrator, _make_ticket, _make_ticket_service_for, _noop
 from tests.test_providers_base import FakeProvider
@@ -331,3 +338,184 @@ async def test_en_git_root_ancestor_les_editions_visent_la_racine_du_depot(tmp_p
     assert resultat.fichiers_modifies
     assert "Nouveau texte." in (depot / "README.md").read_text(encoding="utf-8")
     assert not (projet / "README.md").exists()
+
+
+# ------------------------------------------------------------------
+# Un lot en échec remet ce qu'il avait écrit — ticket-1141.
+# Le 27/12, un lot coupé par `duree_max` a laissé deux fichiers de doc
+# modifiés : la livraison n'a pas pu se rebaser. Ici, un vrai dépôt.
+# ------------------------------------------------------------------
+
+_ORIGINAUX = {"README.md": "# projet\n", "docs/a.md": "# A\n", "docs/b.md": "# B\n"}
+
+
+def _sh(cwd: Path, *args: str) -> str:
+    proc = subprocess.run(
+        ["git", *args], cwd=cwd, capture_output=True, encoding="utf-8", check=True
+    )
+    return proc.stdout.strip()
+
+
+@pytest.fixture
+def depot(tmp_path: Path) -> Path:
+    racine = tmp_path / "projet"
+    (racine / "docs").mkdir(parents=True)
+    _sh(racine, "init", "-q")
+    _sh(racine, "config", "user.email", "test@tessera.local")
+    _sh(racine, "config", "user.name", "Tessera test")
+    _sh(racine, "config", "core.autocrlf", "false")
+    for chemin, contenu in _ORIGINAUX.items():
+        (racine / chemin).write_text(contenu, encoding="utf-8")
+    _sh(racine, "add", "-A")
+    _sh(racine, "commit", "-q", "-m", "init")
+    return racine
+
+
+def _lot_qui_leve(
+    depot: Path, chemins: list[str], stager: bool = False
+) -> Callable[[], Awaitable[ResultatDocumentation]]:
+    """A documenter that edits tracked files, then dies like `duree_max`."""
+
+    async def documenter() -> ResultatDocumentation:
+        for chemin in chemins:
+            (depot / chemin).write_text("édition à moitié faite\n", encoding="utf-8")
+        if stager:
+            _sh(depot, "add", *chemins)
+        raise TimeoutError("durée maximale dépassée (900 s)")
+
+    return documenter
+
+
+async def _lancer(
+    tmp_path: Path, depot: Path, documenter: Callable[[], Awaitable[ResultatDocumentation]]
+) -> tuple[GitWorkspaceService, list[OrchestratorEvent]]:
+    git = GitWorkspaceService(depot)
+    await git.create_branch("ticket-1141", "essai")
+    orc = _make_orchestrator(tmp_path, git_workspace=git, project_path=depot)
+    orc._documenter = documenter
+    orc._log = lambda _ligne: None  # type: ignore[method-assign]
+    evenements: list[OrchestratorEvent] = []
+
+    async def capter(ev: OrchestratorEvent) -> None:
+        evenements.append(ev)
+
+    resultat = PipelineResult(
+        ticket_id="ticket-1141", final_status=TicketStatus.in_review, rounds=1,
+        approved=True, branch="ticket-1141-essai",
+    )
+    await documenter_le_run(orc, resultat, capter)
+    return git, evenements
+
+
+async def test_a_failed_lot_puts_back_the_tracked_files_it_modified(
+    tmp_path: Path, depot: Path
+) -> None:
+    git, _ = await _lancer(tmp_path, depot, _lot_qui_leve(depot, ["docs/a.md"]))
+    assert await git.is_clean() is True
+    assert (depot / "docs/a.md").read_text(encoding="utf-8") == _ORIGINAUX["docs/a.md"]
+
+
+async def test_a_file_modified_before_the_failed_lot_keeps_its_change(
+    tmp_path: Path, depot: Path
+) -> None:
+    (depot / "README.md").write_text("# projet\n\nmodifié par l'utilisateur\n", encoding="utf-8")
+    await _lancer(tmp_path, depot, _lot_qui_leve(depot, ["docs/a.md"]))
+    assert (depot / "README.md").read_text(encoding="utf-8").endswith("modifié par l'utilisateur\n")
+    assert (depot / "docs/a.md").read_text(encoding="utf-8") == _ORIGINAUX["docs/a.md"]
+    assert _sh(depot, "status", "--porcelain", "--untracked-files=no") == "M README.md"
+
+
+async def test_documentation_failed_carries_the_number_of_files_put_back(
+    tmp_path: Path, depot: Path
+) -> None:
+    _, evenements = await _lancer(
+        tmp_path, depot, _lot_qui_leve(depot, ["docs/a.md", "docs/b.md"], stager=True)
+    )
+    [echec] = [e for e in evenements if e.type is EventType.DOCUMENTATION_FAILED]
+    assert echec.data["fichiers_remis"] == 2
+    assert "durée maximale" in echec.data["error"]
+    assert _sh(depot, "status", "--porcelain", "--untracked-files=no") == ""
+
+
+async def test_a_successful_lot_is_committed_and_nothing_is_put_back(
+    tmp_path: Path, depot: Path
+) -> None:
+    async def documenter() -> ResultatDocumentation:
+        (depot / "docs/a.md").write_text("# A\n\nDocumenté.\n", encoding="utf-8")
+        return ResultatDocumentation(["docs/a.md"], [], ["ticket-1141"])
+
+    git, evenements = await _lancer(tmp_path, depot, documenter)
+    assert await git.is_clean() is True
+    assert "Documenté." in _sh(depot, "show", "HEAD:docs/a.md")
+    assert _sh(depot, "log", "-1", "--format=%s").startswith(
+        "docs: update documentation for ticket-1141"
+    )
+    assert not [e for e in evenements if e.type is EventType.DOCUMENTATION_FAILED]
+
+
+async def test_under_git_root_ancestor_the_failed_lot_puts_back_root_files(tmp_path: Path) -> None:
+    # Le lot écrit à la racine du dépôt ; `git` tourne depuis `projects/p/`.
+    # Un fichier de même nom dans le projet, modifié avant le lot, ne bouge pas.
+    racine = tmp_path / "depot"
+    projet = racine / "projects" / "p"
+    (projet / "docs").mkdir(parents=True)
+    (racine / "docs").mkdir()
+    _sh(racine, "init", "-q")
+    _sh(racine, "config", "user.email", "test@tessera.local")
+    _sh(racine, "config", "user.name", "Tessera test")
+    _sh(racine, "config", "core.autocrlf", "false")
+    (projet / "agents.json").write_text('{"git_root": "ancestor"}\n', encoding="utf-8")
+    for dossier in (racine, projet):
+        (dossier / "docs" / "architecture.md").write_text("# Archi\n", encoding="utf-8")
+    (racine / "README.md").write_text("# Tessera\n", encoding="utf-8")
+    _sh(racine, "add", "-A")
+    _sh(racine, "commit", "-q", "-m", "init")
+    (projet / "docs" / "architecture.md").write_text("# Archi\n\nà moi\n", encoding="utf-8")
+
+    async def documenter() -> ResultatDocumentation:
+        for chemin in ("README.md", "docs/architecture.md"):
+            (racine / chemin).write_text("à moitié\n", encoding="utf-8")
+        raise TimeoutError("durée maximale dépassée (900 s)")
+
+    orc = _make_orchestrator(tmp_path, git_workspace=GitWorkspaceService(projet), project_path=projet)
+    orc._documenter = documenter
+    orc._log = lambda _ligne: None  # type: ignore[method-assign]
+    evenements: list[OrchestratorEvent] = []
+
+    async def capter(ev: OrchestratorEvent) -> None:
+        evenements.append(ev)
+
+    resultat = PipelineResult(
+        ticket_id="ticket-1141", final_status=TicketStatus.in_review, rounds=1, approved=True,
+    )
+    await documenter_le_run(orc, resultat, capter)
+
+    [echec] = [e for e in evenements if e.type is EventType.DOCUMENTATION_FAILED]
+    assert echec.data["fichiers_remis"] == 2
+    assert (racine / "README.md").read_text(encoding="utf-8") == "# Tessera\n"
+    assert (racine / "docs" / "architecture.md").read_text(encoding="utf-8") == "# Archi\n"
+    assert _sh(racine, "status", "--porcelain", "--untracked-files=no") == (
+        "M projects/p/docs/architecture.md"
+    )
+
+
+def test_root_relative_paths_are_read_from_porcelain_z() -> None:
+    sortie = "\0".join(
+        [" M docs/a b.md", "R  docs/neuf.md", "docs/ancien.md",
+         " M projects/p/memory/pipeline-log.md", "M  projects/p/src/x.py", ""]
+    )
+    assert chemins_modifies_depuis_racine(sortie, "projects/p/") == [
+        "docs/a b.md", "docs/neuf.md", "projects/p/src/x.py",
+    ]
+
+
+async def test_restaurer_chemins_only_touches_the_given_paths(depot: Path) -> None:
+    git = GitWorkspaceService(depot)
+    for chemin in ("docs/a.md", "docs/b.md", "README.md"):
+        (depot / chemin).write_text("changé\n", encoding="utf-8")
+    _sh(depot, "add", "docs/b.md")
+    await git.restaurer_chemins(["docs/a.md", "docs/b.md"])
+    assert (depot / "docs/a.md").read_text(encoding="utf-8") == _ORIGINAUX["docs/a.md"]
+    assert (depot / "docs/b.md").read_text(encoding="utf-8") == _ORIGINAUX["docs/b.md"]
+    assert (depot / "README.md").read_text(encoding="utf-8") == "changé\n"
+    assert _sh(depot, "status", "--porcelain", "--untracked-files=no") == "M README.md"

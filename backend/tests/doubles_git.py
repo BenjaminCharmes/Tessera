@@ -68,6 +68,9 @@ class GitWorkspaceDouble:
     async def est_modifie(self, chemin: str) -> bool:
         return False
 
+    async def fichiers_suivis_modifies(self) -> list[str]:
+        return []
+
     async def initialiser_base_ref(
         self, base_branch: str | None = None, *, exiger_distant: bool = False
     ) -> str | None:
@@ -90,6 +93,9 @@ class GitWorkspaceDouble:
         resolveur: Callable[[tuple[str, ...]], Awaitable[None]] | None = None,
     ) -> tuple[str, ...]:
         return ()
+
+    async def restaurer_chemins(self, chemins: list[str]) -> None:
+        return None
 
     async def restaurer_ticket_depuis_base(self, ticket_id: str) -> bool:
         return False

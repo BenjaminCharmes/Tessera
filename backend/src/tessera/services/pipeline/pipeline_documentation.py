@@ -77,10 +77,12 @@ async def documenter_le_run(
     )
     t0 = time.monotonic()
     avant = await _manifeste_deja_modifie(orch)
+    deja_sales = await _fichiers_deja_modifies(orch)
     try:
         doc = await orch._documenter()
     except Exception as exc:  # noqa: BLE001 — voir la docstring
-        await _echec(orch, resultat, exc, on_event)
+        remis = await _remettre_les_fichiers_du_lot(orch, deja_sales)
+        await _echec(orch, resultat, exc, on_event, remis)
         return
     lot = _Lot.lire(doc)
     description = _proteger_le_manifeste(orch, lot, avant)
@@ -131,19 +133,62 @@ def _proteger_le_manifeste(
     return False
 
 
+async def _fichiers_deja_modifies(orch: "Orchestrator") -> set[str] | None:
+    """Tracked files already modified before the lot, or None if unreadable.
+
+    Ils ne sont jamais remis : ils peuvent porter une modification de
+    l'utilisateur faite pendant la file (ticket-1141). Un état illisible ne
+    permet pas de les distinguer : rien ne sera remis.
+    """
+    if orch._git_workspace is None:
+        return None
+    try:
+        return set(await orch._git_workspace.fichiers_suivis_modifies())
+    except Exception as exc:  # noqa: BLE001 — état inconnu : on ne remettra rien
+        _logger.warning("documentation_etat_illisible", extra={"erreur": str(exc)})
+        return None
+
+
+async def _remettre_les_fichiers_du_lot(
+    orch: "Orchestrator", deja_sales: set[str] | None
+) -> int:
+    """Put back the tracked files the failed lot modified; return their count.
+
+    Un échec de la remise est journalisé sans lever : la livraison refusera
+    alors l'arbre sale, ce qui reste un échec fermé (ticket-1141).
+    """
+    git = orch._git_workspace
+    if git is None or deja_sales is None:
+        return 0
+    # Chemins depuis la racine du dépôt : sous `git_root: ancestor`, le lot
+    # écrit hors du dossier du projet.
+    try:
+        chemins = [f for f in await git.fichiers_suivis_modifies() if f not in deja_sales]
+        await git.restaurer_chemins(chemins)
+    except Exception as exc:  # noqa: BLE001 — voir la docstring
+        _logger.warning("documentation_remise_echouee", extra={"erreur": str(exc)})
+        orch._log(f"documentation_remise_echouee — {str(exc)[:80]}")
+        return 0
+    return len(chemins)
+
+
 async def _echec(
     orch: "Orchestrator",
     resultat: PipelineResult,
     exc: Exception,
     on_event: EventCallback,
+    remis: int,
 ) -> None:
-    _logger.warning("documentation_echouee", extra={"erreur": str(exc)})
-    orch._log(f"[{resultat.ticket_id}] documentation: échec — {str(exc)[:80]}")
+    _logger.warning("documentation_echouee", extra={"erreur": str(exc), "fichiers_remis": remis})
+    orch._log(
+        f"[{resultat.ticket_id}] documentation: échec — {str(exc)[:80]}"
+        f" — {remis} fichier(s) remis"
+    )
     await on_event(
         OrchestratorEvent(
             type=EventType.DOCUMENTATION_FAILED,
             ticket_id=resultat.ticket_id,
-            data={"error": str(exc)},
+            data={"error": str(exc), "fichiers_remis": remis},
         )
     )
 
