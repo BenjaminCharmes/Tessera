@@ -1677,6 +1677,28 @@ sur `origin/<base>` et alloue les numéros libres suivants. Elle réécrit les f
 pour les agents qui créent des tickets — architecte et codeur l'utilisent avant d'écrire
 une fiche pour garantir que le numéro n'est pris ni sur l'arbre, ni sur `origin/<base>`, ni sur d'autres branches `origin/ticket-*` en cours.
 
+## Contrôle après file (ADR-101, ticket-1137)
+
+Une fois la file livrée — PR mergées ou bloquées par le CIWatcher — un run de type `controle` optionnel valide le code sur une base de test. Il est déclaré par un humain dans `agents.json` sous `pipeline.controle_apres_file` : un agent ne peut pas modifier cette clé.
+
+### Lancement et verrou
+
+Dès que la phase 1 de la dernière livraison est achevée, `programmer_apres_la_file()` enchaîne le contrôle en tâche de fond sans bloquer la file. Le contrôle prend le verrou du projet (`RunLock`) — aucune autre file ne peut démarrer pendant ce temps. Une file lancée durant le contrôle reçoit un 409 nommant `controle-<file>`.
+
+### Worktree détaché depuis `origin/develop`
+
+Le contrôle tourne dans un worktree détaché depuis `origin/develop`, résolu au moment du lancement après `fetch` pour connaître le SHA exact. Le dossier est `<IDE_WORKTREES_DIR>/<projet>/controle-<file>`, créé neuf et supprimé après achèvement. Rien n'y est lié — `.env`, base, secrets — : l'isolation protège l'environnement du développeur.
+
+### Pipeline mécanique sans LLM
+
+Le contrôle n'exécute que la mécanique : aucun modèle n'intervient. `controle_mecanique.py` chaîne trois étapes :
+
+1. **Données inventées** : le script `donnees.creation` remplit un dossier neuf. L'environnement est bâti de zéro (ADR-085) — noms système seulement, puis variables déclarées, résolues en chemins locaux ou `127.0.0.1`.
+2. **Suites de tests** : chacune s'exécute ; code `0` = ok, autre = défaut. Sous le compte agent si déclaré (ADR-086).
+3. **App** : lancée sur un port libre de `127.0.0.1`, elle doit répondre HTTP dans le délai. Les écrans et largeurs déclarés sont capturés pour l'audit du ticket-1138.
+
+Défaut collecté : suite rouge, app qui ne démarre pas, durée épuisée. Aucun repli (ADR-037) — le verdict est `NON_JUGE` ou le défaut sans deuxième chance.
+
 ## Supervision des runs (ADR-080)
 
 Entre deux runs — quand un run approuvé s'achève ou qu'une coupure infrastructure

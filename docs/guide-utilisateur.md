@@ -84,6 +84,18 @@ Une fois lancé :
 
 Pour arrêter : `Ctrl+C`.
 
+### Vérifier l'installation
+
+Une fois lancé (`make dev`), vérifie que tout est en place :
+
+```bash
+.\scripts\tessera.ps1 agent doctor
+```
+
+L'outil affiche chaque vérification : compte agent, jetons, Playwright, navigateurs, outils requis. Si une vérification échoue, l'outil nomme le remède.
+
+Le navigateur reçoit deux essais : Edge d'abord, puis Chromium de Playwright. Les deux refusent ? Le journal affiche `NAVIGATEUR_LANCEMENT_REFUSE`. Relanc `agent setup` pour remettre à zéro.
+
 ### Version desktop
 
 ```bash
@@ -616,6 +628,61 @@ Pour chaque rituel en retard :
 ### Rafraîchissement
 
 La vue se met à jour toutes les 5 minutes et chaque fois que tu l'ouvres.
+
+## Contrôle après file
+
+Après chaque file, tu peux lancer une vérification automatique du code livré. C'est optionnel et se déclare dans `agents.json`.
+
+### À quoi ça sert
+
+Le contrôle crée des données fraîches, lance l'app sur le SHA livré, exécute les suites déclarées et capture l'écran. Tout est mécanique — aucun appel LLM, aucun jugement.
+
+### Déclarer le contrôle
+
+Ajoute `pipeline.controle_apres_file` dans `agents.json` :
+
+```json
+{
+  "pipeline": {
+    "controle_apres_file": {
+      "mode": "observe",
+      "demarrage": {
+        "commande": "npm run dev -- --port {port}",
+        "delai_s": 90
+      },
+      "donnees": {
+        "creation": "python scripts/donnees.py {dossier_donnees}",
+        "env": {"DATABASE_URL": "sqlite:///{dossier_donnees}/test.db"}
+      },
+      "suites": [{"nom": "backend", "commande": "pytest"}],
+      "ecrans": ["/"],
+      "budget_usd": 8
+    }
+  }
+}
+```
+
+### Champs obligatoires
+
+- `mode` : « observe » (seul mode accepté)
+- `demarrage` : comment lancer l'app (doit contenir `{port}`)
+  - `commande` : le serveur
+  - `delai_s` : secondes d'attente
+- `donnees` : comment créer les données
+  - `creation` : commande lancée (doit contenir `{dossier_donnees}`)
+  - `env` : variables d'environnement
+
+### Champs optionnels
+
+- `suites` : tests après démarrage de l'app
+- `ecrans` : routes à capturer (défaut `/`)
+- `largeurs` : largeurs d'écran (défaut `[390, 1920]`)
+- `budget_usd` : plafond en dollars (max 15, défaut 8)
+- `duree_max_min` : durée max en minutes (max 60, défaut 45)
+
+### Ce qu'il n'y a pas
+
+Nul bouton : le contrôle s'active au bout d'une file. Aucun agent n'écrit cette configuration — c'est à toi. Mode « observe » seulement (« bloque » attendra plus tard). L'IDE n'invente pas les données : fournis le script.
 
 ## 3. Écrire des tickets
 
