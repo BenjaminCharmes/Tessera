@@ -3,6 +3,7 @@ agent: codeur
 depends_on:
 - ticket-1138
 id: ticket-1139
+pr_number: 1413
 priority: medium
 status: done
 title: A blocking check stops the next queue and the release until a human lifts it
