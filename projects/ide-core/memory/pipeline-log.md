@@ -5467,3 +5467,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 19:14:00 UTC — [ticket-1137] validateur: APPROVED — Le ticket-1137 satisfait l'ensemble des critères d'acceptation. La lecture de la (76672ms)
 - 2026-12-27 19:14:01 UTC — [ticket-1137] APPROVED après 2 tour(s)
 - 2026-12-27 19:14:34 UTC — [ticket-1137] leçons: rien à retenir
+- 2026-12-27 19:20:57 UTC — [ticket-1137] documentation: 2 fichier(s) (348342ms)
+- 2026-12-27 19:20:57 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (201464 caractères)
+- 2026-12-27 19:20:57 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
