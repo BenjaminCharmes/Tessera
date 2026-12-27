@@ -5549,3 +5549,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 22:57:05 UTC — [ticket-1139] validateur: APPROVED — Ticket-1139 is fully implemented and tested. All 6 criteria are satisfied: `mode (61186ms)
 - 2026-12-27 22:57:05 UTC — [ticket-1139] APPROVED après 2 tour(s)
 - 2026-12-27 22:59:07 UTC — [ticket-1139] leçons: refusée — preuve absente du retour du run
+- 2026-12-27 23:04:38 UTC — [ticket-1139] documentation: 1 fichier(s) (302609ms) — après tour de correction — refusé : doc-technique : docs/api.md : règle « jeton vérifiable » — nombre « 20 caractères » n'est ni dans le texte remplacé, ni dans les tickets, le diff ou les fichier
+- 2026-12-27 23:04:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (204335 caractères)
+- 2026-12-27 23:04:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (142771 caractères)
