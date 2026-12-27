@@ -1,11 +1,13 @@
 ---
-id: ticket-1137
-title: "The after-queue check declaration serves invented data and runs the suites"
-type: feat
-status: todo
-priority: high
 agent: codeur
-depends_on: [ticket-1136]
+depends_on:
+- ticket-1136
+id: ticket-1137
+pr_number: 1407
+priority: high
+status: done
+title: The after-queue check declaration serves invented data and runs the suites
+type: feat
 ---
 
 # ticket-1137 — La déclaration du contrôle après file, ses données et ses suites

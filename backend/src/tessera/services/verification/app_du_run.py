@@ -8,7 +8,7 @@ import asyncio
 import os
 import shlex
 import socket
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Protocol
@@ -78,15 +78,20 @@ class _Processus:
             _logger.warning("arret_app_du_run_echoue", extra={"erreur": str(exc)})
 
 
-async def demarrer_processus(args: list[str], cwd: Path) -> AppLancee:
-    """Start `args` in `cwd` without a shell, in its own group."""
+async def demarrer_processus(
+    args: list[str], cwd: Path, env: Mapping[str, str] | None = None,
+) -> AppLancee:
+    """Start `args` in `cwd` without a shell, in its own group.
+
+    `env` remplace l'environnement hérité quand il est donné (ticket-1137).
+    """
     derniere: FileNotFoundError | None = None
     for tentative in essais_de_commande(args):
         try:
             processus = await asyncio.create_subprocess_exec(
                 *tentative,
                 cwd=str(cwd),
-                env=env_du_code_de_projet(),
+                env=dict(env) if env is not None else env_du_code_de_projet(),
                 stdin=asyncio.subprocess.DEVNULL,
                 stdout=asyncio.subprocess.DEVNULL,
                 stderr=asyncio.subprocess.DEVNULL,
@@ -140,6 +145,31 @@ def demarreur_du_run(compte_agent: bool, lanceur: LanceurAgent | None = None) ->
             raise DemarrageEchoue(f"Lancement sous le compte dédié impossible : {exc}") from exc
 
     return sous_compte
+
+
+def demarreur_isole(
+    compte_agent: bool, extra: Mapping[str, str], env_local: Mapping[str, str],
+    lanceur: LanceurAgent | None = None,
+) -> Demarreur:
+    """A starter whose environment is built from nothing (ticket-1137, ADR-085).
+
+    Sous le compte, `extra` complète l'environnement que `env_du_compte` bâtit ;
+    sans `AGENT_USER`, le lancement échoue : aucun repli sous le backend.
+    Hors compte, `env_local` est tout l'environnement du processus.
+    """
+    if compte_agent:
+        async def sous_compte(args: list[str], cwd: Path) -> AppLancee:
+            try:
+                return _AppDuCompte(await lancer_sous_compte(args, cwd, extra, lanceur))
+            except EchecLancementCompte as exc:
+                raise DemarrageEchoue(f"Lancement sous le compte dédié impossible : {exc}") from exc
+
+        return sous_compte
+
+    async def local(args: list[str], cwd: Path) -> AppLancee:
+        return await demarrer_processus(args, cwd, env_local)
+
+    return local
 
 
 def port_libre() -> int:

@@ -57,6 +57,11 @@ def _demarrage(brut: object) -> Demarrage | None:
     return Demarrage(commande=commande.strip(), delai_s=_delai(brut.get("delai_s")))
 
 
+def lire_demarrage(brut: object) -> Demarrage | None:
+    """Read a `demarrage` block: a command carrying `{port}`, else None (ticket-1137)."""
+    return _demarrage(brut)
+
+
 def _interface(brut: object) -> tuple[str, ...]:
     """Read `interface` ; no default, so anything unusable means no trigger."""
     if not isinstance(brut, list):

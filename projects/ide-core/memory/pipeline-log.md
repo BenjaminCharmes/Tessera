@@ -5451,3 +5451,22 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 14:17:32 UTC — [ticket-1136] validateur: APPROVED — Les cinq critères sont satisfaits. La vérification « navigateur » est intégrée à (48750ms)
 - 2026-12-27 14:17:34 UTC — [ticket-1136] APPROVED après 1 tour(s)
 - 2026-12-27 16:05:17 UTC — [ticket-1136] documentation: échec — durée maximale dépassée (900 s)
+- 2026-12-27 16:06:06 UTC — [ide-core] ticket-1136 PR #1405 non surveillée (livraison arrêtée)
+- 2026-12-27 18:48:32 UTC — [ticket-1137] branche ticket-1137-the-after-queue-check-declaration-serves-invente
+- 2026-12-27 18:48:37 UTC — [ticket-1137] tour 1 — codeur démarré
+- 2026-12-27 18:59:47 UTC — [ticket-1137] tour 1 — codeur terminé (669327ms)
+- 2026-12-27 19:04:32 UTC — [ticket-1137] testeur: 1 failed, 330 passed, 24 warnings in 167.33s (0:02:47) — fichiers en échec : tests/test_aucune_trace_professionnelle.py
+- 2026-12-27 19:04:33 UTC — [ticket-1137] tests rouges au tour 1
+- 2026-12-27 19:04:33 UTC — [ticket-1137] tour 2 — codeur démarré
+- 2026-12-27 19:06:53 UTC — [ticket-1137] tour 2 — codeur terminé (139125ms)
+- 2026-12-27 19:12:14 UTC — [ticket-1137] testeur: dur�es : ruff 0 s, mypy 13 s, mypy-linux 14 s, pytest 230 s ; impact depuis base : 60 fichier(s) de test
+- 2026-12-27 19:12:42 UTC — [ticket-1137] securite: PASS — PASS : les commandes viennent de `agents.json`, lu dans le checkout et écrit par (24311ms)
+- 2026-12-27 19:12:44 UTC — [ticket-1137] tour 2 — reviewer démarré
+- 2026-12-27 19:13:22 UTC — [ticket-1137] tour 2 — reviewer terminé (38234ms)
+- 2026-12-27 19:14:00 UTC — [ticket-1137] validateur: fichiers cités joints : services/verification/controle_apres_file.py, .env ; absents : donnees.env, origin/develop
+- 2026-12-27 19:14:00 UTC — [ticket-1137] validateur: APPROVED — Le ticket-1137 satisfait l'ensemble des critères d'acceptation. La lecture de la (76672ms)
+- 2026-12-27 19:14:01 UTC — [ticket-1137] APPROVED après 2 tour(s)
+- 2026-12-27 19:14:34 UTC — [ticket-1137] leçons: rien à retenir
+- 2026-12-27 19:20:57 UTC — [ticket-1137] documentation: 2 fichier(s) (348342ms)
+- 2026-12-27 19:20:57 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (201464 caractères)
+- 2026-12-27 19:20:57 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
