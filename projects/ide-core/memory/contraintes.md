@@ -11,7 +11,6 @@ s'écrit ici, avec son ADR ; un humain l'accepte en la déplaçant dans sa
 section. (ADR-055)
 
 - **Le banc du codeur rejoue dans une copie sans historique, hors `IDE_WORKTREES_DIR`, sans push, PR ni `RunLock`, et ne touche ni `backend/src`, ni `agents.json`, ni `agents/prompts/` avant sa conclusion.** Corpus, bras et règle sont figés avant le premier appel mesuré. (ADR-095)
-- **Un audit sécurité refait sans outils sur un diff coupé rend `BLOCK`**, quel que soit le verdict du modèle, en nommant le nombre de fichiers non lus. (ADR-100, ADR-039)
 - **Le contrôle après file tourne sous `RunLock`, depuis `origin/develop`, sur une base neuve et des données inventées que le projet déclare dans `pipeline.controle_apres_file`.** Sans déclaration, ou avec une valeur d'environnement hors du dossier de données, rien ne tourne ; jamais de base réelle. (ADR-101, ADR-038, ADR-062)
 - **Le `controleur` n'écrit que `memory/controles/**` et des fiches sous `tickets/todo/`, et échoue fermé en `NON_JUGE`.** Tant qu'un humain n'a pas déclaré `mode: bloque`, il n'arrête ni file ni release ; une levée est motivée, journalisée, valable pour un SHA. (ADR-101, ADR-039, ADR-084)
 
@@ -46,7 +45,7 @@ section. (ADR-055)
 - **Un appel d'agent qui change ou ajoute un fichier protégé, un hook ou la config git met le run en `blocked`**. (ADR-084, ADR-037)
 - **Clore un appel ne reprend que ce que le compte agent possède ou à DACL protégée, liens non suivis**, sinon `blocked`. (ADR-091)
 - **Un projet ne porte qu'un run à la fois** (`RunLock`, 409). (ADR-038)
-- **L'audit sécurité et le validateur échouent fermés.** Provider indisponible, réponse illisible ou exception → `BLOCK` / `CHANGES_REQUESTED`. Une faille `CRITICAL` ou `HIGH` bloque quel que soit le verdict LLM. (ADR-039)
+- **L'audit sécurité et le validateur échouent fermés.** Provider indisponible, réponse illisible, exception → `BLOCK`/`CHANGES_REQUESTED`. Une faille `CRITICAL` ou `HIGH` bloque quel que soit le verdict. (ADR-039, ADR-100)
 - **En mode autonome, vérifier dépense estimée et quota réel entre deux tickets, jamais au milieu** ; un quota inconnu ne bloque pas. (ADR-020)
 - **Une question sans réponse reprend, passé `dialogue_timeout_s`, sur une hypothèse énoncée** ; en mode autonome, le délai ne démarre pas. (ADR-025)
 - **Le superviseur n'agit que par son registre fermé**, sur une sortie validée par schéma, sans outil. Jamais l'argent, une suppression, un secret, un projet `professional`, `agents.json`, `.github/`, `CLAUDE.md`, `.git/` ; une règle ou leçon touchant une porte va dans « À toi », et sans `pipeline.superviseur` déclaré par un humain il n'en décide aucune. (ADR-080)
