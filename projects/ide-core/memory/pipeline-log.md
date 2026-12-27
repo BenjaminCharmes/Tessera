@@ -5470,3 +5470,23 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 19:20:57 UTC — [ticket-1137] documentation: 2 fichier(s) (348342ms)
 - 2026-12-27 19:20:57 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (201464 caractères)
 - 2026-12-27 19:20:57 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-27 20:11:58 UTC — [ticket-1141] branche ticket-1141-a-documentation-batch-that-fails-puts-back-the-f
+- 2026-12-27 20:12:03 UTC — [ticket-1141] tour 1 — codeur démarré
+- 2026-12-27 20:16:15 UTC — [ticket-1141] tour 1 — codeur terminé (251952ms)
+- 2026-12-27 20:30:37 UTC — [ticket-1141] testeur: dur�es : ruff 0 s, mypy 28 s, mypy-linux 36 s, pytest 796 s ; impact depuis base : suite compl�te
+- 2026-12-27 20:31:00 UTC — [ticket-1141] securite: PASS — Le diff ajoute une remise à HEAD des fichiers suivis qu'un lot de documentation  (21547ms)
+- 2026-12-27 20:31:01 UTC — [ticket-1141] tour 1 — reviewer démarré
+- 2026-12-27 20:31:29 UTC — [ticket-1141] validateur: fichiers cités joints : backend/tests/test_documentation_apres_run.py, backend/src/tessera/services/providers/duree_max.py
+- 2026-12-27 20:31:29 UTC — [ticket-1141] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff ajoute `restaurer_chemi (27313ms)
+- 2026-12-27 20:31:45 UTC — [ticket-1141] tour 1 — reviewer terminé (43530ms)
+- 2026-12-27 20:31:46 UTC — [ticket-1141] CHANGES_REQUESTED tour 1: Reviewer : 1. La remise ne marche pas sous `git_root: ancestor`. `dirty_files()` (etat.py:142-153) lit `git status --porcelain`, qui donne toujours des chemins relatifs à la racine du dépôt, et ne ret
+- 2026-12-27 20:31:46 UTC — [ticket-1141] tour 2 — codeur démarré
+- 2026-12-27 20:34:10 UTC — [ticket-1141] tour 2 — codeur terminé (143577ms)
+- 2026-12-27 20:51:08 UTC — [ticket-1141] testeur: dur�es : ruff 0 s, mypy 26 s, mypy-linux 32 s, pytest 949 s ; impact depuis base : suite compl�te
+- 2026-12-27 20:51:29 UTC — [ticket-1141] securite: PASS — Le diff ajoute une restauration git à HEAD de chemins lus dans `git status -z`,  (19702ms)
+- 2026-12-27 20:51:30 UTC — [ticket-1141] tour 2 — reviewer démarré
+- 2026-12-27 20:51:58 UTC — [ticket-1141] tour 2 — reviewer terminé (27155ms)
+- 2026-12-27 20:52:07 UTC — [ticket-1141] validateur: fichiers cités joints : backend/tests/test_documentation_apres_run.py, backend/src/tessera/services/providers/duree_max.py
+- 2026-12-27 20:52:07 UTC — [ticket-1141] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le diff ajoute `restaurer_chemi (36952ms)
+- 2026-12-27 20:52:08 UTC — [ticket-1141] APPROVED après 2 tour(s)
+- 2026-12-27 20:52:31 UTC — [ticket-1141] leçons: une leçon proposée
