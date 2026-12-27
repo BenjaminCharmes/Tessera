@@ -5,6 +5,11 @@ verdict se combine ensuite à l'issue mécanique : une issue `NON_JUGE` le
 reste, une suite rouge fait `BLOQUANT`, sinon le verdict lu par schéma.
 Sans rôle `controleur` déclaré dans `agents.json` (un humain l'écrit), rien
 n'est jugé : `NON_JUGE`, jamais un repli sur un modèle par défaut.
+
+L'appel est gardé par l'empreinte des fichiers protégés (ADR-084), comme tout
+appel d'agent outillé : `git status` ne voit ni `.git/` ni les fichiers
+ignorés. Un fichier protégé, un hook ou la config git changé pendant l'appel
+remplit `Seance.proteges`, et le run finit `blocked` sans rien recopier.
 """
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, replace
@@ -13,6 +18,7 @@ from pathlib import Path
 from tessera.config import settings
 from tessera.services.agents.controleur import ControleurService, DemandeControle
 from tessera.services.noyau.modeles_par_defaut import MODELE_PRODUCTION
+from tessera.services.pipeline.pipeline_empreinte import empreinte_du_dossier, noms_changes
 from tessera.services.providers.agent_sdk import ClaudeAgentSDKProvider
 from tessera.services.providers.base import LLMProvider
 from tessera.services.providers.par_role import config_du_role
@@ -34,6 +40,8 @@ class Seance:
     """What the controller returned while the app was served."""
 
     verdict: VerdictControle | None = None
+    #: Les fichiers protégés changés pendant l'appel ; non vide, le run est `blocked`.
+    proteges: tuple[str, ...] = ()
 
 
 def juge_du_projet(project_path: Path, cwd: Path, compte_agent: bool, sur_cout: Callable[[float], None]) -> Juge | None:
@@ -66,9 +74,21 @@ def pendant_du_juge(
             tickets=tuple(tickets), url=url, ecrans=config.ecrans, largeurs=config.largeurs,
             cwd=cwd, scratch=captures, suites=suites,
         )
-        seance.verdict = await juge(demande, config.budget_usd, float(config.duree_max_min * 60))
+        await juger_sous_garde(juge, demande, config, seance)
 
     return pendant
+
+
+async def juger_sous_garde(juge: Juge, demande: DemandeControle, config: ControleApresFile, seance: Seance) -> None:
+    """Call `juge` between two fingerprints of the protected files ; a change wins over the verdict."""
+    # L'empreinte est prise juste avant l'appel, comme `pipeline_empreinte.gardee`.
+    avant = await empreinte_du_dossier(demande.cwd, None, ignores=True)
+    verdict = await juge(demande, config.budget_usd, float(config.duree_max_min * 60))
+    changes = noms_changes(avant, await empreinte_du_dossier(demande.cwd, None, ignores=True))
+    if changes:
+        seance.proteges = tuple(changes)
+        verdict = non_juge("fichier protégé modifié pendant l'appel du controleur : " + ", ".join(changes), demande.suites)
+    seance.verdict = verdict
 
 
 def verdict_final(issue: IssueMecanique, seance: Seance) -> VerdictControle:

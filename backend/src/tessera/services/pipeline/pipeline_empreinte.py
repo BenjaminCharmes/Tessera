@@ -156,15 +156,26 @@ async def empreinte(orch: "Orchestrator") -> Empreinte:
     projet = orch._project_path
     if projet is None:
         return {}
+    return await empreinte_du_dossier(projet, orch._test_command)
+
+
+async def empreinte_du_dossier(
+    projet: Path, test_command: str | None, *, ignores: bool = False
+) -> Empreinte:
+    """Hash of every protected file reachable from `projet`, without an orchestrator.
+
+    `ignores` ajoute aux fichiers créés ceux que git ignore : le run `controle`
+    (ticket-1138) le demande, son arbre détaché ne portant aucun lien de `populate`.
+    """
     racine = racine_autorisee(projet).resolve()
     dossiers = await _dossiers_git(racine)
     candidats = _candidats_du_projet(projet, racine)
     for dossier in dossiers:
         candidats += _candidats_git(dossier)
-    script = script_de_verification(projet, orch._test_command)
+    script = script_de_verification(projet, test_command)
     connus = await asyncio.to_thread(_hacher, candidats, projet, racine, dossiers, script)
     # Les fichiers protégés créés hors des candidats (sous-dossier) : ticket-1021.
-    ajoutes = await ajouts_proteges(projet, racine, script)
+    ajoutes = await ajouts_proteges(projet, racine, script, ignores=ignores)
     return {**ajoutes, **connus}
 
 

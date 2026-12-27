@@ -99,6 +99,29 @@ async def test_the_ceiling_interrupts_and_leaves_it_not_judged(tmp_path: Path) -
     assert len(appels) == 2 and "notes.md" in appels[1]["user"]
 
 
+async def test_a_timed_out_exam_counts_its_share_and_the_order_gets_only_the_rest(tmp_path: Path) -> None:
+    service, budgets, _ = _service(tmp_path, [None, None])
+    await service.juger(_demande(tmp_path), 10.0, 0.5)
+    assert budgets == [pytest.approx(8.0), pytest.approx(2.0)]
+    assert sum(budgets) <= 10.0 + 1e-9
+    assert service.depense_usd == pytest.approx(10.0)
+
+
+async def test_a_timed_out_exam_leaves_only_the_rest_for_a_contradiction(tmp_path: Path) -> None:
+    service, budgets, appels = _service(tmp_path, [None, _resultat(_CONTRADICTOIRE, cout=1.0), _resultat(_OK)])
+    verdict = await service.juger(_demande(tmp_path), 10.0, 1.0)
+    # 8 $ comptés pour l'examen coupé, 1 $ rapporté par l'ordre de conclure : il reste 1 $.
+    assert budgets == [pytest.approx(8.0), pytest.approx(2.0), pytest.approx(1.0)]
+    assert verdict.verdict == "OK" and "Réponse à rejuger" in appels[2]["user"]
+
+
+async def test_an_unreported_cost_counts_the_whole_share(tmp_path: Path) -> None:
+    resultat = ProviderResult(content="", structured=None, cost_usd=None, session_id="s1")
+    service, budgets, _ = _service(tmp_path, [resultat, _resultat(_OK)])
+    assert (await service.juger(_demande(tmp_path), 10.0, 60.0)).verdict == "OK"
+    assert budgets == [pytest.approx(8.0), pytest.approx(2.0)]
+
+
 async def test_a_spent_budget_gets_no_second_call(tmp_path: Path) -> None:
     service, _, appels = _service(tmp_path, [_resultat(None, cout=10.0)])
     assert (await service.juger(_demande(tmp_path), 10.0, 60.0)).verdict == "NON_JUGE"

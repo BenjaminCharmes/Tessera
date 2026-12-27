@@ -105,11 +105,18 @@ class ControleurService:
         try:
             resultat = await asyncio.wait_for(appel, timeout=duree_s)
         except TimeoutError:
+            # Le coût d'un appel coupé est inconnu : sa part allouée compte comme
+            # dépensée, sinon la question suivante repartirait du budget entier.
+            self._compter(budget)
             return None
-        self.depense_usd += resultat.cost_usd or 0.0
+        # Coût non rapporté : même borne prudente que pour un appel coupé.
+        self._compter(resultat.cost_usd if resultat.cost_usd is not None else budget)
+        return resultat
+
+    def _compter(self, cout: float) -> None:
+        self.depense_usd += cout
         if self._sur_cout is not None:
             self._sur_cout(self.depense_usd)
-        return resultat
 
     async def _examiner(self, demande: DemandeControle, budget: float, duree_s: float) -> ProviderResult | None:
         """The examination, then the order to conclude if it gave no answer."""

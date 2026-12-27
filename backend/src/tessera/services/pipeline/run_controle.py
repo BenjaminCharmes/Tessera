@@ -101,8 +101,14 @@ async def _dossier_dans_l_arbre(project_path: Path, racine: Path) -> Path:
 
 async def _cloturer(
     project_path: Path, ouv: Ouverture, cwd: Path, file_id: str, verdict: VerdictControle,
+    proteges: tuple[str, ...] = (),
 ) -> tuple[VerdictControle, str, str]:
-    """Check the write perimeter (ADR-084), keep the controller's files, write the report."""
+    """Check the fingerprint and the write perimeter (ADR-084), keep the controller's files, write the report."""
+    if proteges:
+        # L'empreinte a vu ce que `git status` ne voit pas : rien n'est recopié.
+        raison = f"fichier protégé modifié pendant l'appel du controleur : {', '.join(proteges)}"
+        verdict = non_juge(raison, verdict.suites)
+        return verdict, ecrire_rapport(project_path, file_id, ouv.sha, verdict, STATUT_BLOQUE), STATUT_BLOQUE
     perimetre = await perimetre_du_diff(ouv.racine, cwd)
     statut = STATUT_BLOQUE if perimetre.refuses else STATUT_TERMINE
     if perimetre.refuses:
@@ -135,7 +141,9 @@ async def lancer_controle(
             seance = Seance()
             pendant = pendant_du_juge(juge, config, tickets, cwd, ouv.scratch, seance)
             issue = await mecanique(config, Banc(cwd=cwd, scratch=ouv.scratch, pendant=pendant))
-            verdict, rapport, statut = await _cloturer(project_path, ouv, cwd, file_id, verdict_final(issue, seance))
+            verdict, rapport, statut = await _cloturer(
+                project_path, ouv, cwd, file_id, verdict_final(issue, seance), seance.proteges,
+            )
         await publier_fin(
             hub, run_id=run.run_id, project_id=project_id, controle_id=id_du_controle(file_id),
             verdict=verdict, rapport=rapport, statut=statut,
