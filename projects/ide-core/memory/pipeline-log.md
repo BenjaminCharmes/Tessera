@@ -5439,3 +5439,14 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-26 19:42:33 UTC — [ticket-1134] documentation: pas de diff retrouvable, non documenté
 - 2026-12-26 19:42:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (201068 caractères)
 - 2026-12-26 19:42:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (140010 caractères)
+- 2026-12-26 19:43:47 UTC — [ide-core] ticket-1134 PR #1402 confiée au CIWatcher
+- 2026-12-26 19:49:45 UTC — [ide-core] ticket-1134 PR #1402 mergée (CI verte)
+- 2026-12-27 13:44:50 UTC — [ticket-1136] branche ticket-1136-a-browser-driven-by-playwright-launches-under-th
+- 2026-12-27 13:44:56 UTC — [ticket-1136] tour 1 — codeur démarré
+- 2026-12-27 13:50:30 UTC — [ticket-1136] tour 1 — codeur terminé (332890ms)
+- 2026-12-27 14:16:26 UTC — [ticket-1136] testeur: dur�es : ruff 1 s, mypy 45 s, mypy-linux 50 s, pytest 1438 s ; impact depuis base : suite compl�te
+- 2026-12-27 14:16:42 UTC — [ticket-1136] securite: PASS — Verdict : PASS. Le diff n'ajoute aucune faille CRITICAL ou HIGH. Le serveur de t (14172ms)
+- 2026-12-27 14:16:44 UTC — [ticket-1136] tour 1 — reviewer démarré
+- 2026-12-27 14:17:19 UTC — [ticket-1136] tour 1 — reviewer terminé (35640ms)
+- 2026-12-27 14:17:32 UTC — [ticket-1136] validateur: APPROVED — Les cinq critères sont satisfaits. La vérification « navigateur » est intégrée à (48750ms)
+- 2026-12-27 14:17:34 UTC — [ticket-1136] APPROVED après 1 tour(s)
