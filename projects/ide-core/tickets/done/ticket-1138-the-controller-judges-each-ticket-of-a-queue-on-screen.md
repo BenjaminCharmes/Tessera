@@ -3,6 +3,7 @@ agent: codeur
 depends_on:
 - ticket-1137
 id: ticket-1138
+pr_number: 1411
 priority: high
 status: done
 title: The controller judges each ticket of a queue on screen and writes a report
