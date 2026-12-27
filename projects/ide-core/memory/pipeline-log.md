@@ -5450,3 +5450,4 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 14:17:19 UTC — [ticket-1136] tour 1 — reviewer terminé (35640ms)
 - 2026-12-27 14:17:32 UTC — [ticket-1136] validateur: APPROVED — Les cinq critères sont satisfaits. La vérification « navigateur » est intégrée à (48750ms)
 - 2026-12-27 14:17:34 UTC — [ticket-1136] APPROVED après 1 tour(s)
+- 2026-12-27 16:05:17 UTC — [ticket-1136] documentation: échec — durée maximale dépassée (900 s)
