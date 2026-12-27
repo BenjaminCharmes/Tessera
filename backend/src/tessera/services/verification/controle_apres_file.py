@@ -5,8 +5,10 @@ et ne démarre rien. Sans déclaration, ou dès qu'un champ est illisible, il re
 `None` et la porte reste fermée. La déclaration est écrite par un humain :
 `agents.json` se refuse aux agents.
 
-Seul `mode: observe` est admis : `bloque` arrête file et release, et cette porte
-n'existe pas encore (ticket-1139).
+`mode: observe` n'arrête rien ; `bloque` ferme la file suivante et la release
+selon le dernier verdict, portes et levée dans `porte_controle.py` et
+`levee_controle.py` (ticket-1139). Passer un projet en `bloque` reste une
+décision humaine, après la mesure du ticket-1140.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,8 +17,8 @@ from tessera.services.projets.manifeste import lire_objet, lire_valeur
 from tessera.services.verification.controle_apres_file_env import JETON_DONNEES, env_des_donnees
 from tessera.services.verification.controle_visuel import Demarrage, lire_demarrage
 
-#: Les modes admis aujourd'hui ; `bloque` attend le ticket-1139.
-MODES_ACCEPTES: tuple[str, ...] = ("observe",)
+#: Les modes admis ; `bloque` a ses portes depuis le ticket-1139.
+MODES_ACCEPTES: tuple[str, ...] = ("observe", "bloque")
 #: Plafonds de dépense et de durée d'un contrôle (spec § 5).
 BUDGET_MAX_USD = 15.0
 DUREE_MAX_MIN = 60
