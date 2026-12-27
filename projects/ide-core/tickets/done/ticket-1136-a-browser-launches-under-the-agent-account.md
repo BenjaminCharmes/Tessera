@@ -40,6 +40,10 @@ du compte : `C:\ProgramData\Tessera\toolchain\` seulement (ADR-086). Aucun repli
 son profil jetable (ADR-087, ADR-091). Si aucune des deux voies ne tient, le constater
 et écrire le résultat dans le ticket : le contrôle ne tournera pas (spec § 2).
 
+## Résultat de la preuve réelle (27/12)
+
+Premier essai : les deux navigateurs refusés (`NAVIGATEUR_COMPTE_REFUSE`), la ligne de commande `node -e <script>` faisait 1101 caractères et un lancement sous le compte en refuse plus de 1024. Le script est désormais écrit dans la chaîne d'outils (`playwright/tessera-capture.js`) et lancé par `node <fichier>`. Second essai : `navigateur : ok (chromium de Playwright ; msedge NAVIGATEUR_LANCEMENT_REFUSE)`, capture de 6 075 octets montrant la page de test, aucun processus du compte restant. Edge ne se lance pas sous le compte : le contrôle passera par le Chromium.
+
 ## Ce que ça ne fait pas
 
 Ne lance aucun contrôle, ne déclare rien dans `agents.json`, ne ferme pas le réseau du compte.

@@ -54,12 +54,14 @@ async def page_locale() -> AsyncIterator[str]:
         await serveur.wait_closed()
 
 
-async def essayer(canal: str, url: str, dossier: Path, lanceur: LanceurAgent | None, delai_s: float) -> str | None:
+async def essayer(
+    canal: str, url: str, dossier: Path, lanceur: LanceurAgent | None, delai_s: float, script: Path
+) -> str | None:
     """Run the browser `canal` under the account; None on success, else a failure code."""
     capture = nav.chemin_capture(settings.agent_user or "", canal)
     processus = None
     try:
-        commande = nav.commande_navigateur(canal, url, capture)
+        commande = nav.commande_navigateur(canal, url, capture, script)
         processus = await lancer_sous_compte(commande, dossier, nav.env_navigateur(), lanceur, sans_droits=True)
         sortie, _ = await asyncio.wait_for(processus.communicate(), timeout=delai_s)
         return nav.lire_resultat(processus.returncode, sortie)
@@ -80,14 +82,15 @@ def _ecrire(ligne: str) -> None:
 
 async def _essayer_les_deux(url: str, dossier: Path, lanceur: LanceurAgent | None, delai_s: float) -> int:
     """Edge first, then Playwright's Chromium; name the one that held."""
-    echec_edge = await essayer("msedge", url, dossier, lanceur, delai_s)
+    script = nav.poser_script()
+    echec_edge = await essayer("msedge", url, dossier, lanceur, delai_s, script)
     if echec_edge is None:
         _ecrire(f"navigateur : ok (msedge), capture {nav.chemin_capture(settings.agent_user or '', 'msedge')}")
         return 0
     if not nav.chromium_installe():
         _ecrire(f"navigateur : ÉCHEC, msedge {echec_edge}, chromium NAVIGATEUR_CHROMIUM_ABSENT ; {_CONSEIL}")
         return 1
-    echec_chromium = await essayer("chromium", url, dossier, lanceur, delai_s)
+    echec_chromium = await essayer("chromium", url, dossier, lanceur, delai_s, script)
     if echec_chromium is None:
         capture = nav.chemin_capture(settings.agent_user or "", "chromium")
         _ecrire(f"navigateur : ok (chromium de Playwright ; msedge {echec_edge}), capture {capture}")

@@ -1,5 +1,6 @@
 """ticket-1136: the browser check of `agent doctor`, without launching a browser."""
 import asyncio
+import subprocess
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -40,18 +41,27 @@ def compte(monkeypatch: pytest.MonkeyPatch, chaine: Path) -> Path:
     return chaine
 
 
-def test_command_is_node_with_the_script_and_its_arguments() -> None:
-    commande = nav.commande_navigateur("msedge", URL, r"C:\x\capture.png")
-    assert commande[:2] == ["node", "-e"]
-    assert commande[2] == nav.SCRIPT
-    assert commande[3:] == ["msedge", URL, r"C:\x\capture.png"]
+def test_command_is_node_with_the_script_file_and_its_arguments(chaine: Path) -> None:
+    script = nav.poser_script()
+    commande = nav.commande_navigateur("msedge", URL, r"C:\x\capture.png", script)
+    assert commande == ["node", str(script), "msedge", URL, r"C:\x\capture.png"]
+    assert script.parent == chaine / "playwright"
+    assert script.read_text(encoding="utf-8") == nav.SCRIPT
     assert "headless: true" in nav.SCRIPT
+    assert "process.argv.slice(2)" in nav.SCRIPT
+
+
+def test_command_line_stays_under_the_logon_limit(chaine: Path) -> None:
+    # Lancer sous le compte refuse une ligne de commande de plus de 1024 caractères.
+    capture = nav.chemin_capture("tessera-agent", "chromium")
+    commande = nav.commande_navigateur("chromium", URL, capture, nav.poser_script())
+    assert len(subprocess.list2cmdline(commande)) < 1024
 
 
 @pytest.mark.parametrize(("canal", "url"), [("firefox", URL), ("msedge", "http://example.com/"), ("msedge", "http://0.0.0.0:1/")])
 def test_command_refuses_unknown_channel_or_non_loopback_page(canal: str, url: str) -> None:
     with pytest.raises(ValueError):
-        nav.commande_navigateur(canal, url, "c.png")
+        nav.commande_navigateur(canal, url, "c.png", Path("s.js"))
 
 
 def test_capture_goes_to_the_agent_temporary_folder() -> None:
@@ -89,8 +99,9 @@ async def test_edge_holds(compte: Path, tmp_path: Path, capsys: pytest.CaptureFi
     (appel,) = lanceur.appels
     assert appel["compte"] == "tessera-agent"
     assert appel["commande"][0].endswith("node.exe")
-    assert appel["commande"][3] == "msedge"
-    assert appel["commande"][4].startswith("http://127.0.0.1:")
+    assert appel["commande"][2] == "msedge"
+    assert appel["commande"][1].endswith("tessera-capture.js")
+    assert appel["commande"][3].startswith("http://127.0.0.1:")
     assert appel["env"]["NODE_PATH"] == str(compte / "playwright" / "node_modules")
     assert "navigateur : ok (msedge)" in capsys.readouterr().out
 
@@ -107,7 +118,7 @@ async def test_edge_refused_then_chromium_holds(compte: Path, tmp_path: Path, ca
     (compte / "ms-playwright").mkdir()
     lanceur = LanceurScripte([(3, b""), (0, OK)])
     assert await verifier_navigateur(tmp_path, lanceur) == 0
-    assert [a["commande"][3] for a in lanceur.appels] == ["msedge", "chromium"]
+    assert [a["commande"][2] for a in lanceur.appels] == ["msedge", "chromium"]
     assert "ok (chromium de Playwright ; msedge NAVIGATEUR_LANCEMENT_REFUSE)" in capsys.readouterr().out
 
 

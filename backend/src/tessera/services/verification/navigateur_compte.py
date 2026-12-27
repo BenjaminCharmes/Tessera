@@ -17,10 +17,12 @@ from tessera.services.providers.env_agent import env_du_profil
 #: Les deux navigateurs essayés, dans l'ordre.
 CANAUX: tuple[str, ...] = ("msedge", "chromium")
 
-#: Le script passé à `node -e` : argv = [node, canal, url, capture].
+#: Le script que `node` lance depuis la chaîne d'outils : argv = [node, script, canal, url, capture].
+#: Il vit dans un fichier, pas dans `node -e` : lancer sous le compte refuse une
+#: ligne de commande de plus de 1024 caractères, et le script en dépasse 1000.
 #: Chaque étape a son code de sortie, que `CODES` rend lisible.
 SCRIPT = (
-    "const [canal, url, capture] = process.argv.slice(1);"
+    "const [canal, url, capture] = process.argv.slice(2);"
     "const fs = require('fs'); const path = require('path');"
     "const sortir = (code, e) => { process.stderr.write(String((e && e.message) || e).slice(0, 400)); process.exit(code); };"
     "let pw; try { pw = require('playwright'); } catch (e) { sortir(2, e); }"
@@ -75,8 +77,26 @@ def chemin_capture(compte: str, canal: str) -> str:
     return ntpath.join(env_du_profil(compte)["TEMP"], "tessera-doctor", f"capture-{canal}.png")
 
 
-def commande_navigateur(canal: str, url: str, capture: str) -> list[str]:
-    """The `node -e` command that opens `url` in `canal` and writes `capture`.
+def script_navigateur() -> Path:
+    """Where the capture script lives: in the toolchain, readable by the account."""
+    return path_compte.TOOLCHAIN / "playwright" / "tessera-capture.js"
+
+
+def poser_script() -> Path:
+    """Write `SCRIPT` where the account reads it, and return its path.
+
+    L'utilisateur écrit dans la chaîne d'outils, le compte la lit par héritage
+    (ADR-086) : le fichier est réécrit à chaque vérification, jamais exécuté
+    depuis un dossier de `C:\\Users` que le compte ne lit pas.
+    """
+    script = script_navigateur()
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text(SCRIPT, encoding="utf-8")
+    return script
+
+
+def commande_navigateur(canal: str, url: str, capture: str, script: Path) -> list[str]:
+    """The `node <script>` command that opens `url` in `canal` and writes `capture`.
 
     Refuse un canal inconnu et toute page qui n'est pas servie sur 127.0.0.1.
     """
@@ -84,7 +104,7 @@ def commande_navigateur(canal: str, url: str, capture: str) -> list[str]:
         raise ValueError(f"canal inconnu : {canal}")
     if not url.startswith(_PREFIXE_URL):
         raise ValueError("la page de test doit être servie sur 127.0.0.1")
-    return ["node", "-e", SCRIPT, canal, url, capture]
+    return ["node", str(script), canal, url, capture]
 
 
 def env_navigateur() -> dict[str, str]:
