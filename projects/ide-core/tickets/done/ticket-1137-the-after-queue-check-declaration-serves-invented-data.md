@@ -3,6 +3,7 @@ agent: codeur
 depends_on:
 - ticket-1136
 id: ticket-1137
+pr_number: 1407
 priority: high
 status: done
 title: The after-queue check declaration serves invented data and runs the suites
