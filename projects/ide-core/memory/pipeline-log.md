@@ -5528,3 +5528,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 21:51:06 UTC — [ticket-1138] validateur: APPROVED — Le ticket-1138 livre le rôle `controleur` complet et verrouillé : system prompt, (79436ms)
 - 2026-12-27 21:51:07 UTC — [ticket-1138] APPROVED après 2 tour(s)
 - 2026-12-27 21:51:27 UTC — [ticket-1138] leçons: une leçon proposée
+- 2026-12-27 21:59:09 UTC — [ticket-1138] documentation: 0 fichier(s) (433842ms) — après tour de correction — doc-technique : refusé — refusé : doc-technique : README.md : règle « preuve » — la ligne « Reproduis deux fois, depuis un état propre, tout défaut avant de le déclarer » de l'extrait « Reprodui — refusé : doc-fonctionnelle : docs/guide-utilisateur.md : règle « preuve » — la ligne « Tu regardes **à l'écran** ce que les suites ne voient pas : chaque ticket de la fi
+- 2026-12-27 21:59:09 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (203333 caractères)
+- 2026-12-27 21:59:09 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (142270 caractères)
