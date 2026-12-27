@@ -21,3 +21,5 @@ Une ligne par action : `- date | action | cible | sha | résumé`. Le service se
 - 2026-12-12 | a_toi | lecon-0691121d |  | decider : le bloc touche une porte, un mot sensible ou le superviseur
 - 2026-12-14 | a_toi | regle-9186a165 |  | decider : ADR-098 cité touche une porte ou un mot sensible
 - 2026-12-25 | a_toi | regle-c450616a |  | decider : le bloc touche une porte, un mot sensible ou le superviseur
+- 2026-12-26 | a_toi | regle-77187176 |  | decider : ADR-062 cité touche une porte ou un mot sensible
+- 2026-12-26 | a_toi | regle-07759f59 |  | decider : le bloc touche une porte, un mot sensible ou le superviseur
