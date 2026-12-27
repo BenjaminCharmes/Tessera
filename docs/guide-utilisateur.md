@@ -682,7 +682,30 @@ Ajoute `pipeline.controle_apres_file` dans `agents.json` :
 
 ### Ce qu'il n'y a pas
 
-Nul bouton : le contrôle s'active au bout d'une file. Aucun agent n'écrit cette configuration — c'est à toi. Mode « observe » seulement (« bloque » attendra plus tard). L'IDE n'invente pas les données : fournis le script.
+Nul bouton : le contrôle s'active au bout d'une file. Aucun agent n'écrit cette configuration — c'est à toi. L'IDE n'invente pas les données : fournis le script.
+
+### Après le contrôle : verdicts et portes
+
+Le contrôleur rend un verdict :
+- **OK** : tous les tickets tiennent, aucun défaut détecté.
+- **A_RELIRE** : des défauts mineurs ou majeurs, ou un ticket non vérifié ; tu peux les traiter plus tard.
+- **BLOQUANT** : au moins un défaut prouvé bloquant — une fonction qui ne marche pas, une donnée qui se perd ou fuit, un écran inutilisable.
+- **NON_JUGE** : le contrôleur n'a rendu aucun verdict — timeout, exception, sortie incompréhensible. L'IDE l'indique avec la raison.
+
+Quand `mode: bloque` est déclaré, le verdict ferme les portes :
+- Verdict **OK** ou **A_RELIRE** : la file suivante démarre, la release passe.
+- Verdict **BLOQUANT** : la file suivante refuse de démarrer, la release refuse de passer. Seule une levée manuelle les rouvre.
+- Verdict **NON_JUGE** : la file suivante démarre, la release refuse de passer.
+
+### Lever un contrôle bloquant
+
+Quand un contrôle te semble mal jugé, tu peux le lever manuellement. Tu fournis un motif d'au moins vingt caractères — par exemple « faux positif : le contour est visible au clavier ». La levée rouvre les portes **pour ce SHA uniquement** : un contrôle ultérieur les referme s'il déclare un défaut.
+
+Les défauts que tu juges faux sont comptabilisés à titre statistique, pour affiner le jugement ultérieur.
+
+### Fiches de défaut automatiques
+
+Chaque défaut trouvé devient un ticket dans `tickets/todo/`, type `fix`. La gravité de la fiche suit celle du défaut : `high` pour bloquant, `medium` pour majeur, `low` pour mineur. La fiche nomme l'écran touché, la largeur d'écran, les étapes pour reproduire et la capture du défaut.
 
 ## 3. Écrire des tickets
 
