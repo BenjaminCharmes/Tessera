@@ -4,7 +4,7 @@ created: 2026-12-27
 depends_on: []
 estimated_days: 1
 id: ticket-1141
-pr_number: null
+pr_number: 1410
 priority: high
 status: done
 title: A documentation batch that fails puts back the files it had already written
