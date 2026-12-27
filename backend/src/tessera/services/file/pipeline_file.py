@@ -17,6 +17,7 @@ from tessera.services.noyau.pipeline_events import EventCallback, EventType, Orc
 from tessera.services.pipeline.file_vivante import fermer_si_vivante, marquer_position_si_vivante
 from tessera.services.pipeline.pipeline_fin_de_file import nettoyer_apres_file
 from tessera.services.pipeline.pipeline_run import tolerant
+from tessera.services.pipeline.run_controle import programmer_apres_la_file
 from tessera.services.usage.session_limit import extract_reset_time_from_arret
 from tessera.utils.logger import get_logger
 
@@ -190,6 +191,8 @@ async def run_queue(
     orch._in_queue = False
     orch._queue_ids = None
     await nettoyer_apres_file(orch)
+    # Le contrôle attend que les PR et le verrou de la file soient libérés (ticket-1137).
+    programmer_apres_la_file(project_id, (envelope_run_id or "file")[:8], results, getattr(orch, "_ci_watcher", None))
     return results
 
 
