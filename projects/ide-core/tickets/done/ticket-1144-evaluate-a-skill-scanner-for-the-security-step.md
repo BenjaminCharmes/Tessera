@@ -4,7 +4,7 @@ created: 2026-12-28
 depends_on: []
 estimated_days: 0.5
 id: ticket-1144
-pr_number: null
+pr_number: 1424
 priority: low
 status: done
 title: Evaluate a skill scanner for the security step, without following it live
