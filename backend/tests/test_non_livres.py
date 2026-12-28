@@ -3,9 +3,11 @@ import sqlite3
 from typing import Any
 
 from tessera.models.ticket import Ticket, TicketPriority, TicketStatus, TicketType
-from tessera.services.file.pipeline_file_reprise import est_non_livre
+from tessera.services.file.pipeline_file_reprise import cause_lisible, est_non_livre, relivrer_les_non_livres
 from tessera.services.file.pipeline_file_tour import Tour
+from tessera.services.git_workspace.erreurs import GitCommandError
 from tessera.services.livraison.livraison import Livraison
+from tessera.services.livraison.retest_apres_rebase import ARRET_MAX
 from tessera.services.noyau.pipeline_events import EventType, OrchestratorEvent, PipelineResult
 from tessera.services.pipeline.orchestrator import Orchestrator
 from tessera.services.pipeline.run_status import classer_les_tickets
@@ -170,3 +172,54 @@ async def test_a_retry_that_raises_leaves_the_ticket_undelivered() -> None:
     assert orch.livrees == ["ticket-753", "ticket-753"]
     assert est_non_livre(results[0])
     assert _non_livres(recus)[-1] == ["ticket-753"]
+
+
+class _EspaceEnPanne:
+    """A git workspace whose checkout fails with a long git error, cause at the end."""
+
+    def __init__(self, erreur: Exception) -> None:
+        self._erreur = erreur
+
+    async def se_placer_sur(self, branche: str) -> None:
+        raise self._erreur
+
+
+class _OrchReprise:
+    def __init__(self, erreur: Exception) -> None:
+        self.lignes: list[str] = []
+        self._log = self.lignes.append
+        self._git_workspace = _EspaceEnPanne(erreur)
+        self._run_recorder = None
+
+
+async def _ignorer(_evenement: OrchestratorEvent) -> None:
+    return None
+
+
+# Assemblé à l'exécution : la ligne du test ne doit pas porter la forme d'un jeton.
+_JETON = "gh" + "p_" + "A" * 36
+_CAUSE = "fatal: unable to access remote: The requested URL returned error: 403"
+
+
+async def test_the_retry_failure_line_keeps_the_end_of_a_long_error() -> None:
+    commande = ["git", "-c", "core.hooksPath=/dev/null", "push", f"https://x-access-token:{_JETON}@example.invalid/r.git"]
+    erreur = GitCommandError(commande + ["--quiet"] * 20, 128, f"\n{_CAUSE}\n")
+    assert len(str(erreur)) > 100 and _CAUSE not in str(erreur)[:100]
+    orch = _OrchReprise(erreur)
+
+    restants = await relivrer_les_non_livres(orch, "p", [_resultat("ticket-753", Livraison(arret=_REFUS))], _ignorer)  # type: ignore[arg-type]
+
+    assert restants == ["ticket-753"]
+    [ligne] = orch.lignes
+    assert ligne.startswith("[ticket-753] relivraison: échec — ")
+    assert ligne.endswith(_CAUSE)
+    assert "\n" not in ligne
+    assert _JETON not in ligne
+
+
+def test_cause_lisible_keeps_the_last_characters_within_the_stop_limit() -> None:
+    texte = cause_lisible(RuntimeError("début " + "x" * (ARRET_MAX * 2) + " cause finale"))
+
+    assert len(texte) == ARRET_MAX
+    assert texte.startswith("…") and texte.endswith("cause finale")
+    assert cause_lisible(TimeoutError()) == "TimeoutError"

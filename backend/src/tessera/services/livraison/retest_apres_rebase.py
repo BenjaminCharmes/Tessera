@@ -27,7 +27,7 @@ _logger = get_logger(__name__)
 #: Longueur de la sortie des tests dans la ligne de journal, qui reste sur une ligne.
 _LIGNE_MAX = 300
 #: Longueur de la sortie des tests dans l'arrêt, que le ticket garde en entier.
-_ARRET_MAX = 2000
+ARRET_MAX = 2000
 
 
 @dataclass(frozen=True)
@@ -262,7 +262,7 @@ def etape_au_second_essai(vert: ResultatRetest, premier: ResultatRetest) -> str:
 
 def arret_de(resultat: ResultatRetest, base: str) -> str:
     """The stop line of a red retest: nothing is pushed, and the output says why."""
-    sortie = (resultat.details or resultat.resume).strip()[:_ARRET_MAX]
+    sortie = (resultat.details or resultat.resume).strip()[:ARRET_MAX]
     return (
         f"Tests rouges après rebase sur {base} : rien n'est poussé. "
         "La base a avancé pendant le run et le travail ne passe plus dessus."

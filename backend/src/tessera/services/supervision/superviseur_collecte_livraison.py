@@ -1,8 +1,9 @@
 """The production sources of the two model-free actions — ticket-867, ADR-080.
 
-`Collecteur` adds to the triage and decision candidates the two that call no
-model: the hand-back of an approved PR (`reconfier_pr`) and the restart of a
-queue cut by the infrastructure (`relancer_file`). Each source is read on its
+`Collecteur` adds to the triage and decision candidates the three that call no
+model: the hand-back of an approved PR (`reconfier_pr`), the restart of a
+queue cut by the infrastructure (`relancer_file`) and the report of an approved
+ticket left undelivered (`signaler_non_livre`, ticket-1146). Each source is read on its
 own: one that fails is logged and skipped, the others still offer theirs.
 
 - The hand-back is read only on a project in `merge` autonomy, as the resume at
@@ -37,6 +38,7 @@ from tessera.services.supervision.superviseur_boucle_etat import NOM_FICHIER, Et
 from tessera.services.supervision.superviseur_boucle_ports import Candidat, depense_du_jour, projets_supervises
 from tessera.services.supervision.superviseur_collecte import collecter
 from tessera.services.supervision.superviseur_collecte_file import SourcesFile, candidats_file, files_coupees
+from tessera.services.supervision.superviseur_collecte_non_livre import SourcesNonLivre, candidats_non_livres, runs_non_livres
 from tessera.services.supervision.superviseur_collecte_pr import RunPousse, SourcesPr, candidats_pr, runs_pousses
 from tessera.services.supervision.superviseur_file import Rouvrir, SuperviseurFile
 from tessera.services.supervision.superviseur_pr import SuperviseurPr
@@ -77,8 +79,21 @@ async def _termines(project_id: str, project_path: Path) -> set[str]:
     return {t.id for t in tickets if t.status in (TicketStatus.done, TicketStatus.cancelled)}
 
 
+async def _a_faire(project_id: str, project_path: Path) -> set[str]:
+    """The tickets still `todo`: a report never names a ticket taken back by hand."""
+    tickets = await TicketService(project_path, project_id).list_tickets()
+    return {t.id for t in tickets if t.status is TicketStatus.todo}
+
+
+async def _non_livres(project_id: str, project_path: Path) -> list[Candidat]:
+    sources = SourcesNonLivre(
+        lambda: runs_non_livres(settings.ide_db_path, project_id), lambda: _a_faire(project_id, project_path)
+    )
+    return await candidats_non_livres(project_id, sources)
+
+
 class Collecteur:
-    """The candidates of a project: triage, decision, hand-back of a PR, restart of a queue."""
+    """The candidates of a project: triage, decision, hand-back of a PR, restart of a queue, undelivered tickets."""
 
     def __init__(self, rouvrir: Rouvrir | None = None, hub: EventHub = EVENT_HUB) -> None:
         self._rouvrir = rouvrir
@@ -89,6 +104,7 @@ class Collecteur:
         candidats = await collecter(project_id, project_path)
         candidats.extend(await self._source("pr", project_id, self._livraison(project_id, project_path)))
         candidats.extend(await self._source("file", project_id, self._file(project_id, project_path)))
+        candidats.extend(await self._source("non_livre", project_id, _non_livres(project_id, project_path)))
         return candidats
 
     async def _source(self, nom: str, project_id: str, lecture: Awaitable[list[Candidat]]) -> list[Candidat]:

@@ -1,15 +1,16 @@
 ---
-id: ticket-1146
-title: "An approved ticket left undelivered after the queue's retry is reported with its full cause"
-type: fix
-status: todo
-pr_number: null
-priority: medium
 agent: codeur
+created: 2026-12-28
 depends_on: []
 estimated_days: 1
-created: 2026-12-28
+id: ticket-1146
 plan: true
+pr_number: 1420
+priority: medium
+status: done
+title: An approved ticket left undelivered after the queue's retry is reported with
+  its full cause
+type: fix
 ---
 
 # ticket-1146 — Un ticket approuvé resté non livré après la reprise de fin de file est signalé, avec sa cause entière
