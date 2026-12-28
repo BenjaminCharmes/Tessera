@@ -58,7 +58,7 @@ Aucun motif nouveau : rien à reprendre. La version reprise reste `v5.0.0`.
 | --- | --- |
 | Dépôt | `pbakaus/impeccable` |
 | Version reprise | `cli-v4.8.0` du 26/10/2026, commit `df3a4abe7d08` |
-| Version relue | `skill-v4.13.16` du 14/12/2026, relue le 21/12/2026 (ticket-1108) |
+| Version relue | `skill-v4.13.21` du 25/12/2026, relue le 28/12/2026 (ticket-1143) |
 | Date de reprise | 30/10/2026 (ticket-715) |
 | Mode | `idées réécrites` |
 | Licence | à confirmer sur le dépôt ; sans effet tant que rien n'est recopié |
