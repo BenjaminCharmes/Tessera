@@ -5552,3 +5552,28 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-27 23:04:38 UTC — [ticket-1139] documentation: 1 fichier(s) (302609ms) — après tour de correction — refusé : doc-technique : docs/api.md : règle « jeton vérifiable » — nombre « 20 caractères » n'est ni dans le texte remplacé, ni dans les tickets, le diff ou les fichier
 - 2026-12-27 23:04:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (204335 caractères)
 - 2026-12-27 23:04:38 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (142771 caractères)
+- 2026-12-27 23:05:28 UTC — [ide-core] ticket-1139 PR #1413 confiée au CIWatcher
+- 2026-12-27 23:05:38 UTC — [ticket-1140] branche ticket-1140-the-after-queue-check-is-measured-on-nine-real-d
+- 2026-12-27 23:05:42 UTC — [ticket-1140] tour 1 — codeur démarré
+- 2026-12-27 23:18:43 UTC — [ticket-1140] tour 1 — codeur terminé (779922ms)
+- 2026-12-27 23:33:00 UTC — [ticket-1140] testeur: 1 failed, 2453 passed, 3 skipped, 128 warnings in 786.50s (0:13:06) — fichiers en échec : tests/test_aucune_trace_professionnelle.py
+- 2026-12-27 23:33:00 UTC — [ticket-1140] tests rouges au tour 1
+- 2026-12-27 23:33:00 UTC — [ticket-1140] tour 2 — codeur démarré
+- 2026-12-27 23:33:46 UTC — [ticket-1140] tour 2 — codeur terminé (44797ms)
+- 2026-12-27 23:49:05 UTC — [ticket-1140] testeur: dur�es : ruff 0 s, mypy 8 s, mypy-linux 8 s, pytest 850 s ; impact depuis base : suite compl�te
+- 2026-12-27 23:49:19 UTC — [ticket-1140] securite: PASS — PASS : rien de bloquant dans ce diff. Ce sont des scripts hors du produit : le c (12670ms)
+- 2026-12-27 23:49:21 UTC — [ticket-1140] tour 2 — reviewer démarré
+- 2026-12-27 23:49:46 UTC — [ticket-1140] tour 2 — reviewer terminé (25032ms)
+- 2026-12-27 23:50:58 UTC — [ticket-1140] validateur: fichiers cités joints : docs/essais/controle-apres-file/corpus.json, scripts/banc_controle.py, backend/src (dossier, 0 fichiers), agents.json, agents/prompts/ (dossier, 18 fichiers), docs/essais/controle-apres-file/resultats.jsonl
+- 2026-12-27 23:50:58 UTC — [ticket-1140] validateur: CHANGES_REQUESTED — Five of six criteria are satisfied. The corpus is complete with correct structur (97891ms)
+- 2026-12-27 23:50:59 UTC — [ticket-1140] CHANGES_REQUESTED tour 2: Validateur : Five of six criteria are satisfied. The corpus is complete with correct structure and freeze hash, the script is properly isolated and implements the two-arm replay system, the decision r
+- 2026-12-27 23:50:59 UTC — [ticket-1140] tour 3 — codeur démarré
+- 2026-12-27 23:57:14 UTC — [ticket-1140] tour 3 — codeur terminé (374500ms)
+- 2026-12-28 00:12:31 UTC — [ticket-1140] testeur: dur�es : ruff 0 s, mypy 8 s, mypy-linux 8 s, pytest 847 s ; impact depuis base : suite compl�te
+- 2026-12-28 00:12:46 UTC — [ticket-1140] securite: PASS — Aucune faille CRITICAL ou HIGH : les appels git passent leurs arguments en liste (12952ms)
+- 2026-12-28 00:12:47 UTC — [ticket-1140] tour 3 — reviewer démarré
+- 2026-12-28 00:13:11 UTC — [ticket-1140] tour 3 — reviewer terminé (23813ms)
+- 2026-12-28 00:14:42 UTC — [ticket-1140] validateur: fichiers cités joints : docs/essais/controle-apres-file/corpus.json, scripts/banc_controle.py, backend/src (dossier, 0 fichiers), agents.json, agents/prompts/ (dossier, 18 fichiers), docs/essais/controle-apres-file/resultats.jsonl
+- 2026-12-28 00:14:42 UTC — [ticket-1140] validateur: APPROVED — Tous les 6 critères d'acceptation sont satisfaits. Le corpus est structurellemen (114984ms)
+- 2026-12-28 00:14:43 UTC — [ticket-1140] APPROVED après 3 tour(s)
+- 2026-12-28 00:15:52 UTC — [ticket-1140] leçons: une leçon proposée
