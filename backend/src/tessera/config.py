@@ -229,6 +229,9 @@ class Settings(BaseSettings):
     # Pendant qu'un appel `Bash` attend son résultat : la limite du CLI (10 min)
     # plus une minute (ticket-957). 0 désactive cette borne.
     bash_silence_max_s: float = 660.0
+    # Après le résultat final, attente maximale de la fermeture du flux du CLI,
+    # puis la réponse est rendue (ticket-1145). 0 : garde de silence jusqu'au bout.
+    cloture_cli_max_s: float = 30.0
     # Délai maximum d'attente du calcul « fusionnable » d'une PR par GitHub
     # avant d'abandonner le merge (ticket-384).
     attente_fusionnabilite_max_s: float = 300.0

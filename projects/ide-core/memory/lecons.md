@@ -3,6 +3,7 @@
 Pièges observés sur ce projet, une ligne chacun. Le service écrit sous `## Proposées` ; un humain déplace une leçon sous `## En vigueur` pour qu'elle atteigne le codeur et le reviewer.
 
 ## Proposées
+- Quand on ajoute une variable de configuration, la documenter aussi dans `.env.example` avec sa valeur par défaut et son commentaire explicatif. (source : ticket-1145, 2026-12-28)
 
 ## En vigueur
 - Quand une route FastAPI renvoie une `Response` brute au lieu du modèle Pydantic annoncé, retire `response_model` du décorateur : sinon la validation de la réponse échoue. (source : ticket-1082, 2026-12-03)
