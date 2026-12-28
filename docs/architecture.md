@@ -1731,11 +1731,12 @@ ou la refuse.
 
 ### Registre du superviseur (superviseur_actions.py)
 
-Quatre actions fermées :
+Cinq actions fermées :
 - `trier` : catégoriser les signalements bruts (tickets attendant d'être écrits).
 - `decider` : accepter ou rejeter une règle ou leçon proposée.
 - `reconfier_pr` : rendre une PR à `CIWatcher` quand elle a été abandonnée.
 - `relancer_file` : relancer une file coupée par une interruption infrastructure.
+- `signaler_non_livre` : rapporter un ticket approuvé resté non livré après la reprise de fin de file (ticket-1146).
 
 Chaque action a ses gardes :
 - **Gardes de chemin** : `trier` peut écrire dans `tickets/**` ; `decider` dans
@@ -1779,6 +1780,22 @@ la redonne à `CIWatcher` pour suite normale (vérif CI, merge si vert).
 
 Garde : la tête de la PR doit être `pushed_sha` (le SHA approuvé) ; sinon
 escalade en `a_toi`. Une par `(PR, sha)` — idempotence sur retentative.
+
+### Tickets non livrés (superviseur_collecte_non_livre.py)
+
+Quand la reprise de fin de file (ticket-792) ne peut livrer un ticket une seconde
+fois — erreur réseau, conflit non résolvable, sortie en erreur insuffisante pour
+relancer — le ticket reste sur une branche locale. Approuvé, sans PR ouverte, sa
+file terminée, sa fiche encore `todo`, il n'entre dans aucune des deux premières
+sources : pas de PR pour `reconfier_pr`, pas de file en cours pour `relancer_file`.
+
+Cette source le repère et propose un candidat `signaler_non_livre` : verdict `a_toi`,
+jamais de relivraison ou de push. Le candidat nomme le ticket et la branche locale,
+et porte l'arrêt — raison de l'échec de livraison. Une fois par run (clé d'idempotence
+sur `run_id`).
+
+Idempotence : un ticket dont la fiche est passée `done` entre-temps n'est pas
+offert. Un run plus récent du même ticket le remplace.
 
 ### Rôle superviseur
 
