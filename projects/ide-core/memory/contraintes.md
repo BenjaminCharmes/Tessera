@@ -14,7 +14,6 @@ section. (ADR-055)
 - **Le contrôle après file tourne sous `RunLock`, depuis `origin/develop`, sur une base neuve et des données inventées que le projet déclare dans `pipeline.controle_apres_file`.** Sans déclaration, ou avec une valeur d'environnement hors du dossier de données, rien ne tourne ; jamais de base réelle. (ADR-101, ADR-038, ADR-062)
 - **Le `controleur` n'écrit que `memory/controles/**` et des fiches sous `tickets/todo/`, et échoue fermé en `NON_JUGE`.** Tant qu'un humain n'a pas déclaré `mode: bloque`, il n'arrête ni file ni release ; une levée est motivée, journalisée, valable pour un SHA. (ADR-101, ADR-039, ADR-084)
 - **Le banc du contrôle après file ne mesure que sur un corpus passé en `statut: gele` par un humain ; tant qu'aucune ADR n'a retenu un bras, le contrôle reste en `mode: observe`.** (ADR-102, ADR-101)
-- **Un ticket approuvé resté non livré après la reprise de fin de file se signale en « À toi » (`signaler_non_livre`), une fois par run ; le superviseur ne le relivre, ne le pousse ni ne le merge jamais.** (ADR-103, ADR-080, ADR-030)
 
 ## Git et périmètre d'écriture
 
@@ -51,7 +50,7 @@ section. (ADR-055)
 - **En mode autonome, vérifier dépense estimée et quota réel entre deux tickets, jamais au milieu** ; un quota inconnu ne bloque pas. (ADR-020)
 - **Une question sans réponse reprend, passé `dialogue_timeout_s`, sur une hypothèse énoncée** ; en mode autonome, le délai ne démarre pas. (ADR-025)
 - **Le superviseur n'agit que par son registre fermé**, sur une sortie validée par schéma, sans outil. Jamais l'argent, une suppression, un secret, un projet `professional`, `agents.json`, `.github/`, `CLAUDE.md`, `.git/` ; une règle ou leçon touchant une porte va dans « À toi », et sans `pipeline.superviseur` déclaré par un humain il n'en décide aucune. (ADR-080)
-- **Une intervention du superviseur est un run `supervision`** sous `RunLock`, jamais pendant une file : un commit par action, une ligne dans `memory/supervision.md`, livrée par `livrer_intervention` (PR seule). Il ne merge jamais et ne relance une file qu'une fois par coupure d'infrastructure. (ADR-080, ADR-030)
+- **Une intervention est un run `supervision`** sous `RunLock`, hors file : un commit par action, une ligne de `memory/supervision.md`, livrée en PR seule. Il ne merge ni ne relivre : un ticket approuvé non livré va en « À toi » ; une file ne se relance qu'une fois par coupure. (ADR-080, ADR-030, ADR-103)
 - **`signaler` est le seul chemin d'un agent vers le backlog d'ide-core** (projet déduit du run, 3 par run, 1 500 caractères, secret ou terme interdit refusé). Une revue de projet est un run `design` borné à `tickets/**` et `memory/**` ; un numéro de `prochain_numero.py` est pris dès l'appel. (ADR-080)
 
 ## Artefacts et projets
