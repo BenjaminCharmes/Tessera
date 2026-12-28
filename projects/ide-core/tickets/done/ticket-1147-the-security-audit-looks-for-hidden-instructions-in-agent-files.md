@@ -1,10 +1,11 @@
 ---
-id: ticket-1147
-title: "The security audit looks for hidden instructions in the files an agent reads"
-type: feat
-status: todo
-priority: medium
 agent: codeur
+id: ticket-1147
+pr_number: 1426
+priority: medium
+status: done
+title: The security audit looks for hidden instructions in the files an agent reads
+type: feat
 ---
 
 # ticket-1147 — L'audit sécurité cherche une consigne cachée dans les fichiers qu'un agent lit
