@@ -1,11 +1,11 @@
 ---
 id: ticket-1144
 title: "Evaluate a skill scanner for the security step, without following it live"
-type: chore
+type: design
 status: todo
 pr_number: null
 priority: low
-agent: codeur
+agent: architect
 depends_on: []
 estimated_days: 0.5
 created: 2026-12-28
@@ -27,6 +27,11 @@ Source : radar Vigie de la semaine 2026-W52. L'ADR-077 impose qu'un outil
 externe dont on s'inspire s'inscrive dans `docs/inspirations.md` et ne se
 suive jamais en direct. Les skills livrés aux agents vivent sous
 `agents/plugin/skills/`.
+
+Le ticket est de type `design` : l'architect tient la production, parce qu'il
+lit le web (`WebFetch`) et que le codeur d'ide-core ne le peut pas. La note
+cite, pour chaque règle décrite, le fichier du dépôt relu où elle se trouve ;
+ce qui n'a pas pu être lu est dit non lu, jamais reconstitué.
 
 ## Critères d'acceptation
 
