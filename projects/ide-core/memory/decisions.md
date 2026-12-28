@@ -750,3 +750,11 @@ Une ADR qu'aucune règle de `contraintes.md` ni aucun `CLAUDE.md` ne cite part d
 **Raison** : deux preuves Devinoo sont à confirmer, et aucune file saine n'est admissible avant le 2 janvier 2027. Mesurer sur un corpus non relu serait du bruit (ADR-095).
 **Alternative rejetée** : rejouer sur le corpus déduit puis le corriger — geler après avoir vu les résultats.
 **Détail** : `docs/essais/controle-apres-file.md`.
+
+## ADR-103 — Un ticket approuvé resté non livré se signale, sans troisième livraison
+
+**Date** : 2026-12-28
+**Portée** : codeur, reviewer
+**Décision** : le registre d'ADR-080 gagne `signaler_non_livre`, sans modèle ni écriture. Il vise le dernier run d'un ticket approuvé, clos `blocked`, sans `pushed_sha`, file close, fiche `todo`, et ne rend qu'un `a_toi` (ticket, branche, arrêt), une fois par run. La ligne `relivraison: échec` garde la fin de l'erreur, masquée par `secrets_diff.py`, bornée comme `arret_de` (ticket-1146).
+**Raison** : deux tickets approuvés sont restés six heures sur une branche locale après l'échec de la reprise de fin de file ; aucune action ne les couvrait, et le journal coupait la sortie de git.
+**Alternative rejetée** : une troisième livraison par le superviseur — du code relu poussé sur une base qui a changé (ADR-030, ADR-039).

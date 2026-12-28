@@ -8,14 +8,29 @@ push (ADR-022). A second failure leaves the ticket where it is.
 from typing import TYPE_CHECKING
 
 from tessera.models.ticket import TicketStatus
+from tessera.services.gardes.secrets_diff import masquer_secrets
+from tessera.services.livraison.retest_apres_rebase import ARRET_MAX
 from tessera.services.noyau.pipeline_events import EventCallback, EventType, OrchestratorEvent, PipelineResult
 from tessera.services.pipeline.pipeline_livraison import livrer_le_resultat
+from tessera.utils.exceptions import decrire_exception
 from tessera.utils.logger import get_logger
 
 if TYPE_CHECKING:
     from tessera.services.pipeline.orchestrator import Orchestrator
 
 _logger = get_logger(__name__)
+
+
+def cause_lisible(exc: BaseException) -> str:
+    """The end of the error on one line, secrets masked, within the stop's length.
+
+    Git writes its output after the command line: the end is where the cause
+    is, so a long error keeps its last characters rather than its first.
+    """
+    texte = " ".join(masquer_secrets(decrire_exception(exc)).split())
+    if len(texte) <= ARRET_MAX:
+        return texte
+    return "…" + texte[-(ARRET_MAX - 1):]
 
 
 def est_non_livre(result: PipelineResult) -> bool:
@@ -71,9 +86,9 @@ async def relivrer_les_non_livres(
             results[i] = await _relivrer(orch, project_id, result, callback)
         except Exception as exc:  # noqa: BLE001 — ADR-030 : la livraison ne fait pas échouer le run
             _logger.warning(
-                "relivraison_echouee", extra={"ticket": result.ticket_id, "erreur": str(exc)}
+                "relivraison_echouee", extra={"ticket": result.ticket_id, "erreur": cause_lisible(exc)}
             )
-            orch._log(f"[{result.ticket_id}] relivraison: échec — {str(exc)[:100]}")
+            orch._log(f"[{result.ticket_id}] relivraison: échec — {cause_lisible(exc)}")
             continue
         recorder, run_id = orch._run_recorder, result.run_id
         if recorder is not None and run_id is not None:

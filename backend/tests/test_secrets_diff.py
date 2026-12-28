@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 from tessera.services.gardes.politique_run import PolitiqueRun
-from tessera.services.gardes.secrets_diff import ViolationSecret, chercher_secrets, refus_secrets
+from tessera.services.gardes.secrets_diff import ViolationSecret, chercher_secrets, masquer_secrets, refus_secrets
 from tessera.services.github.github_workflow import GitHubWorkflowService, WorkflowError
 
 # Les valeurs se construisent à l'exécution : ce fichier traverse lui-même le
@@ -297,3 +297,12 @@ async def test_push_goes_through_on_a_clean_diff() -> None:
 
     assert git.pushed == ["ticket-001-x"]
     assert github.created == 1
+
+
+def test_masquer_secrets_replaces_each_value_by_its_type_and_keeps_the_rest() -> None:
+    texte = masquer_secrets(f"push failed: {_URL} token {_GITHUB} — fatal: 403")
+
+    assert _GITHUB not in texte and "hunter2" not in texte
+    assert "[github-token masqué]" in texte and "[url-credentials masqué]" in texte
+    assert texte.endswith("fatal: 403")
+    assert masquer_secrets("rien à masquer") == "rien à masquer"

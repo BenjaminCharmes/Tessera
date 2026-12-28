@@ -186,6 +186,18 @@ def chercher_secrets(diff: str) -> list[ViolationSecret]:
     return violations
 
 
+def masquer_secrets(texte: str) -> str:
+    """Return `texte` with every secret-shaped string replaced by its type.
+
+    Used on a free text that leaves for a log or a journal line (ticket-1146):
+    the same patterns as the push check, so a git output carrying a token in a
+    remote URL keeps its cause and loses its value.
+    """
+    for type_secret, motif in _MOTIFS:
+        texte = motif.sub(f"[{type_secret} masqué]", texte)
+    return texte
+
+
 def refus_secrets(diff: str) -> str | None:
     """Return the refusal message for a diff that carries secrets, else None.
 

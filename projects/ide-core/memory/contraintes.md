@@ -14,6 +14,7 @@ section. (ADR-055)
 - **Le contrôle après file tourne sous `RunLock`, depuis `origin/develop`, sur une base neuve et des données inventées que le projet déclare dans `pipeline.controle_apres_file`.** Sans déclaration, ou avec une valeur d'environnement hors du dossier de données, rien ne tourne ; jamais de base réelle. (ADR-101, ADR-038, ADR-062)
 - **Le `controleur` n'écrit que `memory/controles/**` et des fiches sous `tickets/todo/`, et échoue fermé en `NON_JUGE`.** Tant qu'un humain n'a pas déclaré `mode: bloque`, il n'arrête ni file ni release ; une levée est motivée, journalisée, valable pour un SHA. (ADR-101, ADR-039, ADR-084)
 - **Le banc du contrôle après file ne mesure que sur un corpus passé en `statut: gele` par un humain ; tant qu'aucune ADR n'a retenu un bras, le contrôle reste en `mode: observe`.** (ADR-102, ADR-101)
+- **Un ticket approuvé resté non livré après la reprise de fin de file se signale en « À toi » (`signaler_non_livre`), une fois par run ; le superviseur ne le relivre, ne le pousse ni ne le merge jamais.** (ADR-103, ADR-080, ADR-030)
 
 ## Git et périmètre d'écriture
 

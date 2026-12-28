@@ -24,7 +24,8 @@ Du JSON, rien d'autre :
 ```
 
 - `action` : exactement l'une de `trier`, `decider`, `reconfier_pr`,
-  `relancer_file`. Toute autre valeur est refusée, et alors personne n'agit.
+  `relancer_file`, `signaler_non_livre`. Toute autre valeur est refusée, et
+  alors personne n'agit.
 - `cible` : l'identifiant que le dossier donne (ticket, titre de règle, numéro
   de PR, file). Tu ne l'inventes pas.
 - `verdict` : `agir` si l'action est sûre et permise ; `a_toi` si un humain

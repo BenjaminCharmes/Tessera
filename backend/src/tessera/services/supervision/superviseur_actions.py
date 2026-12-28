@@ -1,7 +1,7 @@
 """The supervisor's closed action registry and its deterministic guards — ticket-851.
 
 Pure functions: no model call, no write, no I/O (ADR-080). The model only
-*chooses* a `Decision` among four actions; the code checks it here, then acts
+*chooses* a `Decision` among the registry's actions; the code checks it here, then acts
 elsewhere. Anything unreadable, off-schema or off-registry is refused, so the
 supervisor does nothing (fail closed, ADR-039).
 """
@@ -23,6 +23,7 @@ class Action(StrEnum):
     DECIDER = "decider"
     RECONFIER_PR = "reconfier_pr"
     RELANCER_FILE = "relancer_file"
+    SIGNALER_NON_LIVRE = "signaler_non_livre"
 
 
 Verdict = Literal["agir", "a_toi", "rien"]
@@ -115,6 +116,7 @@ _PERMIS: dict[Action, tuple[str, ...]] = {
     Action.DECIDER: ("memory/lecons.md", "memory/contraintes.md", "memory/supervision.md"),
     Action.RECONFIER_PR: (),
     Action.RELANCER_FILE: (),
+    Action.SIGNALER_NON_LIVRE: (),
 }
 _FICHIERS_INTERDITS = frozenset({"agents.json", "claude.md"})
 _DOSSIERS_INTERDITS = frozenset({".git", ".github"})
