@@ -5644,3 +5644,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-28 21:07:29 UTC — [ticket-1147] validateur: fichiers cités joints : agents/prompts/securite.md, docs/inspirations.md, test_inspirations.py, backend/pyproject.toml, frontend/package.json
 - 2026-12-28 21:07:29 UTC — [ticket-1147] validateur: APPROVED — Le codeur a satisfait tous les critères : le prompt de sécurité cherche maintena (34485ms)
 - 2026-12-28 21:07:29 UTC — [ticket-1147] APPROVED après 1 tour(s)
+- 2026-12-28 21:09:33 UTC — [ticket-1147] documentation: 0 fichier(s) (113141ms) — doc-technique : aucune édition proposée — doc-fonctionnelle : aucune édition proposée
+- 2026-12-28 21:09:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (207645 caractères)
+- 2026-12-28 21:09:33 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (144342 caractères)
