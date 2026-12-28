@@ -5577,3 +5577,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-28 00:14:42 UTC — [ticket-1140] validateur: APPROVED — Tous les 6 critères d'acceptation sont satisfaits. Le corpus est structurellemen (114984ms)
 - 2026-12-28 00:14:43 UTC — [ticket-1140] APPROVED après 3 tour(s)
 - 2026-12-28 00:15:52 UTC — [ticket-1140] leçons: une leçon proposée
+- 2026-12-28 00:19:50 UTC — [ticket-1140] documentation: 1 fichier(s) (208342ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-28 00:19:50 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (204335 caractères)
+- 2026-12-28 00:19:50 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (142771 caractères)
