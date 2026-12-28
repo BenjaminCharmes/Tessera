@@ -4,7 +4,7 @@ created: 2026-12-28
 depends_on: []
 estimated_days: 0.5
 id: ticket-1145
-pr_number: null
+pr_number: 1419
 priority: high
 status: done
 title: An agent call ends when its result arrived, even if the CLI does not close
