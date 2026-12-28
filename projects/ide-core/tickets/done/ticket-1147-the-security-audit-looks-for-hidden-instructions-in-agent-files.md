@@ -1,6 +1,7 @@
 ---
 agent: codeur
 id: ticket-1147
+pr_number: 1426
 priority: medium
 status: done
 title: The security audit looks for hidden instructions in the files an agent reads
