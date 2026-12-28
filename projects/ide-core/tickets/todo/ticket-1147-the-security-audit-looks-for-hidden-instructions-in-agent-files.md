@@ -25,7 +25,10 @@ détection du **contenu caché**, indépendante de la langue, se fait mieux par 
 déterministe ; la consigne qui sort un secret se dit au LLM.
 
 Fichiers d'agent : `agents/prompts/`, `agents/plugin/`, `.claude/skills/`,
-`projects/*/.claude/skills/`, `CLAUDE.md` (racine et projets), `memory/contraintes.md`.
+`projects/ide-core/.claude/skills/`, `CLAUDE.md`, `projects/ide-core/CLAUDE.md` et
+`projects/ide-core/memory/contraintes.md`. Le test ne parcourt que ceux-là : les autres
+dossiers de `projects/` sont des dépôts importés, absents de la CI, et un fichier d'un autre
+projet ne doit pas faire rougir la suite de Tessera.
 
 ## Ce qu'il faut faire
 
