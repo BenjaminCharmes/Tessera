@@ -158,17 +158,26 @@ donnée. Non repris : le CLI, son binaire et son démon.
 | Champ | Valeur |
 | --- | --- |
 | Dépôt | `NVIDIA/SkillSpector` |
-| Version reprise | `v2.14.0` du 15/12 (année absente de la page), commit `507556b02a30` ; rien n'est encore repris |
+| Version reprise | `v2.14.0` du 15/12 (année absente de la page), commit `507556b02a30` |
 | Version relue | `v2.14.0`, relue le 28/12/2026 (ticket-1144), six fichiers de règles sur le README et la liste des dossiers |
-| Date de reprise | 28/12/2026 (ticket-1144), à faire par le ticket-1147 |
+| Date de reprise | 28/12/2026 (ticket-1147, après l'évaluation du ticket-1144) |
 | Mode | `idées réécrites` |
-| Licence | Apache 2.0, relevée dans le README le 28/12/2026 ; sans effet tant que rien n'est recopié |
-| Fichiers dérivés | `agents/prompts/securite.md` |
+| Licence | Apache 2.0, relevée dans le README le 28/12/2026 ; aucune ligne recopiée |
+| Fichiers dérivés | `agents/prompts/securite.md`, `backend/tests/test_fichiers_agent_sans_contenu_cache.py` |
 
-Ce qui sera repris, réécrit en français pour l'audit sécurité : chercher un
-contenu caché (caractères invisibles, commentaire HTML, base64) et une consigne
-qui sort le contexte ou un secret dans un fichier que lira un agent, plus le
-téléchargement suivi d'exécution. Non repris : le score, YARA, la recherche OSV,
-l'étage LLM, les règles MCP, les motifs d'injection en anglais et les règles
-d'autonomie. L'outil n'est ni installé ni exécuté ; la note est dans
-`docs/essais/skillspector.md`.
+Ce qui est repris, réécrit, sans une ligne de l'outil :
+
+- **P2, contenu caché** : un test déterministe parcourt les fichiers d'agent
+  (`agents/prompts/`, `agents/plugin/`, `.claude/skills/`, les skills et le
+  `CLAUDE.md` d'ide-core, le `CLAUDE.md` racine, `contraintes.md`) et refuse un
+  caractère de largeur nulle, un Tag Unicode, un contrôle bidirectionnel, une
+  URI `data:text/…;base64` ou un commentaire HTML porteur de `ignore`, `system`,
+  `instruction` ou d'un verbe d'envoi, anglais ou français.
+- **P3 et E4, sortie du contexte ou d'un secret**, **SC2, téléchargement suivi
+  d'exécution**, et le contenu caché encore : une ligne de la liste de l'audit
+  sécurité, en `HIGH` introduit quand le diff touche un fichier d'agent.
+
+Non repris : le score, YARA, la recherche OSV, l'étage LLM, les règles MCP, les
+motifs d'injection en anglais et les règles d'autonomie. Les injections en
+langage naturel ne sont vues que par l'audit, pas par le test. L'outil n'est ni
+installé ni exécuté ; la note est dans `docs/essais/skillspector.md`.
