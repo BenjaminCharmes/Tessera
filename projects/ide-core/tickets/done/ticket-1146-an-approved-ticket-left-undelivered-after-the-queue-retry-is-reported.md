@@ -5,7 +5,7 @@ depends_on: []
 estimated_days: 1
 id: ticket-1146
 plan: true
-pr_number: null
+pr_number: 1420
 priority: medium
 status: done
 title: An approved ticket left undelivered after the queue's retry is reported with
