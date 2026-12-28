@@ -3,6 +3,7 @@ agent: codeur
 depends_on:
 - ticket-1138
 id: ticket-1140
+pr_number: 1414
 priority: medium
 status: done
 title: The after-queue check is measured on nine real defects
