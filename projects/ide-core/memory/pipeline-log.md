@@ -5614,3 +5614,6 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-28 19:50:14 UTC — [ticket-1146] validateur: fichiers cités joints : backend/tests/test_non_livres.py, backend/tests/test_domaines_services.py
 - 2026-12-28 19:50:14 UTC — [ticket-1146] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le code ajoute la source `signa (57406ms)
 - 2026-12-28 19:50:15 UTC — [ticket-1146] APPROVED après 1 tour(s)
+- 2026-12-28 19:54:25 UTC — [ticket-1146] documentation: 1 fichier(s) (219797ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-28 19:54:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (205989 caractères)
+- 2026-12-28 19:54:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (144342 caractères)
