@@ -1,14 +1,14 @@
 ---
-id: ticket-1144
-title: "Evaluate a skill scanner for the security step, without following it live"
-type: design
-status: todo
-pr_number: null
-priority: low
 agent: architect
+created: 2026-12-28
 depends_on: []
 estimated_days: 0.5
-created: 2026-12-28
+id: ticket-1144
+pr_number: 1424
+priority: low
+status: done
+title: Evaluate a skill scanner for the security step, without following it live
+type: design
 ---
 
 # ticket-1144 — Évaluer un scanner de skills pour l'étape sécurité

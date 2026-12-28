@@ -5617,3 +5617,18 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-28 19:54:25 UTC — [ticket-1146] documentation: 1 fichier(s) (219797ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-28 19:54:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (205989 caractères)
 - 2026-12-28 19:54:25 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (144342 caractères)
+- 2026-12-28 19:36:59 UTC — [ide-core] ticket-1145 PR #1419 mergée (CI verte)
+- 2026-12-28 20:01:30 UTC — [ide-core] ticket-1146 PR #1420 confiée au CIWatcher
+- 2026-12-28 20:09:18 UTC — [ticket-1146] livraison: arrêt — PR #1420 non mergée : la tête de la PR #1420 n'est plus le commit poussé : 889b068 au lieu de b844792. La PR reste ouverte.
+- 2026-12-28 20:40:06 UTC — [ticket-1144] branche ticket-1144-evaluate-a-skill-scanner-for-the-security-step-w
+- 2026-12-28 20:40:08 UTC — [ticket-1144] tour 1 — codeur démarré
+- 2026-12-28 20:43:13 UTC — [ticket-1144] tour 1 — architect terminé (185156ms)
+- 2026-12-28 20:43:47 UTC — [ticket-1144] testeur: OK (exit 0)
+- 2026-12-28 20:43:54 UTC — [ticket-1144] securite: PASS — Ce diff ne contient que de la documentation : une note d'évaluation (docs/essais (5797ms)
+- 2026-12-28 20:43:54 UTC — [ticket-1144] tour 1 — reviewer démarré
+- 2026-12-28 20:44:18 UTC — [ticket-1144] tour 1 — reviewer terminé (23530ms)
+- 2026-12-28 20:44:20 UTC — [ticket-1144] validateur: fichiers cités joints : docs/inspirations.md, docs/essais/skillspector.md, agents/plugin/skills/ (dossier, 0 fichiers), backend/pyproject.toml, frontend/package.json
+- 2026-12-28 20:44:20 UTC — [ticket-1144] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le ticket évalue SkillSpector e (25375ms)
+- 2026-12-28 20:44:20 UTC — [ticket-1144] APPROVED après 1 tour(s)
+- 2026-12-28 20:44:32 UTC — [ticket-1144] documentation: 0 fichier(s) (625ms)
+- 2026-12-28 20:44:32 UTC — [ticket-1144] documentation: pas de diff retrouvable, non documenté
