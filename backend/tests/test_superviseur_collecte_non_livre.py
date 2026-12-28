@@ -16,7 +16,14 @@ from tessera.services.supervision.superviseur_actions import Action, Decision
 from tessera.services.supervision.superviseur_boucle import SuperviseurBoucle
 from tessera.services.supervision.superviseur_boucle_etat import EtatIdempotence
 from tessera.services.supervision.superviseur_boucle_ports import Candidat, ProjetSupervise
-from tessera.services.supervision.superviseur_collecte_non_livre import BRANCHE_INCONNUE, RunNonLivre, SourcesNonLivre, candidats_non_livres, runs_non_livres
+from tessera.services.supervision.superviseur_collecte_non_livre import (
+    BRANCHE_INCONNUE,
+    RunNonLivre,
+    SourcesNonLivre,
+    candidats_non_livres,
+    raison_de,
+    runs_non_livres,
+)
 
 ARRET = "Tests rouges après rebase sur main : rien n'est poussé."
 BRANCHE = "ticket-41-add-export"
@@ -174,3 +181,13 @@ async def test_the_collector_reads_the_undelivered_source(tmp_path: Path, monkey
     candidats = await superviseur_collecte_livraison.Collecteur()("demo", projet)
 
     assert [(c.action, c.sha) for c in candidats] == [(Action.SIGNALER_NON_LIVRE, "t1")]
+
+
+def test_the_reason_masks_a_secret_carried_by_the_stop() -> None:
+    jeton = "gh" + "p_" + "a" * 36
+    run = RunNonLivre("t1", "ticket-41", BRANCHE, f"push failed: token {jeton} — fatal: 403")
+
+    raison = raison_de(run)
+
+    assert jeton not in raison
+    assert "fatal: 403" in raison and BRANCHE in raison

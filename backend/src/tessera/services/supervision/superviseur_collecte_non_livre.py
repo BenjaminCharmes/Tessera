@@ -23,6 +23,7 @@ from pathlib import Path
 import aiosqlite
 
 from tessera.models.ticket import TicketStatus
+from tessera.services.gardes.secrets_diff import masquer_secrets
 from tessera.services.noyau.pipeline_events import EventType
 from tessera.services.supervision.anomalies.lecture_base import ouvrir_en_lecture
 from tessera.services.supervision.superviseur_actions import RAISON_MAX, Action, Decision
@@ -92,12 +93,16 @@ async def runs_non_livres(db_path: Path | str, project_id: str) -> list[RunNonLi
 
 
 def raison_de(run: RunNonLivre) -> str:
-    """Why it goes to « À toi », on one line, within `RAISON_MAX`."""
+    """Why it goes to « À toi », on one line, secrets masked, within `RAISON_MAX`.
+
+    The reason is journaled in a committed file, and a stop can carry a git
+    output with a remote URL: it is masked like the queue's journal line.
+    """
     texte = (
         f"approuvé, non livré après la reprise de fin de file ; travail sur la branche locale "
         f"{run.branche} ; arrêt : {run.arret or 'inconnu'}"
     )
-    return " ".join(texte.split())[:RAISON_MAX]
+    return " ".join(masquer_secrets(texte).split())[:RAISON_MAX]
 
 
 def _signaler(cible: str, run: RunNonLivre) -> Callable[[], Awaitable[list[Decision]]]:
