@@ -13,6 +13,7 @@ section. (ADR-055)
 - **Le banc du codeur rejoue dans une copie sans historique, hors `IDE_WORKTREES_DIR`, sans push, PR ni `RunLock`, et ne touche ni `backend/src`, ni `agents.json`, ni `agents/prompts/` avant sa conclusion.** Corpus, bras et règle sont figés avant le premier appel mesuré. (ADR-095)
 - **Le contrôle après file tourne sous `RunLock`, depuis `origin/develop`, sur une base neuve et des données inventées que le projet déclare dans `pipeline.controle_apres_file`.** Sans déclaration, ou avec une valeur d'environnement hors du dossier de données, rien ne tourne ; jamais de base réelle. (ADR-101, ADR-038, ADR-062)
 - **Le `controleur` n'écrit que `memory/controles/**` et des fiches sous `tickets/todo/`, et échoue fermé en `NON_JUGE`.** Tant qu'un humain n'a pas déclaré `mode: bloque`, il n'arrête ni file ni release ; une levée est motivée, journalisée, valable pour un SHA. (ADR-101, ADR-039, ADR-084)
+- **Le banc du contrôle après file ne mesure que sur un corpus passé en `statut: gele` par un humain ; tant qu'aucune ADR n'a retenu un bras, le contrôle reste en `mode: observe`.** (ADR-102, ADR-101)
 
 ## Git et périmètre d'écriture
 

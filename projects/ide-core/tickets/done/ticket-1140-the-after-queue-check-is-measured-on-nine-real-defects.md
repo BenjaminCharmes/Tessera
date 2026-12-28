@@ -1,11 +1,13 @@
 ---
-id: ticket-1140
-title: "The after-queue check is measured on nine real defects"
-type: chore
-status: todo
-priority: medium
 agent: codeur
-depends_on: [ticket-1138]
+depends_on:
+- ticket-1138
+id: ticket-1140
+pr_number: 1414
+priority: medium
+status: done
+title: The after-queue check is measured on nine real defects
+type: chore
 ---
 
 # ticket-1140 — Le contrôle après file se mesure sur neuf défauts réels

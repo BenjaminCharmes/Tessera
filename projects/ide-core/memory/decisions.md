@@ -739,3 +739,14 @@ Une ADR qu'aucune règle de `contraintes.md` ni aucun `CLAUDE.md` ne cite part d
 **Mesure** : 9 défauts réels, corpus figé d'avance ; `bloque` exige 7 retrouvés, aucun faux bloquant sur 6 files saines, médiane ≤ 8 $.
 **Alternative rejetée** : un contrôle par ticket — coût multiplié, et les défauts naissent entre tickets.
 **Détail** : `docs/superpowers/specs/2026-12-26-controle-apres-file-design.md`.
+
+---
+
+## ADR-102 — L'essai du contrôle après file est non concluant tant que son corpus n'est pas gelé
+
+**Date** : 2026-12-28
+**Portée** : architect, codeur
+**Décision** : à ce jour, l'essai d'ADR-101 est non concluant : aucun bras retenu, `mode: observe` partout. Le banc `scripts/banc_controle*.py` porte la règle de la spec § 6 ; deux bras adoptables : médiane de coût la plus basse, A à égalité. Le corpus reste `a_relire` et le banc refuse tout appel mesuré avant qu'un humain le passe en `gele`. Une ADR remplacera celle-ci sur résultats complets (ticket-1142).
+**Raison** : deux preuves Devinoo sont à confirmer, et aucune file saine n'est admissible avant le 2 janvier 2027. Mesurer sur un corpus non relu serait du bruit (ADR-095).
+**Alternative rejetée** : rejouer sur le corpus déduit puis le corriger — geler après avoir vu les résultats.
+**Détail** : `docs/essais/controle-apres-file.md`.

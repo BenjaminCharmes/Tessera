@@ -1707,6 +1707,18 @@ Le contrôle n'exécute que la mécanique : aucun modèle n'intervient. `control
 
 Défaut collecté : suite rouge, app qui ne démarre pas, durée épuisée. Aucun repli (ADR-037) — le verdict est `NON_JUGE` ou le défaut sans deuxième chance.
 
+### Mesure du contrôleur sur corpus figé (ticket-1140)
+
+Le banc `scripts/banc_controle.py` mesure hors du produit si le contrôleur retrouve ce que le contrôle manuel a trouvé, sans bloquer une file saine, et à quel coût (ADR-101, ADR-095 pour la méthode).
+
+**Corpus figé** : `docs/essais/controle-apres-file/corpus.json` porte neuf défauts réels (Devinoo, Kadoomi, Carrière, portfolio) au SHA d'avant leur correction, et au moins six files saines au SHA d'après. Chaque entrée porte son SHA, son écran, sa largeur, et une phrase écrite avant tout rejeu. Le `gel_sha256` est figé avant le premier appel mesuré : modifié ultérieurement, le corpus serait invalide.
+
+**Deux bras testés** : Sonnet 5.5 et Opus 5.5, qui tournent en copies sans historique hors `IDE_WORKTREES_DIR`. Chaque queue s'extrait intégralement par `git archive`, sans `.git`, sur un port libre avec un environnement bâti de zéro — aucune pollution entre appels.
+
+**Résultats** : chaque queue et chaque bras produit une ligne dans `docs/essais/controle-apres-file/resultats.jsonl`, recopiant le `gel_sha256` du corpus. Une ADR conclut le bras retenu ou « non concluant » : adoption du moins cher des bras adoptables, ou `mode: observe` si aucun ne franchit le seuil.
+
+**Règle de décision** (spec § 6, gelée avant tout appel mesuré) : un bras est **adoptable** s'il retrouve au moins 7 défauts sur 9 avec preuve et reproduction, dont au moins 2 du projet de référence (Devinoo), sans faux bloquant sur les files saines, avec une médiane de coût ≤ 8 $ et de durée ≤ 45 min. Au-delà, le bras reste `non_concluant` si retrouves ≥ 5 et faux ≤ 1, sinon `rejete`. Le plafond d'essai est 60 $.
+
 ## Supervision des runs (ADR-080)
 
 Entre deux runs — quand un run approuvé s'achève ou qu'une coupure infrastructure
