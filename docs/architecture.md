@@ -647,6 +647,8 @@ Un processus d'agent qui n'émet aucun message pendant plus de `AGENT_SILENCE_MA
 
 L'attente se mesure **entre deux messages** du flux, pas la durée totale de l'appel. Un agent qui lance une commande longue (suite de tests : ~6 min) mais émet régulièrement n'est jamais arrêté.
 
+Après la **réception du résultat final** (un `ResultMessage`), la situation change (ticket-1145) : si le CLI ne ferme pas son flux — par exemple, un shell enfant resté ouvert — l'IDE n'attend plus la borne générale de 1200 s. À la place, il attend au maximum `CLOTURE_CLI_MAX_S` secondes (défaut : 30 s). Passé ce délai, le résultat complet est rendu — pas levé, pas jeté — et l'appel s'arrête sans erreur. Un avertissement `cli_sans_cloture` est journalisé avec le délai et le modèle. Si `CLOTURE_CLI_MAX_S` est 0, ce comportement est désactivé et on garde la garde de silence générale même après le résultat. La fermeture du CLI reste du ressort de l'appelant.
+
 Quand le silence est détecté :
 1. Le flux est fermé (`aclose` appelé)
 2. Le processus `claude.exe` est terminé

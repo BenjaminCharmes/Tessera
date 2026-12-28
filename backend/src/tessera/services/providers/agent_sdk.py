@@ -1,4 +1,3 @@
-import asyncio
 from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import aclosing
 from pathlib import Path
@@ -31,8 +30,8 @@ from tessera.services.providers.env_sdk import env_du_sous_processus
 from tessera.services.providers.garde_jetons import hook_refus_env_tessera
 from tessera.services.providers.git_guard import hook_refus_git
 from tessera.services.providers.kill_guard import hook_refus_kill
+from tessera.services.providers.lecture_flux import lire_le_flux
 from tessera.services.providers.messages_sdk import _format_de_sortie, provider_result_du_sdk
-from tessera.services.providers.noms import ProviderIndisponible
 from tessera.services.providers.perimetre import hook_refus_hors_perimetre
 from tessera.services.providers.plugin_tessera import TESSERA_PLUGIN_PATH, plugins_du_role
 from tessera.services.providers.prompt_fichier import prompt_systeme_pour_sdk
@@ -374,33 +373,19 @@ class ClaudeAgentSDKProvider:
         refus_cli = ReleveDesRefusCli()
         suivi_bash = SuiviAppelsBash(self._silence_max_s, self._bash_silence_max_s)
         flux = _sdk_gen(prompt=user, options=options, transport=transport)
-        try:
-            async with aclosing(flux) as gen:
-                while True:
-                    try:
-                        # `asyncio.timeout` plutôt que `wait_for` : sous Python 3.11,
-                        # `wait_for` rend le résultat et avale l'annulation quand
-                        # son tâche interne vient de finir. Avec un flux qui émet
-                        # sans cesse, la durée maximale était alors perdue et
-                        # l'appel ne finissait jamais (ticket-518).
-                        async with asyncio.timeout(suivi_bash.borne()):
-                            message = await gen.__anext__()
-                    except TimeoutError:
-                        _logger.warning(
-                            "agent_silencieux_arrete",
-                            extra={"model": model, "silence_s": suivi_bash.borne()},
-                        )
-                        raise ProviderIndisponible(suivi_bash.message_d_arret()) from None
-                    except StopAsyncIteration:
-                        break
+        async def traiter(message: object) -> ResultMessage | None:
+            refus_cli.observer(message)
+            return await traiter_message(
+                message, chunks=chunks, quota=self.quota, on_token=on_token, on_tool_use=on_tool_use,
+            )
 
-                    refus_cli.observer(message)
-                    suivi_bash.observer(message)
-                    final = await traiter_message(
-                        message, chunks=chunks, quota=self.quota,
-                        on_token=on_token, on_tool_use=on_tool_use,
-                    )
-                    result = final or result
+        try:
+            # Après le résultat, la clôture du CLI n'est attendue qu'un temps borné (ticket-1145).
+            async with aclosing(flux) as gen:
+                result = await lire_le_flux(
+                    gen, suivi_bash=suivi_bash, cloture_max_s=settings.cloture_cli_max_s,
+                    model=model, traiter=traiter,
+                )
         finally:
             fermer_le_groupe(groupe)
 

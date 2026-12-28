@@ -5580,3 +5580,25 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-28 00:19:50 UTC — [ticket-1140] documentation: 1 fichier(s) (208342ms) — doc-fonctionnelle : aucune édition proposée
 - 2026-12-28 00:19:50 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (204335 caractères)
 - 2026-12-28 00:19:50 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (142771 caractères)
+- 2026-12-27 23:11:54 UTC — [ide-core] ticket-1139 PR #1413 mergée (CI verte)
+- 2026-12-28 00:33:55 UTC — [ide-core] ticket-1140 PR #1414 confiée au CIWatcher
+- 2026-12-28 00:38:55 UTC — [ide-core] ticket-1140 PR #1414 mergée (CI verte)
+- 2026-12-28 18:54:21 UTC — [ticket-1145] branche ticket-1145-an-agent-call-ends-when-its-result-arrived-even
+- 2026-12-28 18:54:26 UTC — [ticket-1145] tour 1 — codeur démarré
+- 2026-12-28 18:58:56 UTC — [ticket-1145] tour 1 — codeur terminé (269625ms)
+- 2026-12-28 19:11:35 UTC — [ticket-1145] testeur: 1 failed, 1645 passed, 3 skipped, 33 warnings in 680.76s (0:11:20) — fichiers en échec : tests/test_auth_static_token.py
+- 2026-12-28 19:11:35 UTC — [ticket-1145] tests rouges au tour 1
+- 2026-12-28 19:11:35 UTC — [ticket-1145] tour 2 — codeur démarré
+- 2026-12-28 19:12:17 UTC — [ticket-1145] tour 2 — codeur terminé (41015ms)
+- 2026-12-28 19:24:11 UTC — [ticket-1145] testeur: dur�es : ruff 0 s, mypy 9 s, mypy-linux 9 s, pytest 642 s ; impact depuis base : 347 fichier(s) de test
+- 2026-12-28 19:24:26 UTC — [ticket-1145] securite: PASS — Le diff déplace la lecture du flux SDK dans lecture_flux.py et borne à 30 s l'at (12905ms)
+- 2026-12-28 19:24:27 UTC — [ticket-1145] tour 2 — reviewer démarré
+- 2026-12-28 19:24:43 UTC — [ticket-1145] tour 2 — reviewer terminé (15640ms)
+- 2026-12-28 19:25:35 UTC — [ticket-1145] validateur: fichiers cités joints : backend/src/tessera/config.py, backend/tests/test_agent_sdk_silence_bash.py
+- 2026-12-28 19:25:35 UTC — [ticket-1145] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. La configuration `cloture_cli_m (68343ms)
+- 2026-12-28 19:25:36 UTC — [ticket-1145] APPROVED après 2 tour(s)
+- 2026-12-28 19:25:48 UTC — [ticket-1145] leçons: une leçon proposée
+- 2026-12-28 19:29:41 UTC — [ticket-1145] documentation: 2 fichier(s) (204030ms) — doc-fonctionnelle : aucune édition proposée
+- 2026-12-28 19:29:41 UTC — [ticket-1143] documentation: pas de diff retrouvable, non documenté
+- 2026-12-28 19:29:41 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (205989 caractères)
+- 2026-12-28 19:29:41 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (144342 caractères)
