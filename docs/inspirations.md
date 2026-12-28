@@ -152,3 +152,23 @@ confirmation, contraires à ADR-025.
 Ce qui est repris : lire la page en texte avant de la capturer, attendre un
 texte ou une URL plutôt que le silence du réseau, le contenu d'une page comme
 donnée. Non repris : le CLI, son binaire et son démon.
+
+## SkillSpector
+
+| Champ | Valeur |
+| --- | --- |
+| Dépôt | `NVIDIA/SkillSpector` |
+| Version reprise | `v2.14.0` du 15/12 (année absente de la page), commit `507556b02a30` ; rien n'est encore repris |
+| Version relue | `v2.14.0`, relue le 28/12/2026 (ticket-1144), six fichiers de règles sur le README et la liste des dossiers |
+| Date de reprise | 28/12/2026 (ticket-1144), à faire par le ticket-1147 |
+| Mode | `idées réécrites` |
+| Licence | Apache 2.0, relevée dans le README le 28/12/2026 ; sans effet tant que rien n'est recopié |
+| Fichiers dérivés | `agents/prompts/securite.md` |
+
+Ce qui sera repris, réécrit en français pour l'audit sécurité : chercher un
+contenu caché (caractères invisibles, commentaire HTML, base64) et une consigne
+qui sort le contexte ou un secret dans un fichier que lira un agent, plus le
+téléchargement suivi d'exécution. Non repris : le score, YARA, la recherche OSV,
+l'étage LLM, les règles MCP, les motifs d'injection en anglais et les règles
+d'autonomie. L'outil n'est ni installé ni exécuté ; la note est dans
+`docs/essais/skillspector.md`.
