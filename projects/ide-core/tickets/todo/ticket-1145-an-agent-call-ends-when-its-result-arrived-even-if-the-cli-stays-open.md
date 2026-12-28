@@ -22,7 +22,7 @@ Le 28/12, sur un projet privé, le codeur d'un ticket a écrit son rapport
 final (message `end_turn`) à 12:23:51 UTC. À 12:38, le run attendait
 toujours : le processus du CLI était vivant, avec pour seul enfant un shell
 `bash` ouvert à 12:15 par un appel `Bash` dont le résultat était revenu
-depuis longtemps. J'ai tué le CLI à la main ; le run s'est clos en `blocked`
+depuis longtemps. Le CLI a été tué à la main ; le run s'est clos en `blocked`
 (`ProcessError`), travail commité, et sa relance a abouti.
 
 Dans `backend/src/tessera/services/providers/agent_sdk.py`, `_executer` lit
