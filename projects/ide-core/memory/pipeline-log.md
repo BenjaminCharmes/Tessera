@@ -5602,3 +5602,15 @@ Le diff applique correctement l'unification sur le composant Button réutilisabl
 - 2026-12-28 19:29:41 UTC — [ticket-1143] documentation: pas de diff retrouvable, non documenté
 - 2026-12-28 19:29:41 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/architecture.md (205989 caractères)
 - 2026-12-28 19:29:41 UTC — documentation : fichier donné par ses titres, sections à la demande : docs/guide-utilisateur.md (144342 caractères)
+- 2026-12-28 19:30:33 UTC — [ide-core] ticket-1145 PR #1419 confiée au CIWatcher
+- 2026-12-28 19:30:43 UTC — [ticket-1146] branche ticket-1146-an-approved-ticket-left-undelivered-after-the-qu
+- 2026-12-28 19:31:58 UTC — [ticket-1146] plan rendu (70703ms)
+- 2026-12-28 19:31:58 UTC — [ticket-1146] tour 1 — codeur démarré
+- 2026-12-28 19:41:24 UTC — [ticket-1146] tour 1 — codeur terminé (564953ms)
+- 2026-12-28 19:48:43 UTC — [ticket-1146] testeur: dur�es : ruff 0 s, mypy 33 s, mypy-linux 33 s, pytest 369 s ; impact depuis base : 174 fichier(s) de test
+- 2026-12-28 19:49:16 UTC — [ticket-1146] securite: PASS — Aucune faille CRITICAL ni HIGH. Les requêtes SQL sont paramétrées et ouvertes en (31264ms)
+- 2026-12-28 19:49:17 UTC — [ticket-1146] tour 1 — reviewer démarré
+- 2026-12-28 19:49:56 UTC — [ticket-1146] tour 1 — reviewer terminé (39594ms)
+- 2026-12-28 19:50:14 UTC — [ticket-1146] validateur: fichiers cités joints : backend/tests/test_non_livres.py, backend/tests/test_domaines_services.py
+- 2026-12-28 19:50:14 UTC — [ticket-1146] validateur: APPROVED — Tous les critères d'acceptation sont satisfaits. Le code ajoute la source `signa (57406ms)
+- 2026-12-28 19:50:15 UTC — [ticket-1146] APPROVED après 1 tour(s)
